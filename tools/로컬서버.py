@@ -62,6 +62,24 @@ class Handler(SimpleHTTPRequestHandler):
             return
         return super().do_GET()
 
+    def do_POST(self):   # /api/<이름> → api/_<이름>.py 의 handle(body) (Vercel 의 _vercel.py 와 같음)
+        u = urlparse(self.path)
+        if not u.path.startswith("/api/"):
+            self.send_error(405)
+            return
+        name = u.path[5:].strip("/").removesuffix(".py")
+        n = int(self.headers.get("Content-Length") or 0)
+        if n > sp.POST_MAX:
+            status, body = 413, {"ok": False, "reason": "보낸 내용이 너무 깁니다"}
+        else:
+            status, body = sp.respond_post(name, self.rfile.read(n))
+        data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
     def log_message(self, fmt, *args):
         pass
 

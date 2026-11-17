@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _safepass import respond  # noqa: E402
+from _safepass import respond, respond_post, POST_MAX  # noqa: E402
 
 # 기능별 CDN 저장 시간(초) — 서버 안의 cached() 시간과 맞춤
 CDN_TTL = {
@@ -37,6 +37,21 @@ class Base(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         # 실패한 응답은 저장하지 않음 → 다음 요청에서 바로 다시 시도
         self.send_header("Cache-Control", f"public, max-age=0, s-maxage={ttl}, stale-while-revalidate={ttl}" if ok and ttl else "no-store")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_POST(self):
+        # 챗봇 답 · 신청 결과는 사람마다 다르므로 CDN 에 저장하지 않는다
+        n = int(self.headers.get("Content-Length") or 0)
+        if n > POST_MAX:   # 큰 요청은 읽지 않고 거절
+            status, body = 413, {"ok": False, "reason": "보낸 내용이 너무 깁니다"}
+        else:
+            status, body = respond_post(self.NAME, self.rfile.read(n))
+        data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)

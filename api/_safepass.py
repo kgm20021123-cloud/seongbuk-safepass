@@ -640,3 +640,33 @@ def respond(name, q):
         return 200, fn(q)
     except Exception as e:
         return 500, {"ok": False, "reason": f"서버 오류: {e}"}
+
+
+# POST 기능: api/_<이름>.py 의 handle(body) -> (상태코드, dict) 를 부른다
+# 아무 _ 파일이나 실행되지 않게 허용 목록에 있는 이름만 받는다 (새 기능을 합칠 때 이름을 더한다)
+POST_NAMES = {"chat", "register"}
+POST_MAX = 64 * 1024
+
+
+def respond_post(name, raw):
+    import importlib
+    if name not in POST_NAMES:
+        return 404, {"ok": False, "reason": "없는 기능입니다"}
+    if len(raw) > POST_MAX:
+        return 413, {"ok": False, "reason": "보낸 내용이 너무 깁니다"}
+    try:
+        body = json.loads(raw.decode("utf-8") or "{}")
+    except (ValueError, UnicodeDecodeError):
+        return 400, {"ok": False, "reason": "JSON 형식이 아닙니다"}
+    if not isinstance(body, dict):
+        return 400, {"ok": False, "reason": "JSON 객체로 보내 주세요"}
+    try:
+        mod = importlib.import_module("_" + name)
+    except ModuleNotFoundError as e:
+        if e.name != "_" + name:
+            return 500, {"ok": False, "reason": f"서버 오류: {e}"}
+        return 404, {"ok": False, "reason": "아직 없는 기능입니다"}
+    try:
+        return mod.handle(body)
+    except Exception as e:
+        return 500, {"ok": False, "reason": f"서버 오류: {e}"}
