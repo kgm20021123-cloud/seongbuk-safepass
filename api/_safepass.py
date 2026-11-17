@@ -4,6 +4,7 @@
 # 키는 환경변수(.env / Vercel Environment Variables)에서만 읽는다. 브라우저로는 카카오 JavaScript 키만 보낸다.
 import json
 import os
+import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -456,6 +457,15 @@ SAFETY = {
     "shelter": (env("civilShelterApi", "https://apis.data.go.kr/1741000/civil_defense_shelter_info"), {"cond[ROAD_NM_WHOL_ADDR::LIKE]": "성북구", "numOfRows": "100", "returnType": "json"}),
 }
 
+# 차에 싣고 다니는 AED(이동형)는 위치가 고정되지 않아 응급 안내에서 뺀다 — 설치 장소(place) 기준
+# 보관소 · 사업소 · 차량기지 · 주차장 · 정류장처럼 건물 · 장소 이름에 차량 낱말이 든 것은 고정 위치라 남긴다
+_MOBILE_AED = re.compile(r"차량|구급차|순찰차|펌뷸런스|버스|\d{2,3}\s?[가-힣]\s?\d{4}")
+_FIXED_PLACE = ("보관소", "사업소", "차량기지", "주차장", "정류장", "정류소", "터미널")
+
+
+def _mobile_aed(place):
+    return bool(_MOBILE_AED.search(place)) and not any(k in place for k in _FIXED_PLACE)
+
 
 def _items(body):
     """XML/JSON 어느 쪽이 와도 item 목록으로"""
@@ -516,6 +526,8 @@ def safety(q):
             if name == "pharm":   # 요일별 영업시간 (1=월 … 7=일, 8=공휴일), 「0900」 모양
                 row["hours"] = {str(d): [it.get(f"dutyTime{d}s", ""), it.get(f"dutyTime{d}c", "")] for d in range(1, 9) if it.get(f"dutyTime{d}s")}
             if name == "er" and "성북" not in row["addr"] and "종로" not in row["addr"]:
+                continue
+            if name == "aed" and _mobile_aed(row["place"]):   # 이동형 AED (찾동차량 · 구급차 · 순찰차 등) 제외
                 continue
             if name == "shelter" and not row["lat"]:
                 row["x"], row["y"] = _num(it.get("XCRD") or it.get("X")), _num(it.get("YCRD") or it.get("Y"))   # EPSG:5174 — 승인 뒤 필드 확인 필요

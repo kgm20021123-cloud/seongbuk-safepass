@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- 틈길 v9.6.3 방식: 웹앱(PWA) - '홈 화면에 추가'하면 앱처럼 실행 -->
 <link rel="manifest" href="sp-manifest.json">
-<meta name="theme-color" content="#26384A">
+<meta name="theme-color" content="#2F6B5C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="세이프패스">
@@ -14,7 +14,7 @@
 <title>성북 세이프패스</title>
 <script src="qrcode.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* 세이프패스 v3 · 한옥 · 한양도성에서 가져온 색 */
 :root{
@@ -486,18 +486,85 @@ html.hicon a{text-decoration:underline}html.hicon .chip{border:1px solid #000}
 .demo.fold>div:not(.demo-tog-row),.demo.fold>p{display:none}
 .demo-tog-row{display:flex;justify-content:flex-end}
 .demo-tog{border:1px solid var(--stone);background:var(--paper);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
+
+/* ===== v2 디자인 층 — 규칙: docs/디자인시스템/design.md (위 규칙을 덮어쓴다) ===== */
+:root{
+  --giwa:#1F2B36;--giwa-2:#56677A;--hanji:#F1F2EC;--paper:#FBFBF8;--stone:#D6D4CA;--stone-2:#E6E4DC;
+  --celadon:#2F6B5C;--celadon-s:#E1ECE7;--celadon-d:#24564A;
+  --dan:#8A5A00;--dan-s:#F6ECD6;--amber:#8A5A00;--amber-s:#F6ECD6;--warn:#8A5A00;--food:#6B4C7A;
+  --serif:"Gowun Dodum","IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo","PingFang SC","Hiragino Sans","Noto Sans CJK SC",sans-serif;
+}
+:root.hicon{--giwa:#000;--giwa-2:#1f1f1f;--stone:#5a5a5a;--stone-2:#8a8a8a;--celadon:#00563F;--celadon-d:#00563F;--celadon-s:#E6F0EC;--hanji:#fff;--paper:#fff;--dan:#5C3B00;--amber:#5C3B00}
+body{font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:950px){body{font-size:16px}}
+.pass-top h2,.wx .sum strong,.item h3,.blk h3,.sx{text-wrap:balance}
+svg.i{width:1em;height:1em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+
+/* 제목 글꼴은 굵기 400 하나뿐 — 가짜 굵게를 막는다 */
+.logo b,.stay h2,.wx .sum strong,.wx-mini b,.item h3,.blk h3,.big,.sec,.menu b,.ev h3,.pc-it.big .pc-h b,.demo h4,.sx,.hostc .av,.taxi-name,.taxi-addr,.sos-call b,.sos-h3,.course h3,.onb-box h3{font-weight:400;font-synthesis:none;letter-spacing:0}
+
+/* 머리줄 */
+.a11y svg.i{font-size:18px}
+.hbtn svg.i{font-size:15px}
+.lgw{position:relative;display:inline-flex;align-items:center}
+.lgw svg.i{position:absolute;left:9px;font-size:15px;color:var(--giwa-2);pointer-events:none}
+.lgw select.lang{padding-left:29px}
+
+/* 패스: 이 화면의 하나뿐인 강조 */
+.pass{margin:16px 16px 6px;border-radius:18px;border-color:var(--stone)}
+.pass-top{background:var(--celadon);color:#fff;border-radius:17px 17px 0 0;padding:16px 20px 18px}
+.pass-top .k{color:#fff;opacity:1;font-size:13px;letter-spacing:0}
+.pass-top h2{color:#fff;font-size:25px;line-height:1.28;margin:4px 0 8px}
+.pass-top .via{color:#fff;border-left-color:#fff;font-size:13px}
+.perf{height:2px;border-top:0;margin:-10px 16px 8px;background:repeating-linear-gradient(90deg,var(--paper) 0 7px,transparent 7px 13px) left center/100% 2px no-repeat;animation:perfdraw .9s .25s ease-out both}
+.perf::before,.perf::after{top:-9px;width:20px;height:20px}
+.perf::before{left:-26px}.perf::after{right:-26px}
+@keyframes perfdraw{from{background-size:0 2px}to{background-size:100% 2px}}
+.wx{padding:16px 20px 20px}
+.wx .hd b{font-size:13px}.wx .hd small{font-size:12px}
+.wx .sum{gap:14px}
+.wx .sum .ic{width:auto;height:auto;flex:0 0 auto;stroke:none;font-size:36px;line-height:1;color:var(--wxc);margin-top:2px}
+.wx .sum strong{font-size:28px;line-height:1.25}
+.wx .sum span{font-size:15.5px;line-height:1.55;margin-top:6px}
+.wx .three button small{font-size:12.5px}.wx .three button b{font-size:16px}.wx .three button i{font-size:12px}
+.wx-mini .ic{width:auto;height:auto;flex:0 0 auto;stroke:none;font-size:24px;color:var(--wxc)}
+.hc .e{font-size:18px;color:var(--giwa-2)}
+.lv3{background:#A56A00}.lv4{background:#6E3F00}
+
+/* 탭 */
+.tabs button[aria-selected="true"]{color:var(--celadon-d)}
+
+/* 읽기 글자: 조금 크게, 줄 간격 넉넉히 */
+.item .meta,.blk p,.near,.hl li,.amen li,.facts,.ride li,.sos-sit p,.course li,.tb,.days{font-size:15.5px;line-height:1.6}
+.item h3,.blk h3,.sx{font-size:19px;line-height:1.35}
+.call small,.menu p,.addr,.note,.why,.hrs,.pc-it small,.ev .when,details.off,.srcl,.foot{font-size:13.5px}
+.chip{font-size:13px}
+.tb{border-radius:12px;border-left-width:1px;border-color:var(--stone-2);background:var(--paper)}
+.tb svg.i{color:var(--celadon);font-size:17px;margin-right:2px}
+.chip.slope{background:var(--amber-s);color:var(--amber)}
+.pin span svg.i{font-size:14px;vertical-align:0}.pin.home span svg.i{font-size:17px}
+.say svg.i{font-size:15px;vertical-align:-.2em}
+.onb-icons{color:var(--celadon)}
+.wseg .seg button svg.i,.demo .seg button svg.i{font-size:14px;margin-right:2px}
+
+@media(max-width:950px){
+  .tabs button[aria-selected="true"]{background:var(--celadon-s)}
+  .wx .sum strong{font-size:25px}
+  .pass-top h2{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.perf{background-size:100% 2px}}
 </style>
 </head>
 <body>
 <header>
   <div class="logo" onclick="go('home')"><img src="sp-icon-192.png" alt=""><b>SafePass <span class="kn">세이프패스</span></b><small id="tagline"></small></div>
   <div class="hd-r">
-    <button type="button" class="a11y" id="aSize" onclick="cycleSize()">가</button><button type="button" class="a11y" id="aHc" onclick="toggleHc()" aria-pressed="false">◐</button>
-    <select class="lang" id="lang" aria-label="Language">
-      <option value="en">🌐 EN</option><option value="zh">🌐 中文</option><option value="ja">🌐 日本語</option><option value="ko">🌐 한국어</option>
-    </select>
-    <button class="hbtn install" id="installBtn" hidden>📲 <span id="installTxt"></span></button>
-    <button class="hbtn demo" id="demoBtn" aria-pressed="true">🎬 시연</button>
+    <button type="button" class="a11y" id="aSize" onclick="cycleSize()">가</button><button type="button" class="a11y" id="aHc" onclick="toggleHc()" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
+    <span class="lgw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select class="lang" id="lang" aria-label="Language">
+      <option value="en">EN</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option>
+    </select></span>
+    <button class="hbtn install" id="installBtn" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg> <span id="installTxt"></span></button>
+    <button class="hbtn demo" id="demoBtn" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg> 시연</button>
   </div>
 </header>
 
@@ -541,7 +608,7 @@ html.hicon a{text-decoration:underline}html.hicon .chip{border:1px solid #000}
       <div class="wseg">
       
       <div class="seg" id="wSeg">
-        <button data-w="live" class="live" hidden>📡 실제 예보</button><button data-w="good">☀️ 맑음</button><button data-w="rain">☔ 비 예보</button><button data-w="dust">😷 미세먼지 나쁨</button>
+        <button data-w="live" class="live" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.5 5.5 0 0 0 0 8M16 8a5.5 5.5 0 0 1 0 8M5.2 5.2a9.5 9.5 0 0 0 0 13.6M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg> 실제 예보</button><button data-w="good"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg> 맑음</button><button data-w="rain"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6.5a2 2 0 0 1-4 0M12 2.5V3"/></svg> 비 예보</button><button data-w="dust"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9c3.5-2 12.5-2 16 0v4.5c-3.5 3.5-12.5 3.5-16 0z"/><path d="M4 10.5c-1.5 0-2 1-2 2s1 2 2.3 2M20 10.5c1.5 0 2 1 2 2s-1 2-2.3 2M8 11.5h8M8.5 14h7"/></svg> 미세먼지 나쁨</button>
       </div>
       <span class="wn" id="wNote"></span>
     </div>
@@ -549,7 +616,7 @@ html.hicon a{text-decoration:underline}html.hicon .chip{border:1px solid #000}
     <div>
       <h4>3-1. 시간대 시나리오</h4>
       <div class="seg" id="tSeg">
-        <button data-t="">🕒 실제 시각</button><button data-t="8">🌅 아침</button><button data-t="19">🌆 저녁</button><button data-t="23">🌙 심야</button><button data-t="day">📅 요일 +1</button>
+        <button data-t=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 실제 시각</button><button data-t="8"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v4M9.5 6.5 12 4l2.5 2.5M4.9 11.9l1.4 1.4M19.1 11.9l-1.4 1.4"/></svg> 아침</button><button data-t="19"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 8V4M9.5 5.5 12 8l2.5-2.5M4.9 11.9l1.4 1.4M19.1 11.9l-1.4 1.4"/></svg> 저녁</button><button data-t="23"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg> 심야</button><button data-t="day"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg> 요일 +1</button>
       </div>
       <span class="wn" id="tNote"></span>
     </div>
@@ -561,7 +628,7 @@ html.hicon a{text-decoration:underline}html.hicon .chip{border:1px solid #000}
     <div>
       <h4>시연 순서</h4>
       <ol class="note" style="margin:0;padding-left:18px">
-        <li>숙소 A QR → 영어 → 「📡 실제 예보」(기상청) 확인</li>
+        <li>숙소 A QR → 영어 → 「실제 예보」(기상청) 확인</li>
         <li>관광지: 가까운 순 · 숙정문 · 혜화문 · 낙산공원의 공식 영문 안내 펼치기</li>
         <li>날씨를 「비 예보」로 → 실내 관광지가 먼저</li>
         <li>먹거리: 한식 메뉴 검색 (예: 비빔밥, bulgogi)</li>
@@ -570,7 +637,7 @@ html.hicon a{text-decoration:underline}html.hicon .chip{border:1px solid #000}
         <li>숙소 B QR → 성북동 기준으로 요일 · 시설이 바뀜</li>
         <li>SOS 버튼 → 1330 버튼, 숙소 주소 카드, 가까운 약국 확인</li>
         <li>혜화문 카드 「한국어로 보여 주기」 → 택시 · 길 묻기 문장</li>
-        <li>먹거리 → 비빔밥 🔊 한국어 발음 듣기</li>
+        <li>먹거리 → 비빔밥 옆 스피커 버튼 → 한국어 발음 듣기</li>
         <li>시간대 「저녁」 → 쓰레기 배출 배너, 「심야」 → 편의점 · SOS 강조</li>
         <li>숙소 B로 바꾸고 SOS → 주소 · 가까운 시설이 성북동 기준으로</li>
       </ol>
@@ -594,6 +661,39 @@ html.hicon a{text-decoration:underline}html.hicon .chip{border:1px solid #000}
 <div class="install-tip" id="installTip" hidden><span id="installTipTxt"></span><button aria-label="닫기" onclick="this.parentNode.hidden=true">×</button></div>
 
 <script>
+// v2: 이모지 대신 선 아이콘 (24×24, currentColor) — 크기는 글자 크기(1em)를 따른다
+const IC=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const ICP={
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+  part:'<path d="M8 3v1.5M3 8h1.5M4.5 4.5l1 1M11.5 4.5l-1 1"/><path d="M5.2 10.6A3.5 3.5 0 1 1 11 7.8"/><path d="M9 20h8.5a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 8.3 13.2 3.4 3.4 0 0 0 9 20z"/>',
+  cloud:'<path d="M7 19h10.5a4 4 0 0 0 .4-8A6 6 0 0 0 6.3 11.5 3.8 3.8 0 0 0 7 19z"/>',
+  rain:'<path d="M7 15h10.5a4 4 0 0 0 .4-8A6 6 0 0 0 6.3 7.5 3.8 3.8 0 0 0 7 15z"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',
+  haze:'<path d="M4 8h16M3 12h18M5 16h14M8 20h8"/>',
+  snow:'<path d="M7 15h10.5a4 4 0 0 0 .4-8A6 6 0 0 0 6.3 7.5 3.8 3.8 0 0 0 7 15z"/><path d="M9 18.5h.01M13 18.5h.01M17 18.5h.01M11 21.5h.01M15 21.5h.01"/>',
+  umb:'<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6.5a2 2 0 0 1-4 0M12 2.5V3"/>',
+  mask:'<path d="M4 9c3.5-2 12.5-2 16 0v4.5c-3.5 3.5-12.5 3.5-16 0z"/><path d="M4 10.5c-1.5 0-2 1-2 2s1 2 2.3 2M20 10.5c1.5 0 2 1 2 2s-1 2-2.3 2M8 11.5h8M8.5 14h7"/>',
+  moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+  phone:'<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  access:'<circle cx="12" cy="4.5" r="1.5"/><path d="M12 7v6h5l2 5M12 10h5M8.5 10.5a6 6 0 1 0 7.8 8"/>',
+  bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>',
+  doc:'<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>',
+  pepper:'<path d="M14 6c3 0 5.5 2 5 6-.7 5.5-7 9-13 9-1.5 0-2-1-1-2 4-1 7-4 8-9 .3-1.8.5-4 1-4z"/><path d="M14 6c0-1.5 1-3 2.5-3"/>',
+  speaker:'<path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+  walk:'<circle cx="13" cy="4" r="1.6"/><path d="M10 21l2-6 3 3v4M12 15l1-5-3 2-1.5 3M13 10l2.5 3H18"/>',
+  wifi:'<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/>',
+  recycle:'<path d="M8.5 7.5 11 3.5a1.2 1.2 0 0 1 2 0l2 3.3M17.5 11l2.2 3.8a1.2 1.2 0 0 1-1 1.8H14M9.5 16.6H5.3a1.2 1.2 0 0 1-1-1.8L6.6 11"/><path d="M13.5 7.2l1.5-.4.4-1.6M12 18.5l-2-1.9 2-1.6M7 9.5l-.4 1.5-1.6.3"/>',
+  bowl:'<path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5M9 20h6"/>',
+  home:'<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/>',
+  star:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+  live:'<circle cx="12" cy="12" r="2"/><path d="M8 8a5.5 5.5 0 0 0 0 8M16 8a5.5 5.5 0 0 1 0 8M5.2 5.2a9.5 9.5 0 0 0 0 13.6M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  rise:'<path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v4M9.5 6.5 12 4l2.5 2.5M4.9 11.9l1.4 1.4M19.1 11.9l-1.4 1.4"/>',
+  set:'<path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 8V4M9.5 5.5 12 8l2.5-2.5M4.9 11.9l1.4 1.4M19.1 11.9l-1.4 1.4"/>'
+};
 let KAKAO_JS_KEY = "";   // /api/config 가 .env 의 javascriptKey 를 알려 줌 (카카오 콘솔에 등록한 주소에서만 동작하는 공개용 키)
 const GU = {lat:37.5894, lng:127.0167};    // 성북구청
 let D = null;      // sp_data.json : 공공데이터 정리본 (tools/make_sp_data.py 로 만듦)
@@ -1180,7 +1280,7 @@ function centerHtml(){
   const j=API.center,u5=T5[S.lang],st=STAYS[S.stay];if(!j||!j.ok)return "";
   const c=j.rows.filter(x=>x["위도"]).map(x=>({...x,lat:+x["위도"],lng:+x["경도"]})).map(x=>({...x,d:km(st,x)})).sort((a,b)=>a.d-b.d)[0];
   if(!c)return "";
-  return `<div class="near"><span><b>${esc(u5.center)}</b> ${showKo()?esc(c["주민센터명"]):`${esc(trCenter(c["주민센터명"],c["행정동"]))} <span class="orig">${esc(c["주민센터명"])}</span>`}<small>${esc(c["주소"])} · ☎ ${esc(c["전화번호"]||"")} ${walkLink(c["주민센터명"],c.lat,c.lng)}</small></span><span>${fmt(c.d)}</span></div>`;
+  return `<div class="near"><span><b>${esc(u5.center)}</b> ${showKo()?esc(c["주민센터명"]):`${esc(trCenter(c["주민센터명"],c["행정동"]))} <span class="orig">${esc(c["주민센터명"])}</span>`}<small>${esc(c["주소"])} · ${IC(ICP.phone)} ${esc(c["전화번호"]||"")} ${walkLink(c["주민센터명"],c.lat,c.lng)}</small></span><span>${fmt(c.d)}</span></div>`;
 }
 function bagHtml(){
   const j=API.bag,u5=T5[S.lang];if(!j||!j.ok)return "";
@@ -1316,7 +1416,7 @@ function wxData(sc){
   });
 }
 const g10=v=>v<=30?1:v<=80?2:v<=150?3:4, g25=v=>v<=15?1:v<=35?2:v<=75?3:4;   // 환경부 미세먼지 예보 등급
-const SKYI={sun:"☀️",cloud:"⛅",overcast:"☁️",rain:"🌧️",haze:"🌫️",snow:"🌨️"};
+const SKYI={sun:IC(ICP.sun),cloud:IC(ICP.part),overcast:IC(ICP.cloud),rain:IC(ICP.rain),haze:IC(ICP.haze),snow:IC(ICP.snow)};
 // 관광지 순서에 쓰는 날씨: 실제 예보이면 강수확률 60% 이상이 있을 때 「비」로 본다
 let DUST=null;   // /api/dust : 에어코리아 실시간 측정 (성북구 측정소)
 const dustG=()=>DUST&&DUST.ok?g10(DUST.latest.pm10):0;
@@ -1351,7 +1451,7 @@ function renderWeather(){
   if(sk==="rain")sum=sum.map(x=>x.replace("{a}",hh(rainH[0].h)).replace("{b}",hh(rainH[rainH.length-1].h+1)).replace("{p}",pmax));
   if(sk==="dust"&&dOk)sum=w.dustNow.map(x=>x.replace("{v}",DUST.latest.pm10).replace("{t}",DUST.latest.t.slice(11,16)));
   else if(sk==="dust")sum=sum.map(x=>x.replace("{a}",hh(worst.h)));
-  const ic=live?(rainH.length?"☔":dg>=3?"😷":SKYI[d[0].sky]):{good:"☀️",rain:"☔",dust:"😷"}[S.w];
+  const ic=live?(rainH.length?IC(ICP.umb):dg>=3?IC(ICP.mask):SKYI[d[0].sky]):{good:IC(ICP.sun),rain:IC(ICP.umb),dust:IC(ICP.mask)}[S.w];
   const box=document.getElementById("wx");box.className="wx "+eff();
   const srcTxt=live?(dOk?w.liveSrc2.replace("{t}",DUST.latest.t.slice(11,16)):w.liveSrc).replace("{b}",LIVE.base.slice(4,6)+"/"+LIVE.base.slice(6,8)+" "+LIVE.base.slice(9,11)+":00"):w.src;
   const btn=(k,label,val,sub)=>`<button aria-expanded="${S.wx===k}" onclick="openWx('${k}')"><small>${esc(label)}</small><b>${val}</b><i>${esc(sub)}</i></button>`;
@@ -1420,7 +1520,7 @@ function renderList0(){
       <span class="no" style="background:${s.indoor?"var(--ok)":"var(--warn)"}">${i+1}</span>
       <h3>${esc(nm(s))}${S.lang==="ko"?"":`<span class="orig">${esc(s.ko)}</span>`}${sayBtn(s.ko,"ko",V().sayKo)}</h3><span class="d">${fmt(s.dist)}</span>
       <div class="meta"><span class="chip ${s.indoor?"in":"out"}">${s.indoor?t.indoor:t.outdoor}</span>${SLOPE.has(s.ko)?`<span class="chip slope">${esc(V().slope)}</span>`:""}${s.gu==="jn"?`<span class="chip ext">${t.outside}</span>`:""}${s.gu==="bd"?`<span class="chip bd">${esc(u.border)}</span>`:""}${esc(s.d[S.lang])}${sayBtn(s.d[S.lang],S.lang)}</div>
-      <div class="hrs"><span class="chip ${o.cls}">${esc(o.txt)}</span>${o.line?`<span>${esc(o.line)}</span>`:""}${s.tel?`<span>☎ ${s.tel}</span>`:""}${s.src==="gu"?srcLink(s.key):`<span class="note">${esc(u.other)}</span>`}${walkLink(s.ko,s.lat,s.lng)}${skBtn({place:s.ko,placeT:nm(s),addr:s.addr||""})}${map?rvBtn(s.lat,s.lng,nm(s)):""}${wrongBtn(s.ko)}</div>
+      <div class="hrs"><span class="chip ${o.cls}">${esc(o.txt)}</span>${o.line?`<span>${esc(o.line)}</span>`:""}${s.tel?`<span>${IC(ICP.phone)} ${s.tel}</span>`:""}${s.src==="gu"?srcLink(s.key):`<span class="note">${esc(u.other)}</span>`}${walkLink(s.ko,s.lat,s.lng)}${skBtn({place:s.ko,placeT:nm(s),addr:s.addr||""})}${map?rvBtn(s.lat,s.lng,nm(s)):""}${wrongBtn(s.ko)}</div>
       ${s.addr?`<div class="addr">${esc(s.addr)}</div>`:""}
       ${hyHtml(s.hy)}
       ${eff()!=="good"&&s.indoor&&i===0?`<div class="why">${esc(eff()==="rain"?t.whyRain:t.whyDust)}</div>`:""}</div>`}).join("")+srcLine+tourHtml();
@@ -1435,7 +1535,7 @@ function renderList0(){
     menuSearch();loadCent();
   }else if(S.tab===2){
     const m=new Date().getMonth()+1,dist=f=>f.m.length?Math.min(...f.m.map(x=>(x-m+12)%12)):99;
-    const card=f=>`<div class="blk"><h3>${esc(f.n[S.lang])}</h3><p class="note">${esc(f.p[S.lang])}${sayBtn(f.n[S.lang]+". "+f.p[S.lang],S.lang)}</p>${f.hold?`<p class="note" style="color:var(--warn)">${esc(u.onHold)}</p>`:""}<div class="hrs" style="margin:0">${f.tel?`<span>☎ ${f.tel}</span>`:""}${srcLink(f.key)}</div></div>`;
+    const card=f=>`<div class="blk"><h3>${esc(f.n[S.lang])}</h3><p class="note">${esc(f.p[S.lang])}${sayBtn(f.n[S.lang]+". "+f.p[S.lang],S.lang)}</p>${f.hold?`<p class="note" style="color:var(--warn)">${esc(u.onHold)}</p>`:""}<div class="hrs" style="margin:0">${f.tel?`<span>${IC(ICP.phone)} ${f.tel}</span>`:""}${srcLink(f.key)}</div></div>`;
     const now=FEST.filter(f=>f.m.includes(m)),soon=FEST.filter(f=>!f.m.includes(m)&&dist(f)<=3).sort((a,b)=>dist(a)-dist(b)),rest=FEST.filter(f=>!now.includes(f)&&!soon.includes(f)).sort((a,b)=>dist(a)-dist(b));
     L.innerHTML=holiHtml()+evHtml()+seoulHtml()+`<p class="sec">${esc(u.tabs2[1])}</p>`+(now.length?`<p class="sec">${esc(u.thisMonth)}</p>`+now.map(card).join(""):"")+(soon.length?`<p class="sec">${esc(u.next)}</p>`+soon.map(card).join(""):"")+`<p class="sec">${esc(u.later)}</p>`+rest.map(card).join("")+`<p class="note">${esc(u.exact)}</p>`+srcLine;
   }else if(S.tab===6){
@@ -1443,14 +1543,14 @@ function renderList0(){
     L.innerHTML=holiHtml()+`
       <div class="blk"><h3>${esc(T6[S.lang].gT)}</h3><p><b>${esc(T6[S.lang].gStn)}</b> · ${esc(STN[(STAYS[S.stay].info||{}).stn||"hansung"].n[S.lang])} · ${esc(T4[S.lang].walk.replace("{m}",walkMin(km(STAYS[S.stay],STN.hansung))))}</p><div class="hrs" style="margin:0 0 4px">${walkLink(STN.hansung.n.ko,STN.hansung.lat,STN.hansung.lng)}</div><p>${esc(T6[S.lang].gTap)}</p></div>
       `+rideHtml()+`
-      <div class="blk"><h3>${esc(t.pass)}</h3><p>${esc(t.passTxt)}</p><p>${esc(T6[S.lang].pPrice)}</p><p>${esc(T6[S.lang].pWhere)}</p><p>${esc(T6[S.lang].pCard)}</p><p class="note">${esc(T6[S.lang].pNot)}</p><p class="note">${esc(T6[S.lang].pReg)}</p><p class="note">💡 ${esc(T6[S.lang].pDisc)}</p><p class="note">${esc(T6[S.lang].pAsk)}</p><p class="srcl"><a href="https://world.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">${esc(T6[S.lang].pSrc)}</a></p></div>`;
+      <div class="blk"><h3>${esc(t.pass)}</h3><p>${esc(t.passTxt)}</p><p>${esc(T6[S.lang].pPrice)}</p><p>${esc(T6[S.lang].pWhere)}</p><p>${esc(T6[S.lang].pCard)}</p><p class="note">${esc(T6[S.lang].pNot)}</p><p class="note">${esc(T6[S.lang].pReg)}</p><p class="note">${IC(ICP.bulb)} ${esc(T6[S.lang].pDisc)}</p><p class="note">${esc(T6[S.lang].pAsk)}</p><p class="srcl"><a href="https://world.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">${esc(T6[S.lang].pSrc)}</a></p></div>`;
   }else if(S.tab===3){
     if(!D){L.innerHTML=`<p class="note">…</p>`;return;}
     const u3=T3[S.lang],dg=DONG[S.stay],today=new Date().getDay();
     const zi=S.zone!=null?S.zone:defaultZone(),z=D.trash[zi];
     const dIdx=str=>str.split("+").map(x=>"일월화수목금토".indexOf(x.trim())).filter(i=>i>=0);
     const dline=(lab,str)=>{const ds=dIdx(str),on=ds.includes(today);
-      return `<span>${esc(lab)}</span><span class="${on?"today":""}">${ds.length===6&&!ds.includes(6)?esc(u3.exSat):ds.map(i=>u.dayN[i]).join(" · ")}${on?" ✓ "+esc(u3.today):""}</span>`;};
+      return `<span>${esc(lab)}</span><span class="${on?"today":""}">${ds.length===6&&!ds.includes(6)?esc(u3.exSat):ds.map(i=>u.dayN[i]).join(" · ")}${on?" "+IC(ICP.check)+" "+esc(u3.today):""}</span>`;};
     const opts=D.trash.map((x,i)=>[i,x]).sort((a,b)=>parseInt(a[1].zone)-parseInt(b[1].zone)||a[1].areas[0].localeCompare(b[1].areas[0]))
       .map(([i,x])=>`<option value="${i}"${i===zi?" selected":""}>${esc(showKo()?x.areas.join(", ")+" ("+x.zone+")":x.areas.map(romanDong).join(", ")+" · "+x.areas.join(", "))}</option>`).join("");
     const near=(arr,n)=>arr.map(p=>({...p,d:km(st,p)})).sort((a,b)=>a.d-b.d).slice(0,n);
@@ -1464,12 +1564,12 @@ function renderList0(){
         <p class="big">${esc(showKo()?z.areas.join(", "):z.areas.map(romanDong).join(", "))}</p>
         <div class="days">${dline(u3.gen,z.general)}${dline(u3.food,z.food)}${dline(u3.rec,z.recycle)}<span>${esc(u3.putOut)}</span><span>${esc(z.start)}–${esc(z.end)}</span></div>
         <label class="note">${esc(u3.zoneL)} <select class="zone" onchange="S.zone=+this.value;renderList()">${opts}</select></label>
-        <p>${esc(u.trashRule)}${sayBtn(u.trashRule+" "+t.trashHow,S.lang)}</p><p>${esc(t.trashHow)}</p><p class="note">💡 ${esc(u.tip)}</p><p class="note">${esc(showKo()?(z.dept||u.trashCall):u.trashCall)} ☎ ${esc(z.tel||"02-2241-4400")}</p></div>
+        <p>${esc(u.trashRule)}${sayBtn(u.trashRule+" "+t.trashHow,S.lang)}</p><p>${esc(t.trashHow)}</p><p class="note">${IC(ICP.bulb)} ${esc(u.tip)}</p><p class="note">${esc(showKo()?(z.dept||u.trashCall):u.trashCall)} ${IC(ICP.phone)} ${esc(z.tel||"02-2241-4400")}</p></div>
       <div class="blk"><h3>${esc(u.bags)}</h3><p>${esc(u.bagsTxt)}</p>${bagHtml()}</div>
       <div class="blk"><h3>${esc(u3.govT)}</h3>
-        ${centerHtml()||`<p><b>${esc(u.centerT)}</b> · ${esc(S.lang==="ko"?dg.center.ko:dg.center.en)}${dg.center.addr?` · ${esc(dg.center.addr)}`:""} · ☎ ${dg.center.tel}</p>`}
+        ${centerHtml()||`<p><b>${esc(u.centerT)}</b> · ${esc(S.lang==="ko"?dg.center.ko:dg.center.en)}${dg.center.addr?` · ${esc(dg.center.addr)}`:""} · ${IC(ICP.phone)} ${dg.center.tel}</p>`}
         <p class="sec" style="margin-left:0">${esc(u3.policeT)}</p>${polHtml}<p class="note">${esc(u3.call112)}</p></div>
-      <div class="blk"><h3>${esc(u3.toiletT)}</h3>${near(D.toilets,3).map(p=>`<div class="near"><span>${withRoman(p.name)}<small>${esc(trOpen(p.open))}${p.addr?" · "+esc(p.addr):""}${p.accessible?` · <b>♿ ${esc(V().acc)}</b>`:""}${p.bell?` · 🔔 ${esc(V().bell)}`:""}</small></span><span>${fmt(p.d)}</span></div>`).join("")}</div>
+      <div class="blk"><h3>${esc(u3.toiletT)}</h3>${near(D.toilets,3).map(p=>`<div class="near"><span>${withRoman(p.name)}<small>${esc(trOpen(p.open))}${p.addr?" · "+esc(p.addr):""}${p.accessible?` · <b>${IC(ICP.access)} ${esc(V().acc)}</b>`:""}${p.bell?` · ${IC(ICP.bell)} ${esc(V().bell)}`:""}</small></span><span>${fmt(p.d)}</span></div>`).join("")}</div>
       <div class="blk"><h3>${esc(u3.wifiT)}</h3>${near(D.wifi,3).map(p=>`<div class="near"><span>${withRoman(p.name)} <span class="chip ${p.indoor?"in":"out"}">${p.indoor?t.indoor:t.outdoor}</span><small>${esc(p.addr)}</small></span><span>${fmt(p.d)}</span></div>`).join("")}</div>
       <div class="blk"><h3>${esc(t.cs)} <span class="tag live">${esc(t.live)}</span></h3>${nearHtml("cs")}</div>
       <div class="blk"><h3>${esc(t.pm)} <span class="tag live">${esc(t.live)}</span></h3>${nearHtml("pm")}</div>
@@ -1482,7 +1582,7 @@ function renderList0(){
       <div class="blk"><h3>${esc(ERA[S.lang].t)}</h3><p>${esc(ERA[S.lang].d)}</p><p class="note">${esc(ERA[S.lang].how)}</p>
         <p class="srcl"><a href="https://world.seoul.go.kr/service/living/disaster-evacuation-tips-citizens/emergency-ready-app/" target="_blank" rel="noopener">${esc(ERA[S.lang].src)}</a></p></div>
       <div class="blk"><h3>${esc(h.mrs[0])} <span class="chip">${esc(h.h24)}</span></h3><p>${esc(h.mrs[1])}</p><p>${esc(h.mail)}: <a href="mailto:medicalreferral@seoul.go.kr">medicalreferral@seoul.go.kr</a></p></div>
-      <div class="blk"><h3>${esc(u.hosp)}</h3><p>${esc(u.hospTxt)} · ☎ 1577-0083</p></div>
+      <div class="blk"><h3>${esc(u.hosp)}</h3><p>${esc(u.hospTxt)} · ${IC(ICP.phone)} 1577-0083</p></div>
       <div class="blk"><h3>${esc(u.post)}</h3><p>1588-1300</p></div>
       <div class="blk"><h3>${esc(t.h3)}</h3><p><a href="https://sb.go.kr/en/index.do" target="_blank" rel="noopener">sb.go.kr/en</a></p></div>
       <div class="blk"><h3>${esc(t.h4)}</h3><p><a href="https://english.visitseoul.net" target="_blank" rel="noopener">english.visitseoul.net</a></p></div>
@@ -1562,7 +1662,7 @@ function defaultZone(){const dn=S.stay==="B"?"성북동":"삼선동";const i=D.t
 // 한양도성 공식 영문 안내 (공공누리 4유형: 고치지 않고 원문 그대로 + 출처)
 function hyHtml(no){
   if(!no||!D)return "";const h=D.hanyang.find(x=>x.no===no);if(!h)return "";const u3=T3[S.lang];
-  return `<details class="off" onclick="event.stopPropagation()"><summary>📜 ${esc(u3.hyT)}</summary><p lang="en"><b>${esc(h.title)}</b><br>${esc(h.intro)}</p><small>${esc(u3.hySrc)}</small></details>`;
+  return `<details class="off" onclick="event.stopPropagation()"><summary>${IC(ICP.doc)} ${esc(u3.hyT)}</summary><p lang="en"><b>${esc(h.title)}</b><br>${esc(h.intro)}</p><small>${esc(u3.hySrc)}</small></details>`;
 }
 // 한식 800선 검색: 이름은 한식진흥원 공식 표기 그대로
 function menuSearch(){
@@ -1572,14 +1672,14 @@ function menuSearch(){
   const F=S.mf||(S.mf={spice:3,veg:false,pork:false,sea:false,nut:false}),v=V();
   const ok=m=>{const g=menuTags(m);return g.spice<=F.spice&&(!F.veg||g.veg)&&(!F.pork||!g.pork)&&(!F.sea||!g.sea)&&(!F.nut||!g.nut);};
   const fil=document.getElementById("mfil");
-  if(fil)fil.innerHTML=`<span class="t">${esc(v.fTitle)}</span><select aria-label="${esc(v.fSpice)}" onchange="S.mf.spice=+this.value;menuSearch()">${[0,1,2,3].map(n=>`<option value="${n}"${F.spice===n?" selected":""}>${esc(v.fSpice)} ${"🌶".repeat(n)||"0"}</option>`).join("")}</select>`
+  if(fil)fil.innerHTML=`<span class="t">${esc(v.fTitle)}</span><select aria-label="${esc(v.fSpice)}" onchange="S.mf.spice=+this.value;menuSearch()">${[0,1,2,3].map(n=>`<option value="${n}"${F.spice===n?" selected":""}>${esc(v.fSpice)} ${n}</option>`).join("")}</select>`
     +[["veg",v.fVeg],["pork",v.fPork],["sea",v.fSea],["nut",v.fNut]].map(([k,l])=>`<button type="button" aria-pressed="${F[k]}" onclick="S.mf.${k}=!S.mf.${k};menuSearch()">${esc(l)}</button>`).join("");
   const anyF=F.spice<3||F.veg||F.pork||F.sea||F.nut;
   const list=(q||anyF)?D.menu.filter(m=>(!q||[m.ko,m.en,m.rom,m.ja,m.zh].some(x=>x&&x.toLowerCase().includes(q)))&&ok(m)).slice(0,12)
     :MENU_PICK.map(k=>D.menu.find(m=>m.ko===k)).filter(Boolean);
   box.innerHTML=list.length?list.map(m=>{const main=S.lang==="ko"?m.ko:(m[S.lang]||m.en);
     const alt=[m.ko,m.rom,S.lang!=="en"?m.en:"",S.lang!=="ja"?m.ja:"",S.lang!=="zh"?m.zh:""].filter(x=>x&&x!==main);
-    const g=menuTags(m),tags=[g.spice?`🌶×${g.spice} ${v.tSpicy}`:"",g.veg?v.tVeg:"",g.pork?v.tPork:"",g.sea?v.tSea:"",g.nut?v.tNut:""].filter(Boolean);
+    const g=menuTags(m),tags=[g.spice?`${IC(ICP.pepper)}×${g.spice} ${v.tSpicy}`:"",g.veg?v.tVeg:"",g.pork?v.tPork:"",g.sea?v.tSea:"",g.nut?v.tNut:""].filter(Boolean);
     return `<div class="menu"><b>${esc(main)}</b> <span class="chip">${esc(m.cat)}</span>${sayBtn(m.ko,"ko",v.sayKo)}<div class="alt">${alt.map(esc).join(" · ")}</div>${tags.length?`<div>${tags.map(x=>`<span class="mtag">${esc(x)}</span>`).join("")}</div>`:""}${S.lang==="en"&&m.enDesc?`<p>${esc(m.enDesc)}</p>`:""}<div class="hrs" style="margin-top:4px">${skBtn({menu:m.ko,menuT:main})}</div></div>`;}).join("")
     :`<p class="note">${esc(u3.menuNone)}</p>`;
 }
@@ -1853,7 +1953,7 @@ function renderSK(){const v=V(),list=((D&&D.phrases)||[]).filter(p=>!(p.need||[]
   const chips=k=>(fl[k]||[]).map((x,i)=>`<button type="button" class="${SK.fill[k]===i?"on":""}" onclick="SK.fill.${k}=${i};renderSK()">${esc(x[S.lang])}</button>`).join("");
   document.getElementById("skr").innerHTML=`<div class="sk-top"><span>${esc(v.skT)}</span><button type="button" class="sk-x" onclick="closeSK()" aria-label="${esc(v.close)}">×</button></div>
     <div class="sk-main"><p class="sk-ko" lang="ko">${esc(skFill(p,"ko"))}</p>${S.lang==="ko"?"":`<p class="sk-tr">${esc(skFill(p,S.lang))}</p>`}
-      <button type="button" class="sk-say" onclick="speak(${esc(JSON.stringify(skFill(p,"ko")))},'ko')" aria-label="${esc(v.sayKo)}">🔊 ${esc(v.sayKo)}</button></div>
+      <button type="button" class="sk-say" onclick="speak(${esc(JSON.stringify(skFill(p,"ko")))},'ko')" aria-label="${esc(v.sayKo)}">${IC(ICP.speaker)} ${esc(v.sayKo)}</button></div>
     ${(p.need||[]).includes("sym")?`<div class="sk-fill"><b>${esc(v.skSym)}</b>${chips("sym")}</div>`:""}${(p.need||[]).includes("ing")?`<div class="sk-fill"><b>${esc(v.skIng)}</b>${chips("ing")}</div>`:""}
     <div class="sk-pick"><b>${esc(v.skPick)}</b>${list.map(x=>`<button type="button" class="${x===p?"on":""}" onclick="SK.id='${x.id}';renderSK()">${esc(skFill(x,S.lang==="ko"?"ko":S.lang))}</button>`).join("")}</div>
     <p class="sk-note">${esc(v.skNote)}</p>`;}
@@ -1870,7 +1970,7 @@ function speak(text,l,btn){
   document.querySelectorAll(".say.on").forEach(b=>b.classList.remove("on"));
   const u=new SpeechSynthesisUtterance(text);u.lang=VLANG[l];const vv=VOICES.find(v=>v.lang&&v.lang.replace("_","-").toLowerCase().startsWith(VLANG[l].slice(0,2).toLowerCase()));if(vv)u.voice=vv;
   u.rate=l==="ko"?.9:1;if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");}speechSynthesis.speak(u);}
-const sayBtn=(text,l,label)=>{const ok=hasVoice(l),lab=label||V().listen;return `<button type="button" class="say" ${ok?"":"disabled"} title="${esc(ok?lab:V().noVoice)}" aria-label="${esc(lab)}" onclick="event.stopPropagation();speak(${esc(JSON.stringify(text))},'${l}',this)">🔊</button>`;};
+const sayBtn=(text,l,label)=>{const ok=hasVoice(l),lab=label||V().listen;return `<button type="button" class="say" ${ok?"":"disabled"} title="${esc(ok?lab:V().noVoice)}" aria-label="${esc(lab)}" onclick="event.stopPropagation();speak(${esc(JSON.stringify(text))},'${l}',this)">${IC(ICP.speaker)}</button>`;};
 
 // ---------- SOS ----------
 const SAFE={};   // 서버(/api/safety) · 카카오 장소검색 결과
@@ -1960,15 +2060,15 @@ function todayBanners(){
   const v=V(),n=nowK(),out=[],seen=lsGet("sp_banner_off",{}),dkey=n.date;
   const add=(id,html)=>{if(seen[id]!==dkey)out.push(`<div class="tb" data-id="${id}">${html}<button type="button" class="tb-x" onclick="hideBanner('${id}')" aria-label="${esc(v.dismiss)}">×</button></div>`);};
   const night=n.h>=22||n.h<6;
-  if(night)add("night",`🌙 ${esc(v.bNight)} <a href="#" onclick="setTab(3);return false">${esc(v.bNightGo)}</a>`);
+  if(night)add("night",`${IC(ICP.moon)} ${esc(v.bNight)} <a href="#" onclick="setTab(3);return false">${esc(v.bNightGo)}</a>`);
   const rainH=S.w==="rain"?(n.h+2)%24:(S.w==="live"&&LIVE?((LIVE.hours.find(x=>x.pop>=60)||{}).h):null);
-  if(rainH!=null)add("rain",`☔ ${esc(v.bRain.replace("{h}",rainH))} <a href="#" onclick="setTab(0);return false">${esc(v.bRainGo)}</a>`);
-  if(eff()==="dust")add("dust",`😷 ${esc(v.bDust)}`);
+  if(rainH!=null)add("rain",`${IC(ICP.umb)} ${esc(v.bRain.replace("{h}",rainH))} <a href="#" onclick="setTab(0);return false">${esc(v.bRainGo)}</a>`);
+  if(eff()==="dust")add("dust",`${IC(ICP.mask)} ${esc(v.bDust)}`);
   if(D&&D.trash){const z=D.trash[S.zone!=null?S.zone:defaultZone()],ds=z.general.split("+").map(x=>"일월화수목금토".indexOf(x.trim()));
     if(ds.includes(n.wd)&&n.h<+z.end.slice(0,2)){const bag=API.bag&&API.bag.rows&&API.bag.rows[0];
-      add("trash",`🗑️ ${esc(v.bTrash.replace("{s}",z.start).replace("{e}",z.end))}${bag?" "+esc(v.bTrashBag.replace("{shop}",bag["판매소명"]||bag["업소명"]||"")):""} <a href="#" onclick="setTab(3);return false">${esc(T[S.lang].tabs[3][0])} ›</a>`);}}
+      add("trash",`${IC(ICP.trash)} ${esc(v.bTrash.replace("{s}",z.start).replace("{e}",z.end))}${bag?" "+esc(v.bTrashBag.replace("{shop}",bag["판매소명"]||bag["업소명"]||"")):""} <a href="#" onclick="setTab(3);return false">${esc(T[S.lang].tabs[3][0])} ›</a>`);}}
   if(D&&D.events){const t=n.date,tm=new Date(Date.parse(t)+864e5).toISOString().slice(0,10),c=D.events.filter(e=>e.start<=tm&&e.end>=t).length;
-    if(c)add("ev",`🎉 ${esc(v.bEv.replace("{n}",c))} <a href="#" onclick="setTab(2);return false">${esc(v.bEvGo)}</a>`);}
+    if(c)add("ev",`${IC(ICP.cal)} ${esc(v.bEv.replace("{n}",c))} <a href="#" onclick="setTab(2);return false">${esc(v.bEvGo)}</a>`);}
   document.body.classList.toggle("night",night);
   return out.length?`<div class="tbs"><p class="tbs-t">${esc(v.todayT)}</p>${out.slice(0,3).join("")}</div>`:"";
 }
@@ -1989,7 +2089,7 @@ function makeCourse(indoor){
 }
 function courseHtml(){
   const v=V(),bad=eff()!=="good";if(S.courseIndoor==null)S.courseIndoor=bad;const c=makeCourse(S.courseIndoor);if(!c.stops.length)return "";
-  return `<div class="course"><h3>🚶 ${esc(v.courseT)} <button type="button" class="seg-mini" onclick="S.courseIndoor=!S.courseIndoor;renderList()">${esc(S.courseIndoor?v.courseSun:v.courseRain)}</button></h3>
+  return `<div class="course"><h3>${IC(ICP.walk)} ${esc(v.courseT)} <button type="button" class="seg-mini" onclick="S.courseIndoor=!S.courseIndoor;renderList()">${esc(S.courseIndoor?v.courseSun:v.courseRain)}</button></h3>
     <ol>${c.stops.map(s=>`<li><span class="cm">+${s.min}′</span>${esc(s.name)}${s.food?` <span class="chip">${esc(v.courseFood)}</span>`:""}</li>`).join("")}</ol>
     <p class="note">${esc(v.courseTotal.replace("{m}",c.total))}</p><button type="button" class="act-sub course-go" onclick="drawCourse()">${esc(v.courseMap)}</button></div>`;
 }
@@ -2035,9 +2135,9 @@ function onbClose(){document.getElementById("onb").hidden=true;lsSet("sp_onb",1)
 function renderOnb(){
   const v=V(),st=STAYS[S.stay],i=st.info,el=document.getElementById("onb");let b="";
   if(ONB===0)b=`<div class="onb-lang">${[["en","English"],["zh","中文"],["ja","日本語"],["ko","한국어"]].map(([l,n])=>`<button type="button" class="${S.lang===l?"on":""}" onclick="S.lang='${l}';try{localStorage.setItem('sp_lang','${l}')}catch(e){};document.getElementById('lang').value='${l}';render();renderOnb()">${n}</button>`).join("")}</div>`;
-  if(ONB===1)b=i?`<p class="onb-big">${esc(st.name[S.lang])}</p><p>${esc(S.lang==="ko"?i.addrKo:i.addrEn)}</p><p class="note" lang="ko">${esc(i.addrKo)}</p><p>📶 <b>${esc(i.wifi)}</b> · ${esc(T4[S.lang].pw)} <b>${esc(i.wifiPw)}</b> <button type="button" class="copy" onclick="copyText(this,'${esc(i.wifiPw)}')">${esc(T4[S.lang].copy)}</button></p><p class="demo-note">${esc(T4[S.lang].demo)}</p>`:`<p>${esc(v.noStay)}</p>`;
+  if(ONB===1)b=i?`<p class="onb-big">${esc(st.name[S.lang])}</p><p>${esc(S.lang==="ko"?i.addrKo:i.addrEn)}</p><p class="note" lang="ko">${esc(i.addrKo)}</p><p>${IC(ICP.wifi)} <b>${esc(i.wifi)}</b> · ${esc(T4[S.lang].pw)} <b>${esc(i.wifiPw)}</b> <button type="button" class="copy" onclick="copyText(this,'${esc(i.wifiPw)}')">${esc(T4[S.lang].copy)}</button></p><p class="demo-note">${esc(T4[S.lang].demo)}</p>`:`<p>${esc(v.noStay)}</p>`;
   if(ONB===2&&D){const z=D.trash[S.zone!=null?S.zone:defaultZone()],dn=T2[S.lang].dayN,ds=z.general.split("+").map(x=>dn["일월화수목금토".indexOf(x.trim())]).join(" · ");
-    b=`<div class="onb-icons"><span>🗑️</span><span>♻️</span><span>🍲</span></div><p class="onb-big">${esc(v.onbTrash.replace("{d}",ds).replace("{s}",z.start).replace("{e}",z.end))}</p><p>${esc(v.onbTrash2)}</p>`;}
+    b=`<div class="onb-icons"><span>${IC(ICP.trash)}</span><span>${IC(ICP.recycle)}</span><span>${IC(ICP.bowl)}</span></div><p class="onb-big">${esc(v.onbTrash.replace("{d}",ds).replace("{s}",z.start).replace("{e}",z.end))}</p><p>${esc(v.onbTrash2)}</p>`;}
   if(ONB===3)b=`<div class="onb-calls"><a href="tel:112">112</a><a href="tel:119">119</a><a href="tel:1330">1330</a><a href="tel:120">120</a></div><p class="onb-big">${esc(v.onbSos)}</p><p class="onb-arrow">↘ <span class="sosbtn demo-sos">SOS</span></p>`;
   if(ONB===4){const s=sortedSpots()[0];b=`<p class="onb-big">${s?esc(nm(s)):""}</p><p>${s?esc(s.d[S.lang]):""}</p><p class="note">${esc(v.onbHome)}</p>`;}
   el.innerHTML=`<div class="onb-box" role="dialog" aria-label="${esc(v.onb[ONB])}"><p class="onb-step">${ONB+1} / 5</p><h3>${esc(v.onb[ONB])}</h3>${b}
@@ -2179,13 +2279,13 @@ function drawMarkers(){
   if(!map)return;
   overlays.forEach(o=>o.setMap(null));overlays=[];routeObjs.forEach(o=>o.setMap(null));routeObjs=[];
   const st=STAYS[S.stay],add=(lat,lng,html,z)=>{const o=new kakao.maps.CustomOverlay({map,position:new kakao.maps.LatLng(lat,lng),content:html,yAnchor:1,zIndex:z});overlays.push(o);return o;};
-  add(st.lat,st.lng,pinHtml("home","⌂",""),10);
+  add(st.lat,st.lng,pinHtml("home",IC(ICP.home),""),10);
   const bounds=new kakao.maps.LatLngBounds();bounds.extend(new kakao.maps.LatLng(st.lat,st.lng));
   if(S.showStays&&D)D.stays.forEach(s=>add(s.lat,s.lng,`<div class="dot" title="${esc(s.name)}" style="background:${({minbak:"#7048e8",hanok:"#e8590c",lodging:"#868e96",hotel:"#1c7ed6"})[s.kind]}"></div>`,2));
   if(S.tab===5||S.tab===6){const sn=STN.hansung;add(sn.lat,sn.lng,pinHtml("","M","#2F6B5C"),5);bounds.extend(new kakao.maps.LatLng(sn.lat,sn.lng));}
   else if(S.tab===1&&API.cent&&API.cent.ok){sortedFood().forEach((f,i)=>add(f.lat,f.lng,pinHtml("",i+1,"#8C3B4A"),5));API.cent.rows.filter(c=>c.lat).forEach(c=>{add(c.lat,c.lng,pinHtml("","百","#8C3B4A"),5);bounds.extend(new kakao.maps.LatLng(c.lat,c.lng));});}
   else if(S.tab===1)sortedFood().forEach((f,i)=>{add(f.lat,f.lng,pinHtml("",i+1,"#d6336c"),5);bounds.extend(new kakao.maps.LatLng(f.lat,f.lng));});
-  else if(S.tab===2&&D){D.events.filter(e=>e.lat).forEach(e=>{add(e.lat,e.lng,pinHtml("","★","#ae3ec9"),5);bounds.extend(new kakao.maps.LatLng(e.lat,e.lng));});}
+  else if(S.tab===2&&D){D.events.filter(e=>e.lat).forEach(e=>{add(e.lat,e.lng,pinHtml("",IC(ICP.star),"#ae3ec9"),5);bounds.extend(new kakao.maps.LatLng(e.lat,e.lng));});}
   else if(S.tab===3&&D){
     const nr=(arr,n)=>arr.map(p=>({...p,d:km(st,p)})).sort((a,b)=>a.d-b.d).slice(0,n);
     nr(D.police.filter(p=>p.lat!=null),3).forEach(p=>{add(p.lat,p.lng,pinHtml("","P","#364fc7"),6);bounds.extend(new kakao.maps.LatLng(p.lat,p.lng));});

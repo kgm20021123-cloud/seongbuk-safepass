@@ -12,7 +12,7 @@ node_modules/
 CLAUDE.md
 docs/기획서/
 docs/디자인시스템/
-frontend-design_최신판/
+design/
 
 # 운영체제가 저절로 만드는 파일
 Thumbs.db
@@ -25,3 +25,6 @@ __pycache__/
 
 # 이름이 .env 로 끝나는 복사본도 막기
 *.env
+
+# 기획서 근거용 큰 자료 (서비스에 안 씀, 18MB CSV 포함)
+docs/답변참고문서/원본/근거자료/

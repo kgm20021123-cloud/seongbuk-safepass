@@ -1,7 +1,7 @@
 @echo off
 cd /d %~dp0
 
-echo Starting Seongbuk SafePass (team3_project)...
+echo Starting Seongbuk SafePass (team_project_03)...
 echo.
 
 if exist "C:\±Ë∞ÊπŒ\h_claude\ºº¿Ã«¡∆–Ω∫_v1\python\python.exe" (
