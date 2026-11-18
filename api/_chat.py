@@ -1,0 +1,323 @@
+# 세이프패스 챗봇 본체 — POST /api/chat 의 handle(body)
+# 근거: docs/답변참고문서/청킹/ 의 조각 + 요청에 담긴 stay 뿐 (지시서 5절 답변 규칙 1~11)
+import html
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _safepass import cached, _ask_ai  # noqa: E402
+
+CHUNK_DIR = Path(__file__).resolve().parent / ".." / "docs" / "답변참고문서" / "청킹"
+LANGS = ("en", "zh", "ja", "ko")
+LANG_NAME = {"en": "English", "zh": "Simplified Chinese", "ja": "Japanese", "ko": "Korean"}
+STAY_SRC = "숙소 등록 정보"
+HANYANG_DOC = "서울시 한양도성 관심지점정보(영문)"
+CTX_MAX = 6000      # AI 에게 주는 조각 글자 수 합계
+CHUNK_MAX = 2500    # 조각 하나에서 쓰는 글자 수
+
+# ---------- 고정 문장 (AI 가 바꾸지 못한다) ----------
+EMERGENCY = {
+    "en": "Emergency numbers: 119 (fire · ambulance), 112 (police), 1330 (tourist interpretation, 24 h). Calls are free and interpreters are available.",
+    "zh": "紧急电话：119（火灾·急救），112（警察），1330（旅游翻译，24小时）。免费拨打，可提供翻译。",
+    "ja": "緊急電話：119（火災・救急）、112（警察）、1330（観光通訳、24時間）。無料で、通訳を利用できます。",
+    "ko": "긴급 전화: 119(화재·구급), 112(경찰), 1330(관광 통역, 24시간). 무료이며 통역을 받을 수 있습니다.",
+}
+WEATHER = {
+    "en": "Please check the weather notice on the pass card at the top of the screen for current weather and fine dust.",
+    "zh": "当前天气和雾霾情况，请查看屏幕上方通行卡中的天气提示。",
+    "ja": "現在の天気と微細粉じんは、画面上部のパスカードの天気案内をご確認ください。",
+    "ko": "지금 날씨와 미세먼지는 화면 위 패스 카드의 날씨 안내를 확인해 주세요.",
+}
+CONTACT = {
+    "en": "For more help, call 1330 (tourist interpretation, 24 h) or 120 (Seoul Dasan Call Center).",
+    "zh": "如需更多帮助，请拨打1330（旅游翻译，24小时）或120（首尔茶山呼叫中心）。",
+    "ja": "詳しくは1330（観光通訳、24時間）または120（ソウル茶山コールセンター）にお問い合わせください。",
+    "ko": "자세한 내용은 1330(관광 통역, 24시간) 또는 120(서울 다산콜센터)에 문의해 주세요.",
+}
+SAMPLE = {"en": "(Sample stay information)", "zh": "（示例住宿信息）", "ja": "（サンプル宿泊情報）", "ko": "(샘플 숙소 정보)"}
+WIFI_PW = {
+    "en": "Wi-Fi name: {wifi} · Password: {pw}",
+    "zh": "Wi-Fi 名称：{wifi} · 密码：{pw}",
+    "ja": "Wi-Fi 名：{wifi} ・ パスワード：{pw}",
+    "ko": "와이파이 이름: {wifi} · 비밀번호: {pw}",
+}
+TEL = {"en": "Stay phone: {v}", "zh": "住宿电话：{v}", "ja": "宿泊先の電話：{v}", "ko": "숙소 전화: {v}"}
+EMAIL = {"en": "Stay email: {v}", "zh": "住宿邮箱：{v}", "ja": "宿泊先のメール：{v}", "ko": "숙소 이메일: {v}"}
+NOT_SET = {
+    "en": "This information is not registered for your stay.",
+    "zh": "您的住宿未登记此信息。",
+    "ja": "この情報は宿泊先に登録されていません。",
+    "ko": "이 정보는 숙소에 등록되어 있지 않습니다.",
+}
+HANYANG_NOTE = "출처: 서울역사박물관 (Seoul Museum of History)"
+# 오래된 자료: 문서 이름 → 기준 연도
+OLD_DOCS = {"서울 오래가게 (성북구)": "2020", "성북구 문화재": "2021", "성북구 동주민센터": "2023", "성북구 종량제 봉투 판매소": "2023"}
+OLD_NOTE = {
+    "en": "Data as of {y} ({doc}); it may have changed.",
+    "zh": "资料基准：{y}年（{doc}），可能已有变化。",
+    "ja": "資料の基準日：{y}年（{doc}）。現在と異なる場合があります。",
+    "ko": "자료 기준일: {y}년 ({doc}). 지금과 다를 수 있습니다.",
+}
+
+# ---------- 질문 종류 알아내기 (낱말) ----------
+RE_EMERGENCY = re.compile(
+    r"hurt|injur|bleed|blood|\bcut\b|\bpain|sick|fever|ambulance|\bfire\b|burn|thief|stolen|steal|robbed|"
+    r"\blost\b|emergency|accident|attack|faint|can'?t breathe|unconscious|"
+    r"아파|아프|다쳤|다치|피가|피 나|불이|불났|화재|연기|도둑|도난|훔쳐|잃어버|길을 잃|길 잃|응급|구급|사고|쓰러|숨을 못|"
+    r"疼|痛|受伤|流血|着火|火灾|失火|小偷|被偷|被盗|偷了|迷路|急救|救护车|事故|生病|发烧|晕倒|"
+    r"痛い|怪我|けが|ケガ|出血|火事|火災|泥棒|盗まれ|迷子|道に迷|救急|事故|病気|熱が|倒れ",
+    re.I)
+RE_WEATHER = re.compile(
+    r"weather|\brain|snow|temperature|forecast|umbrella|fine dust|air quality|\bpm ?(2\.5|10)\b|\bdust\b|"
+    r"날씨|비 ?와|비가|비 올|눈 ?와|눈이|기온|미세먼지|우산|추워|더워|"
+    r"天气|下雨|下雪|气温|雾霾|空气质量|雨伞|"
+    r"天気|雨|雪|気温|黄砂|微細粉|PM2\.5|傘",
+    re.I)
+RE_WIFI_PW = re.compile(r"password|passcode|비밀번호|비번|패스워드|密码|パスワード", re.I)
+RE_TEL = re.compile(r"phone|telephone|call the (host|owner)|전화|연락처|电话|電話|連絡先", re.I)
+RE_EMAIL = re.compile(r"e-?mail|이메일|메일|邮箱|邮件|メール", re.I)
+RE_HANGUL = re.compile(r"[가-힣]")
+
+
+# ---------- 조각 읽기 (처음 한 번만) ----------
+def _load_chunks():
+    items = []
+    for p in sorted(CHUNK_DIR.glob("*.md")):
+        lines = p.read_text(encoding="utf-8").splitlines()
+        if len(lines) < 2 or not lines[0].startswith("출처:"):
+            continue
+        head = lines[0][3:].strip()
+        doc = head.split(" · ## ")[0].lstrip("# ").strip()
+        kw = lines[1][4:].strip() if lines[1].startswith("키워드:") else ""
+        body = "\n".join(lines[2:]).strip()
+        items.append({"doc": doc, "head": head, "kw": kw, "body": body,
+                      # 문서 이름은 모든 조각에 같으니 본문 점수로, 소제목 · 키워드는 높은 점수로
+                      "kwl": (head[len(doc) + 2:] + " " + kw).lower(), "bodyl": (doc + " " + body).lower()})
+    return {"ok": True, "items": items}
+
+
+def chunks():
+    return cached("chat_chunks", 10 ** 9, _load_chunks)["items"]
+
+
+def _terms(text):
+    out = set()
+    for t in re.findall(r"[0-9A-Za-z가-힣぀-ヿ一-鿿]+", text.lower()):
+        if len(t) >= 2 and not (t.isascii() and len(t) < 3):
+            out.add(t)
+            if RE_HANGUL.search(t) and len(t) >= 3 and t[-1] in "은는이가을를에의도로":
+                out.add(t[:-1])   # 조사 떼기
+    return out
+
+
+def search(query):
+    items = chunks()
+    terms = _terms(query)
+    if not terms:
+        return []
+    n = len(items)
+    scored = []
+    for t in terms:
+        df_kw = sum(1 for c in items if t in c["kwl"])
+        df_body = sum(1 for c in items if t in c["bodyl"])
+        w_kw = math.log((n + 1) / (df_kw + 1)) + 0.5
+        w_body = (math.log((n + 1) / (df_body + 1)) + 0.1) * 0.15
+        scored.append((t, w_kw, w_body))
+    ranked = []
+    for i, c in enumerate(items):
+        s = 0.0
+        for t, w_kw, w_body in scored:
+            if t in c["kwl"]:
+                s += 10 * w_kw
+            elif t in c["bodyl"]:
+                s += w_body
+        if s > 0:
+            ranked.append((s, i))
+    ranked.sort(reverse=True)
+    picked, total, per_doc = [], 0, {}
+    for s, i in ranked[:30]:
+        size = min(len(items[i]["body"]), CHUNK_MAX) + len(items[i]["head"])
+        if total + size > CTX_MAX or per_doc.get(items[i]["doc"], 0) >= 2:   # 한 문서는 2조각까지 (여러 문서를 고루)
+            continue
+        per_doc[items[i]["doc"]] = per_doc.get(items[i]["doc"], 0) + 1
+        picked.append(items[i])
+        total += size
+        if len(picked) >= 5:
+            break
+    return picked
+
+
+def _hanyang_rows():
+    """한양도성 표의 「제목 → 영어 소개 원문」"""
+    rows = {}
+    for c in chunks():
+        if c["doc"] != HANYANG_DOC:
+            continue
+        for line in c["body"].splitlines():
+            cells = [x.strip() for x in line.strip().strip("|").split("|")]
+            if len(cells) >= 4 and cells[0].isdigit():
+                rows[html.unescape(cells[2]).lower()] = (html.unescape(cells[2]), html.unescape(" | ".join(cells[3:])))
+    return rows
+
+
+# ---------- 숙소 정보 ----------
+def _stay_for_ai(stay, lang):
+    """wifiPw · tel · email 은 밖으로 보내지 않는다 (규칙 11)"""
+    out = {}
+    for k, v in stay.items():
+        if k in ("wifiPw", "tel", "email"):
+            continue
+        if isinstance(v, dict) and lang in v:
+            v = v[lang] or v.get("en", "")
+        elif isinstance(v, list):
+            v = [x.get(lang) or x.get("en", "") if isinstance(x, dict) else x for x in v]
+        out[k] = v
+    return out
+
+
+def _private_fixed(q, stay, lang):
+    """와이파이 비밀번호 · 전화 · 이메일은 서버가 고정 문장으로 (AI 에게 보내지 않음)"""
+    parts = []
+    if RE_WIFI_PW.search(q):
+        pw = str(stay.get("wifiPw") or "").strip()
+        parts.append(WIFI_PW[lang].format(wifi=stay.get("wifi") or "-", pw=pw) if pw else NOT_SET[lang])
+    if RE_EMAIL.search(q):
+        v = str(stay.get("email") or "").strip()
+        parts.append(EMAIL[lang].format(v=v) if v else NOT_SET[lang])
+    elif RE_TEL.search(q):
+        v = str(stay.get("tel") or "").strip()
+        parts.append(TEL[lang].format(v=v) if v else NOT_SET[lang])
+    return parts
+
+
+# ---------- AI ----------
+def _ask_json(prompt):
+    data = json.loads(_ask_ai(prompt))
+    if not isinstance(data, dict):
+        raise ValueError("JSON 객체가 아닙니다")
+    return data
+
+
+def _to_korean(q):
+    """외국어 질문 → 한국어 검색어 (조각이 한국어라서) + 응급 · 날씨 여부"""
+    prompt = (
+        "A foreign tourist staying in Seongbuk-gu, Seoul asked the question below. "
+        "Return JSON: {\"ko\": \"Korean search keywords (5-10 words, include common synonyms, no sentence)\", "
+        "\"en\": \"English keywords (3-6 words)\", "
+        "\"emergency\": true if the person describes being hurt, sick, in danger, robbed, lost, or a fire, else false, "
+        "\"weather\": true if the question asks about weather, rain, temperature or fine dust, else false}.\n"
+        "Question: " + q)
+    return _ask_json(prompt)
+
+
+def _answer(q, lang, docs, stay_ai, history):
+    ctx = "\n\n".join(f"[{i + 1}] 출처: {c['head']}\n키워드: {c['kw']}\n{c['body'][:CHUNK_MAX]}" for i, c in enumerate(docs))
+    hist = "\n".join(f"{'User' if h['role'] == 'user' else 'Assistant'}: {h['text']}" for h in history)
+    prompt = f"""You are the guide chatbot of "Seongbuk SafePass", a web app for foreign short-term tourists staying in Seongbuk-gu, Seoul.
+
+Rules:
+- Use ONLY the numbered documents and the STAY data below. Never use outside knowledge, never guess, never invent facts.
+- Use a document only for what it is about (e.g. a public toilet list is not a list of hospitals).
+- If they do not contain the answer, say clearly that you do not have that information and set "found" to false.
+- If the question is about the stay (check-in, check-out, Wi-Fi name, rules, address, etc.) and STAY is null, say no stay has been selected so you have no stay information, and set "found" to false.
+- Give guidance only. Do not make definitive legal, licensing or penalty judgments.
+- Never state weather or fine-dust numbers.
+- Documents titled "서울시 한양도성 관심지점정보(영문)" must NOT be translated, summarized or restated in any way. If you use one, write only one short sentence such as "Here is the official description of <place>." and put the exact place titles (the 제목 column) in "hanyang". The server adds the original text.
+- Write the answer in {LANG_NAME[lang]}, plain and short (at most about 6 sentences). No markdown tables.
+
+STAY: {json.dumps(stay_ai, ensure_ascii=False) if stay_ai is not None else "null"}
+
+DOCUMENTS:
+{ctx or "(none)"}
+
+Recent conversation:
+{hist or "(none)"}
+
+Question: {q}
+
+Return JSON only: {{"answer": "...", "used_docs": [numbers of documents you actually used], "used_stay": true/false, "hanyang": ["exact title", ...], "found": true/false}}"""
+    return _ask_json(prompt)
+
+
+# ---------- 본체 ----------
+def handle(body):
+    q = str(body.get("q") or "").strip()[:500]
+    lang = body.get("lang") if body.get("lang") in LANGS else "en"
+    stay = body.get("stay") if isinstance(body.get("stay"), dict) else None
+    history = []
+    for h in (body.get("history") or [])[-6:] if isinstance(body.get("history"), list) else []:
+        if isinstance(h, dict) and h.get("role") in ("user", "bot") and isinstance(h.get("text"), str):
+            history.append({"role": h["role"], "text": h["text"][:500]})
+    if not q:
+        return 200, {"ok": False, "reason": "질문이 비어 있습니다"}
+
+    emergency = bool(RE_EMERGENCY.search(q))
+    weather = bool(RE_WEATHER.search(q))
+    private = _private_fixed(q, stay, lang) if stay else []
+
+    # 외국어 질문은 한국어 검색어로 (규칙 8)
+    query = q
+    if not RE_HANGUL.search(q):
+        try:
+            t = _to_korean(q)
+            query = " ".join([q, str(t.get("ko") or ""), str(t.get("en") or "")])
+            emergency = emergency or t.get("emergency") is True
+            weather = weather or t.get("weather") is True
+        except Exception:
+            pass   # 번역이 안 되면 원래 질문으로 찾는다
+
+    fixed = []
+    if emergency:
+        fixed.append(EMERGENCY[lang])
+    if weather:
+        fixed.append(WEATHER[lang])
+    fixed += private
+
+    # 날씨 · 개인정보 질문은 AI 를 부르지 않는다 (규칙 6 · 11)
+    if (weather or private) and not emergency:
+        sources = [STAY_SRC] if private else []
+        if private and stay.get("sample") is True:
+            fixed.append(SAMPLE[lang])
+        return 200, {"ok": True, "answer": "", "sources": sources, "fixed": "\n".join(fixed)}
+
+    docs = search(query)
+    try:
+        r = _answer(q, lang, docs, _stay_for_ai(stay, lang) if stay else None, history)
+    except Exception:
+        if emergency:   # 응급이면 AI 가 안 돼도 고정 문장은 보낸다
+            return 200, {"ok": True, "answer": CONTACT[lang], "sources": [], "fixed": "\n".join(fixed)}
+        return 200, {"ok": False, "reason": "AI 답을 받지 못했습니다"}
+
+    answer = str(r.get("answer") or "").strip()
+    used = [docs[i - 1] for i in r.get("used_docs") or [] if isinstance(i, int) and 1 <= i <= len(docs)]
+    used_stay = bool(stay) and r.get("used_stay") is True
+    sources = list(dict.fromkeys(c["doc"] for c in used))
+    if used_stay:
+        sources.append(STAY_SRC)
+
+    extra = []
+    # 한양도성 영문 설명: 원문 그대로 + 출처 (규칙 10)
+    if any(c["doc"] == HANYANG_DOC for c in used):
+        rows = _hanyang_rows()
+        for title in r.get("hanyang") or []:
+            row = rows.get(str(title).strip().lower())
+            if row:
+                extra.append(f"{row[0]}: \"{row[1]}\"\n{HANYANG_NOTE}")
+    # 오래된 자료의 기준일 (규칙 9)
+    for d in sources:
+        if d in OLD_DOCS:
+            extra.append(OLD_NOTE[lang].format(y=OLD_DOCS[d], doc=d))
+    # 근거가 없으면 문의처 (규칙 2 · 3)
+    if r.get("found") is False or not sources:
+        sources = [] if r.get("found") is False else sources
+        if not ("1330" in answer and "120" in answer):
+            extra.append(CONTACT[lang])
+    # 샘플 숙소 표시 (규칙 7)
+    if used_stay and stay.get("sample") is True:
+        extra.append(SAMPLE[lang])
+
+    answer = "\n\n".join([x for x in [answer] + extra if x])
+    return 200, {"ok": True, "answer": answer, "sources": sources, "fixed": "\n".join(fixed)}

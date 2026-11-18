@@ -1,0 +1,44 @@
+/* 세이프패스 챗봇 — 1차: 단순한 둥근 버튼 + 대화창 (클래스 이름은 chat- 로 시작) */
+.chat-fab{position:fixed;z-index:70;right:22px;bottom:98px;width:48px;height:48px;border-radius:50%;
+  border:2px solid var(--paper,#FBFBF8);background:var(--celadon,#2F6B5C);color:#fff;display:grid;place-items:center;
+  cursor:pointer;box-shadow:0 2px 8px rgba(20,28,36,.25);padding:0}
+.chat-fab svg{width:24px;height:24px}
+.chat-fab:focus-visible,.chat-x:focus-visible,.chat-send:focus-visible,.chat-in:focus-visible{outline:3px solid var(--giwa,#1F2B36);outline-offset:2px}
+
+.chat-box{position:fixed;z-index:80;right:16px;bottom:98px;width:360px;max-width:calc(100vw - 32px);
+  height:min(560px,calc(100vh - 130px));display:flex;flex-direction:column;box-sizing:border-box;
+  background:var(--paper,#FBFBF8);color:var(--giwa,#1F2B36);border:1px solid var(--stone,#D6D4CA);border-radius:16px;
+  box-shadow:0 8px 28px rgba(20,28,36,.22);font-size:16px;line-height:1.55;overflow:hidden}
+.chat-box[hidden],.chat-fab[hidden],.chat-hide{display:none!important}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 16px;
+  background:var(--celadon,#2F6B5C);color:#fff}
+.chat-head b{font-size:16px}
+.chat-x{width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.chat-x svg{width:22px;height:22px}
+.chat-log{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--hanji,#F1F2EC)}
+.chat-msg{max-width:88%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
+.chat-me{align-self:flex-end;background:var(--celadon,#2F6B5C);color:#fff;border-bottom-right-radius:4px}
+.chat-bot{align-self:flex-start;background:var(--paper,#FBFBF8);border:1px solid var(--stone,#D6D4CA);border-bottom-left-radius:4px}
+.chat-fixed{display:block;margin:0 0 8px;padding:8px 10px;border-radius:8px;background:var(--celadon-s,#E1ECE7);
+  border-left:4px solid var(--celadon,#2F6B5C);font-weight:600}
+.chat-fixed:last-child{margin-bottom:0}
+.chat-src{display:block;margin-top:8px;padding-top:6px;border-top:1px solid var(--stone-2,#E6E4DC);font-size:13.5px;color:var(--giwa-2,#56677A)}
+.chat-wait{color:var(--giwa-2,#56677A);font-size:13.5px}
+.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--stone,#D6D4CA);background:var(--paper,#FBFBF8)}
+.chat-in{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--stone,#D6D4CA);border-radius:10px;
+  background:#fff;color:var(--giwa,#1F2B36)}
+.chat-send{flex:none;min-width:48px;height:44px;border:0;border-radius:10px;background:var(--celadon,#2F6B5C);color:#fff;
+  display:grid;place-items:center;cursor:pointer;padding:0 10px}
+.chat-send svg{width:22px;height:22px}
+.chat-send:disabled{opacity:.55;cursor:default}
+
+/* 휴대전화: SOS(오른쪽 아래, 아래 탭 위) 위에 둔다 · 대화창은 SOS 위쪽에 열리는 아래쪽 시트 */
+@media(max-width:950px){
+  .chat-fab{right:16px;bottom:calc(140px + env(safe-area-inset-bottom))}
+  .chat-box{left:0;right:0;width:auto;max-width:none;bottom:calc(140px + env(safe-area-inset-bottom));
+    height:calc(100vh - 156px - env(safe-area-inset-bottom));max-height:560px;border-radius:16px 16px 0 0;border-bottom:0}
+}
+
+html.hicon .chat-bot,html.hicon .chat-in,html.hicon .chat-box{border-color:#000}
+html.hicon .chat-src{color:#000}
+@media(prefers-reduced-motion:reduce){.chat-fab,.chat-box{transition:none;animation:none}}

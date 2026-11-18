@@ -554,6 +554,7 @@ svg.i{width:1em;height:1em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-wi
 }
 @media(prefers-reduced-motion:reduce){.perf{background-size:100% 2px}}
 </style>
+<link rel="stylesheet" href="chat.css">
 </head>
 <body>
 <header>
@@ -1389,6 +1390,13 @@ if(!T[S.lang])S.lang="en";
 if(STAYS[S.stay].info)S.tab=5;
 try{const sv=localStorage.getItem("sp_lang");if(sv&&T[sv])S.lang=sv;}catch(e){}   // 지난번에 고른 언어
 if(qs.get("lang")&&T[qs.get("lang")])S.lang=qs.get("lang");
+// 챗봇(chat.js)에 넘길 {lang, stay} — stay 는 docs/팀작업지시/A_챗봇.md 4절 모양. 구청 기준(G)이면 null
+window.SP_CHAT_CONTEXT=()=>{const st=STAYS[S.stay],i=st.info;if(!i)return{lang:S.lang,stay:null};
+  const x=STAYX[S.stay],L=["en","zh","ja","ko"],by=f=>Object.fromEntries(L.map(l=>[l,f(l)]));
+  const rules=x?[by(l=>T7[l].quiet+" "+x.quiet),by(l=>T7[l].noSmoke),...x.rules.map(r=>r[1])]:[];
+  const notes=by(l=>x?[...x.high.map(([,a,b])=>(a?a[l]+": ":"")+b[l]),...x.safe.map(s=>s[1][l])].join(" / "):"");
+  return{lang:S.lang,stay:{kind:S.stay==="B"?"hanok":"guesthouse",name:st.name,addrKo:i.addrKo,addrEn:i.addrEn,
+    checkIn:i.checkIn,checkOut:i.checkOut,tel:i.tel,email:"",wifi:i.wifi,wifiPw:i.wifiPw,amen:x?x.amen:[],rules,notes,sample:true}};};
 if(qs.has("stay")||qs.has("from"))document.getElementById("app").classList.add("nodemo");   // 휴대전화로 QR을 찍어 들어오면 시연판은 숨김
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nm=o=>S.lang==="ko"?o.ko:o.n[S.lang];
@@ -2414,5 +2422,6 @@ function netState(){const el=document.getElementById("offbar");el.textContent=V(
 addEventListener("online",netState);addEventListener("offline",netState);netState();
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
+<script src="chat.js" defer></script>
 </body>
 </html>

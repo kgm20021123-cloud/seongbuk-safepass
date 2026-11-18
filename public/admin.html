@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>숙소 신청 관리 — 성북 세이프패스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="qrcode.js"></script>
+<style>
+:root{--bg:#F1F2EC;--card:#FBFBF8;--ink:#1F2B36;--sub:#56677A;--line:#E6E4DC;--accent:#2F6B5C;--warn:#8A5A00}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif}
+body{overflow-x:hidden}
+h1,h2,h3{font-family:"Gowun Dodum",sans-serif;font-weight:400;line-height:1.3;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 64px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+header svg{color:var(--accent);flex:none}
+header h1{font-size:1.45rem;flex:1}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-bottom:14px}
+section h2{font-size:1.2rem;margin-bottom:8px}
+label{display:block;font-weight:500;font-size:.92rem;margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #CFCCC1;border-radius:9px;padding:9px 11px;min-width:0}
+textarea{font:13px/1.45 ui-monospace,Consolas,monospace;min-height:160px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:9px 15px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:var(--accent)}
+button.warn{background:transparent;color:var(--warn);border-color:var(--warn)}
+button:disabled{opacity:.55;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:10px}
+.row>div{flex:1 1 140px;min-width:0}
+.msg{min-height:1.4em;margin-top:8px;font-size:.93rem}
+.msg.bad{color:var(--warn);font-weight:600}
+.msg.good{color:var(--accent);font-weight:600}
+.small{font-size:.85rem;color:var(--sub)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{padding:5px 12px;background:transparent;color:var(--accent);font-weight:500}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.item{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;margin-top:10px}
+.item h3{font-size:1.15rem;overflow-wrap:anywhere}
+.st{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.8rem;font-weight:600;border:1px solid var(--line);margin-left:6px;vertical-align:middle}
+.st.pending{color:var(--warn);border-color:var(--warn)}
+.st.approved{color:var(--accent);border-color:var(--accent)}
+.st.rejected{color:var(--sub)}
+.badge{display:inline-block;background:#F6EFE0;color:var(--warn);border:1px solid var(--warn);border-radius:99px;padding:1px 10px;font-size:.8rem;font-weight:600;margin-left:6px;vertical-align:middle}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0;font-size:.93rem}
+dt{color:var(--sub)}
+dd{margin:0;overflow-wrap:anywhere}
+details{margin-top:6px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--bg);padding:8px;border-radius:8px;margin:6px 0 0}
+.result{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+.code{font:600 1.6rem/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--accent)}
+.qr img{display:block;max-width:100%;height:auto;margin-top:8px;background:#fff}
+.keys{font:15px/1.8 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+a{color:var(--accent);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+  <h1>숙소 신청 관리</h1>
+  <button id="out" type="button" class="ghost" hidden>나가기</button>
+</header>
+
+<section id="login" aria-labelledby="lh">
+  <h2 id="lh">관리자 키</h2>
+  <p class="small">키는 저장하지 않습니다. 페이지를 닫으면 다시 넣어야 합니다.</p>
+  <label for="ak">관리자 키</label>
+  <input id="ak" type="password" autocomplete="off">
+  <div class="row"><button id="akBtn" type="button">들어가기</button></div>
+  <div class="msg" id="akMsg" role="status" aria-live="polite"></div>
+</section>
+
+<div id="main" hidden>
+<section aria-labelledby="ih">
+  <h2 id="ih">활성화 키 발급</h2>
+  <div class="row">
+    <div><label for="n">몇 개 (1~20)</label><input id="n" type="number" min="1" max="20" value="3"></div>
+    <button id="issueBtn" type="button">발급</button>
+  </div>
+  <div class="msg" id="issueMsg" role="status" aria-live="polite"></div>
+  <div id="keys" class="keys"></div>
+</section>
+
+<section aria-labelledby="th">
+  <h2 id="th">신청 목록</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="상태 고르기">
+    <button type="button" data-s="pending" aria-pressed="true">대기</button>
+    <button type="button" data-s="approved" aria-pressed="false">승인</button>
+    <button type="button" data-s="rejected" aria-pressed="false">반려</button>
+    <button type="button" data-s="" aria-pressed="false">전체</button>
+  </div>
+  <div class="msg" id="listMsg" role="status" aria-live="polite"></div>
+  <div id="list"></div>
+</section>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const SITE="https://seongbuk-safepass.vercel.app/";
+const ST={pending:"대기",approved:"승인",rejected:"반려"};
+const KIND={guesthouse:"게스트하우스",hanok:"한옥",minbak:"민박",hotel:"호텔"};
+let AK="",status="pending";   // 관리자 키는 이 변수에만 둔다 (저장하지 않음)
+
+async function api(body){
+  try{const r=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,adminKey:AK})});return await r.json();}
+  catch(e){return {ok:false,reason:"서버에 연결하지 못했습니다"};}
+}
+function say(el,t,k){el.textContent=t;el.className="msg"+(k?" "+k:"");}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+/* ----- 들어가기 ----- */
+$("akBtn").onclick=async()=>{
+  AK=$("ak").value.trim();
+  if(!AK){say($("akMsg"),"관리자 키를 넣어 주세요","bad");return;}
+  $("akBtn").disabled=true;say($("akMsg"),"확인 중…");
+  const j=await api({action:"list",status});
+  $("akBtn").disabled=false;
+  if(!j.ok){AK="";say($("akMsg"),j.reason||"오류","bad");return;}
+  $("ak").value="";$("login").hidden=true;$("main").hidden=false;$("out").hidden=false;draw(j.items);
+};
+$("ak").addEventListener("keydown",e=>{if(e.key==="Enter")$("akBtn").click();});
+$("out").onclick=()=>{AK="";location.reload();};
+
+/* ----- 키 발급 ----- */
+$("issueBtn").onclick=async()=>{
+  $("issueBtn").disabled=true;
+  const j=await api({action:"issue_key",n:+$("n").value});
+  $("issueBtn").disabled=false;
+  if(!j.ok){say($("issueMsg"),j.reason||"오류","bad");return;}
+  say($("issueMsg"),`${j.keys.length}개를 발급했습니다. 숙박업자에게 하나씩 전해 주세요 (한 번만 쓸 수 있습니다).`,"good");
+  $("keys").innerHTML=j.keys.map(esc).join("<br>")+`<div class="row"><button type="button" class="ghost" id="copyKeys">모두 복사</button></div>`;
+  $("copyKeys").onclick=()=>copy(j.keys.join("\n"),$("issueMsg"));
+};
+function copy(t,el){navigator.clipboard.writeText(t).then(()=>say(el,"복사했습니다","good"),()=>say(el,"복사하지 못했습니다. 직접 골라 복사해 주세요","bad"));}
+
+/* ----- 목록 ----- */
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;status=b.dataset.s;$("tabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));load();};
+async function load(){
+  say($("listMsg"),"불러오는 중…");
+  const j=await api({action:"list",status});
+  if(!j.ok){$("list").innerHTML="";say($("listMsg"),j.reason||"오류","bad");return;}
+  draw(j.items);
+}
+function draw(items){
+  say($("listMsg"),items.length?`${items.length}건`:"신청이 없습니다");
+  $("list").innerHTML="";
+  items.forEach(a=>$("list").appendChild(card(a)));
+}
+function card(a){
+  const s=a.stay||{},n=s.name||{},d=document.createElement("div");d.className="item";
+  const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
+  d.innerHTML=`<h3>${esc(n.ko||n.en||"(이름 없음)")}${n.en&&n.ko?` <span class="small">${esc(n.en)}</span>`:""}<span class="st ${a.status}">${ST[a.status]||esc(a.status)}</span>${s.sample?'<span class="badge">샘플</span>':""}</h3>
+   <dl>${row("유형",KIND[s.kind])}${row("주소",s.addrKo)}${row("영문 주소",s.addrEn)}${row("체크인 · 아웃",[s.checkIn,s.checkOut].filter(Boolean).join(" / "))}
+   ${row("대표 전화",s.tel)}${row("대표 이메일",s.email)}${row("와이파이",s.wifi)}${row("편의시설",(s.amen||[]).join(", "))}
+   ${row("신청 시각",a.submittedAt)}${row("결정 시각",a.decidedAt)}${row("키 종류",a.keyKind==="demo"?"시연용":"정식")}${row("신청 id",a.id)}</dl>
+   <details><summary>전체 내용 보기</summary><pre>${esc(JSON.stringify(s,null,2))}</pre></details>`;
+  if(a.status==="pending"){
+    const box=document.createElement("div");box.className="result";
+    box.innerHTML=`<p class="small" style="margin:0">승인하려면 숙소 좌표를 넣어 주세요 (지도 앱에서 주소를 찾아 좌표 복사).</p>
+     <div class="row"><div><label for="lat_${a.id}">위도 (예: 37.5894)</label><input id="lat_${a.id}" inputmode="decimal"></div>
+     <div><label for="lng_${a.id}">경도 (예: 127.0167)</label><input id="lng_${a.id}" inputmode="decimal"></div></div>
+     <div class="row"><button type="button" data-d="approve">승인</button><button type="button" class="warn" data-d="reject">반려</button></div>
+     <div class="msg" role="status" aria-live="polite"></div><div class="out"></div>`;
+    const msg=box.querySelector(".msg");
+    box.querySelectorAll("button[data-d]").forEach(b=>b.onclick=async()=>{
+      const dec=b.dataset.d,body={action:"decide",id:a.id,decision:dec};
+      if(dec==="approve"){body.lat=$("lat_"+a.id).value.trim();body.lng=$("lng_"+a.id).value.trim();
+        if(!body.lat||!body.lng){say(msg,"위도 · 경도를 넣어 주세요","bad");return;}}
+      else if(!confirm("이 신청을 반려할까요? 되돌릴 수 없습니다."))return;
+      box.querySelectorAll("button").forEach(x=>x.disabled=true);say(msg,"처리 중…");
+      const j=await api(body);
+      if(!j.ok){box.querySelectorAll("button").forEach(x=>x.disabled=false);say(msg,j.reason||"오류","bad");return;}
+      if(dec==="reject"){say(msg,"반려했습니다","good");d.querySelector(".st").className="st rejected";d.querySelector(".st").textContent="반려";box.querySelector(".row").remove();return;}
+      say(msg,"승인했습니다. 아래 JSON 을 public/stays_registered.json 에 넣고 push 해 주세요.","good");
+      box.querySelectorAll(".row").forEach(r=>r.remove());
+      d.querySelector(".st").className="st approved";d.querySelector(".st").textContent="승인";
+      box.querySelector(".out").appendChild(result(j.code,j.entry,j.url));
+    });
+    d.appendChild(box);
+  }else if(a.status==="approved"&&a.code){
+    const box=document.createElement("div");box.className="result";
+    box.appendChild(result(a.code,{[a.code]:{...s,lat:a.lat,lng:a.lng}},SITE+"?stay="+a.code));d.appendChild(box);
+  }
+  return d;
+}
+function result(code,entry,url){
+  const w=document.createElement("div"),id="e_"+code;
+  w.innerHTML=`<div class="small">숙소 코드</div><div class="code">${esc(code)}</div>
+   <label for="${id}">붙여 넣을 JSON (public/stays_registered.json 맨 바깥 { } 안에 이어 붙이기)</label>
+   <textarea id="${id}" readonly>${esc(JSON.stringify(entry,null,2))}</textarea>
+   <div class="row"><button type="button" class="ghost" data-c>JSON 복사</button></div><div class="msg" role="status"></div>
+   <div class="small" style="margin-top:8px">QR 주소: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a></div>
+   <div class="qr"></div>`;
+  w.querySelector("[data-c]").onclick=()=>copy(JSON.stringify(entry,null,2),w.querySelector(".msg"));
+  try{const g=qrcode(0,"M");g.addData(url);g.make();w.querySelector(".qr").innerHTML=g.createImgTag(5,10,"숙소 "+code+" QR");}
+  catch(e){w.querySelector(".qr").textContent="QR 을 만들지 못했습니다";}
+  return w;
+}
+</script>
+</body>
+</html>

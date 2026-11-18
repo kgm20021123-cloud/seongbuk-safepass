@@ -25,15 +25,15 @@
 ## 2. 시작 준비
 
 1. 저장소를 새 폴더에 받는다(clone). **push 는 하지 않는다** — 깃허브에 올리는 것은 관리 담당 노트북에서만 한다.
-2. 시험용 Upstash Redis 를 무료로 하나 만든다(upstash.com). 구글 시트도 시험용으로 하나 만든다.
+2. 시험용 Upstash Redis 를 무료로 하나 만든다(upstash.com). 구글 시트는 **관리 담당이 이미 만들어** `SHEET_WEBHOOK_URL` · `SHEET_SECRET` 값을 `.env` 로 준다 — 시트는 만들지 않는다.
 3. 폴더 맨 위 `.env` 에 아래 **이름**으로 값을 넣는다. 키 값은 화면에 출력하거나 코드·문서에 적지 않는다(`.env` 는 이미 `.gitignore` 에 있다).
 
 | 이름 | 무엇 |
 |---|---|
 | `UPSTASH_REDIS_REST_URL` | Upstash REST 주소 |
 | `UPSTASH_REDIS_REST_TOKEN` | Upstash REST 토큰 |
-| `SHEET_WEBHOOK_URL` | 구글 시트 Apps Script 웹 앱 주소 |
-| `SHEET_SECRET` | 구글 시트 스크립트가 확인할 비밀값(시험용은 아무 긴 글자) |
+| `SHEET_WEBHOOK_URL` | 구글 시트 Apps Script 웹 앱 주소 (관리 담당이 준다) |
+| `SHEET_SECRET` | 구글 시트 스크립트가 확인할 비밀값 (관리 담당이 준다) |
 | `ADMIN_KEY` | 관리자 키(시험용은 아무 긴 글자) |
 | `DEMO_KEY` | 시연 패널 비밀값(시험용은 아무 긴 글자) |
 | `GROQ_API_KEYS`, `GEMINI_API_KEYS` | 자동 배치용 AI 키(이미 있는 이름, 쉼표로 여러 개) |
@@ -50,7 +50,6 @@
 | `api/register.py` | Vercel 연결 파일. 아래 4절 모양 그대로 |
 | `public/register.html` | 숙박업자 화면 (키 입력 → 붙여넣기 → 미리보기 → 신청) |
 | `public/admin.html` | 관리자 화면 (관리자 키 → 목록 → 승인/반려 → JSON·QR) |
-| `tools/구글시트_AppsScript.gs` | 시트에 붙일 스크립트 + 맨 위 주석에 설치 방법 |
 
 **고치지 않는 파일** — 고쳐야 할 것 같으면 고치지 말고 `변경안내.md` 에 「이 줄을 넣어 주세요」로 적는다.
 
@@ -58,6 +57,7 @@
 - `api/_safepass.py`, `api/_vercel.py`, `vercel.json`, `tools/` 안의 기존 파일
 - `api/_walk_engine3.py` (다른 앱 엔진 복사본 — 절대 손대지 않음)
 - `docs/` 안의 문서
+- `tools/구글시트_AppsScript.gs` (관리 담당이 시트에 이미 설치함 — 시트로 보내는 모양은 이 파일 맨 위 주석을 따른다)
 
 `api/_safepass.py` 의 함수는 **가져다 쓰기만** 한다: `env(name)`, `_ask_ai(prompt)` (Groq 키를 차례로 쓰고 막히면 Gemini 로 넘어간다. 결과는 JSON 문자열). QR 그림은 이미 있는 `public/qrcode.js` 를 쓴다.
 외부 파이썬 라이브러리를 새로 설치하지 않는다 — Upstash·시트 호출은 표준 `urllib` 로 한다.
@@ -149,6 +149,7 @@ store_app_update(id, fields)  store_code_exists(code) -> bool
 - `submit` 이 성공하면 같은 내용을 `SHEET_WEBHOOK_URL` 로 보낸다(구글 시트 백업). **시트 전송이 실패해도 신청은 성공**으로 처리하고, 실패 사실만 서버 로그에 남긴다. 승인·반려 결과도 시트에 한 줄 더 보낸다.
 - `SHEET_WEBHOOK_URL` 이 비어 있으면 시트 전송을 건너뛴다.
 - Apps Script 웹 앱은 주소만 알면 누구나 쓸 수 있으므로, 요청 본문에 `SHEET_SECRET` 을 함께 보내고 스크립트가 맞을 때만 저장한다.
+- 시트로 보내는 본문(바꾸지 않는다): `{"secret": SHEET_SECRET, "event": "submit" 또는 "decide", "app": 신청 한 건}` — POST, `Content-Type: application/json`. 응답 `{ok: true}` 면 성공. 구글이 302 로 다른 주소로 넘기므로 넘어간 곳의 응답을 읽는다(`urllib` 기본 동작으로 된다).
 
 ## 6. 자동 배치 (`extract`)
 
@@ -174,7 +175,7 @@ store_app_update(id, fields)  store_code_exists(code) -> bool
 
 - [ ] 관리자: `issue_key` 로 키 3개 발급
 - [ ] 숙박업자: 그 키로 소개글(직접 쓴 예시 글) 붙여넣기 → 초안이 채워지고, 글에 없던 칸은 비어 있음
-- [ ] 미리보기에서 고치고 신청 → 목록에 `pending` 으로 보이고, 구글 시트에 한 줄이 생김
+- [ ] 미리보기에서 고치고 신청 → 목록에 `pending` 으로 보이고, 시트 전송 응답이 `{ok: true}` (시트 화면은 관리 담당이 확인)
 - [ ] 같은 키로 다시 신청 → 「이미 사용한 키」
 - [ ] `SHEET_WEBHOOK_URL` 을 일부러 틀리게 해도 신청은 성공
 - [ ] 관리자 승인(좌표 입력) → 6자리 코드, 붙여 넣을 JSON, QR 이 나옴
@@ -193,14 +194,26 @@ store_app_update(id, fields)  store_code_exists(code) -> bool
   api/register.py
   public/register.html
   public/admin.html
-  tools/구글시트_AppsScript.gs
   변경안내.md
 ```
+
+**만들기 · 시험이 끝나면 Claude 가 직접 한다**
+1. 작업 폴더 맨 위에 위 모양의 제출 폴더를 만들고, 만든 파일을 **복사**해 넣는다(원래 자리의 파일은 그대로 둔다).
+2. `변경안내.md` 를 아래 항목대로 쓴다.
+3. 제출 폴더 안에 `.env` · 키 값 · `__pycache__` 가 없는지 확인한다.
+4. PowerShell `Compress-Archive` 로 같은 이름의 `.zip` 을 만든다.
+5. zip 위치를 알려 준다. 보내는 것은 사람이 한다.
+
+**사람이 해야 하는 것** — 이때는 Claude 가 멈추고 무엇을 할지 알려 준다
+- 권한 질문(파일 고치기 · 명령 실행) 허용
+- `.env` 에 키 넣기(Claude 는 키 값을 입력하지 않는다)
+- 파이썬이 없으면 설치 허용
+- Upstash 가입과 데이터베이스 만들기(계정은 사람이 직접 만든다)
 
 `변경안내.md` 에 적을 것:
 1. 무엇을 만들었는지 (한 단락)
 2. 새 환경변수 **이름** 목록(값은 절대 적지 않는다)과 Vercel 에 넣는 순서
-3. Upstash · 구글 시트(Apps Script 배포) 준비 방법 — 처음 하는 사람이 따라 할 수 있게
+3. Upstash 준비 방법 — 처음 하는 사람이 따라 할 수 있게
 4. `index.html` · `sw.js` · `vercel.json` 에 넣어야 할 줄이 있으면 정확히
 5. 8절 성공 기준을 어떻게 확인했는지
 6. 못 한 것 · 걱정되는 점

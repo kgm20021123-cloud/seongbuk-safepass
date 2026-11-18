@@ -10,6 +10,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlencode, quote
 from urllib.request import Request, urlopen
 
@@ -304,15 +305,22 @@ def _pick_groq(k):
     return _models["groq"]
 
 
+def _gemini_ver(i):
+    m = re.match(r"gemini-(\d+(?:\.\d+)?)", i)
+    return float(m.group(1)) if m else 0.0
+
+
 def _pick_gemini(k):
+    """Gemini 후보 모델 목록 (generateContent 되는 flash, 버전 높은 순). 성공했던 모델이 맨 앞"""
     if env("GEMINI_MODEL"):
-        return env("GEMINI_MODEL")
-    if "gemini" not in _models:
+        return [env("GEMINI_MODEL")]
+    if "gemini_list" not in _models:
         ms = get_json(f"https://generativelanguage.googleapis.com/v1beta/models?key={quote(k)}&pageSize=200").get("models", [])
         ids = [m["name"].split("/")[-1] for m in ms if "generateContent" in m.get("supportedGenerationMethods", [])]
-        flash = [i for i in ids if "flash" in i and "lite" not in i and "image" not in i and "tts" not in i and "preview" not in i]
-        _models["gemini"] = (flash or ids or [""])[0]
-    return _models["gemini"]
+        flash = [i for i in ids if "flash" in i and not any(x in i for x in ("lite", "image", "tts", "preview"))]
+        _models["gemini_list"] = sorted(flash, key=_gemini_ver, reverse=True)
+    good = _models.get("gemini")
+    return ([good] if good else []) + [i for i in _models["gemini_list"] if i != good]
 
 
 def get_json_auth(url, k, timeout=12):
@@ -333,16 +341,31 @@ def _ask_ai(prompt):
         except Exception as e:
             _models.pop("groq", None)
             errs.append(f"groq({_models.get('groq', '?')}): {e}")
+    # Gemini: 404 → 모델 이름 문제라 그 모델을 빼고 같은 키로 다음 후보(최대 3개) / 429 · 그 밖 → 다음 키
     for k in [x.strip() for x in env("GEMINI_API_KEYS").split(",") if x.strip()]:
         try:
-            model = _pick_gemini(k)
-            body = _post_json(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={quote(k)}", {
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}, {})
-            return body["candidates"][0]["content"]["parts"][0]["text"]
+            cands = _pick_gemini(k)[:3]
         except Exception as e:
-            _models.pop("gemini", None)
-            errs.append(f"gemini: {e}")
+            errs.append(f"gemini 목록: {e}")
+            continue
+        for model in cands:
+            try:
+                body = _post_json(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={quote(k)}", {
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}, {}, timeout=30)
+                _models["gemini"] = model
+                return body["candidates"][0]["content"]["parts"][0]["text"]
+            except HTTPError as e:
+                errs.append(f"gemini({model}): HTTP {e.code}")
+                if e.code != 404:
+                    break
+                if _models.get("gemini") == model:
+                    _models.pop("gemini", None)
+                if model in _models.get("gemini_list", []):
+                    _models["gemini_list"].remove(model)
+            except Exception as e:
+                errs.append(f"gemini({model}): {e}")
+                break
     raise RuntimeError("; ".join(errs) or "GROQ_API_KEYS · GEMINI_API_KEYS 가 없습니다")
 
 
@@ -356,7 +379,7 @@ def ai_models(q):
     except Exception as e:
         out["groq"] = f"목록 실패: {e}"
     try:
-        out["gemini"] = _pick_gemini(m[0]) if m else "(키 없음)"
+        out["gemini"] = _pick_gemini(m[0])[:3] if m else "(키 없음)"
     except Exception as e:
         out["gemini"] = f"목록 실패: {e}"
     return out
