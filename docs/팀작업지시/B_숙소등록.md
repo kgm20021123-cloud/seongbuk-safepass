@@ -1,5 +1,12 @@
 # 팀원 B 작업지시서 — 숙소 등록 신청 + 관리자 승인 (2026-11-18)
 
+> **2026-11-18 재설계로 아래 내용 중 일부가 바뀌었다 — 지금 기준은 `api/_register.py` 맨 위 주석과 CLAUDE.md 「숙소 등록」.**
+> - 키: 일회용이 아니라 **숙소마다 1개**, 그 숙소의 등록 · 수정에 계속 쓴다. `issue_key` 는 `memo`(숙소 이름) 하나씩, 「키 다시 발급」(`reissue_key`)이 있다. `check_key` · `demo_keys` 는 없어지고 `open` · `demo_key` 로 바뀌었다
+> - 승인: JSON 을 붙여 넣고 push 하지 않는다. 승인하면 Upstash `sp:stay:<코드>` 에 바로 저장되고 `/api/stay` 가 거기서 읽는다
+> - 사진: `photo` action → 서버가 줄이고 EXIF 를 지워 Vercel Blob(`BLOB_READ_WRITE_TOKEN`)에. Pillow 사용(`requirements.txt`)
+> - 숙소 정보 모양: 아래 4절 칸은 그대로 두고 `photos` · `room` · `high` · `quiet` · `noSmoke` · `safe` · `intro` 를 더했다
+> - 위치: admin.html 이 카카오 주소 검색으로 채우고 지도 핀으로 확인한다
+
 > 이 파일을 통째로 Claude 에게 주고 「이 지시서대로 작업해 줘」라고 하면 된다.
 > 모르는 점은 추측하지 말고 작업을 멈춘 뒤 관리 담당에게 묻는다.
 

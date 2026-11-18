@@ -298,6 +298,7 @@ details.off small{color:var(--giwa-2)}
 .hostc .av{width:48px;height:48px;border-radius:50%;background:var(--celadon);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:700}
 .hostc b{display:block;font-size:14.5px}.hostc small{display:block;font-size:12.5px;color:var(--giwa-2)}
 .hostc .hbtns{grid-column:1/-1;display:flex;gap:16px;margin-top:4px}
+.hostc .av .ic{stroke:#fff}
 .stay-act.stick{position:sticky;bottom:0;z-index:5;background:var(--hanji);border-top:1px solid var(--stone-2);margin:16px -16px 0;padding:10px 16px}
 @media(max-width:950px){.stay-act.stick{bottom:calc(60px + env(safe-area-inset-bottom))}}
 @media(min-width:600px){.gal figure{flex-basis:70%}}
@@ -556,8 +557,8 @@ svg.i{width:1em;height:1em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-wi
 
 /* ===== 홈 · ☰ 메뉴 · 관리자 (design.md: 하나뿐인 강조 = 입장권 모양 검색창, 나머지는 조용히) ===== */
 header{position:relative;z-index:80}
-.home{display:none}
-body.is-home .home{display:block}
+main.home{display:none}
+body.is-home main.home{display:block}
 body.is-home .app{display:none}
 body:not(.admin) .hbtn.demo{display:none}
 .hbtn[hidden]{display:none}
@@ -570,7 +571,7 @@ body:not(.admin) .hbtn.demo{display:none}
 .menu-pop .lgw select.lang{width:100%;height:44px;font-size:15px}
 .menu-it{display:flex;align-items:center;min-height:44px;padding:0 4px;border:0;border-top:1px solid var(--stone-2);background:none;color:var(--giwa);text-decoration:none;font-size:15px;text-align:left;width:100%}
 
-.home{padding-bottom:140px}
+main.home{padding-bottom:140px}
 .home-hero{background:var(--celadon) var(--hero-img,none) center/cover no-repeat;padding:36px 16px 44px;display:flex;flex-direction:column;align-items:center;gap:14px}
 /* 첫 방문 · 브라우저 언어가 한국어가 아닐 때만: 카드 위 언어 칩 한 줄 */
 .home-langs{width:min(520px,100%);display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#fff}
@@ -901,7 +902,7 @@ body{background-image:var(--hanji-tex);font-variant-numeric:lining-nums tabular-
     <div class="demo-tog-row"><button type="button" class="demo-tog" onclick="const d=document.getElementById('demoPanel');d.classList.toggle('fold');this.textContent=d.classList.contains('fold')?'시연 패널 펼치기 ▾':'시연 패널 접기 ▴'">시연 패널 접기 ▴</button></div>
     <div>
       <h4>0. 관리자</h4>
-      <div class="adm-row"><button type="button" class="demo-tog" onclick="admOpenList()">숙소 신청 현황 열기</button><button type="button" class="demo-tog" onclick="admDemoKeys()">시연용 활성화 키 받기</button></div>
+      <div class="adm-row"><button type="button" class="demo-tog" onclick="admOpenList()">숙소 신청 현황 열기</button><button type="button" class="demo-tog" onclick="admDemoKeys()">시연 숙소 키 받기</button></div>
       <div id="admKeys" class="note"></div>
       <p class="note">홈 시연 코드: 숙소 A <b>SBDEMA</b> · 숙소 B <b>SBDEMB</b></p>
     </div>
@@ -1373,6 +1374,18 @@ const T7={
   quiet:"조용히 해야 하는 시간",noSmoke:"실내 금연",trashDay:"쓰레기 내놓는 날",trashMore:"분리 방법",inOut:"체크인 / 체크아웃",showAll:"{n}개 모두 보기",showLess:"접기",demo:"시연용 숙소예요. 이름 · 사진 · 호스트 · 주소는 지어낸 값이에요."}
 };
 const LANGN={ko:{en:"Korean",zh:"韩语",ja:"韓国語",ko:"한국어"},en:{en:"English",zh:"英语",ja:"英語",ko:"영어"},zh:{en:"Chinese",zh:"中文",ja:"中国語",ko:"중국어"},ja:{en:"Japanese",zh:"日语",ja:"日本語",ko:"일본어"}};
+// 승인 숙소 상세 화면: 방 한 줄(정해진 낱말로 만들어 번역이 필요 없음) · 대표 연락처 · 소개. 끝에 s 가 붙은 이름은 2개 이상일 때 (영어만)
+const T15={
+ en:{kinds:{guesthouse:"Guesthouse",hanok:"Hanok stay",minbak:"Minbak homestay",hotel:"Hotel"},rooms:{private:"Private room",entire:"Entire place",shared:"Shared room"},
+  guest:"{n} guest",guests:"{n} guests",double:"{n} double bed",doubles:"{n} double beds",single:"{n} single bed",singles:"{n} single beds",floor:"{n} floor bedding (yo)",floors:"{n} sets of floor bedding (yo)",
+  bathP:"Private bathroom",bathPs:"{n} private bathrooms",bathS:"{n} shared bathroom",bathSs:"{n} shared bathrooms",contact:"Contact the property",email:"Email",about:"About this place"},
+ zh:{kinds:{guesthouse:"民宿",hanok:"韩屋",minbak:"家庭民宿",hotel:"酒店"},rooms:{private:"独立房间",entire:"整套房源",shared:"合住房间"},
+  guest:"{n}位",double:"{n}张双人床",single:"{n}张单人床",floor:"{n}套地铺",bathP:"独立卫生间",bathPs:"{n}间独立卫生间",bathS:"{n}间共用卫生间",contact:"住宿联系方式",email:"邮件",about:"住宿介绍"},
+ ja:{kinds:{guesthouse:"ゲストハウス",hanok:"韓屋",minbak:"民泊",hotel:"ホテル"},rooms:{private:"個室",entire:"一棟貸し",shared:"相部屋"},
+  guest:"{n}名",double:"ダブルベッド{n}台",single:"シングルベッド{n}台",floor:"布団{n}組",bathP:"専用バスルーム",bathPs:"専用バスルーム{n}室",bathS:"共用バスルーム{n}室",contact:"宿の連絡先",email:"メール",about:"宿の紹介"},
+ ko:{kinds:{guesthouse:"게스트하우스",hanok:"한옥",minbak:"민박",hotel:"호텔"},rooms:{private:"개인실",entire:"집 전체",shared:"다인실"},
+  guest:"{n}인",double:"더블 침대 {n}개",single:"싱글 침대 {n}개",floor:"요 {n}채",bathP:"전용 욕실",bathPs:"전용 욕실 {n}개",bathS:"공용 욕실 {n}개",contact:"숙소 대표 연락처",email:"이메일",about:"숙소 소개"}
+};
 const STAYX={
  A:{photos:[["a1",{en:"Building entrance on a quiet side street",zh:"安静小巷里的建筑入口",ja:"静かな路地の建物入口",ko:"조용한 골목의 건물 입구"}],
             ["a2",{en:"Your room — double bed and desk",zh:"您的房间——双人床和书桌",ja:"お部屋 — ダブルベッドとデスク",ko:"객실 — 더블 침대와 책상"}],
@@ -1402,7 +1415,7 @@ function galHtml(x){
   return `<div class="gal" id="gal">`+x.photos.map(([f,cap],i)=>`<figure><img src="stay/${f}.jpg" alt="${esc(L4(cap))}" loading="${i?"lazy":"eager"}" onerror="galFail(this,'${f}')"><figcaption>${esc(L4(cap))}</figcaption></figure>`).join("")+`</div>`;
 }
 function galFail(img,f){
-  if(!img.dataset.png){img.dataset.png=1;img.src=`stay/${f}.png`;return;}
+  if(f&&!img.dataset.png){img.dataset.png=1;img.src=`stay/${f}.png`;return;}
   const g=img.closest(".gal");img.closest("figure").remove();if(g&&!g.querySelector("figure"))g.remove();
 }
 function trashLine(){
@@ -1445,10 +1458,49 @@ function stayHtmlX(){
     <p class="demo-note">${esc(v.demo)}</p>
     <div class="stay-act stick"><button type="button" class="act-main" onclick="openTaxi()">${esc(u.taxi)}</button><a class="act-sub" href="${dir}" target="_blank" rel="noopener">${esc(u.dir)}</a></div>`;
 }
+// 승인 숙소(st.reg): 숙소 A 와 같은 상세 화면. 숙박업자가 쓴 글이라 모두 esc, 따옴표 안 JS 문자열에는 넣지 않는다
+// 사진은 서버(_register.py)가 우리 Blob 저장소 주소인지 확인한 것만 들어온다. 개인 이름 대신 숙소 대표 연락처 카드
+const Lr=o=>o&&typeof o==="object"?(o[S.lang]||o.en||o.ko||o.zh||o.ja||""):"";
+function roomLine(s){const w=T15[S.lang],m=s.room||{},b=m.beds||{},n=(k,x)=>(x>1&&w[k+"s"]?w[k+"s"]:w[k]).replace("{n}",x);
+  return [s.kind?w.kinds[s.kind]:"",m.type?w.rooms[m.type]:"",m.guests?n("guest",m.guests):"",
+    ...["double","single","floor"].map(k=>b[k]?n(k,b[k]):""),
+    m.bathPrivate?(m.baths>1?n("bathP",m.baths):w.bathP.replace("{n}","")):m.baths?n("bathS",m.baths):""].filter(Boolean).join(" · ");}
+function galHtmlR(ph){return ph.length?`<div class="gal" id="gal">`+ph.map((p,i)=>`<figure><img src="${esc(p.url)}" alt="${esc(Lr(p.cap))}" loading="${i?"lazy":"eager"}" onerror="galFail(this,'')"><figcaption>${esc(Lr(p.cap))}</figcaption></figure>`).join("")+`</div>`:"";}
+function stayHtmlR(){
+  const st=STAYS[S.stay],s=st.reg,u=T4[S.lang],v=T7[S.lang],w=T15[S.lang],i=st.info,stn=i.stn?STN[i.stn]:null,mins=stn?Math.max(1,walkMin(km(st,stn))):0;
+  const addr=S.lang==="ko"?i.addrKo:(i.addrEn||i.addrKo);
+  const dir="https://map.kakao.com/link/to/"+encodeURIComponent(st.name.ko)+","+st.lat+","+st.lng;
+  const amen=s.amen||[],am=SHOWAMEN?amen:amen.slice(0,6),safe=s.safe||[],kl=roomLine(s),intro=Lr(s.intro);
+  const tel=(i.tel||"").replace(/[^0-9+]/g,""),mail=/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(s.email||"")?s.email:"";
+  const row=(k,a,b)=>`<li>${ico(k)}<div><b>${a}</b>${b?`<small>${b}</small>`:""}</div></li>`;
+  const high=[stn?row("train",`${esc(stn.n[S.lang])} · ${esc(u.walk.replace("{m}",mins))}`,""):"",...(s.high||[]).map(h=>row(h.icon,esc(Lr(h.title)),esc(Lr(h.desc))))].join("");
+  const tl=trashLine();
+  const rules=(s.quiet?row("quiet",esc(v.quiet),esc(s.quiet)):"")+(s.noSmoke?row("smoke",esc(v.noSmoke),""):"")
+    +(tl?row("trash",esc(v.trashDay),tl+` · <a href="#" onclick="setTab(3);return false">${esc(v.trashMore)}</a>`):"")
+    +(s.rules||[]).map(r=>row("",esc(Lr(r)),"")).join("");
+  return galHtmlR(s.photos||[])+(kl?`<p class="kind">${esc(kl)}</p>`:"")+(high?`<ul class="hl">${high}</ul>`:"")+`
+    <dl class="facts">
+      <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"||!i.addrEn?"":`<span class="ko-addr">${esc(i.addrKo)}</span>`}</dd>
+      ${periodHtml(i)}
+      ${i.wifi||i.wifiPw?`<dt>${esc(u.wifi)}</dt><dd><span class="num">${esc(i.wifi)}</span>${i.wifiPw?` <span class="pw">${esc(u.pw)} <span class="num">${esc(i.wifiPw)}</span></span> <button type="button" class="copy" data-v="${esc(i.wifiPw)}" onclick="copyText(this,this.dataset.v)">${esc(u.copy)}</button>`:""}</dd>`:""}
+    </dl>
+    ${intro?`<h3 class="sx">${esc(w.about)}</h3><p class="host-notes">${esc(intro)}</p>`:""}
+    ${notesHtml()}
+    ${amen.length?`<h3 class="sx">${esc(v.amen)}</h3><ul class="amen">${am.map(k=>`<li>${ico(k)}${esc(L4(AMEN[k]))}</li>`).join("")}</ul>
+    ${amen.length>6?`<button type="button" class="more" onclick="SHOWAMEN=!SHOWAMEN;renderList()">${esc(SHOWAMEN?v.showLess:v.showAll.replace("{n}",amen.length))}</button>`:""}`:""}
+    ${tel||mail?`<h3 class="sx">${esc(w.contact)}</h3>
+    <div class="hostc"><span class="av">${ico("head")}</span><div><b>${esc(st.name[S.lang])}</b>${tel?`<small class="num">${esc(i.tel)}</small>`:""}${mail?`<small>${esc(mail)}</small>`:""}</div>
+      <div class="hbtns">${tel?`<a class="act-sub" href="tel:${esc(tel)}">${esc(v.call)}</a>`:""}${mail?`<a class="act-sub" href="mailto:${esc(mail)}">${esc(w.email)}</a>`:""}</div></div>`:""}
+    ${rules?`<h3 class="sx">${esc(v.rules)}</h3><ul class="hl">${rules}</ul>`:""}
+    ${safe.length?`<h3 class="sx">${esc(v.safety)}</h3><ul class="hl">${safe.map(x=>row(x.icon,esc(Lr(x.text)),"")).join("")}</ul>`:""}
+    ${s.sample?`<p class="demo-note">${esc(u.demo)}</p>`:""}
+    <div class="stay-act stick"><button type="button" class="act-main" onclick="openTaxi()">${esc(u.taxi)}</button><a class="act-sub" href="${dir}" target="_blank" rel="noopener">${esc(u.dir)}</a></div>`;
+}
 function stayHtml(){
   const st=STAYS[S.stay],u=T4[S.lang];
   if(!st.info)return "";
   if(STAYX[S.stay])return stayHtmlX();
+  if(st.reg)return stayHtmlR();
   // 승인 숙소(st.reg)는 숙박업자가 쓴 글이라 모두 esc, 따옴표 안 JS 문자열에는 넣지 않는다(data-v 로 넘김)
   const i=st.info,stn=STN[i.stn],mins=stn?Math.max(1,walkMin(km(st,stn))):0;
   const addr=S.lang==="ko"?i.addrKo:(i.addrEn||i.addrKo);
@@ -1716,16 +1768,22 @@ const RAW_STAY=(qs.get("stay")||"").trim();
 const STAY0=({a:"A",b:"B"})[RAW_STAY.toLowerCase()]||DEMO_CODES[RAW_STAY.toUpperCase()]||null;
 const REG_CODE=!STAY0&&/^[A-Za-z0-9]{6}$/.test(RAW_STAY)?RAW_STAY.toUpperCase():"";
 // 숙소가 정해지지 않으면(주소만 · 구청 QR · 없는 코드) 홈. 홈은 속으로 구청 기준(G) 상태
-const S={stay:STAY0||"G",home:!STAY0,fromHome:false,
+// ?preview=1: register.html · admin.html 의 미리보기. 같은 출처 postMessage 로 받은 숙소 하나만 그린다 (저장 · 신청 없음)
+const PREVIEW=qs.has("preview");
+const S={stay:STAY0||"G",home:!STAY0&&!PREVIEW,fromHome:false,
   lang:(navigator.language||"en").slice(0,2), w:"good", wx:null, tab:0};
 if(!T[S.lang])S.lang="en";
 if(STAYS[S.stay].info)S.tab=5;
+if(PREVIEW){addRegistered("PV",{});S.stay="PV";S.tab=5;}
 // 승인 숙소(/api/stay)를 화면의 STAYS 모양으로 (모르는 칸은 비우고, 역 · 동네 자료는 구청 기준)
+// 가까운 역(1.5km 안)은 좌표로 정한다. 미리보기(위치 모름)는 지도만 구청 자리에 두고 역 줄은 뺀다
 function addRegistered(code,s){
-  const nm=s.name||{},any=nm.ko||nm.en||nm.zh||nm.ja||code;
-  STAYS[code]={lat:+s.lat,lng:+s.lng,zone:"A",reg:s,
+  const nm=s.name||{},any=nm.ko||nm.en||nm.zh||nm.ja||(code==="PV"?"":code);
+  const has=+s.lat&&+s.lng,pos=has?{lat:+s.lat,lng:+s.lng}:{lat:STAYS.G.lat,lng:STAYS.G.lng};
+  const stn=has?Object.keys(STN).find(k=>km(pos,STN[k])<=1.5)||null:null;
+  STAYS[code]={...pos,zone:"A",reg:s,
     name:{en:nm.en||any,zh:nm.zh||any,ja:nm.ja||any,ko:nm.ko||any},
-    info:{addrKo:s.addrKo||"",addrEn:s.addrEn||"",stn:null,checkIn:s.checkIn||"",checkOut:s.checkOut||"",tel:s.tel||"",wifi:s.wifi||"",wifiPw:s.wifiPw||""}};
+    info:{addrKo:s.addrKo||"",addrEn:s.addrEn||"",stn,checkIn:s.checkIn||"",checkOut:s.checkOut||"",tel:s.tel||"",wifi:s.wifi||"",wifiPw:s.wifiPw||""}};
   DONG[code]=DONG.G;
 }
 try{const sv=localStorage.getItem("sp_lang");if(sv&&T[sv])S.lang=sv;}catch(e){}   // 지난번에 고른 언어
@@ -2893,7 +2951,7 @@ const addD=(s,n)=>new Date(Date.parse(s)+n*864e5).toISOString().slice(0,10);
 const diffD=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const wdOf=s=>new Date(Date.parse(s)).getUTCDay();
 // 숙소 화면의 숙소 → 숙소 코드 (시연 A · B 는 SBDEMA · SBDEMB, 승인 숙소는 그 코드). 구청 기준(G)은 없음
-const codeOf=s=>s==="A"?"SBDEMA":s==="B"?"SBDEMB":(STAYS[s]&&STAYS[s].reg?s:"");
+const codeOf=s=>s==="A"?"SBDEMA":s==="B"?"SBDEMB":(STAYS[s]&&STAYS[s].reg&&s!=="PV"?s:"");   // PV = 미리보기 (기억하지 않음)
 // 이 기기에 저장하는 것은 코드와 날짜뿐 {code,in,out,at} — 이름 · 전화번호 같은 개인정보는 저장하지 않는다
 function myValid(m){if(!m||!/^[A-Z0-9]{6}$/.test(m.code||""))return false;const td=todayStr();
   return isD(m.out)?td<=addD(m.out,1):(isD(m.at)&&td<=addD(m.at,7));}   // 체크아웃 다음 날까지 (날짜를 모르면 저장한 날부터 7일)
@@ -3008,7 +3066,7 @@ function hsFill(key,i){const c=(HOME[key]||[])[i];if(!c)return false;const u=T13
 function hsClose(){const s=$id("hsheet");if(s.hidden)return;s.hidden=true;document.body.classList.remove("noscroll");if(HS_FROM&&HS_FROM.focus)HS_FROM.focus();HS_FROM=null;}
 // 홈 ↔ 탭 화면 (휴대전화 뒤로 가기로 홈에 돌아오게)
 function showHomeView(on){S.home=on;document.body.classList.toggle("is-home",on);}
-function leaveHome(){hsClose();S.fromHome=true;showHomeView(false);try{history.pushState({sp:"tabs"},"");}catch(e){}window.scrollTo(0,0);if(map)setTimeout(()=>map.relayout(),50);}
+function leaveHome(){hsClose();S.fromHome=true;showHomeView(false);try{history.pushState({sp:"tabs"},"");}catch(e){}window.scrollTo(0,0);if(map)setTimeout(()=>{map.relayout();drawMarkers();},50);}   // 홈에서는 지도가 숨겨져(크기 0) 위치 맞추기가 틀어지므로, 보이게 된 뒤 다시 맞춘다
 function homeAgain(){S.stay="G";S.tab=0;S.zone=null;showHomeView(true);render();window.scrollTo(0,0);}
 function goHome(){if(history.state&&history.state.sp==="tabs"){history.back();return;}homeAgain();}
 addEventListener("popstate",()=>{if(!S.home&&S.fromHome)homeAgain();});
@@ -3096,8 +3154,8 @@ function admOpenList(){if(!ADMIN_KEY)return;const box=$id("admFrameBox");
     f.addEventListener("load",()=>{if(ADMIN_KEY)f.contentWindow.postMessage({type:"sp-admin-key",key:ADMIN_KEY},location.origin);});box.appendChild(f);}
   $id("admSheet").hidden=false;}
 async function admDemoKeys(){if(!ADMIN_KEY)return;const el=$id("admKeys");el.textContent="받는 중…";
-  const {j}=await regPost({action:"demo_keys",adminKey:ADMIN_KEY});
-  el.innerHTML=j&&j.ok?`시연용 활성화 키 (한 번씩만 쓸 수 있음) · <a href="register.html" target="_blank" rel="noopener">숙소 등록 화면</a><br>${j.keys.map(x=>`<b>${esc(x)}</b>`).join("<br>")}`:esc((j&&j.reason)||"받지 못했어요");}
+  const {j}=await regPost({action:"demo_key",adminKey:ADMIN_KEY});
+  el.innerHTML=j&&j.ok?`시연 숙소 키 1개 (이 숙소의 등록 · 수정에 계속 씀. 다시 보여 주지 않으니 지금 복사해 두세요) · <a href="register.html" target="_blank" rel="noopener">숙소 등록 화면</a><br><b>${esc(j.key)}</b>`:esc((j&&j.reason)||"받지 못했어요");}
 
 // ---------- 이벤트 ----------
 document.getElementById("taxiX").onclick=()=>{document.getElementById("taxi").hidden=true;};
@@ -3108,6 +3166,11 @@ document.querySelectorAll("#wSeg button").forEach(b=>b.onclick=()=>{S.w=b.datase
 document.getElementById("demoBtn").onclick=e=>{const a=document.getElementById("app");a.classList.toggle("nodemo");
   e.currentTarget.setAttribute("aria-pressed",!a.classList.contains("nodemo"));if(map)setTimeout(()=>map.relayout(),50);};
 document.getElementById("demoBtn").setAttribute("aria-pressed",!document.getElementById("app").classList.contains("nodemo"));
+// 미리보기: 부모 화면(같은 출처)이 보낸 숙소 · 언어만 받는다. 언어는 이 기기에 저장하지 않는다
+if(PREVIEW){addEventListener("message",e=>{const d=e.data;
+  if(e.origin!==location.origin||e.source!==window.parent||!d||d.type!=="sp-preview"||!d.stay||typeof d.stay!=="object")return;
+  addRegistered("PV",d.stay);if(T[d.lang])S.lang=d.lang;S.tab=5;render();if(map)setTimeout(()=>{map.relayout();drawMarkers();},50);});
+  if(window.parent!==window)window.parent.postMessage({type:"sp-preview-ready"},location.origin);}
 
 showHomeView(S.home);
 // ?stay= 가 승인 코드 모양이면 그 숙소 하나만 받아 온다. 없으면 홈 + 안내

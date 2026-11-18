@@ -69,7 +69,7 @@ class Handler(SimpleHTTPRequestHandler):
             return
         name = u.path[5:].strip("/").removesuffix(".py")
         n = int(self.headers.get("Content-Length") or 0)
-        if n > sp.POST_MAX:
+        if n > sp.post_max(name):
             status, body = 413, {"ok": False, "reason": "보낸 내용이 너무 깁니다"}
         else:
             status, body = sp.respond_post(name, self.rfile.read(n))

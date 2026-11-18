@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _safepass import respond, respond_post, POST_MAX  # noqa: E402
+from _safepass import respond, respond_post, post_max  # noqa: E402
 
 # 기능별 CDN 저장 시간(초) — 서버 안의 cached() 시간과 맞춤
 CDN_TTL = {
@@ -23,7 +23,7 @@ CDN_TTL = {
     "safety": 3 * 3600,      # 약국 영업시간 등
     "wifi": 12 * 3600,
     "toilets": 12 * 3600,
-    "stay": 300,             # 승인 숙소 하나 (코드로)
+    "stay": 30,              # 승인 숙소 하나 (코드로). 승인 · 수정이 30초 안에 보이게
 }
 
 
@@ -57,7 +57,7 @@ class Base(BaseHTTPRequestHandler):
     def do_POST(self):
         # 챗봇 답 · 신청 결과는 사람마다 다르므로 CDN 에 저장하지 않는다
         n = int(self.headers.get("Content-Length") or 0)
-        if n > POST_MAX:   # 큰 요청은 읽지 않고 거절
+        if n > post_max(self._route()[0]):   # 큰 요청은 읽지 않고 거절
             status, body = 413, {"ok": False, "reason": "보낸 내용이 너무 깁니다"}
         else:
             status, body = respond_post(self._route()[0], self.rfile.read(n))

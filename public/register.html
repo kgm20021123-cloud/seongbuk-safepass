@@ -8,55 +8,97 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F1F2EC;--card:#FBFBF8;--ink:#1F2B36;--sub:#56677A;--line:#E6E4DC;--accent:#2F6B5C;--warn:#8A5A00}
+/* design.md v3 색: 한지 · 아이보리 · 기와 · 뇌록 · 호박(확인 필요). 빨간색은 쓰지 않는다 */
+:root{--hanji:#F1F2EC;--paper:#FCF9F1;--giwa:#1F2B36;--giwa-2:#56677A;--stone:#D6D4CA;--stone-2:#E6E4DC;--celadon:#2F6B5C;--celadon-s:#E1ECE7;--juhong:#A64A32;--amber:#8A5A00;--amber-s:#F6ECD6}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif}
+html,body{margin:0;background:var(--hanji);color:var(--giwa);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif}
 body{overflow-x:hidden}
 h1,h2,h3{font-family:"Gowun Dodum",sans-serif;font-weight:400;line-height:1.3;margin:0}
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 120px}
 header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
-header svg{color:var(--accent);flex:none}
+header svg{color:var(--celadon);flex:none}
 header h1{font-size:1.45rem}
-header p{margin:0;color:var(--sub);font-size:.9rem}
-.en{color:var(--sub);font-size:.86em;font-weight:400}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-bottom:14px}
-section h2{font-size:1.2rem;display:flex;align-items:center;gap:8px;margin-bottom:10px}
-section h2 svg{color:var(--accent);flex:none}
+header p{margin:0;color:var(--giwa-2);font-size:.9rem}
+.en{color:var(--giwa-2);font-size:.86em;font-weight:400}
+button .en{color:inherit;opacity:.85}
+.small{font-size:.86rem;color:var(--giwa-2)}
+.panel{background:var(--paper);border:1px solid var(--stone-2);border-radius:10px;padding:18px 16px;margin-bottom:14px}
+#gate{max-width:640px}
 label{display:block;font-weight:500;font-size:.92rem;margin:12px 0 4px}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #CFCCC1;border-radius:9px;padding:9px 11px;min-width:0}
-input:placeholder-shown,textarea:placeholder-shown{border-style:dashed;border-color:var(--warn)}
-textarea{min-height:180px;resize:vertical}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-button{font:inherit;cursor:pointer;border-radius:10px;padding:10px 16px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600}
-button.ghost{background:transparent;color:var(--accent)}
+input,select,textarea{width:100%;font:inherit;color:var(--giwa);background:#fff;border:1px solid #CFCCC1;border-radius:6px;padding:9px 11px;min-width:0}
+textarea{min-height:110px;resize:vertical}
+#text{min-height:170px}
+input[type=checkbox]{width:auto;accent-color:var(--celadon)}
+:focus-visible{outline:2px solid var(--celadon);outline-offset:2px}
+button{font:inherit;cursor:pointer;border-radius:999px;padding:9px 18px;border:1px solid var(--celadon);background:var(--celadon);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:var(--celadon)}
+button.mini{padding:4px 11px;font-size:.84rem;font-weight:500}
 button:disabled{opacity:.55;cursor:wait}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 12px}
-.note{border-left:4px solid var(--warn);background:#F6EFE0;padding:8px 12px;border-radius:6px;color:var(--ink);font-size:.92rem;margin:10px 0}
-.msg{min-height:1.4em;margin-top:8px;font-size:.93rem}
-.msg.bad{color:var(--warn);font-weight:600}
-.msg.good{color:var(--accent);font-weight:600}
-.count{color:var(--sub);font-size:.85rem;text-align:right}
-fieldset{border:1px solid var(--line);border-radius:10px;padding:4px 12px 12px;margin:14px 0 0;min-width:0}
-legend{font-weight:600;padding:0 6px}
-.amen{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:4px 10px}
-.amen label{display:flex;gap:6px;align-items:center;margin:6px 0;font-weight:400}
-.amen input{width:auto}
-.rule{border-top:1px dashed var(--line);padding-top:6px;margin-top:10px}
-.badge{display:inline-block;background:#F6EFE0;color:var(--warn);border:1px solid var(--warn);border-radius:99px;padding:1px 10px;font-size:.8rem;font-weight:600;vertical-align:middle}
-.preview{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;margin-top:12px}
-.preview h3{font-size:1.25rem;margin-bottom:6px}
-.preview dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}
-.preview dt{color:var(--sub)}
-.preview dd{margin:0;overflow-wrap:anywhere}
-.preview ul{margin:6px 0;padding-left:20px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chips span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:.85rem}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{padding:5px 12px;background:transparent;color:var(--accent);font-weight:500}
-.tabs button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.small{font-size:.85rem;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 12px}
+.msg{min-height:1.4em;margin:8px 0 0;font-size:.93rem}
+.msg.bad{color:var(--amber);font-weight:600}
+.msg.good{color:var(--celadon);font-weight:600}
+.note{border-left:3px solid var(--amber);background:var(--amber-s);padding:8px 12px;border-radius:6px;font-size:.92rem;margin:10px 0}
+.note.calm{border-left-color:var(--celadon);background:var(--celadon-s)}
+.chk{display:inline-block;margin-left:6px;background:var(--amber-s);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:0 8px;font-size:.76rem;font-weight:600;vertical-align:1px}
+.badge{display:inline-block;background:var(--amber-s);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:600}
+.lt{font-size:.76rem;color:var(--celadon);border:1px solid var(--celadon);border-radius:999px;padding:0 7px;margin-left:4px;font-weight:500}
 [hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 작업 화면: 왼쪽 입력, 오른쪽 손님 화면 (PC). 휴대전화는 한 단 + 아래 고정 줄 */
+.state{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:12px}
+.state b{font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:1.25rem}
+.langbar{position:sticky;top:0;z-index:5;background:var(--hanji);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--stone-2);margin-bottom:12px}
+.langbar span.small{margin-right:4px}
+.langbar button{padding:5px 12px;background:var(--paper);color:var(--celadon);font-weight:500;font-size:.88rem}
+.langbar button[aria-pressed="true"]{background:var(--celadon);color:#fff}
+.langbar button small{font-weight:400;opacity:.8}
+.cols{display:block}
+.blk{background:var(--paper);border:1px solid var(--stone-2);border-radius:10px;padding:14px 16px 16px;margin-bottom:12px;min-width:0}
+.blk h2{font-size:1.15rem;margin-bottom:2px}
+.blk>.small{margin:2px 0 4px}
+.it{border-top:1px solid var(--stone-2);padding-top:8px;margin-top:12px}
+.it:first-of-type{border-top:0;margin-top:4px;padding-top:0}
+.it-h{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-top:6px}
+.amen{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 10px}
+.amen label{display:flex;gap:7px;align-items:center;margin:6px 0;font-weight:400}
+.inl{display:flex;gap:8px;align-items:center;font-weight:400}
+.cnt{color:var(--giwa-2);font-size:.8rem;text-align:right}
+.photos{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.photos li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 12px;align-items:start;border:1px solid var(--stone-2);border-radius:6px;padding:8px;background:#fff}
+.photos li.drag{opacity:.5}
+.photos img{width:96px;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;cursor:grab}
+.photos label{margin-top:0}
+.photos .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.drop{display:block;border:1.5px dashed var(--stone);border-radius:6px;padding:14px;text-align:center;color:var(--giwa-2);margin-top:10px;cursor:pointer;font-weight:400}
+.drop:focus-within{outline:2px solid var(--celadon);outline-offset:2px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.pv{display:none}
+.pv-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pv-h h2{font-size:1.05rem}
+.pv iframe{display:block;width:100%;height:100%;border:0;background:var(--hanji)}
+.pv-frame{border:1px solid var(--stone);border-radius:10px;overflow:hidden;height:calc(100vh - 150px);background:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--stone-2);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar button{flex:1 1 auto;white-space:nowrap}
+.bar .msg{margin:0;flex:1 1 100%;order:3}
+.bar .msg:empty{display:none}
+@media (max-width:420px){.bar button .en,.langbar>span .en{display:none}.langbar button{padding:5px 10px}}
+@media (min-width:960px){.bar button{flex:0 0 auto}.bar .msg{flex:1 1 220px;order:0}}
+#pvBtn{display:inline-block}
+body.pv-open .pv{display:flex;flex-direction:column;position:fixed;inset:0;z-index:30;background:var(--hanji);padding:12px 12px 0}
+body.pv-open .pv-frame{flex:1;height:auto;border-radius:10px 10px 0 0}
+body.pv-open{overflow:hidden}
+@media (min-width:960px){
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start}
+  .pv{display:block;position:sticky;top:56px}
+  #pvBtn,#pvX{display:none!important}
+  body.pv-open .pv{position:sticky;inset:auto;padding:0;display:block}
+  body.pv-open{overflow:auto}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -66,176 +108,269 @@ legend{font-weight:600;padding:0 6px}
   <div><h1>숙소 등록 <span class="en">Register your stay</span></h1><p>성북 세이프패스 — 외국인 손님용 안내에 숙소를 올립니다</p></div>
 </header>
 
-<section id="s1" aria-labelledby="h1">
-  <h2 id="h1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>1. 활성화 키 <span class="en">Activation key</span></h2>
-  <p class="small">관리자에게 받은 일회용 키를 넣어 주세요. <span class="en">Enter the one-time key you received.</span></p>
-  <label for="key">활성화 키 <span class="en">Key</span></label>
-  <input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: AB12CD34EF56">
-  <div class="row"><button id="keyBtn" type="button">확인 <span class="en" style="color:inherit">Check</span></button></div>
-  <div class="msg" id="keyMsg" role="status" aria-live="polite"></div>
-</section>
-
-<section id="s2" aria-labelledby="h2" hidden>
-  <h2 id="h2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>2. 소개글 붙여넣기 <span class="en">Paste your description</span></h2>
-  <div class="note"><strong>본인이 작성한 숙소 정보만 올려 주세요.</strong> <span class="en">Only paste information you wrote yourself.</span><br>붙여 넣은 글은 저장하지 않고, 칸에 담긴 정보만 저장합니다. <span class="en">The pasted text itself is not saved.</span></div>
-  <label for="text">숙소 소개글 · 메모 <span class="en">Description or notes</span></label>
-  <textarea id="text" maxlength="8000" placeholder="숙소 소개, 체크인 시간, 와이파이, 편의시설, 이용 규칙 등을 붙여 넣으세요"></textarea>
-  <div class="count"><span id="cnt">0</span> / 8,000</div>
-  <div class="row">
-    <button id="exBtn" type="button">자동으로 칸 채우기 <span class="en" style="color:inherit">Auto-fill</span></button>
-    <button id="manBtn" type="button" class="ghost">직접 입력하기 <span class="en" style="color:inherit">Fill in myself</span></button>
-  </div>
-  <div class="msg" id="exMsg" role="status" aria-live="polite"></div>
-</section>
-
-<section id="s3" aria-labelledby="h3" hidden>
-  <h2 id="h3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>3. 확인하고 고치기 <span class="en">Review &amp; edit</span> <span id="sampleBadge" class="badge" hidden>샘플 Sample</span></h2>
-  <div class="note">점선 칸은 비어 있습니다 — 글에 없던 내용입니다. 필요하면 채워 주세요. <span class="en">Dashed boxes are empty; fill them in if needed.</span></div>
-  <form id="form" novalidate>
-    <label for="f_kind">숙소 유형 <span class="en">Type</span></label>
-    <select id="f_kind"><option value="">— 고르기 —</option><option value="guesthouse">게스트하우스 Guesthouse</option><option value="hanok">한옥 Hanok</option><option value="minbak">민박 Minbak</option><option value="hotel">호텔 Hotel</option></select>
-    <fieldset><legend>숙소 이름 <span class="en">Name</span> *</legend><div class="grid" id="g_name"></div></fieldset>
-    <div class="grid">
-      <div><label for="f_addrKo">주소(한글) <span class="en">Address (Korean)</span> *</label><input id="f_addrKo" placeholder=" "></div>
-      <div><label for="f_addrEn">주소(영문) <span class="en">Address (English)</span></label><input id="f_addrEn" placeholder=" "></div>
-      <div><label for="f_checkIn">체크인 <span class="en">Check-in</span></label><input id="f_checkIn" type="time"></div>
-      <div><label for="f_checkOut">체크아웃 <span class="en">Check-out</span></label><input id="f_checkOut" type="time"></div>
-      <div><label for="f_tel">숙소 대표 전화 <span class="en">Main phone</span></label><input id="f_tel" type="tel" placeholder=" "></div>
-      <div><label for="f_email">숙소 대표 이메일 <span class="en">Main email</span></label><input id="f_email" type="email" placeholder=" "></div>
-      <div><label for="f_wifi">와이파이 이름 <span class="en">Wi-Fi name</span></label><input id="f_wifi" placeholder=" "></div>
-      <div><label for="f_wifiPw">와이파이 비밀번호 <span class="en">Wi-Fi password</span></label><input id="f_wifiPw" placeholder=" "></div>
-    </div>
-    <fieldset><legend>편의시설 <span class="en">Amenities</span></legend><div class="amen" id="g_amen"></div></fieldset>
-    <fieldset><legend>이용 규칙 <span class="en">House rules</span></legend><div id="g_rules"></div>
-      <div class="row"><button type="button" class="ghost" id="addRule">+ 규칙 추가 <span class="en" style="color:inherit">Add rule</span></button></div></fieldset>
-    <fieldset><legend>숙소에서 알려 드려요 (선택) <span class="en">Notes for guests (optional)</span></legend>
-      <p class="small" style="margin:0 0 8px">손님 숙소 화면에 그대로 보입니다. 예: 와이파이, 분리수거 요일, 조용히 해야 하는 시간, 짐 보관. 줄바꿈은 그대로, https 주소는 눌러서 열립니다. 언어마다 500자까지.<br><span class="en">Shown as-is on the guest screen. Line breaks are kept and https links can be tapped. Up to 500 characters per language.</span></p>
-      <div class="grid" id="g_notes"></div></fieldset>
+<section id="gate" class="panel" aria-labelledby="gateH">
+  <h2 id="gateH" style="font-size:1.2rem">숙소 키 <span class="en">Stay key</span></h2>
+  <p class="small">구청에서 받은 숙소 키를 넣어 주세요. 같은 키로 언제든 내용을 고쳐 다시 신청할 수 있습니다.<br><span class="en">Enter the stay key from the district office. Use the same key any time to update your listing.</span></p>
+  <form id="gateF" class="row" novalidate>
+    <label for="key" class="sr">숙소 키 Stay key</label>
+    <input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: AB12CD34EF56" style="flex:1 1 220px">
+    <button id="gateBtn">열기 <span class="en">Open</span></button>
   </form>
+  <p class="msg" id="gateMsg" role="status" aria-live="polite"></p>
+</section>
 
-  <h3 style="margin-top:20px;font-size:1.1rem">손님 화면 미리보기 <span class="en">Guest view preview</span></h3>
-  <div class="tabs" id="pvTabs" role="group" aria-label="미리보기 언어"></div>
-  <div class="preview" id="pv" aria-live="polite"></div>
-
-  <div class="row">
-    <button id="subBtn" type="button">이상 없음 → 신청 <span class="en" style="color:inherit">Looks good → Submit</span></button>
+<div id="work" hidden>
+  <div class="state" id="state" role="status"></div>
+  <div class="langbar" role="group" aria-label="쓰는 언어 · 미리보기 언어 Language" id="langbar"></div>
+  <div class="cols">
+    <div>
+    <section class="blk" aria-labelledby="hA">
+      <h2 id="hA">소개글로 자동 채우기 <span class="en">Auto-fill from your description</span></h2>
+      <div class="note calm">숙박앱 등에 써 둔 소개글을 복사해 붙여 넣으면 아래 칸을 자동으로 채워 드려요. 붙여 넣은 글은 저장하지 않아요. 본인이 작성한 정보만 올려 주세요.<br>
+        <span class="en">Paste the description you wrote (e.g. on a booking app) and we'll fill in the fields below. The pasted text isn't saved. Please share only information you wrote yourself.</span></div>
+      <label for="text">숙소 소개글 · 메모 <span class="en">Description or notes</span></label>
+      <textarea id="text" maxlength="8000" placeholder="숙소 소개, 방 · 침대, 체크인 시간, 와이파이, 편의시설, 이용 규칙, 안전 시설 등을 붙여 넣으세요"></textarea>
+      <div class="row"><button type="button" id="exBtn">자동으로 칸 채우기 <span class="en">Auto-fill</span></button><span class="small">글에 없는 칸은 비워 둡니다 <span class="en">Fields not in the text stay empty</span></span></div>
+      <p class="msg" id="exMsg" role="status" aria-live="polite"></p>
+    </section>
+    <form id="f" novalidate></form>
+    </div>
+    <aside class="pv" id="pv" aria-labelledby="pvH">
+      <div class="pv-h"><h2 id="pvH">손님 화면 미리보기 <span class="en">Guest view</span></h2><button type="button" class="ghost mini" id="pvX">닫기 <span class="en">Close</span></button></div>
+      <div class="pv-frame"><iframe id="pvF" title="손님 화면 미리보기" src="index.html?preview=1&amp;noguide=1"></iframe></div>
+    </aside>
   </div>
-  <div class="msg" id="subMsg" role="status" aria-live="polite"></div>
-</section>
+</div>
+</div>
 
-<section id="s4" aria-labelledby="h4" hidden>
-  <h2 id="h4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></svg>4. 신청 완료 <span class="en">Submitted</span></h2>
-  <p>신청을 받았습니다. 관리자가 확인한 뒤 숙소 코드와 QR 을 보내 드립니다.<br><span class="en">We received your application. You will get a stay code and QR after review.</span></p>
-  <p class="small">신청 번호 <span class="en">Application ID</span>: <strong id="appId"></strong></p>
-</section>
+<div class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <button type="button" class="ghost" id="pvBtn">미리보기 <span class="en">Preview</span></button>
+    <button type="button" id="send">숙소 등록 신청 <span class="en">Submit</span></button>
+    <p class="msg" id="sendMsg" role="status" aria-live="polite"></p>
+  </div>
 </div>
 
 <script>
+// 키는 이 변수(KEY)에만 둔다 — 주소 · 브라우저 저장소에 남기지 않는다(새로고침하면 다시 입력)
+// 숙박업자가 쓴 글은 화면에 넣을 때 모두 esc()
 const $=id=>document.getElementById(id);
-const LANGS=[["ko","한국어"],["en","English"],["zh","中文"],["ja","日本語"]];
-const AMEN=[["wifi","와이파이","Wi-Fi"],["ac","에어컨","Air conditioner"],["heat","난방","Heating"],["wash","세탁기","Washing machine"],["kitchen","공용 주방","Kitchen"],["fridge","냉장고","Fridge"],["dryer","헤어드라이어","Hair dryer"],["towel","수건","Towels"],["bag","짐 보관","Luggage storage"],["bed","침구","Bedding"],["tea","차 · 커피","Tea & coffee"],["yard","마당","Courtyard"],["bath","개인 욕실","Private bathroom"]];
-const PV={ko:{addr:"주소",in:"체크인",out:"체크아웃",wifi:"와이파이",pw:"비밀번호",tel:"전화",email:"이메일",rules:"이용 규칙",notes:"숙소에서 알려 드려요",amen:"편의시설"},
- en:{addr:"Address",in:"Check-in",out:"Check-out",wifi:"Wi-Fi",pw:"Password",tel:"Phone",email:"Email",rules:"House rules",notes:"From your host",amen:"Amenities"},
- zh:{addr:"地址",in:"入住",out:"退房",wifi:"Wi-Fi",pw:"密码",tel:"电话",email:"邮箱",rules:"住宿规则",notes:"房东提示",amen:"设施"},
- ja:{addr:"住所",in:"チェックイン",out:"チェックアウト",wifi:"Wi-Fi",pw:"パスワード",tel:"電話",email:"メール",rules:"ハウスルール",notes:"宿からのお知らせ",amen:"設備"}};
-let KEY="",pvLang="en";
+const LANGS=["ko","en","zh","ja"],LN={ko:"한국어",en:"English",zh:"中文",ja:"日本語"};
+const AMEN=[["wifi","와이파이","Wi-Fi"],["ac","에어컨","Air conditioning"],["heat","온돌 난방","Floor heating"],["wash","세탁기","Washing machine"],["kitchen","주방","Kitchen"],["fridge","냉장고","Fridge"],["dryer","헤어드라이어","Hair dryer"],["towel","수건 · 세면도구","Towels & toiletries"],["bag","짐 보관","Luggage storage"],["bed","깨끗한 침구","Fresh bedding"],["tea","다기 세트","Tea set"],["yard","마당","Courtyard"],["bath","욕조","Bathtub"]];
+const HIGH_IC=[["key","열쇠 · 셀프 체크인","Key"],["bag","짐","Luggage"],["train","역","Station"],["clock","시간","Time"],["wifi","와이파이","Wi-Fi"],["bed","침대","Bed"],["bath","욕실","Bath"],["kitchen","주방","Kitchen"],["yard","마당","Courtyard"],["tea","차","Tea"],["head","집","House"],["stairs","계단","Stairs"]];
+const SAFE_IC=[["alarm","화재 감지기","Smoke alarm"],["fire","소화기","Fire extinguisher"],["exit","비상구","Emergency exit"],["aid","구급상자","First-aid kit"]];
+const PHOTO_N=10,PHOTO_MB=20,SEND_MAX=3e6;
+let KEY="",LANG="ko",ST=null,UNSURE=new Set(),DIRTY=false,PV_READY=false;
 
 async function api(body){
   try{const r=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});return await r.json();}
   catch(e){return {ok:false,reason:"서버에 연결하지 못했습니다 · Could not reach the server"};}
 }
-function say(el,text,kind){el.textContent=text;el.className="msg"+(kind?" "+kind:"");}
+function say(el,t,k){el.textContent=t;el.className="msg"+(k?" "+k:"");}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function langInputs(box,prefix,multi){
-  box.innerHTML=LANGS.map(([l,n])=>`<div><label for="${prefix}_${l}">${n}</label>${multi?`<textarea id="${prefix}_${l}" rows="4" style="min-height:90px" maxlength="500" aria-describedby="${prefix}_${l}_n" placeholder=" "></textarea><div class="small" id="${prefix}_${l}_n" style="text-align:right">0 / 500</div>`:`<input id="${prefix}_${l}" placeholder=" ">`}</div>`).join("");
-}
+const empty4=()=>({en:"",zh:"",ja:"",ko:""});
+function blank(){return {kind:"",name:empty4(),addrKo:"",addrEn:"",checkIn:"",checkOut:"",tel:"",email:"",wifi:"",wifiPw:"",amen:[],rules:[],notes:empty4(),
+  photos:[],room:{type:"",guests:0,beds:{double:0,single:0,floor:0},baths:0,bathPrivate:false},high:[],quiet:"",noSmoke:false,safe:[],intro:empty4()};}
+function getP(o,p){return p.split(".").reduce((a,k)=>a==null?a:a[k],o);}
+function setP(o,p,v){const ks=p.split("."),last=ks.pop();const t=ks.reduce((a,k)=>a[k]??(a[k]={}),o);t[last]=v;}
 
-/* ----- 1. 키 ----- */
-$("keyBtn").onclick=async()=>{
+/* ---------- 키 ---------- */
+$("gateF").onsubmit=async e=>{e.preventDefault();
   const k=$("key").value.trim().toUpperCase();
-  if(!k){say($("keyMsg"),"키를 넣어 주세요 · Enter a key","bad");return;}
-  $("keyBtn").disabled=true;say($("keyMsg"),"확인 중… · Checking…");
-  const j=await api({action:"check_key",key:k});
-  $("keyBtn").disabled=false;
-  if(j.ok&&j.valid){KEY=k;say($("keyMsg"),"사용할 수 있는 키입니다 · Key accepted","good");$("key").readOnly=true;$("keyBtn").hidden=true;$("s2").hidden=false;$("sampleBadge").hidden=!KEY.startsWith("DEMO-");$("text").focus();}
-  else say($("keyMsg"),j.ok?"없는 키이거나 이미 사용한 키입니다 · Invalid or already used key":(j.reason||"오류"),"bad");
-};
-$("key").addEventListener("keydown",e=>{if(e.key==="Enter")$("keyBtn").click();});
+  if(!k){say($("gateMsg"),"키를 넣어 주세요 · Enter your key","bad");return;}
+  $("gateBtn").disabled=true;say($("gateMsg"),"여는 중… · Opening…");
+  const j=await api({action:"open",key:k});$("gateBtn").disabled=false;
+  if(!j.ok){say($("gateMsg"),j.reason||"열지 못했습니다","bad");return;}
+  KEY=k;$("key").value="";$("gate").hidden=true;$("work").hidden=false;$("bar").hidden=false;
+  ST=Object.assign(blank(),j.stay);ST.room=Object.assign(blank().room,j.stay.room||{});
+  showState(j);renderAll();postPv();window.scrollTo(0,0);};
+function showState(j){
+  const st={new:["새 등록","New listing"],pending:["승인 대기 중","Waiting for approval"],rejected:["반려됨 — 고쳐서 다시 신청해 주세요","Not approved — please edit and resubmit"],approved:["승인됨","Approved"]}[j.state];
+  $("state").innerHTML=`<b>${esc(j.memo||"숙소")}</b><span>${esc(st[0])} <span class="en">${esc(st[1])}</span></span>
+    ${j.code?`<span class="small">숙소 코드 <strong>${esc(j.code)}</strong> · 고친 내용은 관리자가 승인하기 전까지 손님 화면에 보이지 않습니다 <span class="en">Changes show to guests after approval</span></span>`:""}
+    ${j.demo?'<span class="badge">샘플 Sample</span>':""}`;
+}
 
-/* ----- 2. 붙여넣기 ----- */
-$("text").addEventListener("input",()=>{$("cnt").textContent=$("text").value.length.toLocaleString();});
-$("exBtn").onclick=async()=>{
-  const t=$("text").value.trim();
+/* ---------- 칸 그리기 (구조가 바뀔 때만 다시 그린다. 글자를 칠 때는 ST 만 고친다) ---------- */
+const fid=p=>"f_"+p.replace(/\./g,"_");
+const uns=p=>[...UNSURE].some(u=>u===p||u.startsWith(p+"."))?`<span class="chk" data-u="${esc(p)}">확인해 주세요</span>`:"";
+function F(p,ko,en,{type="text",max=200,ph="",req=false}={}){const v=getP(ST,p);
+  return `<div><label for="${fid(p)}">${ko} <span class="en">${en}</span>${req?" *":""}${uns(p)}</label><input id="${fid(p)}" data-p="${p}" type="${type}" ${type==="number"?'min="0" max="20" inputmode="numeric"':`maxlength="${max}"`} value="${esc(type==="number"?(v||""):v)}" placeholder="${esc(ph)}"></div>`;}
+function L4(p,ko,en,{area=false,max=120,req=false}={}){const v=(getP(ST,p)||{})[LANG]||"",id=fid(p+"."+LANG);
+  return `<div><label for="${id}">${ko} <span class="en">${en}</span>${req?" *":""}<span class="lt">${LN[LANG]}</span>${uns(p)}</label>${area
+    ?`<textarea id="${id}" data-p="${p}.${LANG}" maxlength="${max}" data-cnt="${max}">${esc(v)}</textarea><div class="cnt"><span>${v.length}</span> / ${max}</div>`
+    :`<input id="${id}" data-p="${p}.${LANG}" maxlength="${max}" value="${esc(v)}">`}</div>`;}
+const opts=(list,cur)=>list.map(([v,k,e])=>`<option value="${v}"${v===cur?" selected":""}>${esc(k)} · ${esc(e)}</option>`).join("");
+const ico4=(p,list,ko)=>`<div><label for="${fid(p)}">아이콘 <span class="en">Icon</span></label><select id="${fid(p)}" data-p="${p}">${opts(list,getP(ST,p))}</select></div>`;
+const rowBtns=(arr,i)=>`<button type="button" class="ghost mini" data-mv="${arr}.${i}.-1" ${i?"":"disabled"} aria-label="위로 Move up">↑</button><button type="button" class="ghost mini" data-mv="${arr}.${i}.1" ${i<ST[arr].length-1?"":"disabled"} aria-label="아래로 Move down">↓</button><button type="button" class="ghost mini" data-rm="${arr}.${i}">지우기 <span class="en">Remove</span></button>`;
+
+function renderAll(){
+  const r=ST.room;
+  $("f").innerHTML=`
+  <section class="blk" aria-labelledby="hP">
+    <h2 id="hP">사진 <span class="en">Photos</span> <span class="small" id="pCnt">${ST.photos.length} / ${PHOTO_N}</span></h2>
+    <div class="note"><strong>사람 얼굴 · 차량 번호 · 개인 서류가 보이는 사진은 올리지 마세요.</strong><br><span class="en">Do not upload photos that show people's faces, car license plates, or personal documents.</span></div>
+    <p class="small">JPEG · PNG · WebP, 한 장 ${PHOTO_MB}MB 이하, ${PHOTO_N}장까지. 올릴 때 크기를 줄이고 위치 정보(EXIF)를 지웁니다. 첫 사진이 맨 앞에 보입니다 — 끌거나 ↑↓ 로 순서를 바꿉니다.<br>
+      <span class="en">Up to ${PHOTO_N} photos, ${PHOTO_MB}MB each. Photos are resized and location data is removed. Drag or use ↑↓ to reorder.</span></p>
+    <ul class="photos" id="photos">${ST.photos.map((ph,i)=>`<li draggable="true" data-i="${i}">
+      <img src="${esc(ph.url)}" alt="사진 ${i+1}">
+      ${L4(`photos.${i}.cap`,`설명 ${i+1}`,"Caption")}
+      <div class="acts">${rowBtns("photos",i)}</div></li>`).join("")}</ul>
+    <label class="drop"${ST.photos.length>=PHOTO_N?" hidden":""}><input type="file" id="pick" accept="image/jpeg,image/png,image/webp" multiple> 사진 고르기 <span class="en">Choose photos</span></label>
+    <p class="msg" id="pMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="blk" aria-labelledby="hB">
+    <h2 id="hB">숙소 이름 · 주소 <span class="en">Name &amp; address</span></h2>
+    ${L4("name","숙소 이름","Name",{req:true})}
+    <div class="grid">
+      <div><label for="f_kind">숙소 종류 <span class="en">Type</span>${uns("kind")}</label><select id="f_kind" data-p="kind"><option value="">— 고르기 Choose —</option>${opts([["guesthouse","게스트하우스","Guesthouse"],["hanok","한옥","Hanok"],["minbak","민박","Minbak"],["hotel","호텔","Hotel"]],ST.kind)}</select></div>
+      ${F("addrKo","주소(한글)","Address (Korean)",{req:true,ph:"서울 성북구 …"})}
+      ${F("addrEn","주소(영문)","Address (English)")}
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="hR">
+    <h2 id="hR">방 <span class="en">Room</span></h2>
+    <div class="grid">
+      <div><label for="f_room_type">방 형태 <span class="en">Room type</span>${uns("room.type")}</label><select id="f_room_type" data-p="room.type"><option value="">— 고르기 Choose —</option>${opts([["private","개인실","Private room"],["entire","집 전체","Entire place"],["shared","다인실","Shared room"]],r.type)}</select></div>
+      ${F("room.guests","최대 인원","Max guests",{type:"number"})}
+      ${F("room.beds.double","더블 침대","Double beds",{type:"number"})}
+      ${F("room.beds.single","싱글 침대","Single beds",{type:"number"})}
+      ${F("room.beds.floor","요 (바닥 침구)","Floor bedding",{type:"number"})}
+      ${F("room.baths","욕실 수","Bathrooms",{type:"number"})}
+    </div>
+    <label class="inl"><input type="checkbox" data-p="room.bathPrivate"${r.bathPrivate?" checked":""}> 욕실을 이 방 손님만 씀 <span class="en">Private bathroom</span>${uns("room.bathPrivate")}</label>
+  </section>
+
+  <section class="blk" aria-labelledby="hH">
+    <h2 id="hH">특징 <span class="en">Highlights</span></h2>
+    <p class="small">손님에게 먼저 알려 줄 점 4개까지. 예: 셀프 체크인, 짐 보관. 가까운 역은 승인 때 위치로 자동 표시됩니다. <span class="en">Up to 4. The nearest station is added automatically.</span></p>
+    ${ST.high.map((h,i)=>`<div class="it">${uns("high."+i)}<div class="grid">${ico4(`high.${i}.icon`,HIGH_IC)}${L4(`high.${i}.title`,"제목","Title",{max:60})}</div>
+      ${L4(`high.${i}.desc`,"한 줄 설명","Short description",{max:160})}<div class="it-h"><span></span><span>${rowBtns("high",i)}</span></div></div>`).join("")}
+    ${ST.high.length<4?`<div class="row"><button type="button" class="ghost mini" data-add="high">+ 특징 추가 <span class="en">Add</span></button></div>`:""}
+  </section>
+
+  <section class="blk" aria-labelledby="hM">
+    <h2 id="hM">편의시설 <span class="en">Amenities</span>${uns("amen")}</h2>
+    <div class="amen">${AMEN.map(([v,k,e])=>`<label><input type="checkbox" data-amen="${v}"${ST.amen.includes(v)?" checked":""}> ${esc(k)} <span class="en">${esc(e)}</span>${UNSURE.has("amen."+v)?`<span class="chk" data-u="amen.${v}">확인</span>`:""}</label>`).join("")}</div>
+  </section>
+
+  <section class="blk" aria-labelledby="hU">
+    <h2 id="hU">이용 규칙 <span class="en">House rules</span></h2>
+    <div class="grid">
+      <div><label for="f_q1">조용히 하는 시간 시작 <span class="en">Quiet hours from</span>${uns("quiet")}</label><input id="f_q1" type="time" data-q="0" value="${esc((ST.quiet.split("–")[0])||"")}"></div>
+      <div><label for="f_q2">끝 <span class="en">until</span></label><input id="f_q2" type="time" data-q="1" value="${esc((ST.quiet.split("–")[1])||"")}"></div>
+    </div>
+    <label class="inl"><input type="checkbox" data-p="noSmoke"${ST.noSmoke?" checked":""}> 실내 금연 <span class="en">No smoking indoors</span>${uns("noSmoke")}</label>
+    <p class="small">쓰레기 내놓는 날은 동네 자료로 자동 표시됩니다. <span class="en">Garbage days are added automatically.</span></p>
+    ${ST.rules.map((x,i)=>`<div class="it">${uns("rules."+i)}${L4(`rules.${i}`,`규칙 ${i+1}`,"Rule",{max:300})}<div class="it-h"><span></span><span>${rowBtns("rules",i)}</span></div></div>`).join("")}
+    ${ST.rules.length<20?`<div class="row"><button type="button" class="ghost mini" data-add="rules">+ 규칙 추가 <span class="en">Add rule</span></button></div>`:""}
+  </section>
+
+  <section class="blk" aria-labelledby="hS">
+    <h2 id="hS">안전 시설 <span class="en">Safety</span></h2>
+    <p class="small">무엇이 어디에 있는지 적어 주세요. 예: 층마다 계단 옆에 소화기. <span class="en">What and where.</span></p>
+    ${ST.safe.map((x,i)=>`<div class="it">${uns("safe."+i)}<div class="grid">${ico4(`safe.${i}.icon`,SAFE_IC)}${L4(`safe.${i}.text`,"위치 · 설명","Where",{max:160})}</div><div class="it-h"><span></span><span>${rowBtns("safe",i)}</span></div></div>`).join("")}
+    ${ST.safe.length<6?`<div class="row"><button type="button" class="ghost mini" data-add="safe">+ 안전 시설 추가 <span class="en">Add</span></button></div>`:""}
+  </section>
+
+  <section class="blk" aria-labelledby="hC">
+    <h2 id="hC">체크인 · 와이파이 · 대표 연락처 <span class="en">Check-in, Wi-Fi &amp; contact</span></h2>
+    <div class="grid">
+      ${F("checkIn","체크인","Check-in",{type:"time"})}${F("checkOut","체크아웃","Check-out",{type:"time"})}
+      ${F("wifi","와이파이 이름","Wi-Fi name",{max:100})}${F("wifiPw","와이파이 비밀번호","Wi-Fi password",{max:100})}
+      ${F("tel","숙소 대표 전화","Main phone",{type:"tel",max:40})}${F("email","숙소 대표 이메일","Main email",{type:"email",max:120})}
+    </div>
+    <p class="small">개인 이름 · 개인 휴대전화는 적지 마세요. 숙소 대표 연락처만 받습니다. <span class="en">Property contact only — no personal names or mobile numbers.</span></p>
+  </section>
+
+  <section class="blk" aria-labelledby="hI">
+    <h2 id="hI">소개 · 알려 드려요 <span class="en">About &amp; notes</span></h2>
+    ${L4("intro","숙소 소개","About this place",{area:true,max:1000})}
+    ${L4("notes","숙소에서 알려 드려요 (선택)","Notes for guests (optional)",{area:true,max:500})}
+    <p class="small">줄바꿈은 그대로, https 주소는 눌러서 열립니다. <span class="en">Line breaks are kept; https links can be tapped.</span></p>
+  </section>`;
+  renderLangbar();bindPhotos();
+}
+
+/* ---------- 언어: 쓰는 언어 = 미리보기 언어. 다른 언어에는 있는데 이 언어에 빈 칸 수를 보여 준다 ---------- */
+function fours(){const o=[ST.name,ST.intro,ST.notes,...ST.rules,...ST.high.flatMap(h=>[h.title,h.desc]),...ST.safe.map(x=>x.text),...ST.photos.map(p=>p.cap||{})];return o.filter(x=>x&&LANGS.some(l=>(x[l]||"").trim()));}
+function renderLangbar(){const fs=fours();
+  $("langbar").innerHTML=`<span class="small">쓰는 언어 · 미리보기 <span class="en">Language</span></span>`+LANGS.map(l=>{const n=fs.filter(x=>!(x[l]||"").trim()).length;
+    return `<button type="button" data-lang="${l}" aria-pressed="${l===LANG}">${LN[l]}${n?` <small>빈칸 ${n}</small>`:""}</button>`;}).join("");}
+$("langbar").onclick=e=>{const b=e.target.closest("button[data-lang]");if(!b)return;LANG=b.dataset.lang;renderAll();postPv();};
+
+/* ---------- 입력 → ST ---------- */
+$("f").addEventListener("input",e=>{const el=e.target;
+  if(el.dataset.p){let v=el.type==="checkbox"?el.checked:el.type==="number"?Math.max(0,Math.min(20,parseInt(el.value)||0)):el.value;setP(ST,el.dataset.p,v);clearUns(el.dataset.p);}
+  else if(el.dataset.amen){ST.amen=el.checked?[...new Set([...ST.amen,el.dataset.amen])]:ST.amen.filter(a=>a!==el.dataset.amen);clearUns("amen."+el.dataset.amen);}
+  else if(el.dataset.q){const q=[$("f_q1").value,$("f_q2").value];ST.quiet=q[0]&&q[1]?q[0]+"–"+q[1]:"";clearUns("quiet");}
+  if(el.dataset.cnt)el.nextElementSibling.firstElementChild.textContent=el.value.length;
+  DIRTY=true;renderLangbar();postPvSoon();});
+function clearUns(p){[...UNSURE].forEach(u=>{if(p===u||p.startsWith(u+"."))UNSURE.delete(u);});
+  document.querySelectorAll(".chk[data-u]").forEach(c=>{if(![...UNSURE].some(u=>u===c.dataset.u||u.startsWith(c.dataset.u+".")))c.remove();});}
+$("exBtn").onclick=()=>extract();
+$("f").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.add){const a=b.dataset.add;ST[a].push(a==="high"?{icon:"key",title:empty4(),desc:empty4()}:a==="safe"?{icon:"alarm",text:empty4()}:empty4());}
+  else if(b.dataset.rm){const [a,i]=b.dataset.rm.split(".");ST[a].splice(+i,1);UNSURE.clear();}
+  else if(b.dataset.mv){const [a,i,d]=b.dataset.mv.split(".");const j=+i+ +d;[ST[a][+i],ST[a][j]]=[ST[a][j],ST[a][+i]];UNSURE.clear();}
+  else return;
+  DIRTY=true;renderAll();postPv();});
+
+/* ---------- 자동 채우기: 글에 없는 칸은 비운다(사진은 그대로) ---------- */
+async function extract(){const t=$("text").value.trim();
   if(!t){say($("exMsg"),"소개글을 붙여 넣어 주세요 · Paste your text first","bad");return;}
+  if((DIRTY||fours().length||ST.addrKo)&&!confirm("지금 칸에 적은 내용을 소개글 내용으로 바꿉니다(사진은 그대로). 계속할까요?\nReplace the current fields with the auto-filled ones? Photos are kept."))return;
   $("exBtn").disabled=true;say($("exMsg"),"AI 가 칸을 채우는 중입니다 (10~30초) · Filling in…");
-  const j=await api({action:"extract",key:KEY,text:t});
-  $("exBtn").disabled=false;
+  const j=await api({action:"extract",key:KEY,text:t});$("exBtn").disabled=false;
   if(!j.ok){say($("exMsg"),j.reason||"오류","bad");return;}
-  say($("exMsg"),"채웠습니다. 아래에서 확인해 주세요 · Done — please review below","good");
-  fill(j.draft);openForm();
-};
-$("manBtn").onclick=()=>{fill({});openForm();};
-function openForm(){$("s3").hidden=false;renderPv();$("s3").scrollIntoView({behavior:"smooth"});}
+  const photos=ST.photos;ST=Object.assign(blank(),j.draft,{photos});UNSURE=new Set(j.unsure||[]);DIRTY=true;
+  renderAll();postPv();
+  say($("exMsg"),UNSURE.size?`채웠습니다. 뜻이 분명하지 않은 ${UNSURE.size}칸은 비워 두고 「확인해 주세요」로 표시했습니다 · ${UNSURE.size} unclear field(s) left empty`:"채웠습니다. 아래 칸과 미리보기를 확인해 주세요 · Done — please review","good");}
 
-/* ----- 3. 칸 ----- */
-langInputs($("g_name"),"f_name",false);
-langInputs($("g_notes"),"f_notes",true);
-$("g_amen").innerHTML=AMEN.map(([v,k,e])=>`<label><input type="checkbox" value="${v}"> ${k} <span class="en">${e}</span></label>`).join("");
-function addRule(r){
-  const d=document.createElement("div");d.className="rule";const n=$("g_rules").children.length+1+"_"+Math.random().toString(36).slice(2,6);
-  d.innerHTML=`<div class="grid">${LANGS.map(([l,nm])=>`<div><label for="r${n}_${l}">${nm}</label><input id="r${n}_${l}" data-l="${l}" placeholder=" "></div>`).join("")}</div>
-  <div class="row" style="margin-top:6px"><button type="button" class="ghost">이 규칙 지우기 <span class="en" style="color:inherit">Remove</span></button></div>`;
-  d.querySelectorAll("input").forEach(i=>i.value=(r||{})[i.dataset.l]||"");
-  d.querySelector("button").onclick=()=>{d.remove();renderPv();};
-  $("g_rules").appendChild(d);
-}
-$("addRule").onclick=()=>{addRule({});$("g_rules").lastElementChild.querySelector("input").focus();};
-const SIMPLE=["kind","addrKo","addrEn","checkIn","checkOut","tel","email","wifi","wifiPw"];
-function fill(d){
-  d=d||{};
-  SIMPLE.forEach(k=>$("f_"+k).value=d[k]||"");
-  LANGS.forEach(([l])=>{$("f_name_"+l).value=(d.name||{})[l]||"";$("f_notes_"+l).value=(d.notes||{})[l]||"";});
-  $("g_amen").querySelectorAll("input").forEach(i=>i.checked=(d.amen||[]).includes(i.value));
-  $("g_rules").innerHTML="";(d.rules||[]).forEach(addRule);
-}
-function read(){
-  const s={};SIMPLE.forEach(k=>s[k]=$("f_"+k).value.trim());
-  s.name={};s.notes={};LANGS.forEach(([l])=>{s.name[l]=$("f_name_"+l).value.trim();s.notes[l]=$("f_notes_"+l).value.trim();});
-  s.amen=[...$("g_amen").querySelectorAll("input:checked")].map(i=>i.value);
-  s.rules=[...$("g_rules").children].map(d=>{const r={};d.querySelectorAll("input").forEach(i=>r[i.dataset.l]=i.value.trim());return r;}).filter(r=>Object.values(r).some(Boolean));
-  return s;
-}
-$("form").addEventListener("input",renderPv);$("form").addEventListener("change",renderPv);
+/* ---------- 사진: 휴대전화에서 먼저 줄이고(긴 변 2,000px) 한 장씩 올린다. 서버가 다시 줄이고 EXIF 를 지운다 ---------- */
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(u);let s=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight)),q=.86;
+    const go=()=>{const c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+      const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+      c.toBlob(b=>{if(!b)return no();if(b.size>SEND_MAX&&s>.3){s*=.8;q=.78;return go();}const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b);},"image/jpeg",q);};go();};
+  img.onerror=()=>{URL.revokeObjectURL(u);no();};img.src=u;});}
+async function addPhotos(files){const m=$("pMsg");let done=0,fail=0;
+  files=[...files].slice(0,PHOTO_N-ST.photos.length);
+  for(const f of files){
+    if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>PHOTO_MB*1e6){fail++;continue;}
+    say(m,`사진 올리는 중 ${done+fail+1}/${files.length} · Uploading…`);
+    try{const data=await shrink(f),j=await api({action:"photo",key:KEY,data});
+      if(j.ok){ST.photos.push({url:j.url,cap:empty4()});done++;}else{fail++;say(m,j.reason||"올리지 못했습니다","bad");}}catch(e){fail++;}}
+  DIRTY=true;renderAll();postPv();
+  say($("pMsg"),fail?`${done}장 올림, ${fail}장 못 올림 (JPEG · PNG · WebP, ${PHOTO_MB}MB 이하) · ${fail} failed`:`${done}장 올렸습니다 · ${done} uploaded`,fail?"bad":"good");}
+function bindPhotos(){const pick=$("pick");if(pick)pick.onchange=()=>{addPhotos(pick.files);};
+  let from=-1;$("photos").querySelectorAll("li").forEach(li=>{
+    li.addEventListener("dragstart",e=>{from=+li.dataset.i;li.classList.add("drag");e.dataTransfer.effectAllowed="move";});
+    li.addEventListener("dragend",()=>li.classList.remove("drag"));
+    li.addEventListener("dragover",e=>e.preventDefault());
+    li.addEventListener("drop",e=>{e.preventDefault();const to=+li.dataset.i;if(from<0||from===to)return;const [x]=ST.photos.splice(from,1);ST.photos.splice(to,0,x);DIRTY=true;renderAll();postPv();});});}
 
-/* ----- 미리보기 ----- */
-$("pvTabs").innerHTML=LANGS.map(([l,n])=>`<button type="button" data-l="${l}" aria-pressed="${l===pvLang}">${n}</button>`).join("");
-$("pvTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;pvLang=b.dataset.l;$("pvTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderPv();};
-function renderPv(){
-  LANGS.forEach(([l])=>{$("f_notes_"+l+"_n").textContent=$("f_notes_"+l).value.length+" / 500";});   // 안내 글자 수
-  const s=read(),L=PV[pvLang],pick=o=>o[pvLang]||o.en||o.ko||"";
-  const addr=pvLang==="ko"?s.addrKo:(s.addrEn||s.addrKo);
-  const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
-  const am=AMEN.filter(a=>s.amen.includes(a[0])).map(a=>`<span>${esc(pvLang==="ko"?a[1]:a[2])}</span>`).join("");
-  const rules=s.rules.map(r=>pick(r)).filter(Boolean);
-  $("pv").innerHTML=`${KEY.startsWith("DEMO-")?'<span class="badge">샘플 Sample</span>':""}
-   <h3>${esc(pick(s.name))||'<span class="small">(이름 없음 · no name)</span>'}</h3>
-   <dl>${row(L.addr,addr)}${row(L.in,s.checkIn)}${row(L.out,s.checkOut)}${row(L.wifi,s.wifi)}${row(L.pw,s.wifiPw)}${row(L.tel,s.tel)}${row(L.email,s.email)}</dl>
-   ${am?`<div class="small">${L.amen}</div><div class="chips">${am}</div>`:""}
-   ${rules.length?`<div class="small">${L.rules}</div><ul>${rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
-   ${pick(s.notes)?`<div class="small">${L.notes}</div><p style="margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(pick(s.notes))}</p>`:""}`;
-}
+/* ---------- 미리보기: index.html?preview=1 을 품고, 같은 출처 postMessage 로 숙소 · 언어만 보낸다 (키는 보내지 않는다) ---------- */
+let pvT=0;
+function postPv(){if(!PV_READY||!ST)return;$("pvF").contentWindow.postMessage({type:"sp-preview",stay:ST,lang:LANG},location.origin);}
+function postPvSoon(){clearTimeout(pvT);pvT=setTimeout(postPv,350);}
+addEventListener("message",e=>{if(e.origin===location.origin&&e.source===$("pvF").contentWindow&&e.data&&e.data.type==="sp-preview-ready"){PV_READY=true;postPv();}});
+$("pvBtn").onclick=()=>{document.body.classList.add("pv-open");$("pvX").focus();postPv();};
+$("pvX").onclick=()=>{document.body.classList.remove("pv-open");$("pvBtn").focus();};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("pv-open"))$("pvX").click();});
 
-/* ----- 4. 신청 ----- */
-$("subBtn").onclick=async()=>{
-  const s=read();
-  if(!Object.values(s.name).some(Boolean)){say($("subMsg"),"숙소 이름을 적어 주세요 · Enter the stay name","bad");$("f_name_ko").focus();return;}
-  if(!s.addrKo){say($("subMsg"),"한글 주소를 적어 주세요 · Enter the Korean address","bad");$("f_addrKo").focus();return;}
-  $("subBtn").disabled=true;say($("subMsg"),"보내는 중… · Sending…");
-  const j=await api({action:"submit",key:KEY,stay:s});
-  $("subBtn").disabled=false;
-  if(!j.ok){say($("subMsg"),j.reason||"오류","bad");return;}
-  $("appId").textContent=j.id;["s1","s2","s3"].forEach(id=>$(id).hidden=true);$("s4").hidden=false;$("text").value="";$("s4").scrollIntoView();
-};
+/* ---------- 신청 ---------- */
+$("send").onclick=async()=>{const m=$("sendMsg");
+  if(!LANGS.some(l=>(ST.name[l]||"").trim())){say(m,"숙소 이름을 적어 주세요 · Enter the stay name","bad");return;}
+  if(!ST.addrKo.trim()){say(m,"한글 주소를 적어 주세요 · Enter the Korean address","bad");$("f_addrKo").focus();return;}
+  $("send").disabled=true;say(m,"보내는 중… · Sending…");
+  const j=await api({action:"submit",key:KEY,stay:ST});$("send").disabled=false;
+  if(!j.ok){say(m,j.reason||"오류","bad");return;}
+  DIRTY=false;showState({state:"pending",memo:$("state").querySelector("b").textContent,code:j.kind==="edit"?($("state").querySelector("strong")||{}).textContent:"",demo:!!document.querySelector("#state .badge")});
+  say(m,j.kind==="edit"?"수정 신청을 보냈습니다. 승인 전까지는 지금 손님 화면이 그대로 보입니다 · Update submitted":"등록 신청을 보냈습니다. 관리자가 승인하면 숙소 코드와 QR 이 나옵니다 · Submitted for approval","good");};
+addEventListener("beforeunload",e=>{if(DIRTY){e.preventDefault();e.returnValue="";}});
 </script>
 </body>
 </html>

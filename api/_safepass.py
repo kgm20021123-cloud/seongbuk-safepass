@@ -674,7 +674,8 @@ def toilets(q):
 
 
 # ---------- 승인 숙소 하나 (숙소 코드로) ----------
-# 관리자가 승인한 숙소는 api/_data/stays_registered.json ({"<코드>": {...숙소 정보..., "lat", "lng"}}).
+# 관리자가 승인한 숙소는 Upstash 의 sp:stay:<코드> (api/_register.py 가 승인할 때 저장).
+# api/_data/stays_registered.json 은 예비 — Upstash 에 없을 때만 본다 ({"<코드>": {...숙소 정보..., "lat", "lng"}}).
 # 목록 전체는 돌려주지 않는다 — 코드를 아는 사람만 그 숙소 하나를 받는다.
 STAYS_FILE = API_DIR / "_data" / "stays_registered.json"
 
@@ -683,11 +684,18 @@ def stay(q):
     code = ((q.get("code") or [""])[0] or "").strip().upper()
     if not re.fullmatch(r"[A-Z0-9]{6}", code):
         return {"ok": False, "reason": "숙소 코드는 영문 · 숫자 6자리입니다"}
+    s = None
     try:
-        reg = json.loads(STAYS_FILE.read_text(encoding="utf-8") or "{}")
-    except (OSError, ValueError):
-        reg = {}
-    s = reg.get(code) if isinstance(reg, dict) else None
+        from _register import store_stay_get
+        s = store_stay_get(code)
+    except Exception as e:
+        print(f"[stay] 저장소 읽기 실패: {type(e).__name__}", flush=True)
+    if not isinstance(s, dict):
+        try:
+            reg = json.loads(STAYS_FILE.read_text(encoding="utf-8") or "{}")
+        except (OSError, ValueError):
+            reg = {}
+        s = reg.get(code) if isinstance(reg, dict) else None
     if not isinstance(s, dict):
         return {"ok": False, "reason": "없는 숙소 코드"}
     return {"ok": True, "code": code, "stay": s}
@@ -711,13 +719,18 @@ def respond(name, q):
 # 아무 _ 파일이나 실행되지 않게 허용 목록에 있는 이름만 받는다 (새 기능을 합칠 때 이름을 더한다)
 POST_NAMES = {"chat", "register"}
 POST_MAX = 64 * 1024
+POST_MAX_BY = {"register": 4_300_000}   # 숙소 사진 한 장(3MB → base64 약 4MB). Vercel 요청 상한은 4.5MB
+
+
+def post_max(name):
+    return POST_MAX_BY.get(name, POST_MAX)
 
 
 def respond_post(name, raw):
     import importlib
     if name not in POST_NAMES:
         return 404, {"ok": False, "reason": "없는 기능입니다"}
-    if len(raw) > POST_MAX:
+    if len(raw) > post_max(name):
         return 413, {"ok": False, "reason": "보낸 내용이 너무 깁니다"}
     try:
         body = json.loads(raw.decode("utf-8") or "{}")
