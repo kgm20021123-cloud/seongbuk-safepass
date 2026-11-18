@@ -434,7 +434,7 @@ def extract(b):
         draft = json.loads(re.sub(r"^```(?:json)?|```$", "", raw.strip()).strip())
     except Exception as e:
         print(f"[register] 자동 채우기 실패: {type(e).__name__}: {e}"[:300], flush=True)
-        return _fail("자동으로 채우지 못했습니다. 잠시 뒤 다시 하거나 칸을 직접 채워 주세요", 502)
+        return 502, {"ok": False, "busy": True, "reason": "자동으로 채우지 못했습니다"}   # 화면이 「AI가 잠시 바빠요」로 알린다
     stay, unsure = clean_stay(draft), _unsure(draft.get("unsure"))
     # AI 가 지시를 자주 어기는 한 가지: 낱말 「차」만 있고 다기 · 찻잔 같은 말이 없으면 tea(차)인지 car(자동차)인지 모른다
     # → 다기 세트 · 차 특징을 빼고 「확인해 주세요」로 (숙박업자가 고른다)

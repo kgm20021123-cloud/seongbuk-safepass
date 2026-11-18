@@ -295,7 +295,8 @@ def tour(q):
 
 # ---------- AI 짧은 번역 (행사 이름 · 가게 이름 → 영 · 중 · 일) ----------
 # 기획서 원칙: 이름 · 주소 · 날짜는 원래 데이터 그대로 두고, AI 번역은 옆에 「AI translation」으로만 붙인다.
-_tr = {}
+_tr = {}   # (언어, 종류, 원문) → (저장 시각, 번역)
+TR_TTL = 86400
 LANG_NAME = {"en": "English", "zh": "Simplified Chinese", "ja": "Japanese"}
 
 
@@ -369,9 +370,16 @@ def _ask_ai(prompt):
             continue
         for model in cands:
             try:
-                body = _post_json(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={quote(k)}", {
-                    "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}, {}, timeout=30)
+                for again in (True, False):   # 503(잠시 붐빔)이면 2초 쉬고 한 번만 다시
+                    try:
+                        body = _post_json(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={quote(k)}", {
+                            "contents": [{"parts": [{"text": prompt}]}],
+                            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}, {}, timeout=30)
+                        break
+                    except HTTPError as e:
+                        if e.code != 503 or not again:
+                            raise
+                        time.sleep(2)
                 _models["gemini"] = model
                 if body["candidates"][0].get("finishReason") == "MAX_TOKENS":   # 잘린 답은 쓰지 않는다
                     raise RuntimeError("답이 길이 제한에서 잘림")
@@ -412,6 +420,9 @@ def translate(q):
     texts = [t[:150] for t in (q.get("t") or [])][:30]
     if lang not in LANG_NAME or not texts:
         return {"ok": False, "reason": "lang(en/zh/ja) 와 t 가 필요합니다"}
+    now = time.time()   # 번역은 24시간 기억한다 (같은 글 · 같은 언어는 AI 를 다시 부르지 않음)
+    for key in [x for x, (at, _) in list(_tr.items()) if now - at >= TR_TTL]:
+        _tr.pop(key, None)
     todo = [t for t in dict.fromkeys(texts) if (lang, kind, t) not in _tr]
     if todo:
         what = ("names of long-running local shops and restaurants; give the romanized name followed by what it is in "
@@ -434,8 +445,8 @@ def translate(q):
         if len(items) != len(todo):
             return {"ok": False, "reason": "AI 번역 개수가 맞지 않습니다"}
         for t, v in zip(todo, items):
-            _tr[(lang, kind, t)] = str(v)[:200]
-    return {"ok": True, "lang": lang, "items": {t: _tr.get((lang, kind, t), "") for t in texts}, "note": "AI translation"}
+            _tr[(lang, kind, t)] = (now, str(v)[:200])
+    return {"ok": True, "lang": lang, "items": {t: _tr.get((lang, kind, t), (0, ""))[1] for t in texts}, "note": "AI translation"}
 
 
 # ---------- 도보 경로: 틈길 엔진 → OpenStreetMap ----------

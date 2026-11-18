@@ -324,7 +324,7 @@ async function extract(){const t=$("text").value.trim();
   if((DIRTY||fours().length||ST.addrKo)&&!confirm("지금 칸에 적은 내용을 소개글 내용으로 바꿉니다(사진은 그대로). 계속할까요?\nReplace the current fields with the auto-filled ones? Photos are kept."))return;
   $("exBtn").disabled=true;say($("exMsg"),"AI 가 칸을 채우는 중입니다 (10~30초) · Filling in…");
   const j=await api({action:"extract",key:KEY,text:t});$("exBtn").disabled=false;
-  if(!j.ok){say($("exMsg"),j.reason||"오류","bad");return;}
+  if(!j.ok){say($("exMsg"),j.busy?"AI가 잠시 바빠요. 1분 뒤 다시 눌러 주세요 · AI is busy. Please try again in a minute":j.reason||"오류","bad");return;}
   const photos=ST.photos;ST=Object.assign(blank(),j.draft,{photos});UNSURE=new Set(j.unsure||[]);DIRTY=true;
   renderAll();postPv();
   say($("exMsg"),UNSURE.size?`채웠습니다. 뜻이 분명하지 않은 ${UNSURE.size}칸은 비워 두고 「확인해 주세요」로 표시했습니다 · ${UNSURE.size} unclear field(s) left empty`:"채웠습니다. 아래 칸과 미리보기를 확인해 주세요 · Done — please review","good");}

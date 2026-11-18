@@ -1583,8 +1583,10 @@ function trText(kind,t){if(showKo())return "";const fx=TRFIX[kind]&&TRFIX[kind][
 function flushTr(){
   Object.entries(TRQ).forEach(([k,set])=>{const [lang,kind]=k.split("|"),list=[...set];delete TRQ[k];if(!list.length)return;
     list.forEach(t=>TR[k][t]=TR[k][t]??"");
-    // 한 번에 8개씩 나눠 묻는다(많이 묶을수록 AI 가 개수를 틀려 통째로 실패하기 쉽다)
-    for(let i=0;i<list.length;i+=8)trAsk(k,lang,kind,list.slice(i,i+8),0);});
+    // 한 번에 8개씩 나눠 묻는다(많이 묶을수록 AI 가 개수를 틀려 통째로 실패하기 쉽다).
+    // 홈 행사 줄은 카드가 16장까지라 한 번에 묶어 한 번만 묻는다(AI 요청 한도 아끼기)
+    const n=S.home&&kind==="event"?16:8;
+    for(let i=0;i<list.length;i+=n)trAsk(k,lang,kind,list.slice(i,i+n),0);});
 }
 // 실패하면 3초 · 8초 뒤 두 번 더 묻는다. 그래도 실패하면 원문(한국어)만 보인다
 function trAsk(k,lang,kind,part,n){
@@ -2875,11 +2877,12 @@ function homeData(){
         sheet:`<p>${esc(s.d[S.lang]||s.d.en)}</p><p>${esc(s.addr)}</p><div class="hrs">${walkLink(s.q||s.ko,s.lat,s.lng)}</div><p class="note">${esc(v.repNote)}</p>`});});}
   // 3 이번 주 행사(성북) + 서울 축제
   const td=todayStr(),wk=new Date(Date.parse(td)+7*864e5).toISOString().slice(0,10),inWk=e=>e.start<=wk&&e.end>=td;
-  const ev=(e,fest)=>{const n=evName(e.title);return {img:e.img,ph:hPh(e.img,"munsal"),title:n.t,sub:n.sub,
+  // 행사 이름 번역은 실시간 행사 자료가 온 뒤(실패 포함) 보이는 카드 것만 한 번에 묻는다 — 저장본 카드는 곧 바뀌어서 묻지 않는다
+  const ev=(e,fest)=>{const n=D.evDone?evName(e.title):{t:e.title,sub:""};return {img:e.img,ph:hPh(e.img,"munsal"),title:n.t,sub:n.sub,
     line:`${md(e.start)}–${md(e.end)} ${fest?e.gu+" ":""}${e.place||""}`,src:fest?`${u.seoulFest}, ${u.seoul}`:u.seoul,
     sheet:`${n.sub}<p>${esc(md(e.start))}–${esc(md(e.end))}${e.time?`, ${esc(e.time)}`:""}</p><p>${esc(fest?e.gu+" ":"")}${esc(e.place||"")}</p>${e.fee?`<p class="note">${esc(e.fee)}</p>`:""}
       ${e.url&&/^https?:\/\//i.test(e.url)?`<div class="hs-acts"><a class="hs-btn" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(u.web)}</a></div>`:""}<p class="note">${esc(evSrcLine())}</p>`};};
-  R.events=D?[...(D.events||[]).filter(inWk).map(e=>ev(e,false)),...(D.seoul||[]).filter(inWk).map(e=>ev(e,true))].slice(0,16):[];
+  R.events=D?[...(D.events||[]).filter(inWk).map(e=>[e,false]),...(D.seoul||[]).filter(inWk).map(e=>[e,true])].slice(0,16).map(([e,f])=>ev(e,f)):[];   // 16장으로 자른 뒤 번역(보이는 카드만)
   // 5 쉽게 다니기: 대중교통 탭의 안내 글 그대로 (안내 그림 폴더가 없어서 아이콘)
   const r=RIDE[S.lang],step=p=>Array.isArray(p)?p[1]:p.b||p.tip||"";
   R.move=r.g.map((g,gi)=>({ph:hPh("",gi?"train":"card"),title:g.h,line:step(g.p.find(Array.isArray)||{}),
@@ -3192,7 +3195,7 @@ fetch("sp_data.json").then(r=>r.json()).then(j=>{D=j;renderStats();render();geoc
   // 공중화장실: 서울 열린데이터광장 실시간 (성북구 + 종로구, 개방시간 · 장애인 화장실 · 비상벨)
   apiGet("/api/toilets").then(w=>{if(w&&w.ok&&w.rows&&w.rows.length){D.toilets=w.rows;D.sources.toilets=w.src;render();}});
   // 서울 열린데이터광장 문화행사 실시간 (실패하면 sp_data.json 의 저장본 그대로)
-  apiGet("/api/events").then(e=>{if(e.ok&&e.events.length){D.events=e.events;D.sources.events=e.src+" · 실시간";D.evLive=true;}if(e.ok&&e.seoul){D.seoul=e.seoul;}if(e.ok)render();});}).catch(()=>{document.getElementById("stats").innerHTML='<span class="note">sp_data.json 을 찾지 못했어요</span>';});
+  apiGet("/api/events").then(e=>{D.evDone=true;if(!e.ok)render();if(e.ok&&e.events.length){D.events=e.events;D.sources.events=e.src+" · 실시간";D.evLive=true;}if(e.ok&&e.seoul){D.seoul=e.seoul;}if(e.ok)render();});}).catch(()=>{document.getElementById("stats").innerHTML='<span class="note">sp_data.json 을 찾지 못했어요</span>';});
 fetch("/api/weather").then(r=>r.json()).then(j=>{
   if(j.ok&&j.hours&&j.hours.length){LIVE=j;document.querySelector('#wSeg [data-w="live"]').hidden=false;S.w="live";S.wx=null;render();}
   else document.getElementById("wNote").textContent="실제 예보 미연결 · 시연 값 ("+(j.reason||"")+")";
