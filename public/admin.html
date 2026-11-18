@@ -153,8 +153,8 @@ addEventListener("message",e=>{
   $("ak").value=d.key;$("akF").requestSubmit();});
 
 /* ----- 숙소 키: 발급 · 시연 키 · 다시 발급. 새 키는 이번 한 번만 보여 준다 ----- */
-function showKey(key,memo,note){
-  $("newKey").innerHTML=`<div class="newkey"><div class="small">${esc(memo)} — ${esc(note)}</div><b>${esc(key)}</b>
+function showKey(key,memo,note,kid){
+  $("newKey").dataset.kid=kid||"";$("newKey").innerHTML=`<div class="newkey"><div class="small">${esc(memo)} — ${esc(note)}</div><b>${esc(key)}</b>
     <div class="row"><button type="button" class="ghost mini" id="ckBtn">복사</button><a href="register.html" target="_blank" rel="noopener">숙소 등록 화면</a></div>
     <div class="small">이 키는 다시 볼 수 없습니다. 지금 복사해 숙박업자에게 전해 주세요.</div></div>`;
   $("ckBtn").onclick=()=>copy(key,$("issueMsg"));}
@@ -162,21 +162,34 @@ $("issueF").onsubmit=async e=>{e.preventDefault();const memo=$("memo").value.tri
   if(!memo){say($("issueMsg"),"숙소 이름 메모를 적어 주세요","bad");$("memo").focus();return;}
   $("issueBtn").disabled=true;const j=await api({action:"issue_key",memo});$("issueBtn").disabled=false;
   if(!j.ok){say($("issueMsg"),j.reason||"오류","bad");return;}
-  say($("issueMsg"),"발급했습니다","good");$("memo").value="";showKey(j.key,memo,"새 숙소 키");loadKeys();};
+  say($("issueMsg"),"발급했습니다","good");$("memo").value="";showKey(j.key,memo,"새 숙소 키",j.kid);loadKeys();};
 $("demoBtn").onclick=async()=>{$("demoBtn").disabled=true;const j=await api({action:"demo_key"});$("demoBtn").disabled=false;
   if(!j.ok){say($("issueMsg"),j.reason||"오류","bad");return;}
-  say($("issueMsg"),"시연 키를 발급했습니다 (이 키로 낸 숙소는 「샘플」로 표시)","good");showKey(j.key,"시연 숙소","시연 키");loadKeys();};
+  say($("issueMsg"),"시연 키를 발급했습니다 (이 키로 낸 숙소는 「샘플」로 표시)","good");showKey(j.key,"시연 숙소","시연 키",j.kid);loadKeys();};
 async function loadKeys(){const j=await api({action:"keys"});
   if(!j.ok){$("keys").innerHTML=`<li class="small">${esc(j.reason||"불러오지 못했습니다")}</li>`;return;}
   $("keys").innerHTML=j.items.length?j.items.slice().reverse().map(k=>`<li><span><b>${esc(k.memo)}</b>${k.demo?'<span class="tag sample">샘플</span>':""}
       <br><span class="small">발급 ${esc(k.createdAt)} · ${k.code?`숙소 코드 ${esc(k.code)}`:"아직 승인 전"}${k.pending?" · 대기 중인 신청 있음":""}</span></span>
-      <button type="button" class="warn mini" data-kid="${esc(k.kid)}" data-memo="${esc(k.memo)}">키 다시 발급</button></li>`).join("")
+      <span class="row" style="margin-top:0"><button type="button" class="warn mini" data-kid="${esc(k.kid)}" data-memo="${esc(k.memo)}">키 다시 발급</button>
+      <button type="button" class="warn mini" data-del="${esc(k.kid)}" data-memo="${esc(k.memo)}" data-code="${esc(k.code||"")}" data-pend="${k.pending?1:""}">삭제</button></span></li>`).join("")
     :'<li class="small">아직 발급한 키가 없습니다</li>';}
-$("keys").onclick=async e=>{const b=e.target.closest("button[data-kid]");if(!b)return;
+/* ----- 삭제: 키 목록 · 신청 현황 둘 다 이 함수 하나 (서버 delete_stay 가 승인본 · 사진 · 신청서 · 키를 지움) ----- */
+async function delStay(kid,name,code,more,msgEl){
+  const what=code?`사이트에 올라간 숙소(코드 ${code}), 사진, 신청 기록, 숙소 키가 모두 지워집니다.\n손님이 이 QR 로 들어오면 「숙소를 찾지 못했어요」가 나옵니다 (30초 안에 반영).\n키만 바꾸려면 삭제 대신 「키 다시 발급」을 쓰세요.`
+    :more?"신청 기록, 올린 사진, 숙소 키가 모두 지워집니다.":"이 숙소 키가 지워집니다. 숙박업자는 이 키를 더 쓸 수 없습니다.";
+  if(!confirm(`「${name}」을(를) 삭제할까요?\n\n${what}\n\n되돌릴 수 없습니다.`))return false;
+  const j=await api({action:"delete_stay",kid});
+  if(!j.ok){say(msgEl,j.reason||"오류","bad");return false;}
+  if($("newKey").dataset.kid===kid){$("newKey").innerHTML="";$("newKey").dataset.kid="";}   // 방금 보여 준 키를 지웠으면 화면에서도
+  loadKeys();await load();
+  say(msgEl,`「${name}」을(를) 삭제했습니다${j.code?` (숙소 코드 ${j.code})`:""}${j.apps?` · 신청 ${j.apps}건 함께 삭제`:""}`,"good");return true;}
+$("keys").onclick=async e=>{const del=e.target.closest("button[data-del]");
+  if(del){del.disabled=true;await delStay(del.dataset.del,del.dataset.memo,del.dataset.code,!!del.dataset.pend,$("issueMsg"));del.disabled=false;return;}
+  const b=e.target.closest("button[data-kid]");if(!b)return;
   if(!confirm(`「${b.dataset.memo}」의 키를 다시 발급할까요?\n지금 키는 바로 쓸 수 없게 됩니다. 숙소 코드 · 승인본 · 대기 신청은 새 키가 이어받습니다.`))return;
   b.disabled=true;const j=await api({action:"reissue_key",kid:b.dataset.kid});b.disabled=false;
   if(!j.ok){say($("issueMsg"),j.reason||"오류","bad");return;}
-  say($("issueMsg"),"새 키를 발급했습니다. 옛 키는 이제 쓸 수 없습니다","good");showKey(j.key,b.dataset.memo,"다시 발급한 키");loadKeys();
+  say($("issueMsg"),"새 키를 발급했습니다. 옛 키는 이제 쓸 수 없습니다","good");showKey(j.key,b.dataset.memo,"다시 발급한 키",j.kid);loadKeys();
   $("newKey").scrollIntoView({block:"nearest"});};
 
 /* ----- 미리보기: 손님 화면(index.html?preview=1)에 같은 출처 postMessage 로 숙소만 보낸다 ----- */
@@ -231,7 +244,9 @@ function card(a){
    ${row("방",[{private:"개인실",entire:"집 전체",shared:"다인실"}[r.type],r.guests?r.guests+"인":"",(s.photos||[]).length?"사진 "+s.photos.length+"장":""].filter(Boolean).join(" · "))}
    ${row("체크인 · 아웃",[s.checkIn,s.checkOut].filter(Boolean).join(" / "))}${row("대표 전화",s.tel)}${row("대표 이메일",s.email)}
    ${row("신청 시각",a.submittedAt)}${row("결정 시각",a.decidedAt)}</dl>
-   <div class="row" style="margin-top:0"><button type="button" class="ghost mini" data-pv>손님 화면으로 미리보기</button></div>`;
+   <div class="row" style="margin-top:0"><button type="button" class="ghost mini" data-pv>손님 화면으로 미리보기</button><button type="button" class="warn mini" data-del>숙소 삭제</button></div>`;
+  d.querySelector("[data-del]").onclick=async e=>{const b=e.currentTarget;b.disabled=true;
+    if(!await delStay(a.kid,n.ko||n.en||a.memo||"이 숙소",a.code||"",true,$("listMsg")))b.disabled=false;else $("listMsg").scrollIntoView({block:"nearest"});};
   d.querySelector("[data-pv]").onclick=()=>pvOpen({...s,lat:a.lat||(a.prev&&a.prev.lat),lng:a.lng||(a.prev&&a.prev.lng)});
   if(a.status==="pending"){
     const box=document.createElement("div");box.className="result";

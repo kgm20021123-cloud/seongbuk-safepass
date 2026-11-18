@@ -3,6 +3,8 @@
 # - 키는 숙소마다 1개. 그 숙소의 등록 · 수정에 계속 쓴다 (관리자가 「키 다시 발급」하면 옛 키는 바로 못 쓴다)
 # - 승인하면 승인본을 Upstash 에 바로 저장 → /api/stay?code= 가 거기서 읽는다 (파일 붙여 넣기 · push 없음)
 # - 사진은 서버가 받아 크기를 줄이고 위치 정보(EXIF)를 지운 뒤 Vercel Blob 에 저장한다
+# - action: 숙박업자 open · extract · photo · submit / 관리자 list · keys · issue_key · demo_key · reissue_key · delete_stay · decide
+#   delete_stay{kid} = 숙소 통째로 지움(승인본 · 사진 · 신청서 · 키). 코드 자리 sp:code 만 남겨 다시 쓰지 않는다
 # - 저장은 아래 「저장」 묶음의 store_* 함수만 쓴다. 키 · 비밀값은 환경변수에서만 읽고, 화면 · 로그에 내보내지 않는다
 import base64
 import hmac
@@ -119,6 +121,8 @@ def store_app_list(status=None):
     if not ids:
         return []
     apps = [json.loads(x) for x in _redis("MGET", *[f"sp:app:{i}" for i in ids]) if x]
+    if status == "":   # 「바뀜」까지 모두 (숙소 삭제용)
+        return apps
     return [a for a in apps if (a.get("status") == status if status else a.get("status") != "replaced")]
 
 
@@ -137,6 +141,22 @@ def store_stay_get(code):
 
 def store_stay_put(code, stay):
     _jset(f"sp:stay:{code}", stay)
+
+
+def store_stay_del(code):
+    _redis("DEL", f"sp:stay:{code}")
+
+
+def store_app_del(id):
+    _redis("DEL", f"sp:app:{id}")
+    _redis("LREM", "sp:apps", 0, id)
+
+
+def store_key_del(key, kid):
+    if key:
+        _redis("DEL", f"sp:key:{key}")
+    _redis("DEL", f"sp:kid:{kid}")
+    _redis("LREM", "sp:kids", 0, kid)
 
 
 def store_code_take(code, kid):
@@ -534,6 +554,30 @@ def reissue_key(b):
     return 200, {"ok": True, "key": new, "kid": kid}
 
 
+def delete_stay(b):
+    """숙소 하나를 통째로 지운다 (kid 기준): 승인본 → 사진 → 신청서 → 키. 되돌릴 수 없다.
+    sp:code:<코드> 는 남긴다 — 같은 코드가 다른 숙소에 다시 붙어 옛 QR 로 엉뚱한 숙소가 열리지 않게"""
+    kid = _s(b.get("kid"), 16)
+    if not re.fullmatch(r"[0-9a-f]{8}", kid):
+        return _fail("숙소 번호가 맞지 않습니다")
+    key = store_kid_key(kid)
+    rec = store_key_get(key) if key else None
+    apps = [a for a in store_app_list("") if a.get("kid") == kid]   # "" = 「바뀜」까지 모두
+    if rec is None and not apps:
+        return _fail("없는 숙소입니다", 404)
+    code = (rec or {}).get("code") or next((a["code"] for a in apps if a.get("code")), "")
+    stay = store_stay_get(code) if code else None
+    if code:
+        store_stay_del(code)   # 이 순간부터 사이트에서 사라진다 (CDN 때문에 최대 30초)
+    urls = [p.get("url") for s in [stay or {}] + [a.get("stay") or {} for a in apps]
+            for p in s.get("photos", []) if isinstance(p, dict)]
+    blob_delete(list(dict.fromkeys(u for u in urls if photo_url_ok(u))))
+    for a in apps:
+        store_app_del(a["id"])
+    store_key_del(key, kid)
+    return 200, {"ok": True, "code": code, "apps": len(apps)}
+
+
 def decide(b):
     id_, d = _s(b.get("id"), 60), b.get("decision")
     if d not in ("approve", "reject"):
@@ -583,7 +627,7 @@ def decide(b):
 
 PUBLIC = {"open": open_key, "extract": extract, "photo": photo, "submit": submit}
 ADMIN = {"list": list_apps, "keys": list_keys, "issue_key": issue_key, "demo_key": demo_key,
-         "reissue_key": reissue_key, "decide": decide}
+         "reissue_key": reissue_key, "delete_stay": delete_stay, "decide": decide}
 
 
 def handle(body):
