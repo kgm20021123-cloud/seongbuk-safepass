@@ -33,6 +33,7 @@
 | `UPSTASH_REDIS_REST_URL` | Upstash REST 주소 |
 | `UPSTASH_REDIS_REST_TOKEN` | Upstash REST 토큰 |
 | `SHEET_WEBHOOK_URL` | 구글 시트 Apps Script 웹 앱 주소 |
+| `SHEET_SECRET` | 구글 시트 스크립트가 확인할 비밀값(시험용은 아무 긴 글자) |
 | `ADMIN_KEY` | 관리자 키(시험용은 아무 긴 글자) |
 | `DEMO_KEY` | 시연 패널 비밀값(시험용은 아무 긴 글자) |
 | `GROQ_API_KEYS`, `GEMINI_API_KEYS` | 자동 배치용 AI 키(이미 있는 이름, 쉼표로 여러 개) |
@@ -102,6 +103,8 @@ class handler(Base):
 - `extract` 와 `submit` 은 **유효한 키가 있어야만** 동작한다(AI 호출을 아무나 못 쓰게).
 - 키 사용은 한 번뿐: 두 사람이 같은 키로 동시에 신청해도 하나만 성공하게 한다(Upstash 의 원자적 명령 사용, 예: `SET ... NX` 로 「사용함」 표시를 먼저 차지한 쪽만 통과).
 - 시연용 키는 `DEMO-` 로 시작한다. 시연용 키로 신청한 숙소는 `stay.sample = true` 로 저장한다.
+- 활성화 키는 대문자+숫자 12자 이상 무작위(`secrets` 모듈)로 만든다. 시연용은 `DEMO-` 뒤에 같은 규칙.
+- 시연 패널은 공개 화면(`index.html`)이라 `DEMO_KEY` 를 코드에 넣지 않는다. 패널에서 입력받아 요청 본문으로만 보내고 저장하지 않는다.
 - 키 비교는 `hmac.compare_digest` 로 한다.
 - 승인하면 숙소 코드 6자리를 만든다. 헷갈리는 글자(0·O·1·I·L)는 빼고 대문자+숫자로, 이미 쓴 코드와 겹치지 않게.
 - `url` 은 `https://seongbuk-safepass.vercel.app/?stay=<코드>` 모양. QR 은 이 주소로 만든다.
@@ -110,7 +113,7 @@ class handler(Base):
 
 ### 숙소 정보 모양 (팀원 A 챗봇도 같은 모양을 쓴다 — 이름을 바꾸지 않는다)
 
-`public/index.html` 의 `STAYS.A.info` 와 같은 이름이다.
+이번에 새로 정한 공통 모양이다. 지금 `index.html` 의 `STAYS`·`STAYX` 와는 이름·구조가 다르며, 화면에서 이 모양으로 만들어 보내는 일(`SP_CHAT_CONTEXT`)과 `stays_registered.json` 을 읽는 일은 관리 담당이 한다. `index.html` 을 보고 맞추려 하지 않는다.
 
 ```json
 {
@@ -145,6 +148,7 @@ store_app_update(id, fields)  store_code_exists(code) -> bool
 - 신청(`app`) 한 건: `{id, status, submittedAt(한국 시간), stay, keyKind: "demo"|"real", code, decidedAt}`
 - `submit` 이 성공하면 같은 내용을 `SHEET_WEBHOOK_URL` 로 보낸다(구글 시트 백업). **시트 전송이 실패해도 신청은 성공**으로 처리하고, 실패 사실만 서버 로그에 남긴다. 승인·반려 결과도 시트에 한 줄 더 보낸다.
 - `SHEET_WEBHOOK_URL` 이 비어 있으면 시트 전송을 건너뛴다.
+- Apps Script 웹 앱은 주소만 알면 누구나 쓸 수 있으므로, 요청 본문에 `SHEET_SECRET` 을 함께 보내고 스크립트가 맞을 때만 저장한다.
 
 ## 6. 자동 배치 (`extract`)
 
