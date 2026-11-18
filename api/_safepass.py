@@ -212,7 +212,8 @@ def events(q):
                     la = lo = 0
                 seoul.append({"title": r.get("TITLE", ""), "cat": r.get("CODENAME", ""), "gu": r.get("GUNAME", ""), "start": start, "end": end,
                               "time": r.get("PRO_TIME", ""), "place": r.get("PLACE", ""), "fee": r.get("USE_FEE", ""), "free": r.get("IS_FREE", ""),
-                              "url": r.get("HMPG_ADDR", ""), "lat": la if 37 < la < 38 else None, "lng": lo if 126 < lo < 128 else None})
+                              "url": r.get("HMPG_ADDR", ""), "img": r.get("MAIN_IMG", ""),
+                              "lat": la if 37 < la < 38 else None, "lng": lo if 126 < lo < 128 else None})
             if r.get("GUNAME") != "성북구" or end < today:
                 continue
             try:
@@ -222,7 +223,7 @@ def events(q):
             # 출연자 실명(PLAYER) · 문의 연락처(INQUIRY)는 보내지 않음
             out.append({"title": r.get("TITLE", ""), "cat": r.get("CODENAME", ""), "start": str(r.get("STRTDATE", ""))[:10], "end": end,
                         "time": r.get("PRO_TIME", ""), "place": r.get("PLACE", ""), "fee": r.get("USE_FEE", ""),
-                        "free": r.get("IS_FREE", ""), "url": r.get("HMPG_ADDR", ""),
+                        "free": r.get("IS_FREE", ""), "url": r.get("HMPG_ADDR", ""), "img": r.get("MAIN_IMG", ""),
                         "lat": lat if 37 < lat < 38 else None, "lng": lng if 126 < lng < 128 else None})
         out.sort(key=lambda e: e["start"])
         seoul.sort(key=lambda e: (e["start"] > today, e["start"]))   # 진행 중 먼저, 그다음 가까운 날짜
@@ -253,25 +254,39 @@ def tour(q):
     if not key:
         return {"ok": False, "reason": ".env 에 DATA_GO_KR_KEY 가 없습니다"}
 
+    def fetch(radius, rows, ctype=None):
+        p = {"serviceKey": key, "MobileOS": "ETC", "MobileApp": "SafePass", "_type": "json",
+             "mapX": f"{lng:.6f}", "mapY": f"{lat:.6f}", "radius": radius, "arrange": "E", "numOfRows": rows, "pageNo": 1}
+        if ctype:
+            p["contentTypeId"] = ctype
+        items = get_json(base + "/locationBasedList2?" + urlencode(p))["response"]["body"]["items"]
+        items = items.get("item", []) if isinstance(items, dict) else []
+        return items if isinstance(items, list) else [items]
+
     def go():
-        url = base + "/locationBasedList2?" + urlencode({
-            "serviceKey": key, "MobileOS": "ETC", "MobileApp": "SafePass", "_type": "json",
-            "mapX": f"{lng:.6f}", "mapY": f"{lat:.6f}", "radius": 2000, "arrange": "E", "numOfRows": 40, "pageNo": 1})
         try:
-            body = get_json(url)
-            items = body["response"]["body"]["items"]
-            items = items.get("item", []) if isinstance(items, dict) else []
+            raw = fetch(2000, 40)
         except Exception as e:
             return {"ok": False, "reason": f"한국관광공사 호출 실패: {e}"}
-        out = []
-        for it in items if isinstance(items, list) else [items]:
+        # 가까운 40곳을 음식점이 다 차지하면(특히 한국어) 관광지 · 문화시설이 0이 된다.
+        # 그 둘이 6곳보다 적으면 종류를 정해 반경 5km 로 더 받아 온다. 더 받기가 실패해도 처음 결과는 그대로 쓴다
+        want = [c for c, k in kinds.items() if k in ("spot", "culture")]
+        if sum(1 for it in raw if kinds.get(str(it.get("contenttypeid"))) in ("spot", "culture")) < 6:
+            for c in want:
+                try:
+                    raw += fetch(5000, 20, c)
+                except Exception:
+                    pass
+        out, seen = [], set()
+        for it in raw:
             kind = kinds.get(str(it.get("contenttypeid")))
-            if not kind:
+            if not kind or it.get("contentid") in seen:
                 continue
             try:
                 ilat, ilng = float(it.get("mapy")), float(it.get("mapx"))
             except (TypeError, ValueError):
                 continue
+            seen.add(it.get("contentid"))
             out.append({"id": it.get("contentid"), "kind": kind, "title": it.get("title", ""), "addr": it.get("addr1", ""),
                         "lat": ilat, "lng": ilng, "dist": float(it.get("dist") or 0), "img": it.get("firstimage", "")})
         return {"ok": True, "lang": lang, "count": len(out), "items": out, "src": f"한국관광공사 {env_name}"}
@@ -395,9 +410,16 @@ def translate(q):
     if todo:
         what = ("names of long-running local shops and restaurants; give the romanized name followed by what it is in "
                 "parentheses only when the Korean name clearly says it (e.g. 보리밥 = barley rice); never invent facts"
-                if kind == "shop" else "titles of cultural events in Seoul; keep bracketed organizer names short")
+                if kind == "shop" else
+                "titles of cultural events in Seoul. Translate every part, including organizer names in square "
+                "brackets (e.g. [서울문화재단] = Seoul Foundation for Arts and Culture); a name with no common translation "
+                "is written by sound in the target language's usual script (katakana for Japanese, Chinese characters "
+                "for Chinese, Latin letters for English). Weekdays must be exact and written in the target language "
+                "(월 Monday, 화 Tuesday, 수 Wednesday, 목 Thursday, 금 Friday, 토 Saturday, 일 Sunday; so 수요 공연 is a "
+                "Wednesday performance: 水曜公演 in Japanese, 周三演出 in Chinese); write the whole result in the target "
+                "language only; keep numbers, dates and times unchanged; never invent facts")
         prompt = (f"Translate the Korean texts below into {LANG_NAME[lang]} for foreign tourists. They are {what}. "
-                  f"Keep each under 14 words. Return JSON: {{\"items\": [ ...same order, same count... ]}}.\n"
+                  f"Keep each under 18 words. Return JSON: {{\"items\": [ ...same order, same count... ]}}.\n"
                   + json.dumps(todo, ensure_ascii=False))
         try:
             items = json.loads(_ask_ai(prompt)).get("items", [])
@@ -651,8 +673,28 @@ def toilets(q):
     return cached("toilets", 24 * 3600, go)
 
 
+# ---------- 승인 숙소 하나 (숙소 코드로) ----------
+# 관리자가 승인한 숙소는 api/_data/stays_registered.json ({"<코드>": {...숙소 정보..., "lat", "lng"}}).
+# 목록 전체는 돌려주지 않는다 — 코드를 아는 사람만 그 숙소 하나를 받는다.
+STAYS_FILE = API_DIR / "_data" / "stays_registered.json"
+
+
+def stay(q):
+    code = ((q.get("code") or [""])[0] or "").strip().upper()
+    if not re.fullmatch(r"[A-Z0-9]{6}", code):
+        return {"ok": False, "reason": "숙소 코드는 영문 · 숫자 6자리입니다"}
+    try:
+        reg = json.loads(STAYS_FILE.read_text(encoding="utf-8") or "{}")
+    except (OSError, ValueError):
+        reg = {}
+    s = reg.get(code) if isinstance(reg, dict) else None
+    if not isinstance(s, dict):
+        return {"ok": False, "reason": "없는 숙소 코드"}
+    return {"ok": True, "code": code, "stay": s}
+
+
 ROUTES = {
-    "safety": safety, "wifi": wifi, "toilets": toilets,"config": config, "weather": weather, "dust": dust, "translate": translate, "models": ai_models, "data": data, "events": events, "tour": tour, "walk": walk}
+    "stay": stay, "safety": safety, "wifi": wifi, "toilets": toilets,"config": config, "weather": weather, "dust": dust, "translate": translate, "models": ai_models, "data": data, "events": events, "tour": tour, "walk": walk}
 
 
 def respond(name, q):

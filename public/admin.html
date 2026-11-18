@@ -125,6 +125,12 @@ $("akBtn").onclick=async()=>{
 };
 $("ak").addEventListener("keydown",e=>{if(e.key==="Enter")$("akBtn").click();});
 $("out").onclick=()=>{AK="";location.reload();};
+// 세이프패스 관리자 모드(index.html)가 이 화면을 품을 때: 키는 같은 출처 postMessage 로만 받는다 (주소에 넣지 않음)
+addEventListener("message",e=>{
+  if(e.origin!==location.origin||e.source!==window.parent||window.parent===window)return;
+  const d=e.data;if(!d||d.type!=="sp-admin-key"||typeof d.key!=="string")return;
+  $("ak").value=d.key;$("akBtn").click();
+});
 
 /* ----- 키 발급 ----- */
 $("issueBtn").onclick=async()=>{
@@ -157,6 +163,7 @@ function card(a){
   d.innerHTML=`<h3>${esc(n.ko||n.en||"(이름 없음)")}${n.en&&n.ko?` <span class="small">${esc(n.en)}</span>`:""}<span class="st ${a.status}">${ST[a.status]||esc(a.status)}</span>${s.sample?'<span class="badge">샘플</span>':""}</h3>
    <dl>${row("유형",KIND[s.kind])}${row("주소",s.addrKo)}${row("영문 주소",s.addrEn)}${row("체크인 · 아웃",[s.checkIn,s.checkOut].filter(Boolean).join(" / "))}
    ${row("대표 전화",s.tel)}${row("대표 이메일",s.email)}${row("와이파이",s.wifi)}${row("편의시설",(s.amen||[]).join(", "))}
+   ${(s.notes||{}).ko||(s.notes||{}).en?`<dt>숙소에서 알려 드려요</dt><dd style="white-space:pre-wrap">${esc((s.notes||{}).ko||(s.notes||{}).en)}</dd>`:""}
    ${row("신청 시각",a.submittedAt)}${row("결정 시각",a.decidedAt)}${row("키 종류",a.keyKind==="demo"?"시연용":"정식")}${row("신청 id",a.id)}</dl>
    <details><summary>전체 내용 보기</summary><pre>${esc(JSON.stringify(s,null,2))}</pre></details>`;
   if(a.status==="pending"){
@@ -176,7 +183,7 @@ function card(a){
       const j=await api(body);
       if(!j.ok){box.querySelectorAll("button").forEach(x=>x.disabled=false);say(msg,j.reason||"오류","bad");return;}
       if(dec==="reject"){say(msg,"반려했습니다","good");d.querySelector(".st").className="st rejected";d.querySelector(".st").textContent="반려";box.querySelector(".row").remove();return;}
-      say(msg,"승인했습니다. 아래 JSON 을 public/stays_registered.json 에 넣고 push 해 주세요.","good");
+      say(msg,"승인했습니다. 아래 JSON 을 api/_data/stays_registered.json 에 넣고 push 해 주세요.","good");
       box.querySelectorAll(".row").forEach(r=>r.remove());
       d.querySelector(".st").className="st approved";d.querySelector(".st").textContent="승인";
       box.querySelector(".out").appendChild(result(j.code,j.entry,j.url));
@@ -188,17 +195,31 @@ function card(a){
   }
   return d;
 }
+const NL=[["ko","한국어"],["en","English"],["zh","中文"],["ja","日本語"]];
 function result(code,entry,url){
-  const w=document.createElement("div"),id="e_"+code;
+  const w=document.createElement("div"),id="e_"+code,st=entry[code]||{};
+  st.notes=Object.assign({ko:"",en:"",zh:"",ja:""},st.notes||{});   // 예전 숙소는 notes 가 없어도 빈 칸으로
   w.innerHTML=`<div class="small">숙소 코드</div><div class="code">${esc(code)}</div>
-   <label for="${id}">붙여 넣을 JSON (public/stays_registered.json 맨 바깥 { } 안에 이어 붙이기)</label>
-   <textarea id="${id}" readonly>${esc(JSON.stringify(entry,null,2))}</textarea>
+   <fieldset style="border:1px solid #ddd;border-radius:8px;padding:8px 10px;margin:8px 0"><legend class="small">숙소에서 알려 드려요 (고치면 아래 JSON 에 바로 반영 · 언어마다 500자)</legend>
+   ${NL.map(([l,n])=>`<label for="${id}_n_${l}">${n}</label><textarea id="${id}_n_${l}" data-l="${l}" maxlength="500" style="min-height:70px">${esc(st.notes[l])}</textarea>`).join("")}</fieldset>
+   <label for="${id}">붙여 넣을 JSON (api/_data/stays_registered.json 맨 바깥 { } 안에 이어 붙이기)</label>
+   <textarea id="${id}" readonly></textarea>
    <div class="row"><button type="button" class="ghost" data-c>JSON 복사</button></div><div class="msg" role="status"></div>
-   <div class="small" style="margin-top:8px">QR 주소: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a></div>
+   <div class="small" style="margin-top:8px">QR 주소: <a data-u href="" target="_blank" rel="noopener"></a></div>
+   <div class="row"><div><label for="${id}_in">체크인 날짜 (선택)</label><input type="date" id="${id}_in"></div>
+     <div><label for="${id}_out">체크아웃 날짜 (선택)</label><input type="date" id="${id}_out"></div></div>
+   <div class="small">날짜를 고르면 손님에게 줄 링크와 QR 에 날짜가 들어갑니다 (숙소 화면의 기간 · 홈 달력에 표시).</div>
+   <div class="msg" data-dm role="status"></div>
    <div class="qr"></div>`;
-  w.querySelector("[data-c]").onclick=()=>copy(JSON.stringify(entry,null,2),w.querySelector(".msg"));
-  try{const g=qrcode(0,"M");g.addData(url);g.make();w.querySelector(".qr").innerHTML=g.createImgTag(5,10,"숙소 "+code+" QR");}
-  catch(e){w.querySelector(".qr").textContent="QR 을 만들지 못했습니다";}
+  const json=()=>JSON.stringify(entry,null,2),ta=w.querySelector("#"+id);ta.value=json();
+  w.querySelectorAll("textarea[data-l]").forEach(t=>t.oninput=()=>{st.notes[t.dataset.l]=t.value.trim();ta.value=json();});
+  w.querySelector("[data-c]").onclick=()=>copy(json(),w.querySelector(".msg"));
+  const draw=()=>{const i=w.querySelector("#"+id+"_in").value,o=w.querySelector("#"+id+"_out").value,ok=i&&o&&o>i;
+    const dm=w.querySelector("[data-dm]");dm.textContent=(i||o)&&!ok?"체크아웃은 체크인 다음 날 이후여야 합니다 (날짜 없이 만듭니다)":"";
+    const u=ok?url+"&in="+i+"&out="+o:url,a=w.querySelector("[data-u]");a.href=u;a.textContent=u;
+    try{const g=qrcode(0,"M");g.addData(u);g.make();w.querySelector(".qr").innerHTML=g.createImgTag(5,10,"숙소 "+code+" QR");}
+    catch(e){w.querySelector(".qr").textContent="QR 을 만들지 못했습니다";}};
+  w.querySelectorAll("input[type=date]").forEach(x=>x.onchange=draw);draw();
   return w;
 }
 </script>

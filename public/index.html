@@ -553,21 +553,331 @@ svg.i{width:1em;height:1em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-wi
   .pass-top h2{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){.perf{background-size:100% 2px}}
+
+/* ===== 홈 · ☰ 메뉴 · 관리자 (design.md: 하나뿐인 강조 = 입장권 모양 검색창, 나머지는 조용히) ===== */
+header{position:relative;z-index:80}
+.home{display:none}
+body.is-home .home{display:block}
+body.is-home .app{display:none}
+body:not(.admin) .hbtn.demo{display:none}
+.hbtn[hidden]{display:none}
+.menu-w{position:relative}
+.menu-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--stone);background:var(--paper);border-radius:999px;padding:0}
+.menu-btn svg.i{font-size:20px}
+.menu-pop{position:absolute;right:0;top:calc(100% + 8px);width:min(260px,calc(100vw - 32px));background:var(--paper);border:1px solid var(--stone);border-radius:14px;padding:12px;display:grid;gap:6px;box-shadow:0 8px 24px rgba(31,43,54,.14)}
+.menu-pop[hidden]{display:none}
+.menu-lab{font-size:13.5px;color:var(--giwa-2)}
+.menu-pop .lgw select.lang{width:100%;height:44px;font-size:15px}
+.menu-it{display:flex;align-items:center;min-height:44px;padding:0 4px;border:0;border-top:1px solid var(--stone-2);background:none;color:var(--giwa);text-decoration:none;font-size:15px;text-align:left;width:100%}
+
+.home{padding-bottom:140px}
+.home-hero{background:var(--celadon) var(--hero-img,none) center/cover no-repeat;padding:36px 16px 44px;display:flex;flex-direction:column;align-items:center;gap:14px}
+/* 첫 방문 · 브라우저 언어가 한국어가 아닐 때만: 카드 위 언어 칩 한 줄 */
+.home-langs{width:min(520px,100%);display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#fff}
+.home-langs[hidden]{display:none}
+.home-langs p{margin:0 6px 0 0;font-size:14.5px;font-weight:600}
+.home-langs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:inherit;font-size:14.5px}
+.home-langs button[aria-pressed="true"]{background:#fff;color:var(--celadon-d);border-color:#fff;font-weight:600}
+.home-langs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:480px){.home-langs p{flex-basis:100%}.home-langs button{padding:0 12px}}
+/* 머리줄: 로고 = 홈 링크, 언어 = 늘 보이는 🌐 버튼 */
+a.logo{color:inherit;text-decoration:none;border-radius:8px}
+a.logo:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
+.hd-lang select.lang{height:40px;border-radius:999px;padding:0 12px 0 31px;font-size:14px;max-width:118px;cursor:pointer}
+.menu-pop .menu-it:first-child{border-top:0}
+@media(max-width:380px){.logo b .kn{display:none}.hd-lang select.lang{padding-right:6px}}
+.home-pass{width:min(520px,100%);background:var(--paper);border-radius:18px;padding:22px 22px 20px}
+.home-t{margin:0;font-family:var(--serif);font-weight:400;font-synthesis:none;font-size:28px;line-height:1.25;color:var(--giwa)}
+.home-s{margin:6px 0 18px;font-size:15.5px;line-height:1.55;color:var(--giwa-2)}
+.home-perf{position:relative;height:2px;margin:0 -4px 20px;background:repeating-linear-gradient(90deg,var(--stone) 0 7px,transparent 7px 13px) left center/100% 2px no-repeat;animation:perfdraw .9s .25s ease-out both}
+.home-perf::before,.home-perf::after{content:"";position:absolute;top:-10px;width:20px;height:20px;border-radius:50%;background:var(--celadon)}
+.home-perf::before{left:-28px}.home-perf::after{right:-28px}
+.home-form{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* 입력 칸은 하나. 6칸은 배경 그림이고, 고정폭 글꼴 + 글자 간격으로 글자를 칸 가운데에 맞춘다 */
+.home-code{--cell:44px;--gap:6px;flex:none;box-sizing:content-box;width:calc(var(--cell)*6 - var(--gap));height:56px;border:0;border-radius:0;
+  padding:0 0 0 calc((var(--cell) - var(--gap) - 1ch)/2);margin:0;
+  font:400 26px/56px ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:calc(var(--cell) - 1ch);color:var(--giwa);caret-color:var(--celadon);
+  background:repeating-linear-gradient(90deg,var(--celadon) 0 calc(var(--cell) - var(--gap)),transparent 0 var(--cell)) left bottom/calc(var(--cell)*6) 2px no-repeat,
+             repeating-linear-gradient(90deg,var(--hanji) 0 calc(var(--cell) - var(--gap)),transparent 0 var(--cell)) left top/calc(var(--cell)*6) 100% no-repeat;
+  margin-right:calc(-1*(var(--cell) - var(--gap) - 1ch)/2)}
+.home-go{flex:1 1 96px;height:56px;padding:0 20px;border:0;border-radius:999px;background:var(--celadon);color:#fff;font-weight:600;font-size:16px}
+.home-msg{margin:12px 0 0;font-size:14.5px;color:var(--giwa)}
+.home-msg:empty{display:none}
+@media(max-width:380px){.home-pass{padding:20px 16px 18px}.home-perf::before{left:-22px}.home-perf::after{right:-22px}.home-code{--cell:40px;--gap:5px;font-size:24px}}
+
+.home-rows{max-width:1180px;margin:0 auto}
+.home-row{margin-top:30px}
+.home-rh{display:flex;align-items:center;gap:12px;padding:0 16px;margin-bottom:12px}
+.home-rh h2{margin:0;flex:1;min-width:0;font-family:var(--serif);font-weight:400;font-synthesis:none;font-size:21px;line-height:1.3}
+.home-all{border:0;background:none;padding:8px 2px;color:var(--celadon-d);font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.home-nav{display:none;gap:6px}
+.home-nav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--stone);background:var(--paper);display:grid;place-items:center;padding:0}
+@media(min-width:951px){.home-nav{display:flex}}
+.home-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:2px 16px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.home-track::-webkit-scrollbar{display:none}
+.home-card{flex:0 0 clamp(196px,62vw,250px);scroll-snap-align:start;display:flex;flex-direction:column;gap:3px;text-align:left;border:0;background:none;padding:0;color:var(--giwa);min-width:0}
+.home-ph{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--celadon-s);border:1px solid var(--stone-2);margin-bottom:6px}
+.home-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.home-ph.noimg{display:grid;place-items:center;color:var(--celadon)}
+.home-ph.noimg svg.i{font-size:40px}
+.home-ct{font-size:15.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home-cl{font-size:13.5px;line-height:1.5;color:var(--giwa-2);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home-src{font-size:12px;color:var(--giwa-2)}
+.home-card .ai{margin:0;font-size:13px}
+.ai.orig{font-size:12.5px;color:var(--giwa-2)}.ai.orig i{margin:0 6px 0 0}
+.home-row.icons .home-card{flex-basis:clamp(180px,52vw,220px);background:var(--paper);border:1px solid var(--stone-2);border-radius:12px;padding:14px}
+.home-row.icons .home-ph,.home-row.icons .home-ph.noimg{aspect-ratio:auto;width:auto;height:auto;border:0;background:none;margin:0 0 6px;display:block;color:var(--celadon)}
+.home-row.icons .home-ph svg.i{font-size:28px}
+.home-card:focus-visible{outline:2px solid var(--celadon);outline-offset:2px;border-radius:12px}
+.home-empty{margin:0;font-size:14px;color:var(--giwa-2)}
+
+#hsheet{z-index:94}
+.hs-box{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--paper);border-radius:16px 16px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;align-content:start}
+@media(min-width:951px){.hs-box{border-radius:16px}}
+.hs-head{display:flex;align-items:flex-start;gap:12px}
+.hs-t{margin:0;flex:1;min-width:0;font-family:var(--serif);font-weight:400;font-synthesis:none;font-size:22px;line-height:1.3;overflow-wrap:anywhere}
+.hs-x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--hanji);display:grid;place-items:center;padding:0}
+.hs-x svg.i{font-size:20px}
+.hs-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.hs-box p{margin:0;font-size:15.5px;line-height:1.6;overflow-wrap:anywhere}
+.hs-box p.note{font-size:13.5px;color:var(--giwa-2)}
+.hs-box .ai{display:block;margin:0}
+.hs-acts{display:flex;flex-wrap:wrap;gap:8px}
+.hs-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--stone);background:var(--paper);color:var(--giwa);font-weight:600;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
+.hs-btn.main{background:var(--celadon);border-color:var(--celadon);color:#fff}
+.hs-list{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px;line-height:1.6}
+.hs-tel{display:grid;gap:8px}
+.hs-tel a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:8px 12px;border:1px solid var(--stone-2);border-radius:12px;text-decoration:none;color:var(--giwa)}
+.hs-tel b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--celadon-d);min-width:60px}
+.hs-box .tbs{margin:0}
+.adm-in{height:44px;border:1px solid var(--stone);border-radius:10px;padding:0 12px;font:inherit;background:#fff;width:100%}
+.adm-wide{width:min(980px,100%)}
+.adm-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.adm-frame{width:100%;height:70vh;border:1px solid var(--stone-2);border-radius:12px;background:#fff}
+.adm-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+/* 숙소 코드: 틀림 = 흔들림 + 경고 호박색(--dan) 밑줄(빨강은 SOS 전용) / 맞음 = 절취선에서 찢어짐 → 화면 페이드 */
+@keyframes home-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.home-pass.shake{animation:home-shake .4s ease-in-out}
+.home-code.bad{background-image:repeating-linear-gradient(90deg,var(--dan) 0 calc(var(--cell) - var(--gap)),transparent 0 var(--cell)),
+             repeating-linear-gradient(90deg,var(--hanji) 0 calc(var(--cell) - var(--gap)),transparent 0 var(--cell))}
+/* 찢기: 위 · 아래 조각(.home-tear 틀 안에 카드 복제 + 섬유선 · 그림자 띠). 찢는 진행(clip-path)은 JS 가 매 프레임,
+   끝난 뒤 위 조각은 오른쪽 끝을 축으로 돌며 빠지고(ease-in) 아래 조각은 제자리에서 흐려진다 */
+.home-tear{position:fixed;z-index:85;margin:0;pointer-events:none;will-change:transform,filter,opacity}
+.home-tear>*{position:absolute;inset:0}
+.home-tear>.home-pass{box-sizing:border-box;width:100%;height:100%;margin:0}
+.home-tear .home-perf{animation:none}
+.home-tear .fib{background:rgba(255,255,255,.7)}
+.home-tear .shd{background:rgba(31,43,54,.2)}
+.home-tear.up{transition:transform .45s cubic-bezier(.55,0,1,.45),opacity .45s cubic-bezier(.55,0,1,.45),filter .45s cubic-bezier(.55,0,1,.45)}
+.home-tear.up.fall{transform:rotate(4deg) translateY(-34px);opacity:0;filter:blur(3px)}
+.home-tear.down{transition:opacity .45s cubic-bezier(.55,0,1,.45),filter .45s cubic-bezier(.55,0,1,.45)}
+.home-tear.down.fall{opacity:.35;filter:blur(3px)}
+.home-pass.blur{filter:blur(4px);opacity:.4}
+.home-pass.blur{transition:filter .3s ease,opacity .3s ease}
+@media(prefers-reduced-motion:reduce){.home-pass.blur{transition:filter .3s ease,opacity .3s ease!important}}
+html[data-size="1"] .home-rows,html[data-size="1"] .hs-box{zoom:1.12}
+html[data-size="2"] .home-rows,html[data-size="2"] .hs-box{zoom:1.25}
+
+/* ===== v3 단청 · 한옥 층 — 규칙: docs/디자인시스템/design.md (위 규칙을 덮어쓴다) =====
+   뇌록(--celadon) 면 + 석간주 주홍(--juhong, 선 · 작은 장식만) + 한지 질감. 장식은 선화로 옅게, 정보보다 눈에 띄지 않게.
+   색은 모두 변수 · currentColor 로 걸어 고대비(나중에 어두운 모드)에서도 함께 바뀐다 */
+:root{--juhong:#A64A32;--juhong-s:#F3E2DA;--juhong-l:#C8694C;--paper:#FCF9F1;
+  --hanji-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root.hicon{--juhong:#7A2E1C;--juhong-s:#F6E6E0;--juhong-l:#F0B49C;--hanji-tex:none}
+body{background-image:var(--hanji-tex);font-variant-numeric:lining-nums tabular-nums}   /* 숫자 · 날짜는 자릿수 맞춤으로 또렷하게 */
+.home-pass,.home-row.icons .home-card,.hs-box{background-image:var(--hanji-tex)}
+/* 모서리: 살짝 각지게 */
+.home-pass{border-radius:10px}
+.home-ph,.home-row.icons .home-card,.home-card:focus-visible{border-radius:6px}
+.hs-box{border-radius:10px 10px 0 0}
+@media(min-width:951px){.hs-box{border-radius:10px}}
+
+/* 홈 머리: 휴대전화 한 단 / PC 두 단(왼쪽 큰 문구 + 언어 칩, 오른쪽 숙소 코드 카드). 아래 가장자리는 양끝이 들린 처마 곡선 */
+.home-hero{position:relative;display:flex;justify-content:center;padding:36px 16px 64px;
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 39px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V5C900 42 300 42 0 5Z'/%3E%3C/svg%3E") bottom/100% 40px no-repeat;
+          mask:linear-gradient(#000,#000) top/100% calc(100% - 39px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V5C900 42 300 42 0 5Z'/%3E%3C/svg%3E") bottom/100% 40px no-repeat}
+.home-hero-in{position:relative;z-index:1;width:min(1100px,100%);display:flex;flex-direction:column;align-items:center;gap:14px}
+.home-intro{width:min(520px,100%);color:#fff}
+.home-intro:not(:has(.home-langs:not([hidden]))){display:none}
+.home-hero-t,.home-hero-s{display:none}
+/* 처마 · 기와 골 선화 (흰 선, 아주 옅게) */
+.home-eave{position:absolute;left:0;right:0;bottom:0;width:100%;height:76px;color:#fff;pointer-events:none}
+.home-eave .ln{opacity:.17}
+/* 기와 줄 끝선(처마 선)만 석간주 주홍. 뇌록 위에서 보이도록 한 단계 밝은 주홍, SOS 빨강(#D7263D)보다 탁한 흙빛 */
+.home-eave .end{stroke:var(--juhong-l);stroke-width:2;opacity:.9}
+/* 큰 문구의 '성북': 한옥 대문 그림(팀 시안 SVG, aria-hidden) 가운데에 HTML 글자를 겹친다. 단어가 길면 gateSvg(D)가 대문 가운데만 넓힌다 */
+.home-gate{--gh:3.375em;position:relative;display:inline-block;flex:none;line-height:1}
+.home-gate svg{display:block;height:var(--gh);width:calc(var(--gh) * var(--gw,320) / 200)}
+.home-gate b{position:absolute;left:0;right:0;top:51%;text-align:center;font-weight:400;white-space:nowrap;-webkit-text-stroke:.6px #fff;paint-order:stroke fill}
+.home-gate-r{padding-bottom:.32em}
+/* 대문과 옆 문장 사이: 기둥 바깥 빈칸(38칸)+gap 의 절반만 남긴다 */
+.home-gate+.home-gate-r,.home-gate-r+.home-gate{margin-left:-.504em}
+/* 홈 PC(1024px 이상) 두 칸: 왼쪽 사진 줄, 오른쪽 340px 칸(오늘의 성북 세로 쌓기 + 행사 달력)은 sticky.
+   오른쪽 끝은 SOS · 챗봇 버튼(화면 오른쪽에서 약 91px)과 겹치지 않게 비운다 */
+@media(min-width:1024px){
+  .home-rows{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 28px;align-items:start;padding-right:max(0px,calc(104px - max(0px,(100vw - 1180px) / 2)))}
+  .home-main{grid-column:1;grid-row:1;min-width:0}
+  .home-side{grid-column:2;grid-row:1;position:sticky;top:72px;max-height:calc(100vh - 88px);overflow:auto;overscroll-behavior:contain;padding-bottom:12px}
+  .home-side .home-nav{display:none}
+  .home-side .home-rh{flex-wrap:wrap;row-gap:4px}
+  .home-side .home-rh h2{font-size:19px;flex:1 0 auto;max-width:100%}
+  .home-side .home-track{flex-direction:column;overflow:visible;scroll-snap-type:none}
+  .home-side .home-card,.home-side .home-row.icons .home-card{flex:none;width:auto}
+  .home-rows .home-side+.home-main>.home-row:first-child{margin-top:30px}
+  .home-rows .home-side+.home-main>.home-row:first-child::before{display:none}
+}/* 휴대전화: 큰 문구 한 줄만(설명 숨김). 화면 너비에 맞춰 글자 크기 */
+@media(max-width:899px){
+  .home-intro,.home-intro:not(:has(.home-langs:not([hidden]))){display:block}
+  .home-hero-t{display:flex;align-items:flex-end;justify-content:center;gap:.2em;margin:0;font-family:var(--serif);font-weight:400;font-synthesis:none;font-size:clamp(20px,6.4vw,30px);line-height:1.25;color:#fff;white-space:nowrap}
+  .home-gate{--gh:2.875em}
+  .home-gate+.home-gate-r,.home-gate-r+.home-gate{margin-left:-.423em}
+}
+/* 찾기 버튼: 마우스를 올리거나 키보드 초점이면 주홍 테두리 */
+.home-go:hover{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--juhong)}
+.home-go:focus-visible{outline:2px solid var(--juhong);outline-offset:3px}
+@media(min-width:900px){
+  .home-hero{padding:60px 24px 96px}
+  .home-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:56px;align-items:center}
+  .home-intro,.home-intro:not(:has(.home-langs:not([hidden]))){display:block;width:auto}
+  .home-hero-t{display:flex;align-items:flex-end;flex-wrap:wrap;gap:0 .25em;margin:0 0 12px;font-family:var(--serif);font-weight:400;font-synthesis:none;font-size:clamp(30px,3.2vw,42px);line-height:1.2;color:#fff}
+  .home-gate{--gh:3.375em}
+  .home-hero-s{display:block;margin:0 0 24px;max-width:30em;font-size:17px;line-height:1.6;color:rgba(255,255,255,.9)}
+  .home-langs{width:auto}
+  .home-pass{width:100%}
+  .home-eave{height:96px}
+}
+/* 섹션 제목 옆 작은 단청 띠(머리초를 단순화) */
+.home-rh h2::before{content:"";display:inline-block;width:36px;height:12px;margin-right:10px;vertical-align:.08em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 10'%3E%3Crect width='30' height='10' rx='1' fill='%232F6B5C'/%3E%3Crect width='5' height='10' fill='%23A64A32'/%3E%3Crect x='25' width='5' height='10' fill='%23A64A32'/%3E%3Cpath d='M7.5 1v8M9.5 1v8M20.5 1v8M22.5 1v8' stroke='%23FCF9F1' stroke-width='.8'/%3E%3Ccircle cx='15' cy='5' r='3.2' fill='%23FCF9F1'/%3E%3Ccircle cx='15' cy='5' r='1.5' fill='%23A64A32'/%3E%3C/svg%3E") center/contain no-repeat}
+/* 줄 사이 구분: 띠살 창살 패턴을 아주 옅게 */
+.home-row+.home-row,.home-side+.home-main>.home-row:first-child{margin-top:24px}
+.home-row+.home-row::before,.home-side+.home-main>.home-row:first-child::before{content:"";display:block;height:10px;margin:0 16px 22px;background:var(--stone);opacity:.6;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10'%3E%3Cpath d='M0 .5H48M0 9.5H48M0 5H10M14 5H34M38 5H48M3 0v10M9 0v10M15 0v10M21 0v10M27 0v10M33 0v10M39 0v10M45 0v10' stroke='%23000' stroke-width='1' fill='none'/%3E%3C/svg%3E") left center/48px 10px repeat-x;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10'%3E%3Cpath d='M0 .5H48M0 9.5H48M0 5H10M14 5H34M38 5H48M3 0v10M9 0v10M15 0v10M21 0v10M27 0v10M33 0v10M39 0v10M45 0v10' stroke='%23000' stroke-width='1' fill='none'/%3E%3C/svg%3E") left center/48px 10px repeat-x}
+/* 홈 「나의 숙소」 카드 */
+.home-my-l{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--celadon-d)}
+.home-my-s{display:inline-block;margin:6px 0 0;padding:2px 8px;border:1px solid var(--stone);border-radius:999px;font-size:12px;color:var(--giwa-2)}
+.home-my-s[hidden]{display:none}
+.home-my .home-t{margin-bottom:16px}
+.home-my-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.home-my-acts .home-go{flex:1 1 100%;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.home-my-b{min-height:44px;padding:0 4px;border:0;background:none;color:var(--celadon-d);font:inherit;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.home-my-b+.home-my-b{margin-left:auto;color:var(--giwa-2)}
+/* 숙소 화면: 기간 · 날짜 고르기 · 숙소 주인 안내 */
+.stay-n{font-weight:600;color:var(--juhong)}
+.my-dates{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.my-dates input{height:40px;border:1px solid var(--stone);border-radius:6px;padding:0 8px;font:inherit;background:#fff;max-width:150px}
+.my-msg{display:block;margin-top:4px;color:var(--giwa-2)}
+.host-notes{margin:4px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.65}
+.host-notes a{color:var(--celadon-d);word-break:break-all}
+/* 홈 달력 */
+.home-cal .home-rh h2{flex:0 1 auto}
+.cal-ym{flex:1;font-size:15px;font-weight:600;color:var(--giwa-2)}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--stone);background:var(--paper);display:grid;place-items:center;padding:0}
+.cal{margin:0 16px;max-width:640px}
+.cal-h,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-h span{text-align:center;font-size:12.5px;color:var(--giwa-2);padding:4px 0}
+.cal-c{position:relative;min-height:52px;border:0;background:none;padding:4px 2px 12px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--giwa);font:inherit;border-radius:6px}
+.cal-c.wk{background:var(--celadon-s)}
+.cal-c.stay{background:var(--juhong-s);border-radius:0}
+.cal-c.in{border-radius:6px 0 0 6px;box-shadow:inset 2px 0 0 var(--juhong)}
+.cal-c.out{border-radius:0 6px 6px 0;box-shadow:inset -2px 0 0 var(--juhong)}
+.cal-c.in.out{border-radius:6px}
+.cal-n{font-size:15px;font-weight:500;line-height:1.6}
+.cal-c.today .cal-n{min-width:28px;border-radius:999px;background:var(--celadon);color:#fff;font-weight:600}
+.cal-tag{display:flex;flex-direction:column;align-items:center;font-size:10.5px;line-height:1.15;font-weight:600;color:var(--juhong);text-align:center}
+.cal-tag svg.i{font-size:13px}
+.cal-dot{position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--celadon)}
+.cal-leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0 0;font-size:13px;color:var(--giwa-2)}
+.cal-leg .cal-dot{position:static;margin:0}
+.lg-stay{display:inline-block;width:18px;height:10px;background:var(--juhong-s);box-shadow:inset 2px 0 0 var(--juhong)}
+.cal-leg .lg-stay~.cal-dot{margin-left:8px}
+.cal-c:focus-visible{outline:2px solid var(--celadon);outline-offset:-2px}
+.cal-mark{font-weight:600;color:var(--juhong)}
+.cal-list li{display:grid;gap:2px}
+.cal-list small{color:var(--giwa-2);font-size:13.5px}
+@media(max-width:380px){.cal{margin:0 10px}.cal-c{min-height:48px}.cal-tag{font-size:9.5px}}
+/* 사진 없는 카드: 기와 · 문살 선화 */
+.home-ph.noimg{color:var(--celadon);background:var(--celadon-s) var(--hanji-tex)}
 </style>
 <link rel="stylesheet" href="chat.css">
 </head>
 <body>
 <header>
-  <div class="logo" onclick="go('home')"><img src="sp-icon-192.png" alt=""><b>SafePass <span class="kn">세이프패스</span></b><small id="tagline"></small></div>
+  <a class="logo" href="./" id="logoLink"><img src="sp-icon-192.png" alt=""><b>SafePass <span class="kn">세이프패스</span></b><small id="tagline"></small></a>
   <div class="hd-r">
     <button type="button" class="a11y" id="aSize" onclick="cycleSize()">가</button><button type="button" class="a11y" id="aHc" onclick="toggleHc()" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
-    <span class="lgw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select class="lang" id="lang" aria-label="Language">
-      <option value="en">EN</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option>
-    </select></span>
+    <button type="button" class="hbtn" id="homeBtn" onclick="goHome()" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg> <span id="homeTxt"></span></button>
     <button class="hbtn install" id="installBtn" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg> <span id="installTxt"></span></button>
     <button class="hbtn demo" id="demoBtn" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg> 시연</button>
+    <!-- 언어: 메뉴 밖, 머리줄에 늘 보임 (🌐 + 지금 언어 이름). 기기 고유 선택 창이 떠서 휴대전화에서도 쓰기 쉽다 -->
+    <span class="lgw hd-lang"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select class="lang" id="lang">
+      <option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option>
+    </select></span>
+    <div class="menu-w">
+      <button type="button" class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuPop"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="menu-pop" id="menuPop" hidden>
+        <a class="menu-it" href="register.html" id="menuReg"></a>
+        <button type="button" class="menu-it" id="menuAdmin" onclick="adminMenu()"></button>
+      </div>
+    </div>
   </div>
 </header>
+
+<!-- 홈: 숙소가 정해지지 않았을 때 (주소만 · 구청 QR · 없는 코드) -->
+<main class="home" id="home">
+  <section class="home-hero">
+   <!-- 처마 · 기와 골 선화. 아래 가장자리 곡선(.home-hero 의 mask)과 같은 모양을 따라간다 -->
+   <svg class="home-eave" viewBox="0 0 1200 76" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+     <defs><pattern id="eaveTile" patternUnits="userSpaceOnUse" width="20" height="76"><path d="M10 0V76" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></pattern>
+       <clipPath id="eaveClip"><path d="M0 15C300 52 900 52 1200 15V34C900 71 300 71 0 34Z"/></clipPath></defs>
+     <g class="ln"><rect width="1200" height="76" fill="url(#eaveTile)" clip-path="url(#eaveClip)"/>
+     <g fill="none" stroke="currentColor" stroke-width="1"><path d="M0 4C300 41 900 41 1200 4" vector-effect="non-scaling-stroke" opacity=".6"/><path d="M0 15C300 52 900 52 1200 15" vector-effect="non-scaling-stroke"/></g></g>
+     <path class="end" d="M0 34C300 71 900 71 1200 34" fill="none" vector-effect="non-scaling-stroke"/>
+   </svg>
+   <div class="home-hero-in">
+    <div class="home-intro">
+      <p class="home-hero-t" id="hHeroT"></p>
+      <p class="home-hero-s" id="hHeroS"></p>
+      <div class="home-langs" id="hLangs" role="group" aria-labelledby="hLangT" hidden><p id="hLangT">Choose your language</p>
+        <button type="button" lang="en" data-l="en">English</button><button type="button" lang="zh" data-l="zh">中文</button><button type="button" lang="ja" data-l="ja">日本語</button><button type="button" lang="ko" data-l="ko">한국어</button></div>
+    </div>
+    <div class="home-pass">
+      <h1 class="home-t" id="hT"></h1>
+      <p class="home-s" id="hS"></p>
+      <div class="home-perf" aria-hidden="true"></div>
+      <form class="home-form" id="hForm" novalidate>
+        <input class="home-code" id="hCode" maxlength="6" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+        <button type="submit" class="home-go" id="hGo"></button>
+      </form>
+      <p class="home-msg" id="hMsg" role="status" aria-live="polite"></p>
+    </div>
+    <!-- 이 기기에 저장된 숙소가 있으면 코드 입력 카드 대신 (숙소 이름 + 버튼 셋만. 기간은 숙소 화면에) -->
+    <div class="home-pass home-my" id="hMy" hidden>
+      <p class="home-my-l" id="hMyL"></p>
+      <h1 class="home-t" id="hMyN"></h1>
+      <span class="home-my-s" id="hMyS" hidden></span>
+      <div class="home-perf" aria-hidden="true"></div>
+      <div class="home-my-acts"><a class="home-go" id="hMyGo" href="./"></a>
+        <button type="button" class="home-my-b" id="hMyOther"></button><button type="button" class="home-my-b" id="hMyDel"></button></div>
+    </div>
+   </div>
+  </section>
+  <div class="home-rows" id="hRows"></div>
+</main>
+<div class="sheet" id="hsheet" hidden onclick="if(event.target===this)hsClose()"><div class="hs-box" role="dialog" aria-modal="true" aria-labelledby="hsT" id="hsBox"></div></div>
+<div class="sheet" id="admDlg" hidden onclick="if(event.target===this)admClose()"><form class="hs-box adm-box" role="dialog" aria-modal="true" aria-labelledby="admT" id="admForm" novalidate>
+  <h2 class="hs-t" id="admT"></h2>
+  <label class="menu-lab" for="admKey" id="admL"></label>
+  <input class="adm-in" id="admKey" type="password" autocomplete="off" spellcheck="false">
+  <p class="home-msg" id="admMsg" role="status" aria-live="polite"></p>
+  <div class="hs-acts"><button type="submit" class="hs-btn main" id="admGo"></button><button type="button" class="hs-btn" id="admX" onclick="admClose()"></button></div>
+</form></div>
+<div class="sheet" id="admSheet" hidden><div class="hs-box adm-wide" role="dialog" aria-modal="true" aria-label="숙소 신청 현황">
+  <div class="adm-head"><b>숙소 신청 현황</b><button type="button" class="hs-btn" onclick="document.getElementById('admSheet').hidden=true">닫기</button></div>
+  <div id="admFrameBox"></div>
+</div></div>
 
 <div class="app" id="app">
   <aside class="panel">
@@ -589,6 +899,12 @@ svg.i{width:1em;height:1em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-wi
 
   <aside class="demo" id="demoPanel" aria-label="시연 조작판">
     <div class="demo-tog-row"><button type="button" class="demo-tog" onclick="const d=document.getElementById('demoPanel');d.classList.toggle('fold');this.textContent=d.classList.contains('fold')?'시연 패널 펼치기 ▾':'시연 패널 접기 ▴'">시연 패널 접기 ▴</button></div>
+    <div>
+      <h4>0. 관리자</h4>
+      <div class="adm-row"><button type="button" class="demo-tog" onclick="admOpenList()">숙소 신청 현황 열기</button><button type="button" class="demo-tog" onclick="admDemoKeys()">시연용 활성화 키 받기</button></div>
+      <div id="admKeys" class="note"></div>
+      <p class="note">홈 시연 코드: 숙소 A <b>SBDEMA</b> · 숙소 B <b>SBDEMB</b></p>
+    </div>
     <div>
       <h4>1. QR 찍기 (같은 와이파이의 휴대전화)</h4>
       <div class="qrs">
@@ -1108,9 +1424,10 @@ function stayHtmlX(){
     <ul class="hl">${x.high.map(([k,a,b])=>row(k,hTitle(a),esc(L4(b)))).join("")}</ul>
     <dl class="facts">
       <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"?"":`<span class="ko-addr">${esc(i.addrKo)}</span>`}</dd>
-      <dt>${esc(u.ci)} / ${esc(u.co)}</dt><dd class="num">${i.checkIn} / ${i.checkOut}</dd>
+      ${periodHtml(i)}
       <dt>${esc(u.wifi)}</dt><dd><span class="num">${esc(i.wifi)}</span> <span class="pw">${esc(u.pw)} <span class="num">${esc(i.wifiPw)}</span></span> <button type="button" class="copy" onclick="copyText(this,'${esc(i.wifiPw)}')">${esc(u.copy)}</button></dd>
     </dl>
+    ${notesHtml()}
     <h3 class="sx">${esc(v.amen)}</h3>
     <ul class="amen">${am.map(k=>`<li>${ico(k)}${esc(L4(AMEN[k]))}</li>`).join("")}</ul>
     ${x.amen.length>6?`<button type="button" class="more" onclick="SHOWAMEN=!SHOWAMEN;renderList()">${esc(SHOWAMEN?v.showLess:v.showAll.replace("{n}",x.amen.length))}</button>`:""}
@@ -1132,18 +1449,20 @@ function stayHtml(){
   const st=STAYS[S.stay],u=T4[S.lang];
   if(!st.info)return "";
   if(STAYX[S.stay])return stayHtmlX();
-  const i=st.info,stn=STN[i.stn],mins=Math.max(1,walkMin(km(st,stn)));
-  const addr=S.lang==="ko"?i.addrKo:i.addrEn;
+  // 승인 숙소(st.reg)는 숙박업자가 쓴 글이라 모두 esc, 따옴표 안 JS 문자열에는 넣지 않는다(data-v 로 넘김)
+  const i=st.info,stn=STN[i.stn],mins=stn?Math.max(1,walkMin(km(st,stn))):0;
+  const addr=S.lang==="ko"?i.addrKo:(i.addrEn||i.addrKo);
   const dir="https://map.kakao.com/link/to/"+encodeURIComponent(st.name.ko)+","+st.lat+","+st.lng;
   return `<dl class="facts">
-      <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"?"":`<span class="ko-addr">${esc(i.addrKo)}</span>`}</dd>
-      <dt>${esc(u.stn)}</dt><dd>${esc(stn.n[S.lang])}, ${esc(u.walk.replace("{m}",mins))}</dd>
-      <dt>${esc(u.ci)} / ${esc(u.co)}</dt><dd class="num">${i.checkIn} / ${i.checkOut}</dd>
-      <dt>${esc(u.wifi)}</dt><dd><span class="num">${esc(i.wifi)}</span> <span class="pw">${esc(u.pw)} <span class="num">${esc(i.wifiPw)}</span></span> <button type="button" class="copy" onclick="copyText(this,'${esc(i.wifiPw)}')">${esc(u.copy)}</button></dd>
-      <dt>${esc(u.tel)}</dt><dd><a class="num" href="tel:${i.tel.replace(/-/g,"")}">${i.tel}</a></dd>
+      <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"||!i.addrEn?"":`<span class="ko-addr">${esc(i.addrKo)}</span>`}</dd>
+      ${stn?`<dt>${esc(u.stn)}</dt><dd>${esc(stn.n[S.lang])}, ${esc(u.walk.replace("{m}",mins))}</dd>`:""}
+      ${periodHtml(i)}
+      ${i.wifi||i.wifiPw?`<dt>${esc(u.wifi)}</dt><dd><span class="num">${esc(i.wifi)}</span>${i.wifiPw?` <span class="pw">${esc(u.pw)} <span class="num">${esc(i.wifiPw)}</span></span> <button type="button" class="copy" data-v="${esc(i.wifiPw)}" onclick="copyText(this,this.dataset.v)">${esc(u.copy)}</button>`:""}</dd>`:""}
+      ${i.tel?`<dt>${esc(u.tel)}</dt><dd><a class="num" href="tel:${esc(i.tel.replace(/[^0-9+]/g,""))}">${esc(i.tel)}</a></dd>`:""}
     </dl>
+    ${notesHtml()}
     <div class="stay-act"><button type="button" class="act-main" onclick="openTaxi()">${esc(u.taxi)}</button><a class="act-sub" href="${dir}" target="_blank" rel="noopener">${esc(u.dir)}</a></div>
-    <p class="demo-note">${esc(u.demo)}</p>`;
+    ${!st.reg||st.reg.sample?`<p class="demo-note">${esc(u.demo)}</p>`:""}`;
 }
 function openTaxi(){
   const st=STAYS[S.stay],u=T4[S.lang];if(!st.info)return;
@@ -1212,8 +1531,15 @@ function trText(kind,t){if(showKo())return "";const fx=TRFIX[kind]&&TRFIX[kind][
 function flushTr(){
   Object.entries(TRQ).forEach(([k,set])=>{const [lang,kind]=k.split("|"),list=[...set];delete TRQ[k];if(!list.length)return;
     list.forEach(t=>TR[k][t]=TR[k][t]??"");
-    const qs=list.map(t=>"t="+encodeURIComponent(t)).join("&");
-    apiGet(`/api/translate?lang=${lang}&kind=${kind}&${qs}`).then(j=>{if(j&&j.ok){Object.assign(TR[k],j.items);if(S.lang===lang)renderList();}});});
+    // 한 번에 8개씩 나눠 묻는다(많이 묶을수록 AI 가 개수를 틀려 통째로 실패하기 쉽다)
+    for(let i=0;i<list.length;i+=8)trAsk(k,lang,kind,list.slice(i,i+8),0);});
+}
+// 실패하면 3초 · 8초 뒤 두 번 더 묻는다. 그래도 실패하면 원문(한국어)만 보인다
+function trAsk(k,lang,kind,part,n){
+  const qs=part.map(t=>"t="+encodeURIComponent(t)).join("&");
+  apiGet(`/api/translate?lang=${lang}&kind=${kind}&${qs}`).then(j=>{
+    if(j&&j.ok){Object.assign(TR[k],j.items);if(S.lang===lang){renderList();if(S.home){renderHome();hsRefresh();}}}
+    else if(n<2)setTimeout(()=>trAsk(k,lang,kind,part,n+1),n?8000:3000);});
 }
 const aiLine=(kind,t)=>{const v=trText(kind,t);return v?`<span class="ai">${esc(v)} <i>${esc(T5[S.lang].ai)}</i></span>`:"";};
 function copyText(btn,txt){
@@ -1238,7 +1564,7 @@ const apiGet=u=>fetch(u).then(r=>r.json()).catch(()=>({ok:false}));
 // 관광공사: 화면 언어 · 숙소가 바뀔 때마다 숙소 반경 2km
 function loadTour(){
   const st=STAYS[S.stay],k=S.lang+":"+S.stay;if(API.tour[k])return;API.tour[k]={loading:true};
-  apiGet(`/api/tour?lang=${S.lang}&lat=${st.lat}&lng=${st.lng}`).then(j=>{API.tour[k]=j;if(S.tab===0)renderList();if(S.tab===0)drawMarkers();});
+  apiGet(`/api/tour?lang=${S.lang}&lat=${st.lat}&lng=${st.lng}`).then(j=>{API.tour[k]=j;if(S.home)renderHome();if(S.tab===0)renderList();if(S.tab===0)drawMarkers();});
 }
 function tourItems(){const j=API.tour[S.lang+":"+S.stay];return j&&j.ok?j.items.filter(x=>x.kind!=="food"):[];}
 function tourHtml(){
@@ -1384,20 +1710,35 @@ const T = {
 
 // ---------- 상태 ----------
 const qs=new URLSearchParams(location.search);
-const S={stay:({a:"A",b:"B",g:"G"})[(qs.get("stay")||"").toLowerCase()]||(qs.get("from")==="gu"?"G":"A"),
+// 숙소 코드: QR 의 a · b, 홈에서 넣는 6자리 시연 코드, 관리자가 승인한 6자리 코드(/api/stay 로 하나씩)
+const DEMO_CODES={SBDEMA:"A",SBDEMB:"B"};
+const RAW_STAY=(qs.get("stay")||"").trim();
+const STAY0=({a:"A",b:"B"})[RAW_STAY.toLowerCase()]||DEMO_CODES[RAW_STAY.toUpperCase()]||null;
+const REG_CODE=!STAY0&&/^[A-Za-z0-9]{6}$/.test(RAW_STAY)?RAW_STAY.toUpperCase():"";
+// 숙소가 정해지지 않으면(주소만 · 구청 QR · 없는 코드) 홈. 홈은 속으로 구청 기준(G) 상태
+const S={stay:STAY0||"G",home:!STAY0,fromHome:false,
   lang:(navigator.language||"en").slice(0,2), w:"good", wx:null, tab:0};
 if(!T[S.lang])S.lang="en";
 if(STAYS[S.stay].info)S.tab=5;
+// 승인 숙소(/api/stay)를 화면의 STAYS 모양으로 (모르는 칸은 비우고, 역 · 동네 자료는 구청 기준)
+function addRegistered(code,s){
+  const nm=s.name||{},any=nm.ko||nm.en||nm.zh||nm.ja||code;
+  STAYS[code]={lat:+s.lat,lng:+s.lng,zone:"A",reg:s,
+    name:{en:nm.en||any,zh:nm.zh||any,ja:nm.ja||any,ko:nm.ko||any},
+    info:{addrKo:s.addrKo||"",addrEn:s.addrEn||"",stn:null,checkIn:s.checkIn||"",checkOut:s.checkOut||"",tel:s.tel||"",wifi:s.wifi||"",wifiPw:s.wifiPw||""}};
+  DONG[code]=DONG.G;
+}
 try{const sv=localStorage.getItem("sp_lang");if(sv&&T[sv])S.lang=sv;}catch(e){}   // 지난번에 고른 언어
 if(qs.get("lang")&&T[qs.get("lang")])S.lang=qs.get("lang");
 // 챗봇(chat.js)에 넘길 {lang, stay} — stay 는 docs/팀작업지시/A_챗봇.md 4절 모양. 구청 기준(G)이면 null
-window.SP_CHAT_CONTEXT=()=>{const st=STAYS[S.stay],i=st.info;if(!i)return{lang:S.lang,stay:null};
+window.SP_CHAT_CONTEXT=()=>{const st=STAYS[S.stay],i=st.info;if(S.home||!i)return{lang:S.lang,stay:null};
+  if(st.reg)return{lang:S.lang,stay:st.reg};   // 승인 숙소는 이미 같은 모양
   const x=STAYX[S.stay],L=["en","zh","ja","ko"],by=f=>Object.fromEntries(L.map(l=>[l,f(l)]));
   const rules=x?[by(l=>T7[l].quiet+" "+x.quiet),by(l=>T7[l].noSmoke),...x.rules.map(r=>r[1])]:[];
   const notes=by(l=>x?[...x.high.map(([,a,b])=>(a?a[l]+": ":"")+b[l]),...x.safe.map(s=>s[1][l])].join(" / "):"");
   return{lang:S.lang,stay:{kind:S.stay==="B"?"hanok":"guesthouse",name:st.name,addrKo:i.addrKo,addrEn:i.addrEn,
     checkIn:i.checkIn,checkOut:i.checkOut,tel:i.tel,email:"",wifi:i.wifi,wifiPw:i.wifiPw,amen:x?x.amen:[],rules,notes,sample:true}};};
-if(qs.has("stay")||qs.has("from"))document.getElementById("app").classList.add("nodemo");   // 휴대전화로 QR을 찍어 들어오면 시연판은 숨김
+document.getElementById("app").classList.add("nodemo");   // 시연판은 관리자 모드에서만 (☰ → 관리자 모드)
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nm=o=>S.lang==="ko"?o.ko:o.n[S.lang];
 function km(a,b){const R=6371,r=x=>x*Math.PI/180,dLa=r(b.lat-a.lat),dLo=r(b.lng-a.lng);
@@ -1448,7 +1789,8 @@ const WXT={
    sum:{liveOk:["비 소식 없음","실외 관광을 즐기세요."],good:["맑은 하루","비 소식이 없어요. 실외 관광을 즐기세요."],rain:["{a} ~ {b} 비","최대 {p}%. 우산을 챙기세요. 실내 관광지를 먼저 보여 줘요."],dust:["오늘 미세먼지 나쁨","{a} 무렵 가장 나빠요. 마스크를 쓰세요. 실내 관광지를 먼저 보여 줘요."]}}
 };
 const hh=h=>(h<10?"0":"")+h+":00";
-function renderWeather(){
+// 오늘 날씨 판정 한 벌 (패스 카드 · 홈 카드가 같이 쓴다)
+function wxCalc(){
   const w=WXT[S.lang],d=wxData(S.w),live=S.w==="live",nowH=live?d[0].h:Math.min(23,Math.max(6,new Date().getHours()));
   const tmin=Math.min(...d.map(x=>x.tmp)),tmax=Math.max(...d.map(x=>x.tmp));
   const rainH=d.filter(x=>x.pop>=60),pmax=Math.max(...d.map(x=>x.pop));
@@ -1460,8 +1802,12 @@ function renderWeather(){
   if(sk==="dust"&&dOk)sum=w.dustNow.map(x=>x.replace("{v}",DUST.latest.pm10).replace("{t}",DUST.latest.t.slice(11,16)));
   else if(sk==="dust")sum=sum.map(x=>x.replace("{a}",hh(worst.h)));
   const ic=live?(rainH.length?IC(ICP.umb):dg>=3?IC(ICP.mask):SKYI[d[0].sky]):{good:IC(ICP.sun),rain:IC(ICP.umb),dust:IC(ICP.mask)}[S.w];
-  const box=document.getElementById("wx");box.className="wx "+eff();
   const srcTxt=live?(dOk?w.liveSrc2.replace("{t}",DUST.latest.t.slice(11,16)):w.liveSrc).replace("{b}",LIVE.base.slice(4,6)+"/"+LIVE.base.slice(6,8)+" "+LIVE.base.slice(9,11)+":00"):w.src;
+  return {w,d,live,nowH,tmin,tmax,rainH,pmax,dOk,worst,dg,sum,ic,srcTxt};
+}
+function renderWeather(){
+  const {w,d,live,nowH,tmin,tmax,rainH,pmax,dOk,worst,dg,sum,ic,srcTxt}=wxCalc();
+  const box=document.getElementById("wx");box.className="wx "+eff();
   const btn=(k,label,val,sub)=>`<button aria-expanded="${S.wx===k}" onclick="openWx('${k}')"><small>${esc(label)}</small><b>${val}</b><i>${esc(sub)}</i></button>`;
   if(S.compact&&!S.wx){   // 접힌 모양: 판정 한 줄 + 기온 + 미세먼지
     box.innerHTML=`<button class="wx-mini" onclick="S.compact=false;renderWeather()" aria-expanded="false"><span class="ic" aria-hidden="true">${ic}</span><b>${esc(sum[0])}</b><span class="m">${tmin}–${tmax}°C${dg?` · <span class="lv lv${dg}">${esc(w.lv[dg])}</span>`:""}</span><span class="more">${esc(T5[S.lang].more)}</span></button>`;
@@ -1498,7 +1844,7 @@ function render(){
   document.getElementById("tagline").textContent=t.tag;
   document.getElementById("stayK").textContent=t.stayK;
   document.getElementById("stayName").textContent=st.name[S.lang];
-  document.getElementById("via").textContent=t.via[S.stay];
+  document.getElementById("via").textContent=t.via[S.stay]||t.via.A;
   document.getElementById("foot").textContent=t.foot;
   document.getElementById("installTxt").textContent=t.install;
   renderWeather();
@@ -1511,6 +1857,7 @@ function render(){
   document.querySelectorAll("#wSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===S.w));
   renderList(); drawMarkers(); renderMapType(); if(PC)renderPlaceCard();
   renderChips(); drawLayers(); applyA11y(); renderSOS(); document.getElementById("sosBtn").setAttribute("aria-label",V().sosT);
+  renderMenu(); if(S.home)renderHome();
 }
 function sortedSpots(){const st=STAYS[S.stay],bad=eff()!=="good";
   return SPOTS.map(s=>({...s,dist:km(st,s)})).sort((a,b)=>bad?(b.indoor-a.indoor)||(a.dist-b.dist):a.dist-b.dist);}
@@ -1665,7 +2012,7 @@ function holiHtml(){
   return `<div class="holi"><b>${esc(t.h)} · ${esc(L4(h.n))}</b> <span class="num">${f(h.s)}${h.e!==h.s?"–"+f(h.e):""}</span><small>${esc(t.t)}</small></div>`;
 }
 const T10={en:"Transit",zh:"交通",ja:"交通",ko:"교통"};
-function setTab(i){if(i!==S.tab){S.compact=true;S.wx=null;}S.tab=i;render();if(i===3){loadNear();loadLife();}}
+function setTab(i){if(S.home)leaveHome();if(i!==S.tab){S.compact=true;S.wx=null;}S.tab=i;render();if(i===3){loadNear();loadLife();}}
 function defaultZone(){const dn=S.stay==="B"?"성북동":"삼선동";const i=D.trash.findIndex(z=>z.areas.includes(dn));return i<0?0:i;}
 // 한양도성 공식 영문 안내 (공공누리 4유형: 고치지 않고 원문 그대로 + 출처)
 function hyHtml(no){
@@ -1737,7 +2084,7 @@ function renderStats(){
     <span>지구대 · 파출소 · 행사</span><b>${n(D.police.length)} · ${n(D.events.length)}</b>
     <span>한식 메뉴 공식 표기</span><b>${n(D.menu.length)}</b>`;
 }
-function go(){S.tab=STAYS[S.stay].info?5:0;render();}
+function go(){if(S.fromHome&&!S.home)return goHome();S.tab=STAYS[S.stay].info?5:0;render();}
 
 // ---------- 카카오 지도 ----------
 let map=null,ps=null,overlays=[],NEAR={cs:undefined,pm:undefined,gov:undefined};
@@ -2143,7 +2490,7 @@ function onbClose(){document.getElementById("onb").hidden=true;lsSet("sp_onb",1)
 function renderOnb(){
   const v=V(),st=STAYS[S.stay],i=st.info,el=document.getElementById("onb");let b="";
   if(ONB===0)b=`<div class="onb-lang">${[["en","English"],["zh","中文"],["ja","日本語"],["ko","한국어"]].map(([l,n])=>`<button type="button" class="${S.lang===l?"on":""}" onclick="S.lang='${l}';try{localStorage.setItem('sp_lang','${l}')}catch(e){};document.getElementById('lang').value='${l}';render();renderOnb()">${n}</button>`).join("")}</div>`;
-  if(ONB===1)b=i?`<p class="onb-big">${esc(st.name[S.lang])}</p><p>${esc(S.lang==="ko"?i.addrKo:i.addrEn)}</p><p class="note" lang="ko">${esc(i.addrKo)}</p><p>${IC(ICP.wifi)} <b>${esc(i.wifi)}</b> · ${esc(T4[S.lang].pw)} <b>${esc(i.wifiPw)}</b> <button type="button" class="copy" onclick="copyText(this,'${esc(i.wifiPw)}')">${esc(T4[S.lang].copy)}</button></p><p class="demo-note">${esc(T4[S.lang].demo)}</p>`:`<p>${esc(v.noStay)}</p>`;
+  if(ONB===1)b=i?`<p class="onb-big">${esc(st.name[S.lang])}</p><p>${esc(S.lang==="ko"?i.addrKo:i.addrEn)}</p><p class="note" lang="ko">${esc(i.addrKo)}</p><p>${IC(ICP.wifi)} <b>${esc(i.wifi)}</b> · ${esc(T4[S.lang].pw)} <b>${esc(i.wifiPw)}</b> <button type="button" class="copy" data-v="${esc(i.wifiPw)}" onclick="copyText(this,this.dataset.v)">${esc(T4[S.lang].copy)}</button></p>${!st.reg||st.reg.sample?`<p class="demo-note">${esc(T4[S.lang].demo)}</p>`:""}`:`<p>${esc(v.noStay)}</p>`;
   if(ONB===2&&D){const z=D.trash[S.zone!=null?S.zone:defaultZone()],dn=T2[S.lang].dayN,ds=z.general.split("+").map(x=>dn["일월화수목금토".indexOf(x.trim())]).join(" · ");
     b=`<div class="onb-icons"><span>${IC(ICP.trash)}</span><span>${IC(ICP.recycle)}</span><span>${IC(ICP.bowl)}</span></div><p class="onb-big">${esc(v.onbTrash.replace("{d}",ds).replace("{s}",z.start).replace("{e}",z.end))}</p><p>${esc(v.onbTrash2)}</p>`;}
   if(ONB===3)b=`<div class="onb-calls"><a href="tel:112">112</a><a href="tel:119">119</a><a href="tel:1330">1330</a><a href="tel:120">120</a></div><p class="onb-big">${esc(v.onbSos)}</p><p class="onb-arrow">↘ <span class="sosbtn demo-sos">SOS</span></p>`;
@@ -2384,9 +2731,377 @@ document.getElementById("installBtn").onclick=async()=>{
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)document.getElementById("installBtn").hidden=false;
 // 서비스워커는 등록하지 않음: 틈길과 같은 주소(localhost:5173)를 쓰므로 틈길의 서비스워커를 덮어쓰지 않도록 함
 
+// ---------- 홈 화면 · ☰ 메뉴 · 관리자 모드 ----------
+// 홈은 속으로 구청 기준(G) 상태라 날씨 · 관광공사 · 행사 · 대중교통 자료를 그대로 다시 쓰고, 모양(카드 · 시트)만 새로 그린다
+const T13={
+ en:{menu:"Menu",lang:"Language",reg:"Register your stay",admin:"Admin mode",adminOff:"Leave admin mode",home:"Home",
+  heroT:["A safe day in ","Seongbuk",""],heroS:"Weather, events, getting around and emergency help near your stay, all in one place.",
+  findT:"Find my stay",findS:"Enter the 6-character stay code from your booking message.",code:"6-character stay code",find:"Find",
+  finding:"Looking it up…",notFound:"No stay found for this code. Check the code and try again.",short:"Enter all 6 characters.",
+  rows:{today:"Today in Seongbuk",spots:"Places to visit",events:"Events and festivals this week",food:"Eat in Seongbuk",move:"Getting around",life:"Living and safety"},
+  all:"See all",prev:"Previous",next:"Next",close:"Close",loading:"Loading…",none:"Nothing to show right now.",
+  kto:"Korea Tourism Organization",seoul:"Seoul Metropolitan Government",web:"Website",seoulFest:"Seoul festival",
+  wxT:"Weather",dustT:"Fine dust",todayT:"Today's notices",
+  pharmT:"Pharmacies",pharmS:"Pharmacies open now near you are on the SOS screen.",erT:"Emergency rooms",erS:"The nearest emergency rooms are on the SOS screen.",
+  callT:"Emergency numbers",e119:"Fire and ambulance",e112:"Police",openSos:"Open the SOS screen",
+  adminT:"Admin mode",adminL:"Admin key",adminGo:"Enter",adminBad:"The admin key is not correct.",adminNet:"Could not reach the server. Try again."},
+ zh:{menu:"菜单",lang:"语言",reg:"住宿登记申请",admin:"管理员模式",adminOff:"退出管理员模式",home:"首页",
+  heroT:["在","城北","安心度过每一天"],heroS:"住处附近的天气、活动、交通和紧急求助，一处就能查看。",
+  findT:"查找我的住宿",findS:"请输入预订消息中的6位住宿代码。",code:"6位住宿代码",find:"查找",
+  finding:"正在查找…",notFound:"找不到此代码对应的住宿。请确认代码后重试。",short:"请输入全部6位。",
+  rows:{today:"今日城北",spots:"值得一去的地方",events:"本周活动与庆典",food:"城北美食",move:"轻松出行",life:"生活与安全"},
+  all:"查看全部",prev:"上一页",next:"下一页",close:"关闭",loading:"正在加载…",none:"目前没有可显示的内容。",
+  kto:"韩国观光公社",seoul:"首尔市",web:"网站",seoulFest:"首尔庆典",
+  wxT:"天气",dustT:"细颗粒物",todayT:"今日提醒",
+  pharmT:"药店",pharmS:"附近正在营业的药店可在SOS页面查看。",erT:"急诊室",erS:"最近的急诊室可在SOS页面查看。",
+  callT:"紧急电话",e119:"火灾·急救",e112:"警察",openSos:"打开SOS页面",
+  adminT:"管理员模式",adminL:"管理员密钥",adminGo:"进入",adminBad:"管理员密钥不正确。",adminNet:"无法连接服务器，请重试。"},
+ ja:{menu:"メニュー",lang:"言語",reg:"宿泊施設の登録申請",admin:"管理者モード",adminOff:"管理者モードを終了",home:"ホーム",
+  heroT:["","城北","で安心な一日を"],heroS:"宿の近くの天気、イベント、交通、緊急時の連絡先をひとつの画面で。",
+  findT:"宿泊先を探す",findS:"予約案内にある6桁の宿泊コードを入力してください。",code:"6桁の宿泊コード",find:"探す",
+  finding:"確認しています…",notFound:"このコードの宿泊先が見つかりません。コードを確認してもう一度お試しください。",short:"6桁すべて入力してください。",
+  rows:{today:"今日の城北",spots:"行ってみたい場所",events:"今週のイベント・祭り",food:"城北のグルメ",move:"かんたん移動",life:"生活・安全"},
+  all:"すべて見る",prev:"前へ",next:"次へ",close:"閉じる",loading:"読み込み中…",none:"今は表示できる情報がありません。",
+  kto:"韓国観光公社",seoul:"ソウル市",web:"ウェブサイト",seoulFest:"ソウルの祭り",
+  wxT:"天気",dustT:"PM",todayT:"今日のお知らせ",
+  pharmT:"薬局",pharmS:"今開いている近くの薬局はSOS画面で確認できます。",erT:"救急室",erS:"近くの救急室はSOS画面で確認できます。",
+  callT:"緊急連絡先",e119:"火事・救急",e112:"警察",openSos:"SOS画面を開く",
+  adminT:"管理者モード",adminL:"管理者キー",adminGo:"入る",adminBad:"管理者キーが正しくありません。",adminNet:"サーバーに接続できませんでした。もう一度お試しください。"},
+ ko:{menu:"메뉴",lang:"언어",reg:"숙소 등록 신청",admin:"관리자 모드",adminOff:"관리자 모드 끝내기",home:"홈으로",
+  heroT:["","성북","에서 안전한 하루"],heroS:"숙소 근처 날씨, 행사, 교통, 응급 연락처를 한곳에서 봐요.",
+  findT:"나의 숙소 찾기",findS:"예약 안내 메시지에 있는 숙소 코드 6자리를 넣어 주세요.",code:"숙소 코드 6자리",find:"찾기",
+  finding:"찾는 중…",notFound:"이 코드로 찾은 숙소가 없어요. 코드를 다시 확인해 주세요.",short:"6자리를 모두 넣어 주세요.",
+  rows:{today:"오늘의 성북",spots:"가 볼 만한 곳",events:"이번 주 행사·축제",food:"맛있는 성북",move:"쉽게 다니기",life:"생활·안전"},
+  all:"전체 보기",prev:"이전",next:"다음",close:"닫기",loading:"불러오는 중…",none:"지금 보여 줄 것이 없어요.",
+  kto:"한국관광공사",seoul:"서울시",web:"누리집",seoulFest:"서울 축제",
+  wxT:"날씨",dustT:"미세먼지",todayT:"오늘 알림",
+  pharmT:"약국",pharmS:"지금 문을 연 가까운 약국은 SOS 화면에서 볼 수 있어요.",erT:"응급실",erS:"가까운 응급실은 SOS 화면에서 볼 수 있어요.",
+  callT:"비상 연락처",e119:"화재·구급",e112:"경찰",openSos:"SOS 화면 열기",
+  adminT:"관리자 모드",adminL:"관리자 키",adminGo:"들어가기",adminBad:"관리자 키가 맞지 않아요.",adminNet:"서버에 연결하지 못했어요. 다시 해 주세요."}
+};
+ICP.train='<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4M8.5 14h.01M15.5 14h.01"/>';
+ICP.card='<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>';
+ICP.cross='<path d="M9 3.5h6v5.5h5.5v6H15v5.5H9V15H3.5V9H9z"/>';
+// 사진 없는 카드용 한옥 선화: 기와지붕(처마 곡선 + 기와 골) · 문살(띠살 창)
+ICP.giwa='<path d="M2.5 10c3 1.4 6.1 2.1 9.5 2.1s6.5-.7 9.5-2.1M4.5 7.6C7 6.8 9.4 6.4 12 6.4s5 .4 7.5 1.2"/><path d="M6 8.3v3M9 8.9v3M12 9v3.1M15 8.9v3M18 8.3v3M6.5 13.5V20h11v-6.5M10.5 20v-4h3v4"/>';
+ICP.munsal='<rect x="4.5" y="3" width="15" height="18" rx=".5"/><path d="M4.5 9h15M4.5 15h15M9.5 3v18M14.5 3v18"/>';
+const $id=id=>document.getElementById(id);
+const httpsUrl=u=>String(u||"").replace(/^http:\/\//i,"https://");   // 배포(https)에서 http 사진은 막히므로
+const md=s=>s?`${+s.slice(5,7)}/${+s.slice(8,10)}`:"";
+const HOME={};   // 줄마다 카드 자료 (시트가 다시 씀)
+function hImgFail(img){const ph=img.parentNode;ph.classList.add("noimg");ph.innerHTML=IC(ICP[img.dataset.ic]||ICP.star);}
+function hPh(img,ic,icHtml){return img?`<img src="${esc(httpsUrl(img))}" alt="" loading="lazy" data-ic="${ic}" onerror="hImgFail(this)">`:(icHtml||IC(ICP[ic]));}
+function homeData(){
+  const u=T13[S.lang],t=T[S.lang],R={};
+  // 1 오늘의 성북: 실제 예보 · 실제 측정값이 있을 때만 (시연 값은 홈에 보이지 않음)
+  R.today=[];
+  if(S.w==="live"&&LIVE){const c=wxCalc();
+    R.today.push({ph:hPh("","sun",c.ic),title:c.sum[0],line:`${c.tmin}–${c.tmax}°C`,sheet:`<p>${esc(c.sum[1])}</p><p class="note">${esc(c.srcTxt)}</p>`});}
+  if(DUST&&DUST.ok){const g=g10(DUST.latest.pm10),w=WXT[S.lang];
+    R.today.push({ph:hPh("","mask"),title:`${u.dustT} ${w.lv[g]}`,line:`PM10 ${DUST.latest.pm10} µg/m³, ${DUST.latest.t.slice(11,16)}`,sheet:`<p>${esc(w.dustLive)}</p>`});}
+  const tb=todayBanners();
+  if(tb){const box=document.createElement("div");box.innerHTML=tb;const n=box.querySelectorAll(".tb");
+    const first=n[0]?n[0].cloneNode(true):null;if(first)first.querySelectorAll("button").forEach(b=>b.remove());
+    R.today.push({ph:hPh("","bell"),title:u.todayT,line:first?first.textContent.trim():"",sheet:tb});}
+  // 2 · 4 관광공사 (구청 좌표 2km, 화면 언어)
+  const tj=API.tour[S.lang+":G"],titems=tj&&tj.ok?tj.items:[];
+  const kto=(x,ic)=>({img:x.img,ph:hPh(x.img,ic),title:x.title,line:x.addr,src:u.kto,
+    sheet:`<p>${esc(x.addr)}</p><div class="hrs">${walkLink(x.title,x.lat,x.lng)}</div><p class="note">${esc(T5[S.lang].ktoSrc)}</p>`});
+  R.spots=titems.filter(x=>x.kind==="spot"||x.kind==="culture").slice(0,12).map(x=>kto(x,"giwa"));
+  R.food=titems.filter(x=>x.kind==="food").slice(0,12).map(x=>kto(x,"bowl"));
+  R.tourLoading=!tj||tj.loading;
+  // 관광공사 결과가 6곳보다 적거나 실패하면, 성북구청 누리집 「성북 방문하기」 고정 목록(SPOTS)으로 6곳 이상 채운다
+  if(!R.tourLoading&&R.spots.length<6){const v=T14[S.lang],have=new Set(R.spots.map(c=>c.title));
+    SPOTS.filter(s=>s.src==="gu").forEach(s=>{const nm=S.lang==="ko"?s.ko:(s.n[S.lang]||s.n.en);if(R.spots.length>=12||have.has(nm))return;
+      R.spots.push({ph:hPh("","giwa"),title:nm,line:s.addr,src:v.repSrc,
+        sheet:`<p>${esc(s.d[S.lang]||s.d.en)}</p><p>${esc(s.addr)}</p><div class="hrs">${walkLink(s.q||s.ko,s.lat,s.lng)}</div><p class="note">${esc(v.repNote)}</p>`});});}
+  // 3 이번 주 행사(성북) + 서울 축제
+  const td=todayStr(),wk=new Date(Date.parse(td)+7*864e5).toISOString().slice(0,10),inWk=e=>e.start<=wk&&e.end>=td;
+  const ev=(e,fest)=>{const n=evName(e.title);return {img:e.img,ph:hPh(e.img,"munsal"),title:n.t,sub:n.sub,
+    line:`${md(e.start)}–${md(e.end)} ${fest?e.gu+" ":""}${e.place||""}`,src:fest?`${u.seoulFest}, ${u.seoul}`:u.seoul,
+    sheet:`${n.sub}<p>${esc(md(e.start))}–${esc(md(e.end))}${e.time?`, ${esc(e.time)}`:""}</p><p>${esc(fest?e.gu+" ":"")}${esc(e.place||"")}</p>${e.fee?`<p class="note">${esc(e.fee)}</p>`:""}
+      ${e.url&&/^https?:\/\//i.test(e.url)?`<div class="hs-acts"><a class="hs-btn" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(u.web)}</a></div>`:""}<p class="note">${esc(evSrcLine())}</p>`};};
+  R.events=D?[...(D.events||[]).filter(inWk).map(e=>ev(e,false)),...(D.seoul||[]).filter(inWk).map(e=>ev(e,true))].slice(0,16):[];
+  // 5 쉽게 다니기: 대중교통 탭의 안내 글 그대로 (안내 그림 폴더가 없어서 아이콘)
+  const r=RIDE[S.lang],step=p=>Array.isArray(p)?p[1]:p.b||p.tip||"";
+  R.move=r.g.map((g,gi)=>({ph:hPh("",gi?"train":"card"),title:g.h,line:step(g.p.find(Array.isArray)||{}),
+    sheet:`<ol class="hs-list">${g.p.filter(p=>!p.link).map(p=>`<li>${esc(step(p))}</li>`).join("")}</ol><p class="note">${esc(r.src)}</p>`}));
+  R.move.push({ph:hPh("","card"),title:t.pass,line:t.passTxt,sheet:`<p>${esc(t.passTxt)}</p><p class="note">${esc(r.tr)}</p>`});
+  // 6 생활 · 안전
+  const sosBtn=`<div class="hs-acts"><button type="button" class="hs-btn main" onclick="hsClose();openSOS()">${esc(u.openSos)}</button></div>`;
+  R.life=[
+    {ph:hPh("","trash"),title:t.trash,line:t.trashHow,sheet:`<p>${esc(t.trashHow)}</p><p>${esc(t.trashWhere)}</p>`},
+    {ph:hPh("","cross"),title:u.pharmT,line:u.pharmS,sheet:`<p>${esc(u.pharmS)}</p>${sosBtn}`},
+    {ph:hPh("","cross"),title:u.erT,line:u.erS,sheet:`<p>${esc(u.erS)}</p>${sosBtn}`},
+    {ph:hPh("","phone"),title:u.callT,line:`119, 112, 1330, 120`,sheet:`<div class="hs-tel">${[["119",u.e119],["112",u.e112],["1330",t.h1.replace(/^1330\s*/,"")],["120",t.h2.replace(/^120\s*/,"")]].map(([n,l])=>`<a href="tel:${n}"><b>${n}</b><span>${esc(l)}</span></a>`).join("")}</div>`}];
+  return R;
+}
+function renderHome(){
+  const u=T13[S.lang];
+  heroGate(u);$id("hHeroS").textContent=u.heroS;$id("hT").textContent=u.findT;$id("hS").textContent=u.findS;$id("hGo").textContent=u.find;
+  $id("hCode").setAttribute("aria-label",u.code);$id("hCode").setAttribute("aria-describedby","hS");
+  $id("hMsg").textContent=S.hMsg?u[S.hMsg]:"";
+  const R=homeData(),box=$id("hRows");
+  // 다시 그려도 가로 위치 · 초점을 지킨다
+  const pos={};box.querySelectorAll(".home-track").forEach(el=>pos[el.id]=el.scrollLeft);
+  const fk=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:null;
+  const chev=d=>IC(d<0?'<path d="M15 6l-6 6 6 6"/>':'<path d="M9 6l6 6-6 6"/>');
+  const row=(key,list,allTab,icons,loading)=>{HOME[key]=list;
+    const cards=list.map((c,i)=>`<button type="button" class="home-card" data-k="${key}:${i}" onclick="hsOpen('${key}',${i})"><span class="home-ph${c.img?"":" noimg"}">${c.ph}</span><b class="home-ct">${esc(c.title)}</b>${c.sub||""}${c.line?`<small class="home-cl">${esc(c.line)}</small>`:""}${c.src?`<span class="home-src">${esc(c.src)}</span>`:""}</button>`).join("");
+    return `<section class="home-row${icons?" icons":""}" aria-labelledby="hr-${key}"><div class="home-rh"><h2 id="hr-${key}">${esc(u.rows[key])}</h2>
+      ${allTab!=null?`<button type="button" class="home-all" onclick="setTab(${allTab})">${esc(u.all)}</button>`:""}
+      <span class="home-nav"><button type="button" aria-label="${esc(u.prev)}" onclick="hScroll('${key}',-1)">${chev(-1)}</button><button type="button" aria-label="${esc(u.next)}" onclick="hScroll('${key}',1)">${chev(1)}</button></span></div>
+      <div class="home-track" id="ht-${key}">${cards||`<p class="home-empty">${esc(loading?u.loading:u.none)}</p>`}</div></section>`;};
+  renderMy();
+  // 1024px 이상: 오른쪽 좁은 칸(오늘의 성북 · 행사 달력, sticky) + 왼쪽 사진 줄. 그보다 좁으면 이 순서대로 한 줄로 쌓인다
+  box.innerHTML=`<div class="home-side">${R.today.length?row("today",R.today,null,true):""}${calHtml()}</div><div class="home-main">${row("spots",R.spots,0,false,R.tourLoading)+row("events",R.events,2,false,!D)
+    +row("food",R.food,1,false,R.tourLoading)+row("move",R.move,6,true)+row("life",R.life,3,true)}</div>`;
+  Object.entries(pos).forEach(([id,x])=>{const el=$id(id);if(el)el.scrollLeft=x;});
+  if(fk){const el=box.querySelector(`[data-k="${fk}"]`);if(el)el.focus({preventScroll:true});}
+}
+// ---------- 내 숙소(이 기기) · 숙박 기간 · 숙소 안내 칸 · 홈 달력 ----------
+const T14={
+ en:{orig:"Original:",evSrc:"Seoul Open Data Plaza · Seoul cultural events (OA-15486)",evLive:"live",ci:"Check-in",co:"Check-out",ciS:"In",coS:"Out",period:"Your stay",nights:"Day {m} of {n} nights",until:"{d} days until check-in",untilTom:"Check-in is tomorrow",outToday:"Check-out today",past:"Your stay has ended",
+  my:"Your dates",save:"Save",change:"Change dates",badDates:"Choose a check-out date after the check-in date.",onlyHere:"Saved only on this device.",
+  notes:"From your host",myT:"My stay",sample:"Sample",view:"Open my stay",other:"Enter another code",forget:"Remove from this device",
+  calT:"Event calendar",prevM:"Previous month",nextM:"Next month",todayL:"today",evDay:"Events on {d}",noEv:"No events listed for this day.",
+  legendStay:"Your stay",legendEv:"Event starts",repSrc:"Seongbuk-gu Office website",repNote:"Shown because tourism data near you was short. Directions open in a map app."},
+ zh:{orig:"原文：",evSrc:"首尔开放数据广场 · 首尔市文化活动信息 (OA-15486)",evLive:"实时",ci:"入住",co:"退房",ciS:"入住",coS:"退房",period:"住宿期间",nights:"{n}晚中的第{m}天",until:"距入住还有{d}天",untilTom:"明天入住",outToday:"今天退房",past:"住宿已结束",
+  my:"我的住宿日期",save:"保存",change:"修改日期",badDates:"请选择晚于入住日的退房日期。",onlyHere:"只保存在这台设备上。",
+  notes:"房东提示",myT:"我的住宿",sample:"示例",view:"查看我的住宿",other:"输入其他代码",forget:"从这台设备删除",
+  calT:"活动日历",prevM:"上个月",nextM:"下个月",todayL:"今天",evDay:"{d}的活动",noEv:"这一天没有活动信息。",
+  legendStay:"住宿期间",legendEv:"活动开始",repSrc:"城北区厅网站",repNote:"附近的旅游信息不足，因此显示城北代表景点。路线将在地图应用中打开。"},
+ ja:{orig:"原文：",evSrc:"ソウル・オープンデータ広場 · ソウル市文化行事情報 (OA-15486)",evLive:"リアルタイム",ci:"チェックイン",co:"チェックアウト",ciS:"IN",coS:"OUT",period:"滞在期間",nights:"{n}泊のうち{m}日目",until:"チェックインまであと{d}日",untilTom:"明日チェックイン",outToday:"今日チェックアウト",past:"滞在は終了しました",
+  my:"滞在日",save:"保存",change:"日付を変更",badDates:"チェックイン日より後のチェックアウト日を選んでください。",onlyHere:"この端末にだけ保存されます。",
+  notes:"宿からのお知らせ",myT:"私の宿泊先",sample:"サンプル",view:"宿泊先を見る",other:"別のコードを入力",forget:"この端末から削除",
+  calT:"イベントカレンダー",prevM:"前の月",nextM:"次の月",todayL:"今日",evDay:"{d}のイベント",noEv:"この日のイベント情報はありません。",
+  legendStay:"滞在期間",legendEv:"イベント開始",repSrc:"城北区庁ウェブサイト",repNote:"近くの観光情報が少ないため、城北の代表的な観光地を表示しています。道案内は地図アプリで開きます。"},
+ ko:{orig:"원문:",evSrc:"서울 열린데이터광장 · 서울시 문화행사 정보 (OA-15486)",evLive:"실시간",ci:"체크인",co:"체크아웃",ciS:"체크인",coS:"체크아웃",period:"머무는 기간",nights:"{n}박 중 {m}일째",until:"체크인까지 {d}일",untilTom:"내일 체크인",outToday:"오늘 체크아웃",past:"숙박이 끝났어요",
+  my:"내 숙박 날짜",save:"저장",change:"날짜 바꾸기",badDates:"체크아웃은 체크인 다음 날 이후로 골라 주세요.",onlyHere:"이 기기에만 저장돼요.",
+  notes:"숙소에서 알려 드려요",myT:"나의 숙소",sample:"샘플",view:"숙소 보기",other:"다른 코드 입력",forget:"이 기기에서 지우기",
+  calT:"행사 달력",prevM:"이전 달",nextM:"다음 달",todayL:"오늘",evDay:"{d} 행사",noEv:"이날 등록된 행사가 없어요.",
+  legendStay:"머무는 기간",legendEv:"행사 시작",repSrc:"성북구청 누리집",repNote:"근처 관광 자료가 적어 성북 대표 관광지를 보여 드려요. 길찾기는 지도 앱에서 열려요."}
+};
+// 시연 숙소 A 의 숙소 주인 안내(샘플). B 는 일부러 비워 「내용이 없을 때」를 보여 준다
+const DEMO_NOTES={A:{
+ ko:"와이파이가 끊기면 현관 옆 공유기 전원을 껐다 켜 주세요.\n분리수거는 화·목·일 저녁 6시 이후에 대문 앞에 내놓아 주세요.\n밤 10시부터 아침 8시까지는 조용히 해 주세요. 체크아웃 뒤 짐은 오후 6시까지 맡아 드려요.",
+ en:"If the Wi-Fi drops, turn the router by the entrance off and on again.\nPut recycling out in front of the gate after 6 p.m. on Tue, Thu and Sun.\nPlease keep quiet from 10 p.m. to 8 a.m. We can keep your bags until 6 p.m. after check-out.",
+ zh:"如果Wi-Fi断开，请把门口旁的路由器关掉再打开。\n分类垃圾请在周二、周四、周日晚上6点以后放到大门前。\n晚上10点到早上8点请保持安静。退房后行李可寄存到下午6点。",
+ ja:"Wi-Fiが切れたら、玄関横のルーターの電源を入れ直してください。\n分別ごみは火・木・日の午後6時以降に門の前に出してください。\n夜10時から朝8時まではお静かにお願いします。チェックアウト後、お荷物は午後6時までお預かりします。"}};
+const isD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"")&&!isNaN(Date.parse(s));
+const addD=(s,n)=>new Date(Date.parse(s)+n*864e5).toISOString().slice(0,10);
+const diffD=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const wdOf=s=>new Date(Date.parse(s)).getUTCDay();
+// 숙소 화면의 숙소 → 숙소 코드 (시연 A · B 는 SBDEMA · SBDEMB, 승인 숙소는 그 코드). 구청 기준(G)은 없음
+const codeOf=s=>s==="A"?"SBDEMA":s==="B"?"SBDEMB":(STAYS[s]&&STAYS[s].reg?s:"");
+// 이 기기에 저장하는 것은 코드와 날짜뿐 {code,in,out,at} — 이름 · 전화번호 같은 개인정보는 저장하지 않는다
+function myValid(m){if(!m||!/^[A-Z0-9]{6}$/.test(m.code||""))return false;const td=todayStr();
+  return isD(m.out)?td<=addD(m.out,1):(isD(m.at)&&td<=addD(m.at,7));}   // 체크아웃 다음 날까지 (날짜를 모르면 저장한 날부터 7일)
+var MY=lsGet("sp_my",null);if(MY&&!myValid(MY)){MY=null;try{localStorage.removeItem("sp_my");}catch(e){}}
+function saveMy(code,d){MY={code,in:d?d.in:"",out:d?d.out:"",at:todayStr()};lsSet("sp_my",MY);}
+function urlDates(){const i=qs.get("in"),o=qs.get("out");return isD(i)&&isD(o)&&o>i?{in:i,out:o}:null;}
+function stayDates(){const c=codeOf(S.stay);if(!c)return null;
+  if(MY&&MY.code===c&&isD(MY.in)&&isD(MY.out))return {in:MY.in,out:MY.out};
+  const u=urlDates();if(u)return u;
+  if(c==="SBDEMA"){const td=todayStr();return {in:td,out:addD(td,3)};}   // 시연: 오늘부터 3박
+  return null;}
+// 숙소 화면에 들어오면(QR · 코드) 코드만, 날짜가 있으면 날짜도 이 기기에 기억한다
+function rememberStay(){const c=codeOf(S.stay);if(!c||S.home)return;const u=urlDates();
+  if(u)saveMy(c,u);else if(!(MY&&MY.code===c))saveMy(c,stayDates());}
+function periodHtml(i){const c=codeOf(S.stay),d=c?stayDates():null,v=T14[S.lang],u=T4[S.lang],dn=T2[S.lang].dayN;
+  const fd=s=>`${md(s)} (${dn[wdOf(s)]})`;
+  if(d&&!S.editDates){const td=todayStr(),n=diffD(d.in,d.out),m=diffD(d.in,td)+1;
+    const st=td<d.in?(diffD(td,d.in)===1?v.untilTom:v.until.replace("{d}",diffD(td,d.in))):td===d.out?v.outToday:td>d.out?v.past:v.nights.replace("{n}",n).replace("{m}",m);
+    return `<dt>${esc(v.ci)}</dt><dd class="num">${esc(fd(d.in))}${i.checkIn?" "+esc(i.checkIn):""}</dd>
+      <dt>${esc(v.co)}</dt><dd class="num">${esc(fd(d.out))}${i.checkOut?" "+esc(i.checkOut):""}</dd>
+      <dt>${esc(v.period)}</dt><dd><b class="stay-n">${esc(st)}</b> <button type="button" class="copy" onclick="S.editDates=true;renderList()">${esc(v.change)}</button></dd>`;}
+  // 날짜를 모를 때: 시간 줄 + 손님이 날짜 고르기
+  return `${i.checkIn||i.checkOut?`<dt>${esc(u.ci)} / ${esc(u.co)}</dt><dd class="num">${esc(i.checkIn||"–")} / ${esc(i.checkOut||"–")}</dd>`:""}
+    ${c?`<dt>${esc(v.my)}</dt><dd><span class="my-dates"><input type="date" id="myIn" aria-label="${esc(v.ci)}" value="${d?d.in:""}"><span aria-hidden="true">–</span><input type="date" id="myOut" aria-label="${esc(v.co)}" value="${d?d.out:""}"><button type="button" class="copy" onclick="saveMyDates()">${esc(v.save)}</button></span><small class="my-msg" id="myMsg" role="status">${esc(v.onlyHere)}</small></dd>`:""}`;}
+function saveMyDates(){const i=$id("myIn").value,o=$id("myOut").value,v=T14[S.lang];
+  if(!isD(i)||!isD(o)||o<=i){$id("myMsg").textContent=v.badDates;return;}
+  saveMy(codeOf(S.stay),{in:i,out:o});S.editDates=false;renderList();}
+// 숙소 주인 안내: 글자로만(HTML 은 들어가지 않음), 줄바꿈 유지(CSS pre-wrap), http(s) 주소만 링크. 내용이 없으면 제목만
+function hostNotes(){const st=STAYS[S.stay],n=st.reg?st.reg.notes:DEMO_NOTES[S.stay];if(!n||typeof n!=="object")return "";
+  return n[S.lang]||n.en||n.ko||n.zh||n.ja||"";}
+function linkify(t){return esc(t).replace(/https?:\/\/[^\s<]+/g,m=>{const tail=(m.match(/[).,;:!?]+$/)||[""])[0],url=tail?m.slice(0,-tail.length):m;
+  return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>${tail}`;});}
+function notesHtml(){return `<h3 class="sx">${esc(T14[S.lang].notes)}</h3><p class="host-notes">${linkify(hostNotes())}</p>`;}
+// 홈 「나의 숙소」 카드: 숙소 이름 + 버튼 셋 (이름은 저장하지 않고 그때그때 받아 온다)
+function renderMy(){const v=T14[S.lang],show=!!MY&&!S.codeForm,pass=document.querySelector(".home-pass:not(.home-my)");
+  $id("hMy").hidden=!show;pass.hidden=show;if(!show)return;
+  const key=DEMO_CODES[MY.code]||MY.code,st=STAYS[key];
+  $id("hMyL").textContent=v.myT;$id("hMyN").textContent=st?st.name[S.lang]:MY.code;
+  $id("hMyS").hidden=!(DEMO_CODES[MY.code]||(st&&st.reg&&st.reg.sample));$id("hMyS").textContent=v.sample;
+  $id("hMyGo").textContent=v.view;$id("hMyGo").href="?stay="+MY.code;$id("hMyOther").textContent=v.other;$id("hMyDel").textContent=v.forget;
+  if(!st&&!S.myLoading){S.myLoading=true;apiGet("/api/stay?code="+MY.code).then(j=>{if(j&&j.ok&&j.stay){addRegistered(j.code,j.stay);renderMy();}});}}
+$id("hMyOther").onclick=()=>{S.codeForm=true;renderMy();$id("hCode").focus();};
+$id("hMyDel").onclick=()=>{MY=null;try{localStorage.removeItem("sp_my");}catch(e){}S.codeForm=false;render();$id("hCode").focus();};
+// 홈 달력: 행사 시작일에 점, 이번 주 옅게, 이 기기의 숙박 기간은 옅은 주홍 띠 + 체크인 · 체크아웃 표시
+ICP.ciIn='<path d="M14 4h5v16h-5M4 12h11M11 8l4 4-4 4"/>';
+ICP.coOut='<path d="M10 4H5v16h5M9 12h11M16 8l4 4-4 4"/>';
+function calEvents(){return D?[...(D.events||[]),...(D.seoul||[])]:[];}
+function calHtml(){const v=T14[S.lang],dn=T2[S.lang].dayN,td=todayStr(),ym=S.calM||td.slice(0,7),[Y,M]=ym.split("-").map(Number);
+  const start=new Date(Date.UTC(Y,M-1,1)).getUTCDay(),days=new Date(Date.UTC(Y,M,0)).getUTCDate(),evs=calEvents();
+  const d=MY&&isD(MY.in)&&isD(MY.out)?MY:null,wS=addD(td,-wdOf(td)),wE=addD(wS,6);
+  let cells="";for(let k=0;k<start;k++)cells+=`<span class="cal-c cal-x" aria-hidden="true"></span>`;
+  for(let day=1;day<=days;day++){const ds=`${ym}-${String(day).padStart(2,"0")}`,dot=evs.some(e=>e.start===ds);
+    const inS=!!d&&ds>=d.in&&ds<=d.out,isIn=!!d&&ds===d.in,isOut=!!d&&ds===d.out;
+    const cls=["cal-c",ds===td&&"today",ds>=wS&&ds<=wE&&"wk",inS&&"stay",isIn&&"in",isOut&&"out"].filter(Boolean).join(" ");
+    const lab=`${md(ds)} ${dn[wdOf(ds)]}`+(ds===td?", "+v.todayL:"")+(isIn?", "+v.ci:isOut?", "+v.co:inS?", "+v.legendStay:"")+(dot?", "+v.legendEv:"");
+    cells+=`<button type="button" class="${cls}" data-k="cal:${ds}" onclick="calOpen('${ds}')" aria-label="${esc(lab)}"><span class="cal-n">${day}</span>${isIn?`<span class="cal-tag" aria-hidden="true">${IC(ICP.ciIn)}<span>${esc(v.ciS)}</span></span>`:isOut?`<span class="cal-tag" aria-hidden="true">${IC(ICP.coOut)}<span>${esc(v.coS)}</span></span>`:""}${dot?`<span class="cal-dot" aria-hidden="true"></span>`:""}</button>`;}
+  const chev=r=>IC(r<0?'<path d="M15 6l-6 6 6 6"/>':'<path d="M9 6l6 6-6 6"/>');
+  return `<section class="home-row home-cal" aria-labelledby="hr-cal"><div class="home-rh"><h2 id="hr-cal">${esc(v.calT)}</h2><span class="cal-ym">${Y}.${String(M).padStart(2,"0")}</span>
+    <span class="cal-nav"><button type="button" data-k="cal:prev" aria-label="${esc(v.prevM)}" onclick="calMove(-1)">${chev(-1)}</button><button type="button" data-k="cal:next" aria-label="${esc(v.nextM)}" onclick="calMove(1)">${chev(1)}</button></span></div>
+    <div class="cal"><div class="cal-h" aria-hidden="true">${dn.map(x=>`<span>${esc(x)}</span>`).join("")}</div><div class="cal-g">${cells}</div>
+    <p class="cal-leg">${d?`<span class="lg-stay" aria-hidden="true"></span>${esc(v.legendStay)}`:""}<span class="cal-dot" aria-hidden="true"></span>${esc(v.legendEv)}</p></div></section>`;}
+function calMove(n){const [Y,M]=(S.calM||todayStr().slice(0,7)).split("-").map(Number),t=new Date(Date.UTC(Y,M-1+n,1));S.calM=t.toISOString().slice(0,7);renderHome();}
+function calOpen(ds){const v=T14[S.lang],u=T13[S.lang],dn=T2[S.lang].dayN,on=calEvents().filter(e=>e.start<=ds&&e.end>=ds);
+  const d=MY&&isD(MY.in)&&isD(MY.out)?MY:null,mark=d&&ds===d.in?v.ci:d&&ds===d.out?v.co:"";
+  HOME.cal=[{title:v.evDay.replace("{d}",`${md(ds)} (${dn[wdOf(ds)]})`),
+    sheet:`${mark?`<p class="cal-mark">${esc(mark)}</p>`:""}${on.length?`<ul class="hs-list cal-list">${on.slice(0,30).map(e=>`<li>${(n=>`<b>${esc(n.t)}</b>${n.sub}`)(evName(e.title))}<small>${esc(md(e.start))}–${esc(md(e.end))} ${esc(e.gu&&e.gu!=="성북구"?e.gu+" ":"")}${esc(e.place||"")}</small></li>`).join("")}</ul>`:`<p>${esc(v.noEv)}</p>`}<p class="note">${esc(evSrcLine())}</p>`}];
+  hsOpen("cal",0);}
+/* 홈 큰 문구의 한옥 대문(팀 시안 성북_한옥문_시안.html). D = 가운데(x=160)에서 오른쪽을 미는 너비.
+   지붕 끝 곡선·기둥·막새 모양은 그대로, 들보·지붕·용마루만 D 만큼 길어지고 기와 줄·막새는 같은 간격으로 늘어난다 */
+function gateSvg(D){
+  const R=x=>x+D,roof=`M6,58 C34,64 62,60 82,48 L96,28 L${R(224)},28 L${R(238)},48 C${R(258)},60 ${R(286)},64 ${R(314)},58 C${R(304)},70 ${R(288)},74 ${R(268)},74 L52,74 C32,74 16,70 6,58Z`;
+  let tl="";for(let x=20;x<=R(308);x+=12)tl+=`M${x},${x>=92&&x<=R(224)?20:40}V80`;
+  const n=Math.round(R(238)/14),sp=R(238)/n;let mk="";for(let k=0;k<=n;k++)mk+=`<circle cx="${(40+k*sp).toFixed(1)}" cy="${k===0||k===n?72:73}" r="3"/>`;
+  const c=160+D/2;
+  return `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${R(320)} 200" stroke-linejoin="round" style="--gw:${R(320)}">
+<defs><clipPath id="gRf"><path d="${roof}"/></clipPath></defs>
+<rect x="41.5" y="86" width="15" height="100" fill="#8A5A3C" stroke="#3A2E28" stroke-width="1.5"/><rect x="${R(263.5)}" y="86" width="15" height="100" fill="#8A5A3C" stroke="#3A2E28" stroke-width="1.5"/>
+<path d="M46.5,90V182M51.5,94V178M${R(268.5)},90V182M${R(273.5)},94V178" stroke="#6E4428" stroke-width="1" opacity=".55" fill="none"/>
+<rect x="32" y="184" width="${256+D}" height="7" rx="1" fill="#7A4E33" stroke="#3A2E28" stroke-width="1.5"/>
+<rect x="34" y="76" width="${252+D}" height="12" fill="#4E8A6C" stroke="#3A2E28" stroke-width="1.5"/>
+<g fill="#C0452F"><rect x="40" y="78" width="10" height="8"/><rect x="${R(270)}" y="78" width="10" height="8"/><rect x="${c-10}" y="78" width="20" height="8"/></g>
+<g fill="#F3E9D2"><rect x="54" y="80" width="18" height="4" rx="2"/><rect x="${R(248)}" y="80" width="18" height="4" rx="2"/><circle cx="${c}" cy="82" r="2.2"/><rect x="96" y="80" width="30" height="4" rx="2"/><rect x="${R(194)}" y="80" width="30" height="4" rx="2"/></g>
+<g fill="#3E6F9A"><rect x="76" y="78" width="6" height="8"/><rect x="${R(238)}" y="78" width="6" height="8"/><rect x="${c-28}" y="78" width="6" height="8"/><rect x="${c+22}" y="78" width="6" height="8"/></g>
+<rect x="56.5" y="88" width="${207+D}" height="4" fill="#7A4E33" stroke="#3A2E28" stroke-width="1"/>
+<path d="M56.5,92 L70.5,92 Q58.5,94 56.5,106Z M${R(263.5)},92 L${R(249.5)},92 Q${R(261.5)},94 ${R(263.5)},106Z" fill="#7A4E33" stroke="#3A2E28" stroke-width="1"/>
+<path d="${roof}" fill="#6F8796"/><g clip-path="url(#gRf)" stroke="#4C6170" stroke-width="2.2"><path d="${tl}"/></g>
+<path d="M82,48 L${R(238)},48" stroke="#4C6170" stroke-width="1.5"/><path d="${roof}" fill="none" stroke="#2F3A42" stroke-width="1.8"/>
+<g fill="#F7F3EA" stroke="#2F3A42" stroke-width=".8">${mk}</g>
+<path d="M84,30 C90,22 96,20 104,20 L${R(216)},20 C${R(224)},20 ${R(230)},22 ${R(236)},30 L${R(224)},30 L96,30Z" fill="#44535D" stroke="#2F3A42" stroke-width="1.5"/><path d="M98,25 H${R(222)}" stroke="#F7F3EA" stroke-width="1" opacity=".5"/></svg>`;
+}
+/* 글자 너비를 재서 기둥 사이(200칸)에 들어가게 D 를 정한다. 휴대전화 대문(2.875em)이 더 작으니 그 기준 */
+function heroGate(u){
+  const h=$id("hHeroT"),seg=s=>s?`<span class="home-gate-r">${esc(s)}</span>`:"";
+  h.innerHTML=`${seg(u.heroT[0])}<span class="home-gate">${gateSvg(0)}<b><span>${esc(u.heroT[1])}</span></b></span>${seg(u.heroT[2])}`;
+  const fit=()=>{const g=h.querySelector(".home-gate");if(!g)return;const s=g.querySelector("b>span"),fs=parseFloat(getComputedStyle(s).fontSize);if(!fs||!s.offsetWidth)return;
+    const D=Math.max(0,Math.ceil((s.getBoundingClientRect().width/fs+.7)/(2.875/200)-200));g.querySelector("svg").outerHTML=gateSvg(D);};
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+}// 홈 행사 시트의 출처: 서버의 한국어 문장 대신 화면 언어 고정 문장(실시간으로 받았을 때만 「실시간」)
+// 행사 이름: AI 번역이 오면 그것을 큰 제목으로, 아래 작은 줄에 「AI 번역 · 원문 한국어」. 번역 전 · 실패 · 한국어 화면은 원문 그대로
+function evName(t){const v=trText("event",t);return v?{t:v,sub:`<span class="ai orig"><i>${esc(T5[S.lang].ai)}</i>${esc(T14[S.lang].orig)} <span lang="ko">${esc(t)}</span></span>`}:{t,sub:""};}
+function evSrcLine(){const v=T14[S.lang];return v.evSrc+(D&&D.evLive?" · "+v.evLive:"");}
+function hScroll(key,d){const el=$id("ht-"+key);if(el)el.scrollBy({left:d*el.clientWidth*.85,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}
+let HS_FROM=null,HS_CUR=null;
+function hsOpen(key,i){if(!hsFill(key,i))return;HS_FROM=document.activeElement;HS_CUR=[key,i];
+  $id("hsheet").hidden=false;document.body.classList.add("noscroll");$id("hsBox").querySelector(".hs-x").focus();}
+// 열려 있는 시트를 새 내용(예: 늦게 도착한 번역)으로 다시 그린다. 스크롤 위치 · 초점은 그대로
+function hsRefresh(){if($id("hsheet").hidden||!HS_CUR)return;const box=$id("hsBox"),had=box.contains(document.activeElement),st=box.scrollTop;
+  if(!hsFill(...HS_CUR))return;box.scrollTop=st;if(had)box.querySelector(".hs-x").focus({preventScroll:true});}
+function hsFill(key,i){const c=(HOME[key]||[])[i];if(!c)return false;const u=T13[S.lang];
+  $id("hsBox").innerHTML=`<div class="hs-head"><h2 class="hs-t" id="hsT">${esc(c.title)}</h2><button type="button" class="hs-x" onclick="hsClose()" aria-label="${esc(u.close)}">${IC('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
+    ${c.img?`<img class="hs-img" src="${esc(httpsUrl(c.img))}" alt="" onerror="this.remove()">`:""}${c.sheet}${c.src?`<p class="note">${esc(c.src)}</p>`:""}`;return true;}
+function hsClose(){const s=$id("hsheet");if(s.hidden)return;s.hidden=true;document.body.classList.remove("noscroll");if(HS_FROM&&HS_FROM.focus)HS_FROM.focus();HS_FROM=null;}
+// 홈 ↔ 탭 화면 (휴대전화 뒤로 가기로 홈에 돌아오게)
+function showHomeView(on){S.home=on;document.body.classList.toggle("is-home",on);}
+function leaveHome(){hsClose();S.fromHome=true;showHomeView(false);try{history.pushState({sp:"tabs"},"");}catch(e){}window.scrollTo(0,0);if(map)setTimeout(()=>map.relayout(),50);}
+function homeAgain(){S.stay="G";S.tab=0;S.zone=null;showHomeView(true);render();window.scrollTo(0,0);}
+function goHome(){if(history.state&&history.state.sp==="tabs"){history.back();return;}homeAgain();}
+addEventListener("popstate",()=>{if(!S.home&&S.fromHome)homeAgain();});
+// 숙소 코드 찾기: 입력 칸은 하나(6칸은 배경 그림), 소문자도 대문자로
+$id("hCode").addEventListener("input",e=>{const el=e.target,v=el.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);if(el.value!==v)el.value=v;if(S.hMsg){S.hMsg="";$id("hMsg").textContent="";}});
+// 붙여넣기: maxlength 가 공백·하이픈까지 세어 먼저 자르지 않도록, 걸러서 직접 넣는다
+$id("hCode").addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData)?.getData("text");if(t==null)return;e.preventDefault();const el=e.target;el.value=t.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);el.dispatchEvent(new Event("input",{bubbles:true}));});
+$id("hForm").onsubmit=e=>{e.preventDefault();const c=$id("hCode").value.trim().toUpperCase(),say=k=>{S.hMsg=k;$id("hMsg").textContent=k?T13[S.lang][k]:"";};
+  if(c.length!==6){shakePass();return say("short");}
+  if(DEMO_CODES[c]){tearPass(()=>location.href="?stay="+c);return;}
+  say("finding");apiGet("/api/stay?code="+encodeURIComponent(c)).then(j=>{if(j&&j.ok)tearPass(()=>location.href="?stay="+c);else{shakePass();say("notFound");}});};
+// 모션: 확인 로직은 그대로 두고 성공 · 실패 시점에만 끼워 넣는다
+const reduceMo=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function shakePass(){const card=document.querySelector(".home-pass");$id("hCode").classList.add("bad");
+  if(reduceMo())return;card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");}
+document.querySelector(".home-pass").addEventListener("animationend",e=>{if(e.animationName==="home-shake")e.currentTarget.classList.remove("shake");});
+$id("hCode").addEventListener("input",e=>e.target.classList.remove("bad"));
+function tearPass(next){
+  const card=document.querySelector(".home-pass");
+  if(reduceMo()){card.classList.add("blur");setTimeout(next,300);return;}   // 찢기 없이 흐려지기만
+  const r=card.getBoundingClientRect(),W=r.width,H=r.height,
+        cut=card.querySelector(".home-perf").getBoundingClientRect().top-r.top+1,pts=[];
+  // 작고 불규칙한 톱니: 간격 3~9px, 높이 2~5px, 방향도 가끔 그대로(일정하지 않게). 위 · 아래 조각이 같은 점을 써서 정확히 맞물린다
+  let x=0,sg=1;while(x<W){pts.push([x,cut+sg*(1+Math.random()*1.5)]);x+=3+Math.random()*6;if(Math.random()<.8)sg=-sg;}
+  const GAP=3.5,p=([x,y])=>x.toFixed(1)+"px "+y.toFixed(1)+"px",NONE="polygon(0 0,0 0,0 0)",
+        poly=a=>a.length?"polygon("+a.map(p).join(",")+")":NONE,
+        band=(a,d1,d2)=>a.length?poly(a.map(([x,y])=>[x,y+d1]).concat(a.slice().reverse().map(([x,y])=>[x,y+d2]))):NONE;
+  // f = 찢어진 끝(x). 그 왼쪽만 톱니 + 틈. 틈은 찢는 끝에서 0, 왼쪽으로 갈수록 커져 최대 3.5px(위 조각이 왼쪽부터 들림). 오른쪽은 곧은 점선으로 붙어 있다
+  const edges=f=>{const torn=pts.filter(q=>q[0]<f),lift=x=>GAP*Math.min(1,(f-x)/(W*.55));
+    const bot=torn.concat([[f,cut]]),top=bot.map(([x,y])=>[x,y-lift(x)]);
+    return {torn:torn.length,bot,top,
+      up:poly([[0,0],[W,0],[W,cut],...top.slice().reverse()]),
+      down:poly([...bot,[W,cut],[W,H],[0,H]])};};
+  const mk=(k,parts)=>{const w=document.createElement("div");w.className="home-tear "+k;w.setAttribute("aria-hidden","true");
+    Object.assign(w.style,{left:r.left+"px",top:r.top+"px",width:W+"px",height:H+"px",transformOrigin:W+"px "+cut+"px"});
+    const c=card.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));c.inert=true;c.classList.remove("shake");
+    const o={w,c};w.appendChild(c);parts.forEach(n=>{o[n]=document.createElement("div");o[n].className=n.slice(0,3);w.appendChild(o[n]);});
+    document.body.appendChild(w);return o;};
+  const up=mk("up",["fib"]),down=mk("down",["shd","fib"]);
+  // 섬유선(1px 반투명 흰색)은 틈 쪽으로, 그림자는 틈 바로 아래(아래 조각 위)에만 얇게
+  const draw=f=>{const e=edges(f);up.c.style.clipPath=e.up;down.c.style.clipPath=e.down;
+    const tt=e.torn?e.top:[],bb=e.torn?e.bot:[];
+    up.fib.style.clipPath=band(tt,0,1);down.fib.style.clipPath=band(bb,-1,0);down.shd.style.clipPath=band(bb,0,1.6);};
+  draw(0);card.style.visibility="hidden";
+  // 1) 왼쪽 → 오른쪽 찢기 0.6초(ease-in-out, requestAnimationFrame)  2) 위 조각 빠짐 · 아래 조각 흐려짐 0.45초(ease-in)  3) 잠깐 뒤 다음 화면 — 모두 약 1.2초
+  const T0=performance.now(),DUR=600;
+  const tick=now=>{const t=Math.min(1,(now-T0)/DUR),e=t<.5?2*t*t:1-Math.pow(2-2*t,2)/2;draw(e*W);
+    if(t<1)return requestAnimationFrame(tick);
+    up.w.classList.add("fall");down.w.classList.add("fall");setTimeout(next,560);};
+  requestAnimationFrame(tick);
+}
+// 뒤로 가기로 이 화면이 그대로 되살아나면(bfcache) 찢긴 조각 · 흐려짐을 걷어 낸다
+addEventListener("pageshow",e=>{if(!e.persisted)return;const card=document.querySelector(".home-pass");
+  document.querySelectorAll(".home-tear").forEach(el=>el.remove());card.style.visibility="";card.classList.remove("blur");});
+// ☰ 메뉴
+// 첫 방문(고른 언어가 저장돼 있지 않음)이고 브라우저 언어가 한국어가 아니면 홈 카드 위에 언어 칩. 하나 고르면 사라진다
+var LANG_CHIPS=(()=>{try{return !localStorage.getItem("sp_lang");}catch(e){return true;}})()&&!/^ko/i.test(navigator.language||"");
+function renderLangChips(){const b=$id("hLangs");b.hidden=!LANG_CHIPS;if(!LANG_CHIPS)return;
+  b.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.l===S.lang));}
+$id("hLangs").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;
+  S.lang=b.dataset.l;try{localStorage.setItem("sp_lang",S.lang);}catch(_){}$id("lang").value=S.lang;LANG_CHIPS=false;render();$id("hCode").focus();});
+function renderMenu(){const u=T13[S.lang];$id("menuBtn").setAttribute("aria-label",u.menu);$id("menuBtn").title=u.menu;$id("lang").setAttribute("aria-label",u.lang);renderLangChips();
+  $id("menuReg").textContent=u.reg;$id("menuAdmin").textContent=ADMIN_KEY?u.adminOff:u.admin;
+  $id("homeBtn").hidden=!(S.fromHome&&!S.home);$id("homeTxt").textContent=u.home;}
+function menuOpen(on){$id("menuPop").hidden=!on;$id("menuBtn").setAttribute("aria-expanded",on);if(on)$id("menuReg").focus();}
+$id("menuBtn").onclick=e=>{e.stopPropagation();menuOpen($id("menuPop").hidden);};
+document.addEventListener("click",e=>{if(!$id("menuPop").hidden&&!e.target.closest(".menu-w"))menuOpen(false);});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
+  if(!$id("menuPop").hidden){menuOpen(false);$id("menuBtn").focus();}else if(!$id("hsheet").hidden)hsClose();else if(!$id("admDlg").hidden)admClose();});
+// 관리자 모드: 키는 이 변수에만 (코드 · 주소 · 브라우저 저장소에 남기지 않음 → 새로고침하면 다시 입력)
+var ADMIN_KEY="";   // var: render() 가 먼저 불려도 읽을 수 있게
+const regPost=body=>fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json().then(j=>({st:r.status,j}))).catch(()=>({st:0,j:null}));
+function adminMenu(){menuOpen(false);if(ADMIN_KEY){location.reload();return;}const u=T13[S.lang];
+  $id("admT").textContent=u.adminT;$id("admL").textContent=u.adminL;$id("admGo").textContent=u.adminGo;$id("admX").textContent=u.close;$id("admMsg").textContent="";
+  $id("admDlg").hidden=false;$id("admKey").focus();}
+function admClose(){$id("admDlg").hidden=true;$id("admKey").value="";$id("menuBtn").focus();}
+$id("admForm").onsubmit=async e=>{e.preventDefault();const k=$id("admKey").value.trim(),u=T13[S.lang];if(!k)return;
+  $id("admGo").disabled=true;const {st,j}=await regPost({action:"list",status:"pending",adminKey:k});$id("admGo").disabled=false;
+  if(!j||!j.ok){$id("admMsg").textContent=st===403?u.adminBad:u.adminNet;return;}
+  ADMIN_KEY=k;$id("admKey").value="";$id("admDlg").hidden=true;document.body.classList.add("admin");
+  if(S.home){S.fromHome=true;showHomeView(false);}
+  $id("app").classList.remove("nodemo");$id("demoBtn").setAttribute("aria-pressed","true");render();if(map)setTimeout(()=>map.relayout(),50);};
+function admOpenList(){if(!ADMIN_KEY)return;const box=$id("admFrameBox");
+  if(!box.firstChild){const f=document.createElement("iframe");f.className="adm-frame";f.title="숙소 신청 현황";f.src="admin.html";
+    f.addEventListener("load",()=>{if(ADMIN_KEY)f.contentWindow.postMessage({type:"sp-admin-key",key:ADMIN_KEY},location.origin);});box.appendChild(f);}
+  $id("admSheet").hidden=false;}
+async function admDemoKeys(){if(!ADMIN_KEY)return;const el=$id("admKeys");el.textContent="받는 중…";
+  const {j}=await regPost({action:"demo_keys",adminKey:ADMIN_KEY});
+  el.innerHTML=j&&j.ok?`시연용 활성화 키 (한 번씩만 쓸 수 있음) · <a href="register.html" target="_blank" rel="noopener">숙소 등록 화면</a><br>${j.keys.map(x=>`<b>${esc(x)}</b>`).join("<br>")}`:esc((j&&j.reason)||"받지 못했어요");}
+
 // ---------- 이벤트 ----------
 document.getElementById("taxiX").onclick=()=>{document.getElementById("taxi").hidden=true;};
-document.getElementById("lang").onchange=e=>{S.lang=e.target.value;try{localStorage.setItem("sp_lang",S.lang);}catch(_){}render();if(S.tab===0)loadTour();};
+document.getElementById("lang").onchange=e=>{S.lang=e.target.value;try{localStorage.setItem("sp_lang",S.lang);}catch(_){}LANG_CHIPS=false;render();if(S.tab===0)loadTour();};
 document.getElementById("stayLayer").onchange=e=>{S.showStays=e.target.checked;drawMarkers();};
 document.querySelectorAll("#staySeg button").forEach(b=>b.onclick=()=>{S.stay=b.dataset.stay;S.zone=null;setTimeout(()=>{if(S.tab===0)loadTour();},0);if(!STAYS[S.stay].info&&S.tab===5)S.tab=0;NEAR={cs:undefined,pm:undefined,gov:undefined};render();if(S.tab===3)loadNear();});
 document.querySelectorAll("#wSeg button").forEach(b=>b.onclick=()=>{S.w=b.dataset.w;S.wx=({live:null,good:"temp",rain:"rain",dust:"dust"})[S.w];render();});   // 시나리오를 누르면 해당 항목의 시간대별 보기를 함께 연다
@@ -2394,6 +3109,14 @@ document.getElementById("demoBtn").onclick=e=>{const a=document.getElementById("
   e.currentTarget.setAttribute("aria-pressed",!a.classList.contains("nodemo"));if(map)setTimeout(()=>map.relayout(),50);};
 document.getElementById("demoBtn").setAttribute("aria-pressed",!document.getElementById("app").classList.contains("nodemo"));
 
+showHomeView(S.home);
+// ?stay= 가 승인 코드 모양이면 그 숙소 하나만 받아 온다. 없으면 홈 + 안내
+if(REG_CODE){$id("hCode").value=REG_CODE;S.hMsg="finding";
+  apiGet("/api/stay?code="+REG_CODE).then(j=>{
+    if(j&&j.ok&&j.stay){addRegistered(j.code,j.stay);S.stay=j.code;S.tab=5;S.hMsg="";showHomeView(false);rememberStay();render();if(map)setTimeout(()=>map.relayout(),50);}
+    else{S.hMsg="notFound";render();}});}
+else if(RAW_STAY&&!STAY0&&RAW_STAY.toLowerCase()!=="g"){$id("hCode").value=RAW_STAY.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);S.hMsg="notFound";S.codeForm=true;}
+rememberStay();   // QR(?stay=a · b · SBDEMA …)로 들어오면 코드(+날짜)를 이 기기에 기억
 render();drawQRs();
 apiGet("/api/dust").then(j=>{DUST=j;if(LIVE)render();});
 apiGet("/api/config").then(j=>{KAKAO_JS_KEY=(j&&j.kakaoJsKey)||"";loadKakao();});
@@ -2406,7 +3129,7 @@ fetch("sp_data.json").then(r=>r.json()).then(j=>{D=j;renderStats();render();geoc
   // 공중화장실: 서울 열린데이터광장 실시간 (성북구 + 종로구, 개방시간 · 장애인 화장실 · 비상벨)
   apiGet("/api/toilets").then(w=>{if(w&&w.ok&&w.rows&&w.rows.length){D.toilets=w.rows;D.sources.toilets=w.src;render();}});
   // 서울 열린데이터광장 문화행사 실시간 (실패하면 sp_data.json 의 저장본 그대로)
-  apiGet("/api/events").then(e=>{if(e.ok&&e.events.length){D.events=e.events;D.sources.events=e.src+" · 실시간";}if(e.ok&&e.seoul){D.seoul=e.seoul;}if(e.ok)render();});}).catch(()=>{document.getElementById("stats").innerHTML='<span class="note">sp_data.json 을 찾지 못했어요</span>';});
+  apiGet("/api/events").then(e=>{if(e.ok&&e.events.length){D.events=e.events;D.sources.events=e.src+" · 실시간";D.evLive=true;}if(e.ok&&e.seoul){D.seoul=e.seoul;}if(e.ok)render();});}).catch(()=>{document.getElementById("stats").innerHTML='<span class="note">sp_data.json 을 찾지 못했어요</span>';});
 fetch("/api/weather").then(r=>r.json()).then(j=>{
   if(j.ok&&j.hours&&j.hours.length){LIVE=j;document.querySelector('#wSeg [data-w="live"]').hidden=false;S.w="live";S.wx=null;render();}
   else document.getElementById("wNote").textContent="실제 예보 미연결 · 시연 값 ("+(j.reason||"")+")";

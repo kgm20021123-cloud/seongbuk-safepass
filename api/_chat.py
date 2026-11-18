@@ -80,6 +80,22 @@ RE_WIFI_PW = re.compile(r"password|passcode|비밀번호|비번|패스워드|密
 RE_TEL = re.compile(r"phone|telephone|call the (host|owner)|전화|연락처|电话|電話|連絡先", re.I)
 RE_EMAIL = re.compile(r"e-?mail|이메일|메일|邮箱|邮件|メール", re.I)
 RE_HANGUL = re.compile(r"[가-힣]")
+RE_KANA = re.compile(r"[぀-ヿ]")
+RE_HAN = re.compile(r"[一-鿿]")
+
+
+def _answer_lang(q, screen):
+    """답 언어: 질문 글자로 분명하면 그 언어, 짧거나 애매하면 화면 언어"""
+    if RE_KANA.search(q):
+        return "ja"
+    if RE_HANGUL.search(q):
+        return "ko"
+    if len(RE_HAN.findall(q)) >= 2:
+        return "zh"
+    words = re.findall(r"[A-Za-z]+", q)
+    if len(words) >= 2 and sum(len(w) for w in words) >= 6:
+        return "en"
+    return screen
 
 
 # ---------- 조각 읽기 (처음 한 번만) ----------
@@ -253,6 +269,7 @@ def handle(body):
             history.append({"role": h["role"], "text": h["text"][:500]})
     if not q:
         return 200, {"ok": False, "reason": "질문이 비어 있습니다"}
+    lang = _answer_lang(q, lang)   # 고정 문장 · AI 답 모두 이 언어로
 
     emergency = bool(RE_EMERGENCY.search(q))
     weather = bool(RE_WEATHER.search(q))

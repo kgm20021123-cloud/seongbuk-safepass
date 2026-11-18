@@ -108,7 +108,9 @@ legend{font-weight:600;padding:0 6px}
     <fieldset><legend>편의시설 <span class="en">Amenities</span></legend><div class="amen" id="g_amen"></div></fieldset>
     <fieldset><legend>이용 규칙 <span class="en">House rules</span></legend><div id="g_rules"></div>
       <div class="row"><button type="button" class="ghost" id="addRule">+ 규칙 추가 <span class="en" style="color:inherit">Add rule</span></button></div></fieldset>
-    <fieldset><legend>그 밖의 안내 <span class="en">Other notes</span></legend><div class="grid" id="g_notes"></div></fieldset>
+    <fieldset><legend>숙소에서 알려 드려요 (선택) <span class="en">Notes for guests (optional)</span></legend>
+      <p class="small" style="margin:0 0 8px">손님 숙소 화면에 그대로 보입니다. 예: 와이파이, 분리수거 요일, 조용히 해야 하는 시간, 짐 보관. 줄바꿈은 그대로, https 주소는 눌러서 열립니다. 언어마다 500자까지.<br><span class="en">Shown as-is on the guest screen. Line breaks are kept and https links can be tapped. Up to 500 characters per language.</span></p>
+      <div class="grid" id="g_notes"></div></fieldset>
   </form>
 
   <h3 style="margin-top:20px;font-size:1.1rem">손님 화면 미리보기 <span class="en">Guest view preview</span></h3>
@@ -132,10 +134,10 @@ legend{font-weight:600;padding:0 6px}
 const $=id=>document.getElementById(id);
 const LANGS=[["ko","한국어"],["en","English"],["zh","中文"],["ja","日本語"]];
 const AMEN=[["wifi","와이파이","Wi-Fi"],["ac","에어컨","Air conditioner"],["heat","난방","Heating"],["wash","세탁기","Washing machine"],["kitchen","공용 주방","Kitchen"],["fridge","냉장고","Fridge"],["dryer","헤어드라이어","Hair dryer"],["towel","수건","Towels"],["bag","짐 보관","Luggage storage"],["bed","침구","Bedding"],["tea","차 · 커피","Tea & coffee"],["yard","마당","Courtyard"],["bath","개인 욕실","Private bathroom"]];
-const PV={ko:{addr:"주소",in:"체크인",out:"체크아웃",wifi:"와이파이",pw:"비밀번호",tel:"전화",email:"이메일",rules:"이용 규칙",notes:"안내",amen:"편의시설"},
- en:{addr:"Address",in:"Check-in",out:"Check-out",wifi:"Wi-Fi",pw:"Password",tel:"Phone",email:"Email",rules:"House rules",notes:"Notes",amen:"Amenities"},
- zh:{addr:"地址",in:"入住",out:"退房",wifi:"Wi-Fi",pw:"密码",tel:"电话",email:"邮箱",rules:"住宿规则",notes:"须知",amen:"设施"},
- ja:{addr:"住所",in:"チェックイン",out:"チェックアウト",wifi:"Wi-Fi",pw:"パスワード",tel:"電話",email:"メール",rules:"ハウスルール",notes:"ご案内",amen:"設備"}};
+const PV={ko:{addr:"주소",in:"체크인",out:"체크아웃",wifi:"와이파이",pw:"비밀번호",tel:"전화",email:"이메일",rules:"이용 규칙",notes:"숙소에서 알려 드려요",amen:"편의시설"},
+ en:{addr:"Address",in:"Check-in",out:"Check-out",wifi:"Wi-Fi",pw:"Password",tel:"Phone",email:"Email",rules:"House rules",notes:"From your host",amen:"Amenities"},
+ zh:{addr:"地址",in:"入住",out:"退房",wifi:"Wi-Fi",pw:"密码",tel:"电话",email:"邮箱",rules:"住宿规则",notes:"房东提示",amen:"设施"},
+ ja:{addr:"住所",in:"チェックイン",out:"チェックアウト",wifi:"Wi-Fi",pw:"パスワード",tel:"電話",email:"メール",rules:"ハウスルール",notes:"宿からのお知らせ",amen:"設備"}};
 let KEY="",pvLang="en";
 
 async function api(body){
@@ -145,7 +147,7 @@ async function api(body){
 function say(el,text,kind){el.textContent=text;el.className="msg"+(kind?" "+kind:"");}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function langInputs(box,prefix,multi){
-  box.innerHTML=LANGS.map(([l,n])=>`<div><label for="${prefix}_${l}">${n}</label>${multi?`<textarea id="${prefix}_${l}" rows="3" style="min-height:70px" placeholder=" "></textarea>`:`<input id="${prefix}_${l}" placeholder=" ">`}</div>`).join("");
+  box.innerHTML=LANGS.map(([l,n])=>`<div><label for="${prefix}_${l}">${n}</label>${multi?`<textarea id="${prefix}_${l}" rows="4" style="min-height:90px" maxlength="500" aria-describedby="${prefix}_${l}_n" placeholder=" "></textarea><div class="small" id="${prefix}_${l}_n" style="text-align:right">0 / 500</div>`:`<input id="${prefix}_${l}" placeholder=" ">`}</div>`).join("");
 }
 
 /* ----- 1. 키 ----- */
@@ -209,6 +211,7 @@ $("form").addEventListener("input",renderPv);$("form").addEventListener("change"
 $("pvTabs").innerHTML=LANGS.map(([l,n])=>`<button type="button" data-l="${l}" aria-pressed="${l===pvLang}">${n}</button>`).join("");
 $("pvTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;pvLang=b.dataset.l;$("pvTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderPv();};
 function renderPv(){
+  LANGS.forEach(([l])=>{$("f_notes_"+l+"_n").textContent=$("f_notes_"+l).value.length+" / 500";});   // 안내 글자 수
   const s=read(),L=PV[pvLang],pick=o=>o[pvLang]||o.en||o.ko||"";
   const addr=pvLang==="ko"?s.addrKo:(s.addrEn||s.addrKo);
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
