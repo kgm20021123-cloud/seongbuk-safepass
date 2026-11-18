@@ -349,9 +349,13 @@ def _ask_ai(prompt):
     for k in [x.strip() for x in env("GROQ_API_KEYS").split(",") if x.strip()]:
         try:
             model = _pick_groq(k)
-            body = _post_json("https://api.groq.com/openai/v1/chat/completions", {
-                "model": model, "temperature": 0, "response_format": {"type": "json_object"},
-                "messages": [{"role": "user", "content": prompt}]}, {"Authorization": f"Bearer {k}"})
+            req = {"model": model, "temperature": 0, "response_format": {"type": "json_object"},
+                   "max_completion_tokens": 8192, "messages": [{"role": "user", "content": prompt}]}
+            if "gpt-oss" in model:   # 생각을 먼저 하는 모델: 생각이 답 자리를 다 쓰면 JSON 이 잘린다 → 생각을 줄인다
+                req["reasoning_effort"] = "low"
+            body = _post_json("https://api.groq.com/openai/v1/chat/completions", req, {"Authorization": f"Bearer {k}"}, timeout=45)
+            if body["choices"][0].get("finish_reason") == "length":   # 잘린 답은 쓰지 않고 다음으로
+                raise RuntimeError("답이 길이 제한에서 잘림")
             return body["choices"][0]["message"]["content"]
         except Exception as e:
             _models.pop("groq", None)
@@ -369,6 +373,8 @@ def _ask_ai(prompt):
                     "contents": [{"parts": [{"text": prompt}]}],
                     "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}, {}, timeout=30)
                 _models["gemini"] = model
+                if body["candidates"][0].get("finishReason") == "MAX_TOKENS":   # 잘린 답은 쓰지 않는다
+                    raise RuntimeError("답이 길이 제한에서 잘림")
                 return body["candidates"][0]["content"]["parts"][0]["text"]
             except HTTPError as e:
                 errs.append(f"gemini({model}): HTTP {e.code}")

@@ -3148,7 +3148,7 @@ $id("admForm").onsubmit=async e=>{e.preventDefault();const k=$id("admKey").value
   if(!j||!j.ok){$id("admMsg").textContent=st===403?u.adminBad:u.adminNet;return;}
   ADMIN_KEY=k;$id("admKey").value="";$id("admDlg").hidden=true;document.body.classList.add("admin");
   if(S.home){S.fromHome=true;showHomeView(false);}
-  $id("app").classList.remove("nodemo");$id("demoBtn").setAttribute("aria-pressed","true");render();if(map)setTimeout(()=>map.relayout(),50);};
+  $id("app").classList.remove("nodemo");$id("demoBtn").setAttribute("aria-pressed","true");render();if(map)setTimeout(()=>{map.relayout();drawMarkers();},50);};
 function admOpenList(){if(!ADMIN_KEY)return;const box=$id("admFrameBox");
   if(!box.firstChild){const f=document.createElement("iframe");f.className="adm-frame";f.title="숙소 신청 현황";f.src="admin.html";
     f.addEventListener("load",()=>{if(ADMIN_KEY)f.contentWindow.postMessage({type:"sp-admin-key",key:ADMIN_KEY},location.origin);});box.appendChild(f);}
@@ -3176,7 +3176,7 @@ showHomeView(S.home);
 // ?stay= 가 승인 코드 모양이면 그 숙소 하나만 받아 온다. 없으면 홈 + 안내
 if(REG_CODE){$id("hCode").value=REG_CODE;S.hMsg="finding";
   apiGet("/api/stay?code="+REG_CODE).then(j=>{
-    if(j&&j.ok&&j.stay){addRegistered(j.code,j.stay);S.stay=j.code;S.tab=5;S.hMsg="";showHomeView(false);rememberStay();render();if(map)setTimeout(()=>map.relayout(),50);}
+    if(j&&j.ok&&j.stay){addRegistered(j.code,j.stay);S.stay=j.code;S.tab=5;S.hMsg="";showHomeView(false);rememberStay();render();if(map)setTimeout(()=>{map.relayout();drawMarkers();},50);}
     else{S.hMsg="notFound";render();}});}
 else if(RAW_STAY&&!STAY0&&RAW_STAY.toLowerCase()!=="g"){$id("hCode").value=RAW_STAY.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);S.hMsg="notFound";S.codeForm=true;}
 rememberStay();   // QR(?stay=a · b · SBDEMA …)로 들어오면 코드(+날짜)를 이 기기에 기억

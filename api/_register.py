@@ -369,15 +369,20 @@ Strict rules:
   Do not make up an address, phone number, email, Wi-Fi name/password, times, room size, amenities or safety equipment.
 - Words with two meanings: decide from context (e.g. Korean 차 can be tea or a car: "차 · 다기 제공" is tea,
   "차를 세울 곳" is a car). If the context does not decide it, leave that field empty and add its path to "unsure"
-  (paths like "amen.tea", "room.guests", "high.0", "safe.1", "quiet"). Example: a bare line "차 있어요" (tea? car?)
-  → do not set amen.tea, and put "amen.tea" in unsure. Never drop an unclear fact silently: either decide it or list it.
+  (paths like "amen.tea", "room.guests", "high.0", "safe.1", "quiet"). Never drop an unclear fact silently: either decide it or list it.
+  amen.tea means a tea set (다기 · 찻잔 · 티백 · 차 세트 written in the text). A bare 차 ("차 있어요", "차를 드립니다")
+  is NOT enough: do not set amen.tea and do not make a highlight from it; put "amen.tea" in unsure.
 - addrEn: only if an English address is written in the text; do not romanize it yourself.
 - tel/email: only the property's main contact. Do not put any person's name or a personal mobile number anywhere.
 - room: type private = a private room in a shared house, entire = the whole place, shared = a bed in a shared room.
-  beds: double (double/queen/king), single, floor (Korean yo bedding). bathPrivate true only if the bathroom is private.
-- high: up to 4 short highlights (self check-in, luggage storage, near a station...). title under 6 words, desc one sentence.
+  beds: double = 더블 · 퀸 · 킹 (double/queen/king), single = 싱글, floor = 요 · 이불 (Korean floor bedding; "요 2채" → floor 2).
+  bathPrivate true only if the bathroom is private (전용 · 손님만 씀).
+- high: up to 4 short highlights (self check-in, luggage storage, quiet alley...). title under 6 words, desc one sentence.
+  Do NOT add the nearest station or walking time — the site adds it from the map automatically.
+- Korean house words: 마루 = "maru (wooden hall)" — never translate it as "floor"; 마당 = courtyard; 독채 = entire house.
 - amen meanings: wifi=Wi-Fi, ac=air conditioner, heat=heating/ondol, wash=washing machine, kitchen=kitchen,
-  fridge=refrigerator, dryer=hair dryer, towel=towels & toiletries, bag=luggage storage, bed=fresh bedding, tea=tea set,
+  fridge=refrigerator, dryer=hair dryer, towel=towels & toiletries, bag=luggage storage,
+  bed=fresh/clean bedding only when the text says so (a bed or 요 count is room.beds, not amen.bed), tea=tea set,
   yard=courtyard/garden, bath=bathtub only. A private bathroom (전용 욕실) is room.bathPrivate, NOT amen.bath.
 - rules: house rules other than quiet hours and smoking (shoes off, max guests, no parties...).
 - safe: safety equipment and where it is (smoke alarm, fire extinguisher, emergency exit, first-aid kit).
@@ -430,7 +435,14 @@ def extract(b):
     except Exception as e:
         print(f"[register] 자동 채우기 실패: {type(e).__name__}: {e}"[:300], flush=True)
         return _fail("자동으로 채우지 못했습니다. 잠시 뒤 다시 하거나 칸을 직접 채워 주세요", 502)
-    return 200, {"ok": True, "draft": clean_stay(draft), "unsure": _unsure(draft.get("unsure"))}   # 원문은 저장하지 않는다
+    stay, unsure = clean_stay(draft), _unsure(draft.get("unsure"))
+    # AI 가 지시를 자주 어기는 한 가지: 낱말 「차」만 있고 다기 · 찻잔 같은 말이 없으면 tea(차)인지 car(자동차)인지 모른다
+    # → 다기 세트 · 차 특징을 빼고 「확인해 주세요」로 (숙박업자가 고른다)
+    if re.search(r"(?<![가-힣])차(?=[를는가도요이와랑\s.,!?]|$)", text) and not re.search(r"다기|찻잔|티백|다구|[차티]\s*세트|tea\s*set|teaware", text, re.I):
+        stay["amen"] = [a for a in stay["amen"] if a != "tea"]
+        stay["high"] = [h for h in stay["high"] if h["icon"] != "tea"]
+        unsure = list(dict.fromkeys(unsure + ["amen.tea"]))
+    return 200, {"ok": True, "draft": stay, "unsure": unsure}   # 원문은 저장하지 않는다
 
 
 def photo(b):
