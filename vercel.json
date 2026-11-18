@@ -1,9 +1,12 @@
 {
   "regions": ["icn1"],
   "functions": {
-    "api/*.py": {
+    "api/sp.py": {
       "includeFiles": "{api/**,docs/답변참고문서/청킹/**}",
       "maxDuration": 60
     }
-  }
+  },
+  "rewrites": [
+    { "source": "/api/:fn", "destination": "/api/sp?fn=:fn" }
+  ]
 }

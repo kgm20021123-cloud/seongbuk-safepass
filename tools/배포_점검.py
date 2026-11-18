@@ -90,6 +90,14 @@ big = [f for f in files if (ROOT / f).stat().st_size > 50e6]
 for f in big:
     print(f"[주의] 50MB 넘는 파일 (깃허브가 경고 · 100MB 넘으면 거부): {f}")
 
+# 2-1) Vercel 서버 함수 개수 (Hobby 플랜은 12개까지 · 이름이 _ 로 시작하면 함수가 아님)
+fns = [f for f in files if f.startswith("api/") and f.endswith(".py") and not any(x.startswith("_") for x in f.split("/")[1:])]
+if len(fns) > 12:
+    problems += 1
+    print(f"\n[위험] api 폴더의 함수 파일이 {len(fns)}개 — Hobby 플랜은 12개까지라 배포가 실패합니다: {', '.join(fns)}")
+else:
+    print(f"\n[통과] api 폴더의 함수 파일 {len(fns)}개 (12개까지)")
+
 # 3) 키 값이 다른 파일에 들어갔는지
 # 키 칸만 본다 (이름에 KEY · Key 가 들어간 것). 서비스 이름(culturalEventInfo, LOCALDATA_… 등)은 코드에 원래 들어 있어도 되는 값
 secrets = [v for k, v in envv.items() if "key" in k.lower() and len(v) >= 12 and not v.startswith("http")]
