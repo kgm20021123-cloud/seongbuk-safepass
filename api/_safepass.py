@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import urlencode, quote
+from urllib.parse import urlencode, quote, unquote
 from urllib.request import Request, urlopen
 
 API_DIR = Path(__file__).resolve().parent
@@ -34,6 +34,12 @@ def load_dotenv():
 
 def env(name, default=""):
     return os.environ.get(name, default).strip()
+
+
+def data_key():
+    """공공데이터포털 키: Decoding 키는 그대로, Encoding 키(%2B 같은 글자)는 한 번 풀어서 쓴다
+    (보낼 때 urlencode 가 다시 인코딩하므로, Encoding 키를 그대로 쓰면 두 번 인코딩되어 실패한다)"""
+    return unquote(env("DATA_GO_KR_KEY"))
 
 
 # ---------- 작은 저장소 (같은 요청을 다시 부르지 않게) ----------
@@ -61,7 +67,7 @@ def get_json(url, timeout=12):
 
 # ---------- 화면 설정 ----------
 def config(q):
-    return {"ok": True, "kakaoJsKey": env("javascriptKey"), "hasDataKey": bool(env("DATA_GO_KR_KEY")),
+    return {"ok": True, "kakaoJsKey": env("javascriptKey"), "hasDataKey": bool(data_key()),
             "hasSeoulKey": bool(env("seoulOpenDataKey"))}
 
 
@@ -78,7 +84,7 @@ def _kma_base(now):
 
 
 def weather(q):
-    key = env("DATA_GO_KR_KEY")
+    key = data_key()
     if not key:
         return {"ok": False, "reason": ".env 에 DATA_GO_KR_KEY 가 없습니다"}
 
@@ -113,7 +119,7 @@ def weather(q):
 
 # ---------- 미세먼지: 에어코리아 측정소별 실시간 측정정보 (측정소 「성북구」, 길음2동) ----------
 def dust(q):
-    key = env("DATA_GO_KR_KEY")
+    key = data_key()
     if not key:
         return {"ok": False, "reason": ".env 에 DATA_GO_KR_KEY 가 없습니다"}
 
@@ -154,7 +160,7 @@ def data(q):
     if name not in SETS:
         return {"ok": False, "reason": "set 은 " + ", ".join(SETS)}
     env_name, gu_col, keep = SETS[name]
-    key, base = env("DATA_GO_KR_KEY"), env(env_name)
+    key, base = data_key(), env(env_name)
     if not key or not base.startswith("http"):
         return {"ok": False, "reason": f".env 에 DATA_GO_KR_KEY 와 {env_name}(서비스 주소)가 필요합니다"}
 
@@ -248,7 +254,7 @@ def tour(q):
         lat, lng = float(q["lat"][0]), float(q["lng"][0])
     except Exception:
         return {"ok": False, "reason": "lat, lng 가 필요합니다"}
-    key = env("DATA_GO_KR_KEY")
+    key = data_key()
     env_name, default, kinds = KTO[lang]
     base = env(env_name) if env(env_name).startswith("http") else default
     if not key:
@@ -344,9 +350,51 @@ def get_json_auth(url, k, timeout=12):
         return json.loads(r.read().decode("utf-8"))
 
 
+def _pick_claude(client):
+    """Claude 모델: 키로 목록을 조회해 가장 새 Haiku (목록은 새것이 앞). 404 가 나면 목록부터 다시 본다"""
+    if env("CLAUDE_MODEL"):
+        return env("CLAUDE_MODEL")
+    if "claude" not in _models:
+        ids = [m.id for m in client.models.list(limit=100)]
+        _models["claude"] = next((i for i in ids if "haiku" in i), "")
+        if not _models["claude"]:
+            raise RuntimeError("Haiku 모델을 목록에서 찾지 못함")
+    return _models["claude"]
+
+
+def _ask_claude(prompt):
+    """Claude(공식 SDK). 답은 JSON 문자열만 돌려준다. 실패하면 예외 → 다음 AI 로"""
+    import anthropic   # requirements.txt. 설치 안 됐으면 ImportError → Groq 로 넘어감
+    client = anthropic.Anthropic(api_key=env("CLAUDE_API_KEY"), timeout=45.0, max_retries=0)   # 재시도 대신 다음 AI 로
+    model = _pick_claude(client)
+    try:
+        msg = client.messages.create(
+            model=model, max_tokens=16000, output_config={"effort": "low"},
+            system="Reply with one JSON object only. No code fences, no text before or after it.",
+            messages=[{"role": "user", "content": prompt}])
+    except anthropic.NotFoundError:
+        _models.pop("claude", None)   # 모델 이름이 바뀌었을 수 있다 → 다음에 목록을 다시 본다
+        raise
+    if msg.stop_reason in ("max_tokens", "refusal"):
+        raise RuntimeError(f"답을 끝내지 못함 ({msg.stop_reason})")
+    text = "".join(b.text for b in msg.content if b.type == "text").strip()
+    i, j = text.find("{"), text.rfind("}")   # 혹시 앞뒤에 글이 붙어도 JSON 만
+    if i < 0 or j < i:
+        raise RuntimeError("JSON 답이 아님")
+    return text[i:j + 1], model
+
+
 def _ask_ai(prompt):
-    """Groq(여러 키 차례로) → 안 되면 Gemini. 결과는 JSON 문자열"""
+    """Claude → Groq(여러 키 차례로) → Gemini. 결과는 JSON 문자열.
+    어느 AI 가 답했는지는 서버 로그에 한 줄 남긴다([ai] …). 키 값은 남기지 않는다"""
     errs = []
+    if env("CLAUDE_API_KEY"):
+        try:
+            out, model = _ask_claude(prompt)
+            print(f"[ai] claude {model}", flush=True)
+            return out
+        except Exception as e:
+            errs.append(f"claude: {type(e).__name__}: {str(e)[:120]}")
     for k in [x.strip() for x in env("GROQ_API_KEYS").split(",") if x.strip()]:
         try:
             model = _pick_groq(k)
@@ -357,6 +405,7 @@ def _ask_ai(prompt):
             body = _post_json("https://api.groq.com/openai/v1/chat/completions", req, {"Authorization": f"Bearer {k}"}, timeout=45)
             if body["choices"][0].get("finish_reason") == "length":   # 잘린 답은 쓰지 않고 다음으로
                 raise RuntimeError("답이 길이 제한에서 잘림")
+            print(f"[ai] groq {model}", flush=True)
             return body["choices"][0]["message"]["content"]
         except Exception as e:
             _models.pop("groq", None)
@@ -383,6 +432,7 @@ def _ask_ai(prompt):
                 _models["gemini"] = model
                 if body["candidates"][0].get("finishReason") == "MAX_TOKENS":   # 잘린 답은 쓰지 않는다
                     raise RuntimeError("답이 길이 제한에서 잘림")
+                print(f"[ai] gemini {model}", flush=True)
                 return body["candidates"][0]["content"]["parts"][0]["text"]
             except HTTPError as e:
                 errs.append(f"gemini({model}): HTTP {e.code}")
@@ -395,12 +445,17 @@ def _ask_ai(prompt):
             except Exception as e:
                 errs.append(f"gemini({model}): {e}")
                 break
-    raise RuntimeError("; ".join(errs) or "GROQ_API_KEYS · GEMINI_API_KEYS 가 없습니다")
+    raise RuntimeError("; ".join(errs) or "CLAUDE_API_KEY · GROQ_API_KEYS · GEMINI_API_KEYS 가 없습니다")
 
 
 def ai_models(q):
     """확인용: 지금 고른 모델 이름"""
     out = {"ok": True}
+    try:
+        import anthropic
+        out["claude"] = _pick_claude(anthropic.Anthropic(api_key=env("CLAUDE_API_KEY"), max_retries=0)) if env("CLAUDE_API_KEY") else "(키 없음)"
+    except Exception as e:
+        out["claude"] = f"목록 실패: {type(e).__name__}"
     g = [x.strip() for x in env("GROQ_API_KEYS").split(",") if x.strip()]
     m = [x.strip() for x in env("GEMINI_API_KEYS").split(",") if x.strip()]
     try:
@@ -563,7 +618,7 @@ def safety(q):
     name = (q.get("set") or [""])[0]
     if name not in SAFETY:
         return {"ok": False, "reason": "set = pharm | er | aed | shelter"}
-    key = env("DATA_GO_KR_KEY")
+    key = data_key()
     if not key:
         return {"ok": False, "reason": ".env 에 DATA_GO_KR_KEY 가 없습니다"}
     url, params = SAFETY[name]

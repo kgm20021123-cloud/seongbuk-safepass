@@ -19,7 +19,7 @@ NEED = [
     ("sbCommunityCenterApi", "주민센터 서비스 주소"),
     ("sbTrashBagShopApi", "종량제 봉투 판매소 서비스 주소"),
 ]
-NEED_ONE = [("GROQ_API_KEYS", "GEMINI_API_KEYS")]   # 둘 중 하나는 있어야 AI 번역
+NEED_ONE = [("CLAUDE_API_KEY", "GROQ_API_KEYS", "GEMINI_API_KEYS")]   # 셋 중 하나는 있어야 AI (번역 · 챗봇 · 칸 채우기)
 
 
 def read_env(p):
