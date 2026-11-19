@@ -23,6 +23,10 @@
   border-left:4px solid var(--celadon,#2F6B5C);font-weight:600}
 .chat-fixed:last-child{margin-bottom:0}
 .chat-src{display:block;margin-top:8px;padding-top:6px;border-top:1px solid var(--stone-2,#E6E4DC);font-size:13.5px;color:var(--giwa-2,#56677A)}
+.chat-ex{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.chat-ex button{min-height:44px;padding:8px 14px;border:1px solid var(--celadon,#2F6B5C);border-radius:22px;background:#fff;
+  color:var(--celadon,#2F6B5C);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.chat-ex button:focus-visible{outline:3px solid var(--giwa,#1F2B36);outline-offset:2px}
 .chat-wait{color:var(--giwa-2,#56677A);font-size:13.5px}
 .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--stone,#D6D4CA);background:var(--paper,#FBFBF8)}
 .chat-in{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--stone,#D6D4CA);border-radius:10px;
@@ -34,9 +38,9 @@
 
 /* 휴대전화: SOS(오른쪽 아래, 아래 탭 위) 위에 둔다 · 대화창은 SOS 위쪽에 열리는 아래쪽 시트 */
 @media(max-width:950px){
-  .chat-fab{right:16px;bottom:calc(140px + env(safe-area-inset-bottom))}
-  .chat-box{left:0;right:0;width:auto;max-width:none;bottom:calc(140px + env(safe-area-inset-bottom));
-    height:calc(100vh - 156px - env(safe-area-inset-bottom));max-height:560px;border-radius:16px 16px 0 0;border-bottom:0}
+  .chat-fab{right:16px;bottom:calc(162px + env(safe-area-inset-bottom))}
+  .chat-box{left:0;right:0;width:auto;max-width:none;bottom:calc(162px + env(safe-area-inset-bottom));
+    height:calc(100vh - 178px - env(safe-area-inset-bottom));max-height:560px;border-radius:16px 16px 0 0;border-bottom:0}
 }
 
 html.hicon .chat-bot,html.hicon .chat-in,html.hicon .chat-box{border-color:#000}

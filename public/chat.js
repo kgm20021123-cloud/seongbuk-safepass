@@ -6,16 +6,24 @@
   var T = {
     en: { open: "Ask the guide", title: "SafePass guide", ph: "Type your question", send: "Send", close: "Close",
       hello: "Hello! Ask me about your stay, daily life in Seongbuk, or travel tips.",
-      wait: "Looking it up…", retry: "Please ask again in a moment.", src: "Sources" },
+      wait: "Looking it up…", retry: "Please ask again in a moment.", src: "Sources", exT: "Try asking",
+      exStay: ["What time is check-out?", "What's the Wi-Fi password?", "When do I put out the trash?"],
+      exNone: ["What's the weather today?", "How do I sort trash in Seoul?", "What number do I call in an emergency?"] },
     zh: { open: "向向导提问", title: "SafePass 向导", ph: "请输入您的问题", send: "发送", close: "关闭",
       hello: "您好！可以问我住宿、城北区生活或旅行信息。",
-      wait: "正在查找…", retry: "请稍后再问一次。", src: "出处" },
+      wait: "正在查找…", retry: "请稍后再问一次。", src: "出处", exT: "可以这样问",
+      exStay: ["几点退房？", "Wi-Fi密码是什么？", "什么时候扔垃圾？"],
+      exNone: ["今天天气怎么样？", "首尔的垃圾怎么分类？", "紧急情况打什么电话？"] },
     ja: { open: "ガイドに質問", title: "SafePass ガイド", ph: "質問を入力してください", send: "送信", close: "閉じる",
       hello: "こんにちは！宿泊先、城北区での生活、旅行についてお聞きください。",
-      wait: "調べています…", retry: "しばらくしてからもう一度お聞きください。", src: "出典" },
+      wait: "調べています…", retry: "しばらくしてからもう一度お聞きください。", src: "出典", exT: "たとえば",
+      exStay: ["チェックアウトは何時ですか？", "Wi-Fiのパスワードは？", "ごみはいつ出せばいいですか？"],
+      exNone: ["今日の天気は？", "ソウルのごみの分け方は？", "緊急のときは何番に電話しますか？"] },
     ko: { open: "안내에게 묻기", title: "세이프패스 안내", ph: "궁금한 것을 적어 주세요", send: "보내기", close: "닫기",
       hello: "안녕하세요! 숙소, 성북 생활, 여행 정보를 물어보세요.",
-      wait: "찾아보는 중…", retry: "잠시 뒤 다시 물어봐 주세요.", src: "출처" }
+      wait: "찾아보는 중…", retry: "잠시 뒤 다시 물어봐 주세요.", src: "출처", exT: "이렇게 물어보세요",
+      exStay: ["체크아웃은 몇 시예요?", "와이파이 비밀번호가 뭐예요?", "쓰레기는 언제 내놓아요?"],
+      exNone: ["오늘 날씨 어때요?", "서울 쓰레기는 어떻게 나눠 버려요?", "급할 때 몇 번으로 전화해요?"] }
   };
   var ICON_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
   var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -56,6 +64,20 @@
     return m;
   }
 
+  // 첫 인사 아래 예시 질문 3개 (숙소가 있을 때와 없을 때 다름). 하나를 누르면 그 질문을 보내고 예시는 사라진다
+  function addExamples() {
+    var t = T[lang], box2 = el("div", "chat-ex");
+    box2.setAttribute("role", "group");
+    box2.setAttribute("aria-label", t.exT);
+    (context().stay ? t.exStay : t.exNone).forEach(function (q) {
+      var b = el("button", null, q);
+      b.type = "button";
+      b.addEventListener("click", function () { if (busy) return; box2.remove(); ask(q); });
+      box2.appendChild(b);
+    });
+    log.appendChild(box2);
+  }
+
   function applyLang() {
     var t = T[lang];
     fab.setAttribute("aria-label", t.open);
@@ -71,7 +93,7 @@
   function open() {
     lang = context().lang;
     applyLang();
-    if (!log.childNodes.length) addBot({ answer: T[lang].hello });
+    if (!log.childNodes.length) { addBot({ answer: T[lang].hello }); addExamples(); }
     box.hidden = false;
     fab.hidden = true;
     fab.setAttribute("aria-expanded", "true");

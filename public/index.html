@@ -127,7 +127,7 @@ select.lang{height:32px;border:1px solid var(--stone);border-radius:6px;padding:
 /* 탭: PC는 패스 아래, 휴대전화는 아래 고정 */
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);margin:14px 16px 0;border-bottom:1px solid var(--stone)}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:8px 2px 9px;font-size:13.5px;font-weight:600;line-height:1.2;color:var(--giwa-2)}
-.tabs button small{display:block;font-weight:400;font-size:10.5px;margin-top:2px}
+.tabs button small{display:block;font-weight:400;font-size:11px;margin-top:2px}
 .tabs button[aria-selected="true"]{color:var(--giwa);border-bottom-color:var(--celadon)}
 
 /* 목록: 상자 없이 화강암 선으로만 나눈다 */
@@ -145,6 +145,11 @@ select.lang{height:32px;border:1px solid var(--stone);border-radius:6px;padding:
 .why{grid-column:2/4;font-size:13px;color:var(--rain);margin-top:4px}
 .hrs{grid-column:2/4;font-size:12.5px;color:var(--giwa);margin-top:4px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
 .hrs a{font-size:12px;color:var(--celadon)}
+/* 작은 글자 링크 줄: 보이는 모양은 그대로, 눌리는 범위만 위아래 8px · 좌우 6px 넓힘 (줄바꿈된 줄끼리 겹치지 않게 줄 간격 16px) */
+.hrs{row-gap:16px}
+.hrs>:is(a,button){position:relative}
+.hrs>:is(a,button)::after{content:"";position:absolute;inset:-8px -6px}
+.say{position:relative;z-index:1}   /* 바로 위 줄의 「듣기」 버튼이 넓힌 범위보다 먼저 눌리게 */
 .addr{grid-column:2/4;font-size:12px;color:var(--giwa-2)}
 .blk{padding:16px 0;border-bottom:1px solid var(--stone-2)}
 .blk h3{margin:0 0 6px;font-family:var(--serif);font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -203,7 +208,7 @@ html,body{overflow-x:clip}
 #rvView{position:absolute;inset:0}
 .rv-top{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(rgba(0,0,0,.55),transparent);color:#fff;font-weight:700;font-size:14px}
 .rv-x{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--giwa);font-size:24px;cursor:pointer}
-@media(max-width:950px){.rvbox{position:fixed;z-index:85;bottom:calc(58px + env(safe-area-inset-bottom))}body.rvopen .sosbtn{z-index:88;right:auto;left:12px}}.myloc.busy svg{animation:spin 1s linear infinite}
+@media(max-width:950px){.rvbox{position:fixed;z-index:85;bottom:calc(80px + env(safe-area-inset-bottom))}body.rvopen .sosbtn{z-index:88;right:auto;left:12px}}.myloc.busy svg{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .me-dot{width:16px;height:16px;border-radius:50%;background:#1E7BE6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(30,123,230,.22),0 1px 4px rgba(0,0,0,.4)}
 .maptoast{position:absolute;z-index:8;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100% - 32px);background:var(--giwa);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
@@ -225,7 +230,7 @@ html,body{overflow-x:clip}
 .pc-more{font-size:12px;color:var(--celadon)}
 .pc-sec{margin:10px 0 0;font-size:12px;font-weight:700;color:var(--giwa-2);letter-spacing:.02em}
 @media(max-width:950px){
-  .pcard{position:fixed;z-index:60;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));width:auto;max-height:46vh;border-radius:16px 16px 0 0;border-bottom:0;animation:pcup .22s ease-out}
+  .pcard{position:fixed;z-index:60;left:0;right:0;bottom:calc(80px + env(safe-area-inset-bottom));width:auto;max-height:46vh;border-radius:16px 16px 0 0;border-bottom:0;animation:pcup .22s ease-out}
   .pcard::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--stone);margin:-6px auto 8px}
 }
 @keyframes pcup{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
@@ -300,7 +305,7 @@ details.off small{color:var(--giwa-2)}
 .hostc .hbtns{grid-column:1/-1;display:flex;gap:16px;margin-top:4px}
 .hostc .av .ic{stroke:#fff}
 .stay-act.stick{position:sticky;bottom:0;z-index:5;background:var(--hanji);border-top:1px solid var(--stone-2);margin:16px -16px 0;padding:10px 16px}
-@media(max-width:950px){.stay-act.stick{bottom:calc(60px + env(safe-area-inset-bottom))}}
+@media(max-width:950px){.stay-act.stick{bottom:calc(82px + env(safe-area-inset-bottom))}}
 @media(min-width:600px){.gal figure{flex-basis:70%}}
 .stay-act{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
 .act-main{background:var(--giwa);color:#fff;border:0;border-radius:6px;padding:10px 14px;font-weight:600;font-size:14px}
@@ -335,12 +340,12 @@ details.off small{color:var(--giwa-2)}
 /* 관광객 상황극 반영 */
 .logo b .kn{font-family:var(--sans);font-size:12.5px;font-weight:500;color:var(--giwa-2);margin-left:4px}
 .ai{grid-column:2/4;display:block;font-size:13px;color:var(--giwa);margin-top:2px}
-.ai i{font-style:normal;font-size:10.5px;color:var(--giwa-2);border:1px solid var(--stone);border-radius:3px;padding:0 4px;margin-left:4px;white-space:nowrap}
+.ai i{font-style:normal;font-size:11px;color:var(--giwa-2);border:1px solid var(--stone);border-radius:3px;padding:0 4px;margin-left:4px;white-space:nowrap}
 .ev .ai{margin:0 0 2px}
 .wx-mini{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:2px 0;text-align:left}
 .wx-mini .ic{font-size:22px}
-.wx-mini b{font-family:var(--serif);font-size:17px;color:var(--wxc);flex:1;min-width:0}
-.wx-mini .m{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wx-mini b{font-family:var(--serif);font-size:17px;color:var(--wxc);flex:1;min-width:6em}
+.wx-mini .m{font-size:13px;font-variant-numeric:tabular-nums;white-space:normal;flex:0 1 auto;line-height:1.35}
 .wx-mini .more{font-size:12.5px;color:var(--celadon);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 a.tel{color:var(--giwa);text-decoration:none;border-bottom:2px solid var(--celadon)}
 select.zone{display:block;width:100%;min-width:0}
@@ -363,13 +368,14 @@ select.zone{display:block;width:100%;min-width:0}
 /* 휴대전화: 패스 → 목록 → 지도, 탭은 아래 고정 */
 @media(max-width:950px){
   body{font-size:15px}
-  .app,.app.nodemo{grid-template-columns:1fr;height:auto;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .app,.app.nodemo{grid-template-columns:1fr;height:auto;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
   .panel{border-right:0;overflow:visible}
   #map{min-height:44vh;border-top:1px solid var(--stone)}
   .demo{border-left:0;border-top:1px solid var(--stone)}
   .logo small{display:none}
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;background:var(--paper);border-top:1px solid var(--stone);border-bottom:0;padding:0 0 env(safe-area-inset-bottom)}
-  .tabs button{border-bottom:0;border-top:3px solid transparent;margin:0;padding:9px 1px 10px;font-size:12.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 탭 8개: 글자는 두 줄까지 (잘리지 않게 높이를 늘림) */
+  .tabs button{border-bottom:0;border-top:3px solid transparent;margin:0;padding:6px 1px 7px;min-height:58px;font-size:12px;line-height:1.2;letter-spacing:-.01em;white-space:normal;hyphens:auto;word-break:keep-all;display:flex;align-items:center;justify-content:center;text-align:center}
   .tabs button[aria-selected="true"]{border-top-color:var(--celadon)}
   .list{padding-top:4px}
   .wx .sum strong{font-size:24px}
@@ -378,7 +384,7 @@ select.zone{display:block;width:100%;min-width:0}
 :root{--sos:#D7263D}
 body.noscroll{overflow:hidden}
 .sosbtn{position:fixed;z-index:70;right:16px;bottom:24px;width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:var(--sos);color:#fff;font-weight:800;font-size:16px;letter-spacing:.04em;box-shadow:0 4px 14px rgba(215,38,61,.45);cursor:pointer}
-@media(max-width:950px){.sosbtn{bottom:calc(72px + env(safe-area-inset-bottom));right:12px;width:56px;height:56px}}
+@media(max-width:950px){.sosbtn{bottom:calc(94px + env(safe-area-inset-bottom));right:12px;width:56px;height:56px}}
 body.night .sosbtn{animation:sospulse 1.6s ease-in-out infinite}
 @keyframes sospulse{0%,100%{box-shadow:0 4px 14px rgba(215,38,61,.45)}50%{box-shadow:0 0 0 10px rgba(215,38,61,.18),0 4px 14px rgba(215,38,61,.45)}}
 .sos{position:fixed;inset:0;z-index:90;background:var(--hanji);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -399,6 +405,9 @@ body.night .sosbtn{animation:sospulse 1.6s ease-in-out infinite}
 .sos-it{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--stone-2)}.sos-it:first-of-type{border-top:0}
 .sos-it b{display:block;font-size:14px}.sos-it small{display:block;font-size:12.5px;color:var(--giwa-2)}
 .sos-it .sos-act{margin:0;flex-direction:column;gap:6px}.sos-it .sos-mini{min-height:40px;font-size:12.5px;padding:0 10px}
+.sos-it>div:first-child{min-width:0;overflow-wrap:anywhere}
+.sos-ai{font-size:11px;border:1px solid var(--stone);border-radius:3px;padding:0 4px;white-space:nowrap}
+.sos-mini[aria-pressed="true"]{background:var(--giwa);color:#fff}
 .sos-it .ok{color:var(--celadon);font-weight:700}.sos-it .no{color:var(--giwa);font-weight:700}
 .sos-sit{background:#fff;border-radius:10px;padding:4px 14px;margin-top:6px;border:1px solid var(--stone-2)}
 .sos-sit summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.sos-sit p{margin:4px 0 8px;font-size:13.5px}
@@ -471,7 +480,9 @@ body.night .sosbtn{animation:sospulse 1.6s ease-in-out infinite}
 .onb-calls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.onb-calls a{min-height:48px;display:grid;place-items:center;border:2px solid var(--sos);border-radius:10px;color:var(--sos);font-weight:800;text-decoration:none}
 .onb-arrow{text-align:right;font-size:22px}.demo-sos{position:static;display:inline-grid;place-items:center;width:46px;height:46px;font-size:13px;vertical-align:middle;animation:none}
 .onb-dots{display:flex;justify-content:center;gap:6px;margin:14px 0 8px}.onb-dots i{width:8px;height:8px;border-radius:50%;background:var(--stone)}.onb-dots i.on{background:var(--celadon);width:20px;border-radius:4px}
-.onb-nav{display:flex;justify-content:space-between;align-items:center}
+.onb-nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.onb-nav button{flex:1 1 0;min-height:48px;font-size:15px}
+.onb-nav .act-sub{border:1px solid var(--giwa);border-radius:6px;background:#fff;color:var(--giwa)}   /* 「건너뛰기」도 「다음」과 같은 크기 */
 /* 오프라인 · 접근성 */
 .offbar{position:sticky;top:0;z-index:60;background:var(--amber);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
 .offbar[hidden]{display:none}
@@ -567,6 +578,13 @@ body:not(.admin) .hbtn.demo{display:none}
 .menu-btn svg.i{font-size:20px}
 .menu-pop{position:absolute;right:0;top:calc(100% + 8px);width:min(260px,calc(100vw - 32px));background:var(--paper);border:1px solid var(--stone);border-radius:14px;padding:12px;display:grid;gap:6px;box-shadow:0 8px 24px rgba(31,43,54,.14)}
 .menu-pop[hidden]{display:none}
+@media(min-width:601px){.menu-sm{display:none}}
+.menu-d summary{cursor:pointer;list-style:none}.menu-d summary::-webkit-details-marker{display:none}
+.menu-d summary::after{content:"+";margin-left:auto;color:var(--giwa-2)}.menu-d[open] summary::after{content:"−"}
+.menu-d p,.menu-d div{margin:0 4px 8px;font-size:13.5px;line-height:1.55;color:var(--giwa-2)}
+.menu-d a{display:flex;align-items:center;gap:6px;min-height:44px;color:var(--giwa);text-decoration:none}
+.menu-ops{margin-top:4px;border-top:2px solid var(--stone-2);padding-top:2px}
+.menu-ops .menu-it{font-size:13px;color:var(--giwa-2)}
 .menu-lab{font-size:13.5px;color:var(--giwa-2)}
 .menu-pop .lgw select.lang{width:100%;height:44px;font-size:15px}
 .menu-it{display:flex;align-items:center;min-height:44px;padding:0 4px;border:0;border-top:1px solid var(--stone-2);background:none;color:var(--giwa);text-decoration:none;font-size:15px;text-align:left;width:100%}
@@ -604,6 +622,9 @@ a.logo:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
 .home-go{flex:1 1 96px;height:56px;padding:0 20px;border:0;border-radius:999px;background:var(--celadon);color:#fff;font-weight:600;font-size:16px}
 .home-msg{margin:12px 0 0;font-size:14.5px;color:var(--giwa)}
 .home-msg:empty{display:none}
+.home-out{display:inline-block;margin:3px 4px 0 0;font-size:11.5px;font-weight:400;color:var(--giwa-2);border:1px solid var(--stone);border-radius:4px;padding:0 5px;white-space:nowrap}
+.home-ban{position:relative;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--stone);border-left:4px solid var(--giwa);color:var(--giwa);font-size:14.5px;line-height:1.55}
+.home-ban[hidden]{display:none}
 @media(max-width:380px){.home-pass{padding:20px 16px 18px}.home-perf::before{left:-22px}.home-perf::after{right:-22px}.home-code{--cell:40px;--gap:5px;font-size:24px}}
 
 .home-rows{max-width:1180px;margin:0 auto}
@@ -787,7 +808,7 @@ body{background-image:var(--hanji-tex);font-variant-numeric:lining-nums tabular-
 .cal-c.in.out{border-radius:6px}
 .cal-n{font-size:15px;font-weight:500;line-height:1.6}
 .cal-c.today .cal-n{min-width:28px;border-radius:999px;background:var(--celadon);color:#fff;font-weight:600}
-.cal-tag{display:flex;flex-direction:column;align-items:center;font-size:10.5px;line-height:1.15;font-weight:600;color:var(--juhong);text-align:center}
+.cal-tag{display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.15;font-weight:600;color:var(--juhong);text-align:center}
 .cal-tag svg.i{font-size:13px}
 .cal-dot{position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--celadon)}
 .cal-leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0 0;font-size:13px;color:var(--giwa-2)}
@@ -819,8 +840,14 @@ body{background-image:var(--hanji-tex);font-variant-numeric:lining-nums tabular-
     <div class="menu-w">
       <button type="button" class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuPop"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="menu-pop" id="menuPop" hidden>
-        <a class="menu-it" href="register.html" id="menuReg"></a>
-        <button type="button" class="menu-it" id="menuAdmin" onclick="adminMenu()"></button>
+        <!-- 관광객용 (큰 글자 · 고대비는 머리줄에서 숨는 휴대전화에서만) -->
+        <button type="button" class="menu-it menu-sm" id="menuSize" onclick="cycleSize()"></button>
+        <button type="button" class="menu-it menu-sm" id="menuHc" onclick="toggleHc()" aria-pressed="false"></button>
+        <details class="menu-d"><summary class="menu-it" id="menuPriv"></summary><p id="menuPrivT"></p></details>
+        <details class="menu-d"><summary class="menu-it" id="menuHelp"></summary><div id="menuHelpT"></div></details>
+        <!-- 운영용: 아래에 작게 -->
+        <div class="menu-ops"><a class="menu-it" href="register.html" id="menuReg"></a>
+        <button type="button" class="menu-it" id="menuAdmin" onclick="adminMenu()"></button></div>
       </div>
     </div>
   </div>
@@ -844,6 +871,7 @@ body{background-image:var(--hanji-tex);font-variant-numeric:lining-nums tabular-
       <div class="home-langs" id="hLangs" role="group" aria-labelledby="hLangT" hidden><p id="hLangT">Choose your language</p>
         <button type="button" lang="en" data-l="en">English</button><button type="button" lang="zh" data-l="zh">中文</button><button type="button" lang="ja" data-l="ja">日本語</button><button type="button" lang="ko" data-l="ko">한국어</button></div>
     </div>
+    <p class="home-ban" id="hBan" role="alert" hidden></p>
     <div class="home-pass">
       <h1 class="home-t" id="hT"></h1>
       <p class="home-s" id="hS"></p>
@@ -1181,6 +1209,9 @@ const MENU_PICK=["비빔밥","불고기","김치찌개","삼계탕","떡볶이",
 
 // v3: 숙소 카드 (QR을 찍으면 맨 위에 숙소 위치와 정보)
 const STN={hansung:{lat:37.5884,lng:127.0063,n:{en:"Hansung Univ. Station (Line 4)",zh:"汉城大入口站（4号线）",ja:"漢城大入口駅（4号線）",ko:"4호선 한성대입구역"}}};
+// 한국어 주소 아래 한 줄: 왜 한국어로 두었는지
+const KOHINT={en:"Show this Korean address to a taxi driver or someone nearby.",zh:"可把这个韩文地址给出租车司机或附近的人看。",ja:"この韓国語の住所をタクシーの運転手や近くの人に見せてください。",ko:""};
+const koHint=()=>S.lang==="ko"?"":`<span class="ko-addr">${esc(KOHINT[S.lang])}</span>`;
 const T4={
  en:{tab:"My stay",copy:"Copy",copied:"Copied",walkDir:"Walking route",walkT:"about {m} min walk",addr:"Address",stn:"Nearest station",walk:"about {m} min walk",ci:"Check-in",co:"Check-out",tel:"Call your host",wifi:"Wi-Fi",pw:"password",
    taxi:"Show to taxi driver",dir:"Directions",taxiK:"Please take me here.",close:"Close",demo:"Demo stay: name, address and contacts are made up."},
@@ -1222,7 +1253,7 @@ const T6={
 };
 // 버스 · 지하철 타는 방법 — 근거: 서울특별시 영문 누리집 「Public Transportation」 · 서울교통공사 「Single-journey ticket」(사실만 우리 말로 정리) · Visit Seoul(환승) · 서울시 교통(기후동행카드)
 // parts: {b:"띠 제목",c:1|2|3} = 단계 띠 · [그림, 글, 주의] = 단계 · {tip:"…"} = 알아 두세요 상자
-// 그림: public/guide/*.png (없으면 글만)
+// 그림: public/guide 폴더가 없어 글만 보여 준다 (그림 요청 404 를 없앰). 자료 첫 칸은 그림 이름 자리로 남겨 둠
 const RIDE={
  en:{t:"How to ride",tipH:"Good to know",g:[
   {h:"Get a card",p:[["card1","Buy a transport card (T-money or Cash-bee) at a convenience store or a subway station. A T-money card costs ₩3,000 — top it up with cash at the counter."],
@@ -1319,7 +1350,7 @@ const RIDE={
 };
 const RIDEOPEN=[true,false,false];   // 목록을 다시 그려도 펼친 상태 유지
 function rideHtml(){const r=RIDE[S.lang];
-  const part=x=>Array.isArray(x)?`<li${x[2]?' class="tip"':""}>${x[0]?`<img src="guide/${x[0]}.png" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${esc(x[1])}</span></li>`
+  const part=x=>Array.isArray(x)?`<li${x[2]?' class="tip"':""}><span>${esc(x[1])}</span></li>`
     :x.b?`<li class="band b${x.c}">${esc(x.b)}</li>`
     :x.link?`<li class="lnk"><a href="${x.href}" target="_blank" rel="noopener">${esc(x.link)}</a></li>`
     :`<li class="tipbox"><b>${esc(r.tipH)}</b>${esc(x.tip)}</li>`;
@@ -1436,7 +1467,7 @@ function stayHtmlX(){
   return galHtml(x)+`<p class="kind">${esc(L4(x.kind))}</p>
     <ul class="hl">${x.high.map(([k,a,b])=>row(k,hTitle(a),esc(L4(b)))).join("")}</ul>
     <dl class="facts">
-      <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"?"":`<span class="ko-addr">${esc(i.addrKo)}</span>`}</dd>
+      <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"?"":`<span class="ko-addr">${esc(i.addrKo)}</span>${koHint()}`}</dd>
       ${periodHtml(i)}
       <dt>${esc(u.wifi)}</dt><dd><span class="num">${esc(i.wifi)}</span> <span class="pw">${esc(u.pw)} <span class="num">${esc(i.wifiPw)}</span></span> <button type="button" class="copy" onclick="copyText(this,'${esc(i.wifiPw)}')">${esc(u.copy)}</button></dd>
     </dl>
@@ -1480,7 +1511,7 @@ function stayHtmlR(){
     +(s.rules||[]).map(r=>row("",esc(Lr(r)),"")).join("");
   return galHtmlR(s.photos||[])+(kl?`<p class="kind">${esc(kl)}</p>`:"")+(high?`<ul class="hl">${high}</ul>`:"")+`
     <dl class="facts">
-      <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"||!i.addrEn?"":`<span class="ko-addr">${esc(i.addrKo)}</span>`}</dd>
+      <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"||!i.addrEn?"":`<span class="ko-addr">${esc(i.addrKo)}</span>${koHint()}`}</dd>
       ${periodHtml(i)}
       ${i.wifi||i.wifiPw?`<dt>${esc(u.wifi)}</dt><dd><span class="num">${esc(i.wifi)}</span>${i.wifiPw?` <span class="pw">${esc(u.pw)} <span class="num">${esc(i.wifiPw)}</span></span> <button type="button" class="copy" data-v="${esc(i.wifiPw)}" onclick="copyText(this,this.dataset.v)">${esc(u.copy)}</button>`:""}</dd>`:""}
     </dl>
@@ -1506,7 +1537,7 @@ function stayHtml(){
   const addr=S.lang==="ko"?i.addrKo:(i.addrEn||i.addrKo);
   const dir="https://map.kakao.com/link/to/"+encodeURIComponent(st.name.ko)+","+st.lat+","+st.lng;
   return `<dl class="facts">
-      <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"||!i.addrEn?"":`<span class="ko-addr">${esc(i.addrKo)}</span>`}</dd>
+      <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"||!i.addrEn?"":`<span class="ko-addr">${esc(i.addrKo)}</span>${koHint()}`}</dd>
       ${stn?`<dt>${esc(u.stn)}</dt><dd>${esc(stn.n[S.lang])}, ${esc(u.walk.replace("{m}",mins))}</dd>`:""}
       ${periodHtml(i)}
       ${i.wifi||i.wifiPw?`<dt>${esc(u.wifi)}</dt><dd><span class="num">${esc(i.wifi)}</span>${i.wifiPw?` <span class="pw">${esc(u.pw)} <span class="num">${esc(i.wifiPw)}</span></span> <button type="button" class="copy" data-v="${esc(i.wifiPw)}" onclick="copyText(this,this.dataset.v)">${esc(u.copy)}</button>`:""}</dd>`:""}
@@ -1585,14 +1616,15 @@ function flushTr(){
     list.forEach(t=>TR[k][t]=TR[k][t]??"");
     // 한 번에 8개씩 나눠 묻는다(많이 묶을수록 AI 가 개수를 틀려 통째로 실패하기 쉽다).
     // 홈 행사 줄은 카드가 16장까지라 한 번에 묶어 한 번만 묻는다(AI 요청 한도 아끼기)
-    const n=S.home&&kind==="event"?16:8;
+    // 행사는 제목 · 장소 · 시간 · 요금을 함께 묻게 되어 글이 많다 → 화면과 상관없이 16개씩
+    const n=kind==="event"?16:8;
     for(let i=0;i<list.length;i+=n)trAsk(k,lang,kind,list.slice(i,i+n),0);});
 }
 // 실패하면 3초 · 8초 뒤 두 번 더 묻는다. 그래도 실패하면 원문(한국어)만 보인다
 function trAsk(k,lang,kind,part,n){
   const qs=part.map(t=>"t="+encodeURIComponent(t)).join("&");
   apiGet(`/api/translate?lang=${lang}&kind=${kind}&${qs}`).then(j=>{
-    if(j&&j.ok){Object.assign(TR[k],j.items);if(S.lang===lang){renderList();if(S.home){renderHome();hsRefresh();}}}
+    if(j&&j.ok){Object.assign(TR[k],j.items);if(S.lang===lang){renderList();renderSOS();if(S.home){renderHome();hsRefresh();}}}
     else if(n<2)setTimeout(()=>trAsk(k,lang,kind,part,n+1),n?8000:3000);});
 }
 const aiLine=(kind,t)=>{const v=trText(kind,t);return v?`<span class="ai">${esc(v)} <i>${esc(T5[S.lang].ai)}</i></span>`:"";};
@@ -1604,13 +1636,13 @@ function copyText(btn,txt){
 
 // ---------- 새 API (team3_project/api) ----------
 const T5={
- en:{kto:"Official tourism info nearby",ai:"AI translation",more:"Details",ktoSrc:"Source: Korea Tourism Organization",kind:{spot:"Sight",culture:"Culture",festival:"Festival",food:"Food",shop:"Shopping"},
+ en:{kto:"Official tourism info nearby",ai:"AI translation",more:"Details",ktoSrc:"Source: Korea Tourism Organization",outGu:"Outside Seongbuk-gu",kind:{spot:"Sight",culture:"Culture",festival:"Festival",food:"Food",shop:"Shopping"},
    cent:"Century-old shops (Baengnyeon Gage)",centSrc:"Source: SEMAS century-old shop list",bag:"Shops selling garbage bags in your area",center:"Nearest community center",loading:"Loading…"},
- zh:{kto:"附近的官方旅游信息",ai:"AI翻译",more:"详情",ktoSrc:"来源：韩国观光公社",kind:{spot:"景点",culture:"文化",festival:"节庆",food:"美食",shop:"购物"},
+ zh:{kto:"附近的官方旅游信息",ai:"AI翻译",more:"详情",ktoSrc:"来源：韩国观光公社",outGu:"城北区外",kind:{spot:"景点",culture:"文化",festival:"节庆",food:"美食",shop:"购物"},
    cent:"百年老店（백년가게）",centSrc:"来源：小商工人市场振兴公团 百年老店名单",bag:"所在区域可买垃圾袋的商店",center:"最近的居民中心",loading:"加载中…"},
- ja:{kto:"近くの公式観光情報",ai:"AI翻訳",more:"詳しく",ktoSrc:"出典：韓国観光公社",kind:{spot:"観光地",culture:"文化",festival:"祭り",food:"グルメ",shop:"ショッピング"},
+ ja:{kto:"近くの公式観光情報",ai:"AI翻訳",more:"詳しく",ktoSrc:"出典：韓国観光公社",outGu:"城北区外",kind:{spot:"観光地",culture:"文化",festival:"祭り",food:"グルメ",shop:"ショッピング"},
    cent:"百年店舗（ペンニョンカゲ）",centSrc:"出典：小商工人市場振興公団 百年店舗リスト",bag:"ごみ袋を売っているお店（この地域）",center:"最寄りの住民センター",loading:"読み込み中…"},
- ko:{kto:"가까운 관광공사 공식 관광정보",ai:"AI 번역",more:"자세히",ktoSrc:"출처: 한국관광공사 관광정보서비스",kind:{spot:"관광지",culture:"문화시설",festival:"축제",food:"음식점",shop:"쇼핑"},
+ ko:{kto:"가까운 관광공사 공식 관광정보",ai:"AI 번역",more:"자세히",ktoSrc:"출처: 한국관광공사 관광정보서비스",outGu:"성북구 밖",kind:{spot:"관광지",culture:"문화시설",festival:"축제",food:"음식점",shop:"쇼핑"},
    cent:"백년가게",centSrc:"출처: 소상공인시장진흥공단 백년가게 지정리스트",bag:"우리 동 종량제 봉투 파는 곳",center:"가장 가까운 주민센터",loading:"불러오는 중…"}
 };
 const API={tour:{},cent:null,center:null,bag:null};
@@ -1627,7 +1659,7 @@ function tourHtml(){
   const items=tourItems();if(!items.length)return "";
   return `<p class="sec">${esc(u5.kto)}</p>`+items.slice(0,12).map((x,i)=>`<div class="item" onclick="tourGo(${i})">
       <span class="no" style="background:var(--giwa-2)">${i+1}</span><h3>${esc(x.title)}</h3><span class="d">${fmt(km(st,x))}</span>
-      <div class="meta"><span class="chip">${esc(u5.kind[x.kind]||"")}</span>${esc(x.addr)}</div>
+      <div class="meta"><span class="chip">${esc(u5.kind[x.kind]||"")}</span>${inGu(x.addr)?"":`<span class="chip">${esc(u5.outGu)}</span>`}${esc(x.addr)}</div>
       <div class="hrs">${walkLink(x.title,x.lat,x.lng)}</div></div>`).join("")+`<p class="srcl">${esc(u5.ktoSrc)}</p>`;
 }
 // 백년가게: 주소 → 카카오 주소 검색으로 위치
@@ -1654,7 +1686,7 @@ function centHtml(){
 }
 // 주민센터(좌표 있음) · 봉투 판매소(우리 동)
 function loadLife(){
-  if(!API.center){API.center={loading:true};apiGet("/api/data?set=center").then(j=>{API.center=j;if(S.tab===3)renderList();});}
+  if(!API.center){API.center={loading:true};apiGet("/api/data?set=center").then(j=>{API.center=j;if(S.tab===3||S.tab===7)renderList();});}
   if(!API.bag){API.bag={loading:true};apiGet("/api/data?set=bagshop").then(j=>{API.bag=j;if(S.tab===3)renderList();});}
 }
 function centerHtml(){
@@ -1865,18 +1897,20 @@ function wxCalc(){
   const srcTxt=live?(dOk?w.liveSrc2.replace("{t}",DUST.latest.t.slice(11,16)):w.liveSrc).replace("{b}",LIVE.base.slice(4,6)+"/"+LIVE.base.slice(6,8)+" "+LIVE.base.slice(9,11)+":00"):w.src;
   return {w,d,live,nowH,tmin,tmax,rainH,pmax,dOk,worst,dg,sum,ic,srcTxt};
 }
+// 기온 범위: 「−3 ~ 3°C」 (빼기표는 하이픈 대신 −, 물결표로 범위가 헷갈리지 않게)
+const tRange=(a,b)=>`${String(a).replace("-","−")} ~ ${String(b).replace("-","−")}°C`;
 function renderWeather(){
   const {w,d,live,nowH,tmin,tmax,rainH,pmax,dOk,worst,dg,sum,ic,srcTxt}=wxCalc();
   const box=document.getElementById("wx");box.className="wx "+eff();
   const btn=(k,label,val,sub)=>`<button aria-expanded="${S.wx===k}" onclick="openWx('${k}')"><small>${esc(label)}</small><b>${val}</b><i>${esc(sub)}</i></button>`;
-  if(S.compact&&!S.wx){   // 접힌 모양: 판정 한 줄 + 기온 + 미세먼지
-    box.innerHTML=`<button class="wx-mini" onclick="S.compact=false;renderWeather()" aria-expanded="false"><span class="ic" aria-hidden="true">${ic}</span><b>${esc(sum[0])}</b><span class="m">${tmin}–${tmax}°C${dg?` · <span class="lv lv${dg}">${esc(w.lv[dg])}</span>`:""}</span><span class="more">${esc(T5[S.lang].more)}</span></button>`;
+  if(S.tab!==5&&!S.wxFull&&!S.wx){   // 내 숙소 밖의 탭: 판정 한 줄 + 기온 + 미세먼지 (누르면 펼침)
+    box.innerHTML=`<button class="wx-mini" onclick="S.wxFull=true;renderWeather()" aria-expanded="false"><span class="ic" aria-hidden="true">${ic}</span><b>${esc(sum[0])}</b><span class="m">${tRange(tmin,tmax)}${dg?` · ${esc(w.dust)} <span class="lv lv${dg}">${esc(w.lv[dg])}</span>`:""}</span><span class="more">${esc(T5[S.lang].more)}</span></button>`;
     return;
   }
   let html=`<div class="hd"><b>${esc(w.title)}</b><small>${esc(srcTxt)}</small></div>
     <div class="sum"><div class="ic" aria-hidden="true">${ic}</div><div><strong>${esc(sum[0])}</strong><span>${esc(sum[1])}</span></div></div>
     <div class="three">
-      ${btn("temp",w.temp,`${tmin}–${tmax}°C`,w.tap)}
+      ${btn("temp",w.temp,tRange(tmin,tmax),w.tap)}
       ${btn("rain",w.rain,rainH.length?`${pmax}%`:esc(w.noRain),rainH.length?`${hh(rainH[0].h)}–${hh(rainH[rainH.length-1].h+1)}`:w.tap)}
       ${live&&!dOk?btn("dust",w.dust,esc(w.dustNA),"Air Korea"):btn("dust",w.dust,`<span class="lv lv${dg}">${esc(w.lv[dg])}</span>`,`PM10 ${worst.pm10}`)}
     </div>`;
@@ -1911,6 +1945,7 @@ function render(){
   const tabList=t.tabs.map((x,i)=>[i,i===2?T2[S.lang].tabs2[0]:x[0]]);
   tabList.splice(3,0,[6,T10[S.lang]]);   // 행사 다음에 「교통」
   if(STAYS[S.stay].info)tabList.unshift([5,T4[S.lang].tab]);
+  tabList.push([7,T16[S.lang].tab]);   // 8번째: 관공서
   const tb=document.getElementById("tabs");tb.style.gridTemplateColumns=`repeat(${tabList.length},1fr)`;
   tb.innerHTML=tabList.map(([i,lab])=>`<button role="tab" aria-selected="${i===S.tab}" onclick="setTab(${i})">${esc(lab)}</button>`).join("");
   document.querySelectorAll("#staySeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.stay===S.stay));
@@ -1959,6 +1994,11 @@ function renderList0(){
       <div class="blk"><h3>${esc(T6[S.lang].gT)}</h3><p><b>${esc(T6[S.lang].gStn)}</b> · ${esc(STN[(STAYS[S.stay].info||{}).stn||"hansung"].n[S.lang])} · ${esc(T4[S.lang].walk.replace("{m}",walkMin(km(STAYS[S.stay],STN.hansung))))}</p><div class="hrs" style="margin:0 0 4px">${walkLink(STN.hansung.n.ko,STN.hansung.lat,STN.hansung.lng)}</div><p>${esc(T6[S.lang].gTap)}</p></div>
       `+rideHtml()+`
       <div class="blk"><h3>${esc(t.pass)}</h3><p>${esc(t.passTxt)}</p><p>${esc(T6[S.lang].pPrice)}</p><p>${esc(T6[S.lang].pWhere)}</p><p>${esc(T6[S.lang].pCard)}</p><p class="note">${esc(T6[S.lang].pNot)}</p><p class="note">${esc(T6[S.lang].pReg)}</p><p class="note">${IC(ICP.bulb)} ${esc(T6[S.lang].pDisc)}</p><p class="note">${esc(T6[S.lang].pAsk)}</p><p class="srcl"><a href="https://world.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">${esc(T6[S.lang].pSrc)}</a></p></div>`;
+  }else if(S.tab===7){
+    // 관공서 탭. 결과가 올 때마다 다시 그려도 대사관 검색 칸의 입력 · 커서를 지킨다
+    const a=document.activeElement,typing=a&&a.id==="embQ"?a.selectionStart:null;
+    L.innerHTML=holiHtml()+officeHtml();
+    if(typing!=null){const q=document.getElementById("embQ");if(q){q.focus();q.setSelectionRange(typing,typing);}}
   }else if(S.tab===3){
     if(!D){L.innerHTML=`<p class="note">…</p>`;return;}
     const u3=T3[S.lang],dg=DONG[S.stay],today=new Date().getDay();
@@ -1970,10 +2010,6 @@ function renderList0(){
       .map(([i,x])=>`<option value="${i}"${i===zi?" selected":""}>${esc(showKo()?x.areas.join(", ")+" ("+x.zone+")":x.areas.map(romanDong).join(", ")+" · "+x.areas.join(", "))}</option>`).join("");
     const near=(arr,n)=>arr.map(p=>({...p,d:km(st,p)})).sort((a,b)=>a.d-b.d).slice(0,n);
     const nearHtml=(k)=>NEAR[k]===null?`<p class="note">${esc(t.nomap)}</p>`:(NEAR[k]||[]).map(p=>`<div class="near"><span>${esc(p.name)}</span><span>${fmt(p.d)}</span></div>`).join("")||`<p class="note">…</p>`;
-    const polK=n=>n.endsWith("지구대")?u3.jigu:u3.pachul;
-    const geo=D.police.filter(p=>p.lat!=null);
-    const polHtml=geo.length?near(geo,3).map(p=>`<div class="near"><span>${showKo()?esc(p.name)+` <span class="chip">${esc(polK(p.name))}</span>`:`${esc(trPolice(p.name))} <span class="orig">${esc(p.name)}</span>`}<small>${esc(trStation(p.station))} · ${esc(p.addr)} ${walkLink(p.name,p.lat,p.lng)}</small></span><span>${fmt(p.d)}</span></div>`).join("")
-      :`<p class="note">${esc(u3.policeNoMap)}</p>`+D.police.map(p=>`<div class="near"><span>${showKo()?esc(p.name)+` <span class="chip">${esc(polK(p.name))}</span>`:`${esc(trPolice(p.name))} <span class="orig">${esc(p.name)}</span>`}<small>${esc(trStation(p.station))} · ${esc(p.addr)}</small></span><span></span></div>`).join("");
     const isToday=dIdx(z.general).includes(today);
     L.innerHTML=`<div class="blk"><h3>${esc(u.trashT)} ${isToday?`<span class="tag live">${esc(T3[S.lang].today)}</span>`:""}</h3>
         <p class="big">${esc(showKo()?z.areas.join(", "):z.areas.map(romanDong).join(", "))}</p>
@@ -1981,9 +2017,6 @@ function renderList0(){
         <label class="note">${esc(u3.zoneL)} <select class="zone" onchange="S.zone=+this.value;renderList()">${opts}</select></label>
         <p>${esc(u.trashRule)}${sayBtn(u.trashRule+" "+t.trashHow,S.lang)}</p><p>${esc(t.trashHow)}</p><p class="note">${IC(ICP.bulb)} ${esc(u.tip)}</p><p class="note">${esc(showKo()?(z.dept||u.trashCall):u.trashCall)} ${IC(ICP.phone)} ${esc(z.tel||"02-2241-4400")}</p></div>
       <div class="blk"><h3>${esc(u.bags)}</h3><p>${esc(u.bagsTxt)}</p>${bagHtml()}</div>
-      <div class="blk"><h3>${esc(u3.govT)}</h3>
-        ${centerHtml()||`<p><b>${esc(u.centerT)}</b> · ${esc(S.lang==="ko"?dg.center.ko:dg.center.en)}${dg.center.addr?` · ${esc(dg.center.addr)}`:""} · ${IC(ICP.phone)} ${dg.center.tel}</p>`}
-        <p class="sec" style="margin-left:0">${esc(u3.policeT)}</p>${polHtml}<p class="note">${esc(u3.call112)}</p></div>
       <div class="blk"><h3>${esc(u3.toiletT)}</h3>${near(D.toilets,3).map(p=>`<div class="near"><span>${withRoman(p.name)}<small>${esc(trOpen(p.open))}${p.addr?" · "+esc(p.addr):""}${p.accessible?` · <b>${IC(ICP.access)} ${esc(V().acc)}</b>`:""}${p.bell?` · ${IC(ICP.bell)} ${esc(V().bell)}`:""}</small></span><span>${fmt(p.d)}</span></div>`).join("")}</div>
       <div class="blk"><h3>${esc(u3.wifiT)}</h3>${near(D.wifi,3).map(p=>`<div class="near"><span>${withRoman(p.name)} <span class="chip ${p.indoor?"in":"out"}">${p.indoor?t.indoor:t.outdoor}</span><small>${esc(p.addr)}</small></span><span>${fmt(p.d)}</span></div>`).join("")}</div>
       <div class="blk"><h3>${esc(t.cs)} <span class="tag live">${esc(t.live)}</span></h3>${nearHtml("cs")}</div>
@@ -2072,7 +2105,9 @@ function holiHtml(){
   return `<div class="holi"><b>${esc(t.h)} · ${esc(L4(h.n))}</b> <span class="num">${f(h.s)}${h.e!==h.s?"–"+f(h.e):""}</span><small>${esc(t.t)}</small></div>`;
 }
 const T10={en:"Transit",zh:"交通",ja:"交通",ko:"교통"};
-function setTab(i){if(S.home)leaveHome();if(i!==S.tab){S.compact=true;S.wx=null;}S.tab=i;render();if(i===3){loadNear();loadLife();}}
+function setTab(i){if(S.home)leaveHome();if(i!==S.tab){S.wxFull=false;S.wx=null;}S.tab=i;
+  if(i===7){loadLife();loadOffices();if(SOSM==="me"&&!ME&&SOSLOC!=="busy")sosLocate();}   // 관공서: SOS 처럼 열 때 내 위치를 한 번 묻는다
+  render();if(i===3){loadNear();loadLife();}}
 function defaultZone(){const dn=S.stay==="B"?"성북동":"삼선동";const i=D.trash.findIndex(z=>z.areas.includes(dn));return i<0?0:i;}
 // 한양도성 공식 영문 안내 (공공누리 4유형: 고치지 않고 원문 그대로 + 출처)
 function hyHtml(no){
@@ -2110,9 +2145,9 @@ function evHtml(){
   const cats=[...new Set(D.events.map(e=>e.cat).filter(Boolean))];
   const chips=cats.length>1?`<div class="evchips"><button type="button" class="${S.evcat?"":"on"}" onclick="S.evcat=null;renderList()">${esc(T9[S.lang].all)}</button>`+cats.map(c=>`<button type="button" class="${S.evcat===c?"on":""}" onclick="S.evcat=${esc(JSON.stringify(c))};renderList()">${esc(evCat(c))}</button>`).join("")+`</div>`:"";
   return `<p class="sec">${esc(u3.evLive)}</p>`+chips+D.events.map((e,i)=>{if(S.evcat&&e.cat!==S.evcat)return "";const on=e.start<=td;
-    return `<div class="ev"${e.lat?` onclick="focusEv(${i})" style="cursor:pointer"`:""}><span class="when">${esc(e.start.slice(5).replace("-","/"))} – ${esc(e.end.slice(5).replace("-","/"))}</span>${on?` <span class="chip in">${esc(u3.ongoing)}</span>`:""}
-      <h3>${esc(e.title)}</h3>${aiLine("event",e.title)}<p class="note" style="margin:0">${esc(e.place)}${e.time?" · "+esc(e.time):""}</p>
-      <div class="hrs">${e.cat?`<span class="chip">${esc(evCat(e.cat))}</span>`:""}<span class="chip ${e.free==="무료"?"in":""}">${esc(e.free==="무료"?u3.free:u3.paid)}</span>${e.fee&&e.free!=="무료"?`<span>${esc(e.fee)}</span>`:""}${e.lat?`<span class="d" style="color:var(--navy);font-weight:700">${fmt(km(st,e))}</span>`:""}${(e.lat?walkLink(e.place,e.lat,e.lng):"")+(e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(u3.more)}</a>`:"")}</div></div>`;}).join("")
+    return `<div class="ev"${e.lat?` onclick="focusEv(${i})" style="cursor:pointer"`:""}><span class="when">${esc(evRange(e.start,e.end))}</span>${on?` <span class="chip in">${esc(u3.ongoing)}</span>`:""}
+      <h3>${esc(e.title)}</h3>${aiLine("event",e.title)}<p class="note" style="margin:0">${esc(evT(e.place))}${e.time?" · "+esc(evT(e.time)):""}</p>
+      <div class="hrs">${e.cat?`<span class="chip">${esc(evCat(e.cat))}</span>`:""}<span class="chip ${e.free==="무료"?"in":""}">${esc(e.free==="무료"?u3.free:u3.paid)}</span>${e.fee&&e.free!=="무료"?`<span>${esc(evT(evFee(e.fee)))}</span>`:""}${e.lat?`<span class="d" style="color:var(--navy);font-weight:700">${fmt(km(st,e))}</span>`:""}${(e.lat?walkLink(e.place,e.lat,e.lng):"")+(e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(u3.more)}</a>`:"")}</div></div>`;}).join("")
     +`<p class="note">${esc(u3.evKo)}</p><p class="srcl">${esc(D.sources.events)}</p>`;
 }
 // 서울 전체 큰 축제 (서울시 문화행사 중 분류 「축제」 · 성북구 밖 · 지금 ~ 3주 안) — 서버 /api/events 의 seoul
@@ -2122,9 +2157,9 @@ const T9={en:{all:"All",seoulT:"Big festivals across Seoul",seoulN:"From Seoul's
  ko:{all:"전체",seoulT:"서울 곳곳의 큰 축제",seoulN:"서울시 문화행사 데이터 · 누르면 길 안내",more:"서울시 공식 행사 페이지도 보기"}};
 function seoulHtml(){
   const v=T9[S.lang],u3=T3[S.lang],st=STAYS[S.stay],td=todayStr(),list=(D&&D.seoul)||[];
-  return `<p class="sec">${esc(v.seoulT)}</p>`+(list.length?`<p class="note" style="margin:0 0 6px">${esc(v.seoulN)}</p>`+list.map((e,i)=>`<div class="ev"${e.lat?` onclick="focusSeoul(${i})" style="cursor:pointer"`:""}><span class="when">${esc(e.start.slice(5).replace("-","/"))} – ${esc(e.end.slice(5).replace("-","/"))}</span>${e.start<=td?` <span class="chip in">${esc(u3.ongoing)}</span>`:""}
-      <h3>${esc(e.title)}</h3>${aiLine("event",e.title)}<p class="note" style="margin:0">${esc(e.gu)} · ${esc(e.place)}${e.time?" · "+esc(e.time):""}</p>
-      <div class="hrs"><span class="chip ${e.free==="무료"?"in":""}">${esc(e.free==="무료"?u3.free:u3.paid)}</span>${e.lat?`<span class="d" style="color:var(--navy);font-weight:700">${fmt(km(st,e))}</span>`+busLinkOnly(e.place,e.lat,e.lng):""}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(u3.more)}</a>`:""}</div></div>`).join(""):"")
+  return `<p class="sec">${esc(v.seoulT)}</p>`+(list.length?`<p class="note" style="margin:0 0 6px">${esc(v.seoulN)}</p>`+list.map((e,i)=>`<div class="ev"${e.lat?` onclick="focusSeoul(${i})" style="cursor:pointer"`:""}><span class="when">${esc(evRange(e.start,e.end))}</span>${e.start<=td?` <span class="chip in">${esc(u3.ongoing)}</span>`:""}
+      <h3>${esc(e.title)}</h3>${aiLine("event",e.title)}<p class="note" style="margin:0">${esc(e.gu)} · ${esc(evT(e.place))}${e.time?" · "+esc(evT(e.time)):""}</p>
+      <div class="hrs"><span class="chip">${esc(T5[S.lang].outGu)}</span><span class="chip ${e.free==="무료"?"in":""}">${esc(e.free==="무료"?u3.free:u3.paid)}</span>${e.lat?`<span class="d" style="color:var(--navy);font-weight:700">${fmt(km(st,e))}</span>`+busLinkOnly(e.place,e.lat,e.lng):""}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(u3.more)}</a>`:""}</div></div>`).join(""):"")
     +`<p class="srcl"><a href="https://world.seoul.go.kr/category/news/events-announcements/" target="_blank" rel="noopener">${esc(v.more)} ↗</a></p>`;
 }
 function focusSeoul(i){const e=D.seoul[i];if(e&&e.lat)showRoute(e.lat,e.lng,e.place);}
@@ -2180,7 +2215,9 @@ const T12={
  en:{rv:"Road view",rvOn:"Road view on — tap a blue road on the map.",rvNone:"No road view photos near here. Try a spot on a blue line.",rvShot:"Photos taken by Kakao; may be out of date.",acc:"Accessible toilet",bell:"Emergency bell",sos:"SOS",sosT:"Emergency help",close:"Close",call:"Call",
   c112:"Police — crime, theft, a fight, someone following you",c119:"Fire · ambulance — injury, sudden illness, fire (free; interpreters)",
   c1330:"Korea Travel Helpline — interpretation, travel complaints, tourist police (24h)",c120:"Seoul Dasan Call Center — questions about living in Seoul, in foreign languages",
-  addrT:"My address in Korean",copy:"Copy",copied:"Copied",showKo:"Show in Korean",noStay:"No stay selected. Use “My location” on the map, or show the place name to someone nearby.",
+  addrT:"My address in Korean",copy:"Copy",copied:"Copied",showKo:"Show in Korean",showAddrKo:"Show the address in Korean",units:n=>`${n} units`,
+  baseT:"Measure distance from",baseMe:"My location",baseStay:"My stay",locBusy:"Finding your location…",
+  locFailStay:"Your location isn't available, so distances are from your stay.",locFailNone:"Your location isn't available. Showing places near Seongbuk-gu Office, without distances.",locRetry:"Try my location again",noStay:"No stay selected. Use “My location” on the map, or show the place name to someone nearby.",
   nearT:"Nearest help",er:"Emergency room",pharm:"Pharmacy",aed:"AED (defibrillator)",shelter:"Shelter",
   openNow:"Open now",closedNow:"Closed now",hoursUnk:"Hours not checked — call first",
   aedNone:"AED locations will appear once the public data is connected. Most subway stations and public offices have one — ask staff “AED?”",
@@ -2213,7 +2250,9 @@ const T12={
  zh:{rv:"街景",rvOn:"已开启街景 — 点击地图上的蓝色道路。",rvNone:"这附近没有街景照片，请点蓝线上的位置。",rvShot:"照片由 Kakao 拍摄，可能不是最新。",acc:"无障碍卫生间",bell:"紧急呼叫铃",sos:"SOS",sosT:"紧急求助",close:"关闭",call:"拨打",
   c112:"警察 — 犯罪、被盗、打架、被跟踪",c119:"火警 · 急救 — 受伤、突发疾病、火灾（免费，有口译）",
   c1330:"旅游咨询热线 — 口译、旅游投诉、旅游警察（24小时）",c120:"首尔茶山呼叫中心 — 用外语咨询首尔生活问题",
-  addrT:"我的地址（韩文）",copy:"复制",copied:"已复制",showKo:"用韩文出示",noStay:"未选择住宿。请用地图上的“我的位置”，或把地点名称给附近的人看。",
+  addrT:"我的地址（韩文）",copy:"复制",copied:"已复制",showKo:"用韩文出示",showAddrKo:"用韩文出示地址",units:n=>`${n}台`,
+  baseT:"距离计算起点",baseMe:"我的位置",baseStay:"住宿",locBusy:"正在获取您的位置…",
+  locFailStay:"无法获取您的位置，距离按住宿计算。",locFailNone:"无法获取您的位置。按城北区厅附近列出，不显示距离。",locRetry:"重新获取我的位置",noStay:"未选择住宿。请用地图上的“我的位置”，或把地点名称给附近的人看。",
   nearT:"最近的求助地点",er:"急诊室",pharm:"药店",aed:"AED（除颤器）",shelter:"避难所",
   openNow:"营业中",closedNow:"已关门",hoursUnk:"未确认营业时间，请先打电话",
   aedNone:"接入公共数据后会显示AED位置。多数地铁站和公共机关都有，可以问工作人员“AED?”",
@@ -2246,7 +2285,9 @@ const T12={
  ja:{rv:"ロードビュー",rvOn:"ロードビュー：地図の青い道をタップしてください。",rvNone:"この近くにはロードビュー写真がありません。青い線の上をタップしてください。",rvShot:"写真は Kakao 撮影で、古い場合があります。",acc:"多目的トイレ",bell:"非常ベル",sos:"SOS",sosT:"緊急ヘルプ",close:"閉じる",call:"電話",
   c112:"警察 — 犯罪、盗難、けんか、つきまとい",c119:"消防・救急 — けが、急病、火事（無料・通訳あり）",
   c1330:"観光通訳案内 — 通訳、旅行の苦情、観光警察（24時間）",c120:"ソウル茶山コールセンター — ソウル生活の相談を外国語で",
-  addrT:"宿泊先の住所（韓国語）",copy:"コピー",copied:"コピーしました",showKo:"韓国語で見せる",noStay:"宿泊先が選ばれていません。地図の「現在地」を使うか、近くの人に場所の名前を見せてください。",
+  addrT:"宿泊先の住所（韓国語）",copy:"コピー",copied:"コピーしました",showKo:"韓国語で見せる",showAddrKo:"住所を韓国語で見せる",units:n=>`${n}台`,
+  baseT:"距離の基準",baseMe:"現在地",baseStay:"宿泊先",locBusy:"現在地を確認しています…",
+  locFailStay:"現在地が使えないため、宿泊先からの距離です。",locFailNone:"現在地が使えません。城北区庁の近くの順に、距離なしで表示します。",locRetry:"現在地をもう一度探す",noStay:"宿泊先が選ばれていません。地図の「現在地」を使うか、近くの人に場所の名前を見せてください。",
   nearT:"いちばん近い助け",er:"救急室",pharm:"薬局",aed:"AED（除細動器）",shelter:"避難所",
   openNow:"営業中",closedNow:"営業時間外",hoursUnk:"営業時間未確認 — 先に電話を",
   aedNone:"公共データにつながるとAEDの場所が表示されます。多くの地下鉄駅や役所にあります。職員に「AED?」と聞いてください。",
@@ -2279,7 +2320,9 @@ const T12={
  ko:{rv:"로드뷰",rvOn:"로드뷰 켜짐 — 지도의 파란 길을 눌러 보세요.",rvNone:"이 근처에는 로드뷰 사진이 없어요. 파란 선 위를 눌러 보세요.",rvShot:"카카오가 찍은 사진이라 지금과 다를 수 있어요.",acc:"장애인 화장실",bell:"비상벨",sos:"SOS",sosT:"긴급 도움",close:"닫기",call:"전화",
   c112:"경찰 — 범죄, 도난, 싸움, 누가 따라올 때",c119:"화재 · 구급 — 다쳤을 때, 갑자기 아플 때, 불 (무료, 통역 가능)",
   c1330:"관광통역안내 — 통역, 관광 불편 신고, 관광경찰 연결 (24시간)",c120:"120 다산콜센터 — 서울 생활 문의를 외국어로",
-  addrT:"내 숙소 주소 (한국어)",copy:"복사",copied:"복사됨",showKo:"한국어로 보여 주기",noStay:"숙소가 선택되지 않았어요. 지도의 「내 위치」를 쓰거나, 장소 이름을 주변 사람에게 보여 주세요.",
+  addrT:"내 숙소 주소 (한국어)",copy:"복사",copied:"복사됨",showKo:"한국어로 보여 주기",showAddrKo:"주소를 한국어로 보여 주기",units:n=>`${n}대`,
+  baseT:"거리 기준",baseMe:"내 위치 기준",baseStay:"숙소 기준",locBusy:"내 위치를 찾는 중…",
+  locFailStay:"내 위치를 쓸 수 없어 숙소에서 잰 거리로 보여 드려요.",locFailNone:"내 위치를 쓸 수 없어요. 성북구청에서 가까운 순으로, 거리 없이 보여 드려요.",locRetry:"내 위치 다시 찾기",noStay:"숙소가 선택되지 않았어요. 지도의 「내 위치」를 쓰거나, 장소 이름을 주변 사람에게 보여 주세요.",
   nearT:"가장 가까운 도움",er:"응급실",pharm:"약국",aed:"자동심장충격기(AED)",shelter:"대피소",
   openNow:"지금 영업 중",closedNow:"지금 영업 안 함",hoursUnk:"영업시간 미확인 — 먼저 전화",
   aedNone:"공공데이터가 연결되면 AED 위치가 나와요. 지하철역 · 관공서에 많이 있으니 직원에게 「AED」라고 물어보세요.",
@@ -2389,10 +2432,34 @@ const sayBtn=(text,l,label)=>{const ok=hasVoice(l),lab=label||V().listen;return 
 
 // ---------- SOS ----------
 const SAFE={};   // 서버(/api/safety) · 카카오 장소검색 결과
-function openSOS(){document.getElementById("sos").hidden=false;document.body.classList.add("noscroll");renderSOS();loadSafety();}
-function closeSOS(){document.getElementById("sos").hidden=true;document.body.classList.remove("noscroll");}
+// 거리 기준: 기본은 내 위치(SOS 를 열 때 한 번 묻는다, 이 화면 안에서만 씀 · 저장 · 전송 안 함).
+// 숙소가 있으면 「숙소 기준」으로 바꿀 수 있다. 위치를 못 쓰면 숙소, 숙소도 없으면 거리 없이(속으로만 성북구청 가까운 순)
+let SOSM="me",SOSLOC="",SOS_RET=null;   // SOSLOC: "" · "busy" · "fail"
+const sosHasStay=()=>{const st=STAYS[S.stay];return !!(st&&st.info);};
+function sosOrigin(){
+  if(SOSM==="stay"&&sosHasStay())return STAYS[S.stay];
+  if(ME)return {...ME,me:true};
+  return sosHasStay()?STAYS[S.stay]:{...STAYS.G,none:true};}
+function sosLocate(){
+  if(!navigator.geolocation){SOSLOC="fail";return;}
+  SOSLOC="busy";
+  const tab7=()=>{if(S.tab===7&&!S.home)renderList();};   // 관공서 탭도 같은 기준을 쓴다
+  navigator.geolocation.getCurrentPosition(p=>{ME={lat:p.coords.latitude,lng:p.coords.longitude};SOSLOC="";if(!document.getElementById("sos").hidden)loadSafety();renderSOS();tab7();},
+    ()=>{SOSLOC="fail";renderSOS();tab7();},{enableHighAccuracy:true,timeout:8000,maximumAge:60000});}
+function sosBase(m){SOSM=m;if(m==="me"&&!ME&&SOSLOC!=="busy")sosLocate();renderSOS();loadSafety();
+  const b=document.getElementById(m==="me"?"sosTgMe":"sosTgStay");if(b)b.focus();}
+function openSOS(){SOS_RET=document.activeElement;const el=document.getElementById("sos");el.hidden=false;document.body.classList.add("noscroll");
+  if(SOSM==="me"&&!ME&&SOSLOC!=="busy")sosLocate();
+  renderSOS();loadSafety();const x=el.querySelector(".sos-x");if(x)x.focus();}
+function closeSOS(){document.getElementById("sos").hidden=true;document.body.classList.remove("noscroll");
+  const r=SOS_RET;SOS_RET=null;const b=r&&document.body.contains(r)&&r.offsetParent!==null?r:document.getElementById("sosBtn");if(b)b.focus();}
+// Esc: 위에 「한국어로 보여 주기」 · 택시 화면이 떠 있으면 그쪽이 먼저
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.getElementById("sos").hidden)return;
+  if(!document.getElementById("taxi").hidden||!document.getElementById("skr").hidden)return;closeSOS();},true);
+// 같은 이름 · 주소의 AED 는 한 줄로 합치고 대수를 센다
+const mergeAed=rows=>{const m=new Map();rows.forEach(r=>{const k=r.name+"|"+r.addr;if(m.has(k))m.get(k).n++;else m.set(k,{...r,n:1});});return [...m.values()];};
 function loadSafety(){
-  const o=ORIGIN(),key=`${S.stay}:${o.me?1:0}`;if(SAFE.key===key&&SAFE.done)return;SAFE.key=key;SAFE.done=false;
+  const o=sosOrigin(),key=`${S.stay}:${o.me?"me":o.none?"none":"stay"}`;if(SAFE.key===key&&SAFE.done)return;SAFE.key=key;SAFE.done=false;
   ["er","pharm","aed","shelter"].forEach(k=>SAFE[k]={loading:true});renderSOS();
   const to=p=>Promise.race([p,new Promise(r=>setTimeout(()=>r({ok:false,reason:"timeout"}),5000))]);   // 5초 넘으면 대체
   const kakao=(fn)=>new Promise(res=>{if(!ps)return res(null);fn(res);});
@@ -2407,18 +2474,22 @@ function loadSafety(){
     kakao(res=>ps.categorySearch("PM9",(r,st)=>res(st==="OK"?{rows:near(r.map(p=>({name:p.place_name,addr:p.road_address_name||p.address_name,tel:p.phone,lat:+p.y,lng:+p.x}))),src:"Kakao Map"}:null),
       {location:new kakao.maps.LatLng(o.lat,o.lng),radius:1500,sort:kakao.maps.services.SortBy.DISTANCE})))
     .then(r=>{SAFE.pharm=r||{fail:true};renderSOS();});
-  to(apiGet("/api/safety?set=aed")).then(j=>{SAFE.aed=j&&j.ok&&j.rows.length?{rows:near(j.rows),src:j.src}:{none:true};renderSOS();});
+  to(apiGet("/api/safety?set=aed")).then(j=>{SAFE.aed=j&&j.ok&&j.rows.length?{rows:near(mergeAed(j.rows)),src:j.src}:{none:true};renderSOS();});
   to(apiGet("/api/safety?set=shelter")).then(j=>{SAFE.shelter=j&&j.ok&&j.rows.some(r=>r.lat)?{rows:near(j.rows),src:j.src}:{none:true};SAFE.done=true;renderSOS();});
 }
 function openState2(h){   // 공공데이터 약국 영업시간 → 지금 영업 중?
   if(!h)return null;const n=nowK(),day=String(n.wd===0?7:n.wd),t=n.h*100+n.m,r=h[day];if(!r||!r[0])return false;
   const s=+r[0],e=+r[1];return e>s?t>=s&&t<e:(t>=s||t<e);}
 function renderSOS(){
-  const el=document.getElementById("sos");if(!el||el.hidden)return;const v=V(),st=STAYS[S.stay],o=ORIGIN();
+  const el=document.getElementById("sos");if(!el||el.hidden)return;const v=V(),st=STAYS[S.stay],o=sosOrigin();
   const call=(n,t)=>`<a class="sos-call" href="tel:${n}"><b>${n}</b><span>${esc(t)}</span></a>`;
+  // 시설 이름: AI 번역 이름 + 한국어 원문 + 「AI 번역」 (번역이 오기 전에는 로마자)
+  const nm=facName;
+  const from=o.me?v.fromMe:o.none?"":v.fromStay;
   const item=(k,r,hours)=>{const op=hours?openState2(r.hours):null;
-    return `<div class="sos-it"><div><b>${showKo()?esc(r.name):withRoman(r.name)}</b><small>${esc(r.addr||"")}</small>
-      <small>${fmtD(r.d)} ${esc(o.me?v.fromMe:v.fromStay)}${k==="pharm"?` · <span class="${op===true?"ok":op===false?"no":""}">${esc(op===true?v.openNow:op===false?v.closedNow:v.hoursUnk)}</span>`:""}</small></div>
+    const bits=[o.none?"":`${fmtD(r.d)} ${esc(from)}`,r.n>1?esc(v.units(r.n)):"",k==="pharm"?`<span class="${op===true?"ok":op===false?"no":""}">${esc(op===true?v.openNow:op===false?v.closedNow:v.hoursUnk)}</span>`:""].filter(Boolean);
+    return `<div class="sos-it"><div>${nm(r.name)}<small>${esc(r.addr||"")}</small>
+      ${bits.length?`<small>${bits.join(" · ")}</small>`:""}</div>
       <div class="sos-act">${r.tel?`<a class="sos-mini" href="tel:${r.tel.replace(/[^0-9]/g,"")}">${esc(v.call)}</a>`:""}${r.lat?`<button type="button" class="sos-mini" onclick="routeChooser('${esc(r.name).replace(/'/g,"")}',${r.lat},${r.lng})">${esc(v.route)}</button>`:""}</div></div>`;};
   const sec=k=>{const x=SAFE[k]||{};let b;
     if(x.loading)b=`<p class="note">${esc(v.loading)}</p>`;
@@ -2427,21 +2498,149 @@ function renderSOS(){
     else b=x.rows.map(r=>item(k,r,x.hours)).join("")+`<p class="srcl">${esc(x.src)}</p>`;
     return `<div class="sos-sec"><h4>${esc(v[k])}</h4>${b}</div>`;};
   const addr=st.info?st.info.addrKo:"";
-  el.innerHTML=`<div class="sos-head"><b>🆘 ${esc(v.sosT)}</b><button type="button" class="sos-x" onclick="closeSOS()" aria-label="${esc(v.close)}">×</button></div>
-   <div class="sos-body">
+  // 머리줄(닫기 버튼)은 언어가 바뀔 때만 다시 그린다 → 결과가 올 때마다 다시 그려도 초점이 닫기 버튼에서 사라지지 않음
+  if(el.dataset.l!==S.lang){el.innerHTML=`<div class="sos-head"><b>🆘 ${esc(v.sosT)}</b><button type="button" class="sos-x" onclick="closeSOS()" aria-label="${esc(v.close)}">×</button></div><div class="sos-body" id="sosBody"></div>`;el.dataset.l=S.lang;}
+  const fid=el.contains(document.activeElement)&&document.activeElement.id;
+  document.getElementById("sosBody").innerHTML=`
     <div class="sos-calls">${call("112",v.c112)}${call("119",v.c119)}${call("1330",v.c1330)}${call("120",v.c120)}</div>
     <div class="sos-addr"><h4>${esc(v.addrT)}</h4>${addr?`<p class="sos-big" lang="ko">${esc(addr)}</p><p class="note">${esc(st.name.ko)}</p>
-      <div class="sos-act"><button type="button" class="sos-mini" onclick="copyText(this,${esc(JSON.stringify(addr))})">${esc(v.copy)}</button><button type="button" class="sos-mini" onclick="showKorean({addr:${esc(JSON.stringify(addr))}},'taxi')">${esc(v.showKo)}</button><button type="button" class="sos-mini" onclick="showKorean({},'help')">🆘 ${esc(v.showKo)}</button></div>`
+      <div class="sos-act"><button type="button" class="sos-mini" onclick="copyText(this,${esc(JSON.stringify(addr))})">${esc(v.copy)}</button><button type="button" class="sos-mini" onclick="showKorean({addr:${esc(JSON.stringify(addr))}},'taxi')">${esc(v.showAddrKo)}</button><button type="button" class="sos-mini" onclick="showKorean({},'help')">🆘 ${esc(v.showKo)}</button></div>`
       :`<p class="note">${esc(v.noStay)}</p><div class="sos-act"><button type="button" class="sos-mini" onclick="showKorean({},'help')">🆘 ${esc(v.showKo)}</button></div>`}</div>
-    <h3 class="sos-h3">${esc(v.nearT)} <small>${esc(o.me?v.fromMe:v.fromStay)}</small></h3>
+    <h3 class="sos-h3">${esc(v.nearT)} <small>${esc(from)}</small></h3>
+    ${baseCtl("sos","sosBase")}
     ${sec("er")}${sec("pharm")}${sec("aed")}${sec("shelter")}
     <h3 class="sos-h3">${esc(v.sitT)}</h3>
     ${v.sit.map(([t,...l])=>`<details class="sos-sit"><summary>${esc(t)}</summary>${l.map(x=>`<p>${esc(x)}</p>`).join("")}</details>`).join("")}
     <div class="sos-era"><h4>${esc(v.eraT)}</h4><p>${esc(v.eraD)}</p><div class="sos-act">
       <a class="sos-mini" href="https://play.google.com/store/search?q=Emergency%20Ready%20App&c=apps" target="_blank" rel="noopener">${esc(v.android)}</a>
       <a class="sos-mini" href="https://apps.apple.com/kr/developer/id431558537" target="_blank" rel="noopener">${esc(v.ios)}</a></div>
-      <p class="srcl">${esc(ERA[S.lang].src)}</p></div>
-   </div>`;
+      <p class="srcl">${esc(ERA[S.lang].src)}</p></div>`;
+  if(fid){const f=document.getElementById(fid);if(f)f.focus();}
+}
+// ---------- 관공서 탭 (S.tab 7): 병·의원 · 경찰 · 구청·주민센터 · 119 · 우체국 · 대사관 · 출입국 · 외국인주민센터 · 관광 도움 ----------
+// 거리 기준은 SOS 와 같다(sosOrigin). 좌표가 없는 자료는 카카오 주소 검색으로만 찾고, 못 찾으면 거리 없이 보여 준다
+const T16={
+ en:{tab:"Offices",hosp:"Hospitals & clinics",police:"Police",gov:"Gu office & community center",fire:"Fire stations (119 safety centers)",post:"Post offices",
+   emb:"Embassies in Seoul",imm:"Immigration office",mwc:"Help for foreign residents",tour:"Tourist help · tourist police",all:"All",
+   g:{hosp:"Hospitals",clinic:"Clinics",dental:"Dental",kmed:"Korean medicine"},near10:"10 nearest",embQ:"Search by country",embNone:"No embassy matches your search.",
+   embOut:"International organizations and the EU delegation are not listed ({n}). Consulates outside Seoul are not included.",embW:"Embassy",updated:"updated {d}",map:"Map",
+   guN:"Seongbuk-gu Office",guNote:"For questions about life in Seoul, call 120 (Dasan Call Center, foreign languages available).",
+   immNote:"Moved to a new building on Oct 19, 2026. Phone: 1345 (Immigration Contact Center).",
+   tourTxt:"We couldn't confirm a tourist information center or tourist police office inside Seongbuk-gu from official sources. Call 1330 (24 h) for interpretation, travel complaints and help reaching the tourist police.",
+   kind:{"종합병원":"General hospital","병원":"Hospital","요양병원":"Long-term care hospital","의원":"Clinic","치과의원":"Dental clinic","치과병원":"Dental hospital","한의원":"Korean medicine clinic","한방병원":"Korean medicine hospital","보건소":"Public health center","기타":"Other"}},
+ zh:{tab:"公共机构",hosp:"医院·诊所",police:"警察",gov:"区厅·居民中心",fire:"消防（119安全中心）",post:"邮局",
+   emb:"驻首尔大使馆",imm:"出入境管理",mwc:"外国居民支援",tour:"旅游帮助·旅游警察",all:"全部",
+   g:{hosp:"医院",clinic:"诊所",dental:"牙科",kmed:"韩医"},near10:"最近的10家",embQ:"按国家搜索",embNone:"没有符合的大使馆。",
+   embOut:"未列出国际机构和欧盟代表团（{n}个），也不包括首尔以外的领事馆。",embW:"大使馆",updated:"{d} 更新",map:"地图",
+   guN:"城北区厅",guNote:"首尔生活咨询请拨打120（茶山呼叫中心，提供外语服务）。",
+   immNote:"2026年10月19日起在新办公楼办公。电话：1345（外国人综合咨询中心）。",
+   tourTxt:"我们未能通过官方资料确认城北区内的旅游咨询处或旅游警察位置。可拨打1330（24小时），获得翻译、旅游投诉受理及联系旅游警察的帮助。",
+   kind:{"종합병원":"综合医院","병원":"医院","요양병원":"疗养医院","의원":"诊所","치과의원":"牙科诊所","치과병원":"牙科医院","한의원":"韩医诊所","한방병원":"韩医医院","보건소":"保健所","기타":"其他"}},
+ ja:{tab:"公的機関",hosp:"病院・クリニック",police:"警察",gov:"区庁・住民センター",fire:"消防（119安全センター）",post:"郵便局",
+   emb:"ソウルの大使館",imm:"出入国管理",mwc:"外国人住民の相談",tour:"観光の相談・観光警察",all:"すべて",
+   g:{hosp:"病院",clinic:"クリニック",dental:"歯科",kmed:"韓方"},near10:"近い10か所",embQ:"国名で検索",embNone:"該当する大使館がありません。",
+   embOut:"国際機関とEU代表部は載せていません（{n}件）。ソウル以外の領事館も含みません。",embW:"大使館",updated:"{d} 更新",map:"地図",
+   guN:"城北区庁",guNote:"ソウルでの生活の相談は120（タサン・コールセンター、外国語対応）へ。",
+   immNote:"2026年10月19日から新庁舎で業務。電話：1345（外国人総合案内センター）。",
+   tourTxt:"城北区内の観光案内所・観光警察の場所は公式資料で確認できませんでした。1330（24時間）に電話すると、通訳・観光の苦情受付・観光警察への連絡を手伝ってくれます。",
+   kind:{"종합병원":"総合病院","병원":"病院","요양병원":"療養病院","의원":"クリニック","치과의원":"歯科医院","치과병원":"歯科病院","한의원":"韓方医院","한방병원":"韓方病院","보건소":"保健所","기타":"その他"}},
+ ko:{tab:"관공서",hosp:"병·의원",police:"경찰",gov:"구청 · 주민센터",fire:"소방 (119안전센터)",post:"우체국",
+   emb:"서울의 대사관",imm:"출입국·외국인청",mwc:"외국인 주민 도움",tour:"관광 도움 · 관광경찰",all:"전체",
+   g:{hosp:"병원",clinic:"의원",dental:"치과",kmed:"한의원"},near10:"가까운 10곳",embQ:"나라 이름으로 찾기",embNone:"찾는 대사관이 없어요.",
+   embOut:"국제기구 · EU 대표부는 싣지 않았어요 ({n}곳). 서울 밖 영사관도 없어요.",embW:"대사관",updated:"{d} 갱신",map:"지도",
+   guN:"성북구청",guNote:"서울 생활 문의는 120 (다산콜센터, 외국어 상담 가능).",
+   immNote:"2026년 10월 19일부터 새 청사에서 업무. 전화 1345 (외국인종합안내센터).",
+   tourTxt:"성북구 안의 관광안내소 · 관광경찰 위치는 공식 자료로 확인하지 못했어요. 1330(24시간)에 전화하면 통역 · 관광 불편 신고 · 관광경찰 연결을 도와줘요.",
+   kind:{}}};
+const HGROUP={hosp:["종합병원","병원","요양병원","보건소"],clinic:["의원"],dental:["치과의원","치과병원"],kmed:["한의원","한방병원"]};
+// 공식 누리집에서 옮겨 적은 기관 (API 없음). 좌표는 주소 검색으로만
+const OFFX=[
+ // 성북구청: 대표번호는 공식 자료로 확인하지 못해 비워 두고 120 안내만
+ {k:"gu",ko:"성북구청",addr:"서울특별시 성북구 보문로 168",tel:"",src:"국립중앙의료원 AED 정보의 설치 주소 · 성북구청 누리집",url:"https://www.sb.go.kr/en/index.do"},
+ {k:"imm",ko:"서울출입국·외국인청",n:{en:"Seoul Immigration Office",zh:"首尔出入境·外国人厅",ja:"ソウル出入国・外国人庁"},addr:"서울특별시 송파구 정의로 55",tel:"1345",
+  src:"법무부 출입국·외국인정책본부 공지 (2026-10-02)",url:"https://immigration.go.kr/bbs/immigration/47/611051/artclView.do"},
+ {k:"mwc",ko:"서울특별시 성북외국인주민센터",n:{en:"Seongbuk Foreign Residents' Center (Seoul)",zh:"首尔市城北外国居民中心",ja:"ソウル市城北外国人住民センター"},addr:"서울특별시 성북구 종암로 129, 302호",tel:"02-2138-3100",
+  src:"성북외국인주민센터 누리집 「오시는 길」",url:"http://www.sbmwc.or.kr/main/sub.html?pageCode=4"}];
+const OFF={};
+function loadOffices(){["hosp","fire","post","embassy"].forEach(k=>{if(OFF[k])return;OFF[k]={loading:true};
+  apiGet("/api/offices?set="+k).then(j=>{OFF[k]=j&&j.ok?j:{fail:true};offGeo();if(S.tab===7&&!S.home)renderList();});});}
+// 소방 · 우체국 · 옮겨 적은 기관: 주소 → 좌표 (카카오 지도가 있을 때 한 번만)
+function offGeo(){if(!window.kakao||!kakao.maps||!kakao.maps.services)return;
+  const gc=new kakao.maps.services.Geocoder(),OK=kakao.maps.services.Status.OK;
+  [OFF.fire&&OFF.fire.rows,OFF.post&&OFF.post.rows,OFFX].forEach(rows=>{if(!rows||rows.geo)return;rows.geo=true;let left=rows.length;
+    rows.forEach(p=>{const m=p.addr.match(/^.*?(?:로|길)\s?\d+(?:-\d+)?(?=[\s,(]|$)/);
+      gc.addressSearch(m?m[0]:p.addr,(r,s)=>{if(s===OK&&r[0]){p.lat=+r[0].y;p.lng=+r[0].x;}if(--left===0&&S.tab===7&&!S.home)renderList();});});});}
+// 대사관 나라 이름: 브라우저의 나라 이름(한국어)으로 나라 코드를 찾고, 화면 언어 이름으로 바꾼다
+let CC=null;
+function ccOf(n){if(!CC){CC={};const dn=new Intl.DisplayNames(["ko"],{type:"region"}),A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for(const a of A)for(const b of A){const c=a+b;try{const x=dn.of(c);if(x&&x!==c)CC[x.replace(/\s/g,"")]=c;}catch(e){}}
+    delete CC["유럽연합"];delete CC["유로존"];delete CC["국제연합"];
+    // 브라우저 이름과 외교부 표기가 다른 다섯 곳 (예: 오스트레일리아 ↔ 호주)
+    Object.assign(CC,{"교황청":"VA","남아프리카공화국":"ZA","모리타니아":"MR","콩고(D.R.)":"CD","호주":"AU"});}
+  return CC[String(n).replace(/\s/g,"")]||null;}
+const ccName=c=>{try{return new Intl.DisplayNames([S.lang],{type:"region"}).of(c);}catch(e){return c;}};
+function embRows(){const j=OFF.embassy;if(!j||!j.rows)return {rows:[],out:0};
+  const rows=j.rows.map(r=>({...r,cc:ccOf(r.name)})).filter(r=>r.cc).map(r=>({...r,disp:ccName(r.cc)}));
+  const col=new Intl.Collator(S.lang);rows.sort((a,b)=>col.compare(a.disp,b.disp));return {rows,out:j.rows.length-rows.length};}
+function embListHtml(){const w=T16[S.lang],{rows}=embRows(),q=(S.embQ||"").trim().toLowerCase();
+  const list=q?rows.filter(r=>(r.disp+" "+r.name+" "+r.cc).toLowerCase().includes(q)):rows;
+  return list.length?list.map(r=>{const ad=showKo()||!r.addrEn?r.addr:r.addrEn;
+    return `<div class="sos-it"><div><b>${esc(r.disp)} ${esc(w.embW)}</b>${showKo()?"":`<small lang="ko">${esc(r.name)}</small>`}<small>${esc(ad)}</small>${ad!==r.addr?`<small lang="ko">${esc(r.addr)}</small>`:""}<small>${esc(w.updated.replace("{d}",r.updated))}</small></div>
+      <div class="sos-act">${r.tel?`<a class="sos-mini" href="tel:${r.tel.replace(/[^0-9]/g,"")}">${esc(V().call)}</a>`:""}<a class="sos-mini" href="https://map.kakao.com/link/search/${encodeURIComponent(r.addr)}" target="_blank" rel="noopener">${esc(w.map)}</a></div></div>`;}).join("")
+    :`<p class="note">${esc(w.embNone)}</p>`;}
+function embSearch(v){S.embQ=v;const el=document.getElementById("embList");if(el)el.innerHTML=embListHtml();}
+// 시설 이름: AI 번역 이름 + 한국어 원문 + 「AI 번역」 (SOS · 관공서 탭 같이 씀)
+function facName(n){if(showKo()||!/[가-힣]/.test(n))return `<b>${esc(n)}</b>`;const a=trText("place",n);
+  return a?`<b>${esc(a)}</b><small lang="ko">${esc(n)} <span class="sos-ai">${esc(T5[S.lang].ai)}</span></small>`:`<b>${withRoman(n)}</b>`;}
+// 거리 기준 버튼 (SOS · 관공서 탭이 같이 씀. id 앞글자만 다름)
+function baseCtl(pfx,fn){const v=V();
+  const tg=sosHasStay()?`<div class="sos-act" role="group" aria-label="${esc(v.baseT)}">
+      <button type="button" class="sos-mini" id="${pfx}TgMe" aria-pressed="${SOSM==="me"}" onclick="${fn}('me')">${esc(v.baseMe)}</button>
+      <button type="button" class="sos-mini" id="${pfx}TgStay" aria-pressed="${SOSM==="stay"}" onclick="${fn}('stay')">${esc(v.baseStay)}</button></div>`:"";
+  const note=SOSM!=="me"||ME?"":SOSLOC==="busy"?`<p class="note">${esc(v.locBusy)}</p>`
+    :`<p class="note">${esc(sosHasStay()?v.locFailStay:v.locFailNone)}</p><div class="sos-act"><button type="button" class="sos-mini" id="${pfx}Retry" onclick="${fn}('me')">${esc(v.locRetry)}</button></div>`;
+  return tg+note;}
+function offBase(m){SOSM=m;if(m==="me"&&!ME&&SOSLOC!=="busy")sosLocate();renderList();const b=document.getElementById(m==="me"?"offTgMe":"offTgStay");if(b)b.focus();}
+function officeHtml(){
+  loadOffices();offGeo();
+  const w=T16[S.lang],v=V(),o=sosOrigin(),from=o.me?v.fromMe:o.none?"":v.fromStay;
+  const near=rows=>rows.map(p=>({...p,d:p.lat!=null?km(o,p):null})).sort((a,b)=>(a.d??1e9)-(b.d??1e9));
+  const it=(p,extra)=>{const op=p.hours?openState2(p.hours):null;
+    const bits=[!o.none&&p.d!=null?`${fmtD(p.d)} ${esc(from)}`:"",p.hours?`<span class="${op===true?"ok":op===false?"no":""}">${esc(op===true?v.openNow:op===false?v.closedNow:v.hoursUnk)}</span>`:""].filter(Boolean);
+    return `<div class="sos-it"><div>${p.disp?`<b>${esc(p.disp)}</b>${showKo()?"":`<small lang="ko">${esc(p.name)}</small>`}`:facName(p.name)}${extra||""}<small>${esc(p.addr||"")}</small>${bits.length?`<small>${bits.join(" · ")}</small>`:""}</div>
+      <div class="sos-act">${p.tel?`<a class="sos-mini" href="tel:${p.tel.replace(/[^0-9]/g,"")}">${esc(v.call)}</a>`:""}${p.lat!=null?`<button type="button" class="sos-mini" onclick="routeChooser('${esc(p.name).replace(/'/g,"")}',${p.lat},${p.lng})">${esc(v.route)}</button>`:""}</div></div>`;};
+  const st=k=>{const x=OFF[k];return !x||x.loading?`<p class="note">${esc(v.loading)}</p>`:x.fail?`<p class="note">${esc(v.failed)}</p>`:"";};
+  const sec=(h,body,src)=>`<div class="blk"><h3>${esc(h)}</h3>${body}${src?`<p class="srcl">${src}</p>`:""}</div>`;
+  const kindL=k=>showKo()?k:(w.kind[k]||k);
+  // 병·의원: 종류 고르기 + 가까운 10곳
+  const hk=S.hk||"all",hj=OFF.hosp;
+  const chips=`<div class="evchips">${["all","hosp","clinic","dental","kmed"].map(g=>`<button type="button" class="${hk===g?"on":""}" aria-pressed="${hk===g}" onclick="S.hk='${g}';renderList()">${esc(g==="all"?w.all:w.g[g])}</button>`).join("")}</div>`;
+  const hosp=st("hosp")||chips+`<p class="note">${esc(w.near10)}</p>`+near(hj.rows.filter(r=>hk==="all"||HGROUP[hk].includes(r.kind))).slice(0,10).map(p=>it(p,`<small><span class="chip">${esc(kindL(p.kind))}</span></small>`)).join("");
+  // 경찰 (sp_data 지구대 · 파출소, 주소 검색 좌표)
+  const u3=T3[S.lang],polK=n=>n.endsWith("지구대")?u3.jigu:u3.pachul;
+  const pol=D?near(D.police).slice(0,3).map(p=>it({...p,disp:showKo()?"":`${trPolice(p.name)}`,name:p.name},`<small>${esc(showKo()?polK(p.name)+" · ":"")}${esc(trStation(p.station))}</small>`)).join("")+`<p class="note">${esc(u3.call112)}</p>`:"";
+  // 구청 · 주민센터
+  const ox=k=>OFFX.find(x=>x.k===k),xn=x=>near([{...x,name:x.ko,disp:showKo()||!x.n?"":x.n[S.lang]}])[0];   // 거리도 같이
+  const gu=ox("gu");
+  const dg=DONG[S.stay]||DONG.G,u2=T2[S.lang];   // 주민센터 자료가 안 오면 동네 자료의 주민센터 (생활 탭에 있던 그대로)
+  const gov=it({...xn(gu),disp:showKo()?"":w.guN},`<small>${esc(w.guNote)}</small>`)+(centerHtml()||`<p><b>${esc(u2.centerT)}</b> · ${esc(S.lang==="ko"?dg.center.ko:dg.center.en)}${dg.center.addr?` · ${esc(dg.center.addr)}`:""} · ${IC(ICP.phone)} ${dg.center.tel}</p>`);
+  const fire=st("fire")||near(OFF.fire.rows).slice(0,3).map(p=>it(p,`<small lang="ko">${esc(p.station)}</small>`)).join("");
+  const post=st("post")||near(OFF.post.rows).slice(0,3).map(p=>it(p)).join("");
+  const er=embRows();
+  const emb=st("embassy")||`<label class="note" for="embQ">${esc(w.embQ)}</label><input id="embQ" class="off-q" type="search" autocomplete="off" value="${esc(S.embQ||"")}" oninput="embSearch(this.value)">
+    <div id="embList">${embListHtml()}</div><p class="note">${esc(w.embOut.replace("{n}",er.out))}</p>`;
+  const imm=ox("imm"),mwc=ox("mwc");
+  const srcA=x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`;
+  return `<div class="blk"><h3>${esc(v.nearT)} <small>${esc(from)}</small></h3>${baseCtl("off","offBase")}</div>`
+    +sec(w.hosp,hosp,hj&&hj.src?esc(hj.src):"")
+    +sec(w.police,pol,D?esc(D.sources.police):"")
+    +sec(w.gov,gov,srcA(gu))
+    +sec(w.fire,fire,OFF.fire&&OFF.fire.src?esc(OFF.fire.src):"")
+    +sec(w.post,post,OFF.post&&OFF.post.src?esc(OFF.post.src):"")
+    +sec(w.imm,it(xn(imm),`<small>${esc(w.immNote)}</small>`),srcA(imm))
+    +sec(w.mwc,it(xn(mwc)),srcA(mwc))
+    +sec(w.emb,emb,OFF.embassy&&OFF.embassy.src?esc(OFF.embassy.src):"")
+    +sec(w.tour,`<p>${esc(w.tourTxt)}</p><div class="sos-act"><a class="sos-mini" href="tel:1330">1330</a></div>`,"");
 }
 function fmtD(d){return d==null?"":`${d<1?Math.round(d*1000)+" m":d.toFixed(1)+" km"}${d<=3?" · "+esc(wkTxt(d)):""}`;}
 
@@ -2449,15 +2648,16 @@ function fmtD(d){return d==null?"":`${d<1?Math.round(d*1000)+" m":d.toFixed(1)+"
 let LAYERS=new Set(lsGet("sp_layers",[])),layerObjs=[],LITEMS=[];
 const LCOLOR={sight:"#2F6B5C",toilet:"#2B6CB0",wifi:"#6B4FA0",safe:"#B8402F",food:"#9A6200"};
 const LICON={sight:"관",toilet:"WC",wifi:"W",safe:"!",food:"食"};
+const licon=k=>k==="sight"?({en:"S",zh:"景",ja:"観",ko:"관"})[S.lang]:LICON[k];   // 관광 표시는 화면 언어 글자
 function renderChips(){const el=document.getElementById("mapchips");if(!el)return;const v=V();
-  el.innerHTML=["sight","toilet","wifi","safe","food"].map((k,i)=>`<button type="button" aria-pressed="${LAYERS.has(k)}" style="--c:${LCOLOR[k]}" onclick="toggleLayer('${k}')"><i>${LICON[k]}</i>${esc(v.layers[i])}</button>`).join("");}
+  el.innerHTML=["sight","toilet","wifi","safe","food"].map((k,i)=>`<button type="button" aria-pressed="${LAYERS.has(k)}" style="--c:${LCOLOR[k]}" onclick="toggleLayer('${k}')"><i>${licon(k)}</i>${esc(v.layers[i])}</button>`).join("");}
 function toggleLayer(k){LAYERS.has(k)?LAYERS.delete(k):LAYERS.add(k);lsSet("sp_layers",[...LAYERS]);renderChips();drawLayers();}
 function drawLayers(){
   if(!map)return;layerObjs.forEach(o=>o.setMap(null));layerObjs=[];LITEMS=[];const st=STAYS[S.stay];
   const near=(arr,n,max)=>arr.filter(p=>p.lat).map(p=>({...p,d:km(st,p)})).filter(p=>p.d<=max).sort((a,b)=>a.d-b.d).slice(0,n);
   const add=(k,p)=>{const i=LITEMS.push({k,...p})-1;
     layerObjs.push(new kakao.maps.CustomOverlay({map,position:new kakao.maps.LatLng(p.lat,p.lng),zIndex:4,yAnchor:.5,
-      content:`<button type="button" class="lp" style="--c:${LCOLOR[k]}" onclick="layerInfo(${i})" aria-label="${esc(p.name)}">${LICON[k]}</button>`}));};
+      content:`<button type="button" class="lp" style="--c:${LCOLOR[k]}" onclick="layerInfo(${i})" aria-label="${esc(p.name)}">${licon(k)}</button>`}));};
   if(LAYERS.has("sight"))SPOTS.forEach(s=>add("sight",{name:s.ko,nameT:nm(s),addr:s.addr||"",lat:s.lat,lng:s.lng}));
   if(LAYERS.has("food")){FOOD.forEach(f=>add("food",{name:f.ko,nameT:nm(f),addr:"",lat:f.lat,lng:f.lng}));
     if(API.cent&&API.cent.rows)API.cent.rows.filter(c=>c.lat).forEach(c=>add("food",{name:c["업체명"],addr:c["업체주소"],lat:c.lat,lng:c.lng}));}
@@ -2538,8 +2738,10 @@ const wrongBtn=name=>`<button type="button" class="wrong" onclick="event.stopPro
 // ---------- 글자 크기 · 고대비 ----------
 let A11Y=lsGet("sp_a11y",{size:0,hc:false});
 function applyA11y(){document.documentElement.dataset.size=A11Y.size;document.documentElement.classList.toggle("hicon",!!A11Y.hc);
-  const b1=document.getElementById("aSize"),b2=document.getElementById("aHc");if(b1){b1.setAttribute("aria-label",V().textSize);b1.title=V().textSize;}
-  if(b2){b2.setAttribute("aria-label",V().contrast);b2.title=V().contrast;b2.setAttribute("aria-pressed",!!A11Y.hc);}}
+  const b1=document.getElementById("aSize"),b2=document.getElementById("aHc");if(b1){b1.setAttribute("aria-label",V().textSize);b1.title=V().textSize;b1.textContent={en:"A",zh:"字",ja:"あ",ko:"가"}[S.lang];}
+  if(b2){b2.setAttribute("aria-label",V().contrast);b2.title=V().contrast;b2.setAttribute("aria-pressed",!!A11Y.hc);}
+  const m1=document.getElementById("menuSize"),m2=document.getElementById("menuHc");
+  if(m1)m1.textContent=V().textSize;if(m2){m2.textContent=V().contrast;m2.setAttribute("aria-pressed",!!A11Y.hc);}}
 function cycleSize(){A11Y.size=(A11Y.size+1)%3;lsSet("sp_a11y",A11Y);applyA11y();if(S.tab===4)renderList();if(map)setTimeout(()=>map.relayout(),50);}
 function toggleHc(){A11Y.hc=!A11Y.hc;lsSet("sp_a11y",A11Y);applyA11y();}
 
@@ -2550,7 +2752,7 @@ function onbClose(){document.getElementById("onb").hidden=true;lsSet("sp_onb",1)
 function renderOnb(){
   const v=V(),st=STAYS[S.stay],i=st.info,el=document.getElementById("onb");let b="";
   if(ONB===0)b=`<div class="onb-lang">${[["en","English"],["zh","中文"],["ja","日本語"],["ko","한국어"]].map(([l,n])=>`<button type="button" class="${S.lang===l?"on":""}" onclick="S.lang='${l}';try{localStorage.setItem('sp_lang','${l}')}catch(e){};document.getElementById('lang').value='${l}';render();renderOnb()">${n}</button>`).join("")}</div>`;
-  if(ONB===1)b=i?`<p class="onb-big">${esc(st.name[S.lang])}</p><p>${esc(S.lang==="ko"?i.addrKo:i.addrEn)}</p><p class="note" lang="ko">${esc(i.addrKo)}</p><p>${IC(ICP.wifi)} <b>${esc(i.wifi)}</b> · ${esc(T4[S.lang].pw)} <b>${esc(i.wifiPw)}</b> <button type="button" class="copy" data-v="${esc(i.wifiPw)}" onclick="copyText(this,this.dataset.v)">${esc(T4[S.lang].copy)}</button></p>${!st.reg||st.reg.sample?`<p class="demo-note">${esc(T4[S.lang].demo)}</p>`:""}`:`<p>${esc(v.noStay)}</p>`;
+  if(ONB===1)b=i?`<p class="onb-big">${esc(st.name[S.lang])}</p><p>${esc(S.lang==="ko"?i.addrKo:i.addrEn)}</p><p class="note" lang="ko">${esc(i.addrKo)}</p>${S.lang==="ko"?"":`<p class="note">${esc(KOHINT[S.lang])}</p>`}<p>${IC(ICP.wifi)} <b>${esc(i.wifi)}</b> · ${esc(T4[S.lang].pw)} <b>${esc(i.wifiPw)}</b> <button type="button" class="copy" data-v="${esc(i.wifiPw)}" onclick="copyText(this,this.dataset.v)">${esc(T4[S.lang].copy)}</button></p>${!st.reg||st.reg.sample?`<p class="demo-note">${esc(T4[S.lang].demo)}</p>`:""}`:`<p>${esc(v.noStay)}</p>`;
   if(ONB===2&&D){const z=D.trash[S.zone!=null?S.zone:defaultZone()],dn=T2[S.lang].dayN,ds=z.general.split("+").map(x=>dn["일월화수목금토".indexOf(x.trim())]).join(" · ");
     b=`<div class="onb-icons"><span>${IC(ICP.trash)}</span><span>${IC(ICP.recycle)}</span><span>${IC(ICP.bowl)}</span></div><p class="onb-big">${esc(v.onbTrash.replace("{d}",ds).replace("{s}",z.start).replace("{e}",z.end))}</p><p>${esc(v.onbTrash2)}</p>`;}
   if(ONB===3)b=`<div class="onb-calls"><a href="tel:112">112</a><a href="tel:119">119</a><a href="tel:1330">1330</a><a href="tel:120">120</a></div><p class="onb-big">${esc(v.onbSos)}</p><p class="onb-arrow">↘ <span class="sosbtn demo-sos">SOS</span></p>`;
@@ -2701,9 +2903,10 @@ function drawMarkers(){
   else if(S.tab===1&&API.cent&&API.cent.ok){sortedFood().forEach((f,i)=>add(f.lat,f.lng,pinHtml("",i+1,"#8C3B4A"),5));API.cent.rows.filter(c=>c.lat).forEach(c=>{add(c.lat,c.lng,pinHtml("","百","#8C3B4A"),5);bounds.extend(new kakao.maps.LatLng(c.lat,c.lng));});}
   else if(S.tab===1)sortedFood().forEach((f,i)=>{add(f.lat,f.lng,pinHtml("",i+1,"#d6336c"),5);bounds.extend(new kakao.maps.LatLng(f.lat,f.lng));});
   else if(S.tab===2&&D){D.events.filter(e=>e.lat).forEach(e=>{add(e.lat,e.lng,pinHtml("",IC(ICP.star),"#ae3ec9"),5);bounds.extend(new kakao.maps.LatLng(e.lat,e.lng));});}
+  else if(S.tab===7&&D){   // 관공서: 가까운 경찰 3곳 (생활 탭에서 옮김)
+    D.police.filter(p=>p.lat!=null).map(p=>({...p,d:km(st,p)})).sort((a,b)=>a.d-b.d).slice(0,3).forEach(p=>{add(p.lat,p.lng,pinHtml("","P","#364fc7"),6);bounds.extend(new kakao.maps.LatLng(p.lat,p.lng));});}
   else if(S.tab===3&&D){
     const nr=(arr,n)=>arr.map(p=>({...p,d:km(st,p)})).sort((a,b)=>a.d-b.d).slice(0,n);
-    nr(D.police.filter(p=>p.lat!=null),3).forEach(p=>{add(p.lat,p.lng,pinHtml("","P","#364fc7"),6);bounds.extend(new kakao.maps.LatLng(p.lat,p.lng));});
     nr(D.toilets,3).forEach(p=>{add(p.lat,p.lng,pinHtml("","T","#495057"),5);bounds.extend(new kakao.maps.LatLng(p.lat,p.lng));});
     nr(D.wifi,3).forEach(p=>{add(p.lat,p.lng,pinHtml("","W","#0c8599"),5);bounds.extend(new kakao.maps.LatLng(p.lat,p.lng));});
   }
@@ -2774,7 +2977,8 @@ function geocodePolice(){
 // ---------- 시연판: QR ----------
 async function drawQRs(){
   let base=location.origin+"/";
-  try{const r=await fetch("/api/info");if(r.ok){const j=await r.json();base=j.lan;}}catch(e){}
+  // /api/info 는 내 PC 서버(tools/로컬서버.py)에만 있다 → 배포본에서는 묻지 않는다(404 방지)
+  if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))try{const r=await fetch("/api/info");if(r.ok){const j=await r.json();base=j.lan;}}catch(e){}
   document.getElementById("lanUrl").textContent="휴대전화 주소: "+base;
   const mk=(id,q)=>{const el=document.getElementById(id);el.innerHTML="";
     if(typeof qrcode==="undefined"){el.textContent="(QR 파일 없음)";return;}
@@ -2795,9 +2999,11 @@ if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)document.getE
 // 홈은 속으로 구청 기준(G) 상태라 날씨 · 관광공사 · 행사 · 대중교통 자료를 그대로 다시 쓰고, 모양(카드 · 시트)만 새로 그린다
 const T13={
  en:{menu:"Menu",lang:"Language",reg:"Register your stay",admin:"Admin mode",adminOff:"Leave admin mode",home:"Home",
+  privT:"Privacy",privD:"This device keeps only your stay code and dates (so you can come back later) and screen settings such as language and text size. No names or phone numbers. Your location is used only on this screen; it is never saved or sent to our server.",
+  helpT:"Contact",h1330:"Korea Travel Hotline (24 h, English · 中文 · 日本語)",h120:"Dasan Call Center (Seoul city info)",hTeam:"About this service",
   heroT:["A safe day in ","Seongbuk",""],heroS:"Weather, events, getting around and emergency help near your stay, all in one place.",
   findT:"Find my stay",findS:"Enter the 6-character stay code from your booking message.",code:"6-character stay code",find:"Find",
-  finding:"Looking it up…",notFound:"No stay found for this code. Check the code and try again.",short:"Enter all 6 characters.",
+  finding:"Looking it up…",notFound:"No stay found for this code. Check the code and try again.",qrBad:"We couldn't find the stay for this QR code. Enter your stay code below, or ask your host.",qrOld:"This QR code was for a stay that has ended. If you're staying again, ask your host for a new one.",short:"Enter all 6 characters.",
   rows:{today:"Today in Seongbuk",spots:"Places to visit",events:"Events and festivals this week",food:"Eat in Seongbuk",move:"Getting around",life:"Living and safety"},
   all:"See all",prev:"Previous",next:"Next",close:"Close",loading:"Loading…",none:"Nothing to show right now.",
   kto:"Korea Tourism Organization",seoul:"Seoul Metropolitan Government",web:"Website",seoulFest:"Seoul festival",
@@ -2806,9 +3012,11 @@ const T13={
   callT:"Emergency numbers",e119:"Fire and ambulance",e112:"Police",openSos:"Open the SOS screen",
   adminT:"Admin mode",adminL:"Admin key",adminGo:"Enter",adminBad:"The admin key is not correct.",adminNet:"Could not reach the server. Try again."},
  zh:{menu:"菜单",lang:"语言",reg:"住宿登记申请",admin:"管理员模式",adminOff:"退出管理员模式",home:"首页",
+  privT:"隐私说明",privD:"本设备只保存住宿代码和日期（方便再次打开）以及语言、字号等画面设置，不保存姓名或电话。您的位置只在此画面中使用，不会保存，也不会发送到我们的服务器。",
+  helpT:"联系方式",h1330:"韩国旅游热线（24小时，中文 · English · 日本語）",h120:"茶山呼叫中心（首尔市政咨询）",hTeam:"服务咨询",
   heroT:["在","城北","安心度过每一天"],heroS:"住处附近的天气、活动、交通和紧急求助，一处就能查看。",
   findT:"查找我的住宿",findS:"请输入预订消息中的6位住宿代码。",code:"6位住宿代码",find:"查找",
-  finding:"正在查找…",notFound:"找不到此代码对应的住宿。请确认代码后重试。",short:"请输入全部6位。",
+  finding:"正在查找…",notFound:"找不到此代码对应的住宿。请确认代码后重试。",qrBad:"找不到此二维码对应的住宿。请在下方输入住宿代码，或询问房东。",qrOld:"此二维码对应的住宿期间已结束。如再次入住，请向房东索取新的二维码。",short:"请输入全部6位。",
   rows:{today:"今日城北",spots:"值得一去的地方",events:"本周活动与庆典",food:"城北美食",move:"轻松出行",life:"生活与安全"},
   all:"查看全部",prev:"上一页",next:"下一页",close:"关闭",loading:"正在加载…",none:"目前没有可显示的内容。",
   kto:"韩国观光公社",seoul:"首尔市",web:"网站",seoulFest:"首尔庆典",
@@ -2817,9 +3025,11 @@ const T13={
   callT:"紧急电话",e119:"火灾·急救",e112:"警察",openSos:"打开SOS页面",
   adminT:"管理员模式",adminL:"管理员密钥",adminGo:"进入",adminBad:"管理员密钥不正确。",adminNet:"无法连接服务器，请重试。"},
  ja:{menu:"メニュー",lang:"言語",reg:"宿泊施設の登録申請",admin:"管理者モード",adminOff:"管理者モードを終了",home:"ホーム",
+  privT:"プライバシー",privD:"この端末に保存するのは、宿泊コードと日付（あとで開き直すため）と、言語・文字サイズなどの画面設定だけです。名前や電話番号は保存しません。現在地はこの画面の中だけで使い、保存もサーバーへの送信もしません。",
+  helpT:"お問い合わせ",h1330:"観光案内電話（24時間、日本語 · English · 中文）",h120:"タサン・コールセンター（ソウル市の案内）",hTeam:"サービスについて",
   heroT:["","城北","で安心な一日を"],heroS:"宿の近くの天気、イベント、交通、緊急時の連絡先をひとつの画面で。",
   findT:"宿泊先を探す",findS:"予約案内にある6桁の宿泊コードを入力してください。",code:"6桁の宿泊コード",find:"探す",
-  finding:"確認しています…",notFound:"このコードの宿泊先が見つかりません。コードを確認してもう一度お試しください。",short:"6桁すべて入力してください。",
+  finding:"確認しています…",notFound:"このコードの宿泊先が見つかりません。コードを確認してもう一度お試しください。",qrBad:"このQRコードの宿泊先が見つかりません。下に宿泊コードを入力するか、宿泊先にお問い合わせください。",qrOld:"このQRコードの滞在期間は終わりました。また泊まる場合は、宿泊先から新しいQRコードを受け取ってください。",short:"6桁すべて入力してください。",
   rows:{today:"今日の城北",spots:"行ってみたい場所",events:"今週のイベント・祭り",food:"城北のグルメ",move:"かんたん移動",life:"生活・安全"},
   all:"すべて見る",prev:"前へ",next:"次へ",close:"閉じる",loading:"読み込み中…",none:"今は表示できる情報がありません。",
   kto:"韓国観光公社",seoul:"ソウル市",web:"ウェブサイト",seoulFest:"ソウルの祭り",
@@ -2828,9 +3038,11 @@ const T13={
   callT:"緊急連絡先",e119:"火事・救急",e112:"警察",openSos:"SOS画面を開く",
   adminT:"管理者モード",adminL:"管理者キー",adminGo:"入る",adminBad:"管理者キーが正しくありません。",adminNet:"サーバーに接続できませんでした。もう一度お試しください。"},
  ko:{menu:"메뉴",lang:"언어",reg:"숙소 등록 신청",admin:"관리자 모드",adminOff:"관리자 모드 끝내기",home:"홈으로",
+  privT:"개인정보 안내",privD:"이 기기에는 숙소 코드와 날짜(다시 열 수 있도록), 언어 · 글자 크기 같은 화면 설정만 저장해요. 이름이나 전화번호는 저장하지 않아요. 내 위치는 이 화면 안에서만 쓰고, 저장하거나 서버로 보내지 않아요.",
+  helpT:"문의처",h1330:"관광통역안내 (24시간, 외국어)",h120:"다산콜센터 (서울시 안내)",hTeam:"서비스 문의",
   heroT:["","성북","에서 안전한 하루"],heroS:"숙소 근처 날씨, 행사, 교통, 응급 연락처를 한곳에서 봐요.",
   findT:"나의 숙소 찾기",findS:"예약 안내 메시지에 있는 숙소 코드 6자리를 넣어 주세요.",code:"숙소 코드 6자리",find:"찾기",
-  finding:"찾는 중…",notFound:"이 코드로 찾은 숙소가 없어요. 코드를 다시 확인해 주세요.",short:"6자리를 모두 넣어 주세요.",
+  finding:"찾는 중…",notFound:"이 코드로 찾은 숙소가 없어요. 코드를 다시 확인해 주세요.",qrBad:"이 QR 의 숙소를 찾지 못했어요. 아래에 숙소 코드를 넣거나 숙소에 물어봐 주세요.",qrOld:"머무는 기간이 끝난 QR 이에요. 다시 묵는다면 숙소에서 새 QR 을 받아 주세요.",short:"6자리를 모두 넣어 주세요.",
   rows:{today:"오늘의 성북",spots:"가 볼 만한 곳",events:"이번 주 행사·축제",food:"맛있는 성북",move:"쉽게 다니기",life:"생활·안전"},
   all:"전체 보기",prev:"이전",next:"다음",close:"닫기",loading:"불러오는 중…",none:"지금 보여 줄 것이 없어요.",
   kto:"한국관광공사",seoul:"서울시",web:"누리집",seoulFest:"서울 축제",
@@ -2856,7 +3068,7 @@ function homeData(){
   // 1 오늘의 성북: 실제 예보 · 실제 측정값이 있을 때만 (시연 값은 홈에 보이지 않음)
   R.today=[];
   if(S.w==="live"&&LIVE){const c=wxCalc();
-    R.today.push({ph:hPh("","sun",c.ic),title:c.sum[0],line:`${c.tmin}–${c.tmax}°C`,sheet:`<p>${esc(c.sum[1])}</p><p class="note">${esc(c.srcTxt)}</p>`});}
+    R.today.push({ph:hPh("","sun",c.ic),title:c.sum[0],line:tRange(c.tmin,c.tmax),sheet:`<p>${esc(c.sum[1])}</p><p class="note">${esc(c.srcTxt)}</p>`});}
   if(DUST&&DUST.ok){const g=g10(DUST.latest.pm10),w=WXT[S.lang];
     R.today.push({ph:hPh("","mask"),title:`${u.dustT} ${w.lv[g]}`,line:`PM10 ${DUST.latest.pm10} µg/m³, ${DUST.latest.t.slice(11,16)}`,sheet:`<p>${esc(w.dustLive)}</p>`});}
   const tb=todayBanners();
@@ -2865,7 +3077,7 @@ function homeData(){
     R.today.push({ph:hPh("","bell"),title:u.todayT,line:first?first.textContent.trim():"",sheet:tb});}
   // 2 · 4 관광공사 (구청 좌표 2km, 화면 언어)
   const tj=API.tour[S.lang+":G"],titems=tj&&tj.ok?tj.items:[];
-  const kto=(x,ic)=>({img:x.img,ph:hPh(x.img,ic),title:x.title,line:x.addr,src:u.kto,
+  const kto=(x,ic)=>({img:x.img,ph:hPh(x.img,ic),title:x.title,sub:inGu(x.addr)?"":outGuTag(),line:x.addr,src:u.kto,
     sheet:`<p>${esc(x.addr)}</p><div class="hrs">${walkLink(x.title,x.lat,x.lng)}</div><p class="note">${esc(T5[S.lang].ktoSrc)}</p>`});
   R.spots=titems.filter(x=>x.kind==="spot"||x.kind==="culture").slice(0,12).map(x=>kto(x,"giwa"));
   R.food=titems.filter(x=>x.kind==="food").slice(0,12).map(x=>kto(x,"bowl"));
@@ -2878,9 +3090,9 @@ function homeData(){
   // 3 이번 주 행사(성북) + 서울 축제
   const td=todayStr(),wk=new Date(Date.parse(td)+7*864e5).toISOString().slice(0,10),inWk=e=>e.start<=wk&&e.end>=td;
   // 행사 이름 번역은 실시간 행사 자료가 온 뒤(실패 포함) 보이는 카드 것만 한 번에 묻는다 — 저장본 카드는 곧 바뀌어서 묻지 않는다
-  const ev=(e,fest)=>{const n=D.evDone?evName(e.title):{t:e.title,sub:""};return {img:e.img,ph:hPh(e.img,"munsal"),title:n.t,sub:n.sub,
-    line:`${md(e.start)}–${md(e.end)} ${fest?e.gu+" ":""}${e.place||""}`,src:fest?`${u.seoulFest}, ${u.seoul}`:u.seoul,
-    sheet:`${n.sub}<p>${esc(md(e.start))}–${esc(md(e.end))}${e.time?`, ${esc(e.time)}`:""}</p><p>${esc(fest?e.gu+" ":"")}${esc(e.place||"")}</p>${e.fee?`<p class="note">${esc(e.fee)}</p>`:""}
+  const ev=(e,fest)=>{const n=D.evDone?evName(e.title):{t:e.title,sub:""},pl=D.evDone?evT(e.place):e.place||"";return {img:e.img,ph:hPh(e.img,"munsal"),title:n.t,sub:n.sub+(fest?outGuTag():""),
+    line:`${evRange(e.start,e.end)} ${fest?e.gu+" ":""}${pl}`,src:fest?`${u.seoulFest}, ${u.seoul}`:u.seoul,
+    sheet:`${n.sub}<p>${esc(evRange(e.start,e.end))}${e.time?`, ${esc(evT(e.time))}`:""}</p><p>${esc(fest?e.gu+" ":"")}${esc(pl)}</p>${e.fee?`<p class="note">${esc(evT(evFee(e.fee)))}</p>`:""}
       ${e.url&&/^https?:\/\//i.test(e.url)?`<div class="hs-acts"><a class="hs-btn" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(u.web)}</a></div>`:""}<p class="note">${esc(evSrcLine())}</p>`};};
   R.events=D?[...(D.events||[]).filter(inWk).map(e=>[e,false]),...(D.seoul||[]).filter(inWk).map(e=>[e,true])].slice(0,16).map(([e,f])=>ev(e,f)):[];   // 16장으로 자른 뒤 번역(보이는 카드만)
   // 5 쉽게 다니기: 대중교통 탭의 안내 글 그대로 (안내 그림 폴더가 없어서 아이콘)
@@ -2902,6 +3114,7 @@ function renderHome(){
   heroGate(u);$id("hHeroS").textContent=u.heroS;$id("hT").textContent=u.findT;$id("hS").textContent=u.findS;$id("hGo").textContent=u.find;
   $id("hCode").setAttribute("aria-label",u.code);$id("hCode").setAttribute("aria-describedby","hS");
   $id("hMsg").textContent=S.hMsg?u[S.hMsg]:"";
+  $id("hBan").hidden=!S.qrBan;$id("hBan").textContent=S.qrBan?u[S.qrBan]:"";   // 잘못된 QR · 기간이 끝난 QR
   const R=homeData(),box=$id("hRows");
   // 다시 그려도 가로 위치 · 초점을 지킨다
   const pos={};box.querySelectorAll(".home-track").forEach(el=>pos[el.id]=el.scrollLeft);
@@ -2989,8 +3202,8 @@ function linkify(t){return esc(t).replace(/https?:\/\/[^\s<]+/g,m=>{const tail=(
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>${tail}`;});}
 function notesHtml(){return `<h3 class="sx">${esc(T14[S.lang].notes)}</h3><p class="host-notes">${linkify(hostNotes())}</p>`;}
 // 홈 「나의 숙소」 카드: 숙소 이름 + 버튼 셋 (이름은 저장하지 않고 그때그때 받아 온다)
-function renderMy(){const v=T14[S.lang],show=!!MY&&!S.codeForm,pass=document.querySelector(".home-pass:not(.home-my)");
-  $id("hMy").hidden=!show;pass.hidden=show;if(!show)return;
+function renderMy(){const v=T14[S.lang],show=!!MY&&(!S.codeForm||!!S.qrBan),pass=document.querySelector(".home-pass:not(.home-my)");
+  $id("hMy").hidden=!show;pass.hidden=show&&!S.qrBan;if(!show)return;   // QR 안내가 있으면 코드 입력 + 저장된 숙소 카드를 함께
   const key=DEMO_CODES[MY.code]||MY.code,st=STAYS[key];
   $id("hMyL").textContent=v.myT;$id("hMyN").textContent=st?st.name[S.lang]:MY.code;
   $id("hMyS").hidden=!(DEMO_CODES[MY.code]||(st&&st.reg&&st.reg.sample));$id("hMyS").textContent=v.sample;
@@ -3020,7 +3233,7 @@ function calMove(n){const [Y,M]=(S.calM||todayStr().slice(0,7)).split("-").map(N
 function calOpen(ds){const v=T14[S.lang],u=T13[S.lang],dn=T2[S.lang].dayN,on=calEvents().filter(e=>e.start<=ds&&e.end>=ds);
   const d=MY&&isD(MY.in)&&isD(MY.out)?MY:null,mark=d&&ds===d.in?v.ci:d&&ds===d.out?v.co:"";
   HOME.cal=[{title:v.evDay.replace("{d}",`${md(ds)} (${dn[wdOf(ds)]})`),
-    sheet:`${mark?`<p class="cal-mark">${esc(mark)}</p>`:""}${on.length?`<ul class="hs-list cal-list">${on.slice(0,30).map(e=>`<li>${(n=>`<b>${esc(n.t)}</b>${n.sub}`)(evName(e.title))}<small>${esc(md(e.start))}–${esc(md(e.end))} ${esc(e.gu&&e.gu!=="성북구"?e.gu+" ":"")}${esc(e.place||"")}</small></li>`).join("")}</ul>`:`<p>${esc(v.noEv)}</p>`}<p class="note">${esc(evSrcLine())}</p>`}];
+    sheet:`${mark?`<p class="cal-mark">${esc(mark)}</p>`:""}${on.length?`<ul class="hs-list cal-list">${on.slice(0,30).map(e=>`<li>${(n=>`<b>${esc(n.t)}</b>${n.sub}`)(evName(e.title))}<small>${esc(evRange(e.start,e.end))} ${esc(e.gu&&e.gu!=="성북구"?e.gu+" ":"")}${esc(evT(e.place))}</small></li>`).join("")}</ul>`:`<p>${esc(v.noEv)}</p>`}<p class="note">${esc(evSrcLine())}</p>`}];
   hsOpen("cal",0);}
 /* 홈 큰 문구의 한옥 대문(팀 시안 성북_한옥문_시안.html). D = 가운데(x=160)에서 오른쪽을 미는 너비.
    지붕 끝 곡선·기둥·막새 모양은 그대로, 들보·지붕·용마루만 D 만큼 길어지고 기와 줄·막새는 같은 간격으로 늘어난다 */
@@ -3054,6 +3267,18 @@ function heroGate(u){
   fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 }// 홈 행사 시트의 출처: 서버의 한국어 문장 대신 화면 언어 고정 문장(실시간으로 받았을 때만 「실시간」)
 // 행사 이름: AI 번역이 오면 그것을 큰 제목으로, 아래 작은 줄에 「AI 번역 · 원문 한국어」. 번역 전 · 실패 · 한국어 화면은 원문 그대로
+// 행사 장소 · 시간 · 요금: 제목과 같은 묶음으로 AI 번역 (번역이 오기 전에는 한국어). 요금은 「10,000원」 → 「₩10,000」
+function evFee(s){return showKo()?s||"":String(s||"").replace(/([\d,]+)\s*원/g,"₩$1");}
+function evT(s){if(!s||showKo()||!/[가-힣]/.test(s))return s||"";return trText("event",s)||s;}
+// 행사 날짜: 언어마다 한 가지 형식, 올해가 아니거나 해를 넘기면 연도까지
+// 연도는 끝 날짜에 한 번, 해를 넘기면 양쪽에
+function evRange(a,b){if(!a)return "";b=b||a;const y=todayStr().slice(0,4),cross=a.slice(0,4)!==b.slice(0,4);
+  const f=(s,yr)=>{try{return new Intl.DateTimeFormat({en:"en-US",zh:"zh-CN",ja:"ja-JP",ko:"ko-KR"}[S.lang],{month:S.lang==="en"?"short":"long",day:"numeric",timeZone:"UTC",...(yr?{year:"numeric"}:{})}).format(new Date(s));}catch(e){return md(s);}};
+  const yb=cross||b.slice(0,4)!==y;if(a===b)return f(a,yb);
+  return f(a,cross)+({ja:"～",ko:" ~ "}[S.lang]||" – ")+f(b,yb);}
+// 주소에 성북구가 없으면 「성북구 밖」
+const inGu=a=>/성북|Seongbuk|城北/i.test(a||"");
+const outGuTag=()=>`<span class="home-out">${esc(T5[S.lang].outGu)}</span>`;
 function evName(t){const v=trText("event",t);return v?{t:v,sub:`<span class="ai orig"><i>${esc(T5[S.lang].ai)}</i>${esc(T14[S.lang].orig)} <span lang="ko">${esc(t)}</span></span>`}:{t,sub:""};}
 function evSrcLine(){const v=T14[S.lang];return v.evSrc+(D&&D.evLive?" · "+v.evLive:"");}
 function hScroll(key,d){const el=$id("ht-"+key);if(el)el.scrollBy({left:d*el.clientWidth*.85,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}
@@ -3133,8 +3358,14 @@ $id("hLangs").addEventListener("click",e=>{const b=e.target.closest("button[data
   S.lang=b.dataset.l;try{localStorage.setItem("sp_lang",S.lang);}catch(_){}$id("lang").value=S.lang;LANG_CHIPS=false;render();$id("hCode").focus();});
 function renderMenu(){const u=T13[S.lang];$id("menuBtn").setAttribute("aria-label",u.menu);$id("menuBtn").title=u.menu;$id("lang").setAttribute("aria-label",u.lang);renderLangChips();
   $id("menuReg").textContent=u.reg;$id("menuAdmin").textContent=ADMIN_KEY?u.adminOff:u.admin;
+  $id("menuPriv").textContent=u.privT;$id("menuPrivT").textContent=u.privD;$id("menuHelp").textContent=u.helpT;
+  $id("menuHelpT").innerHTML=[["1330",u.h1330],["120",u.h120]].map(([n,l])=>`<a href="tel:${n}"><b>${n}</b> ${esc(l)}</a>`).join("")
+    +(TEAM_EMAIL?`<a href="mailto:${esc(TEAM_EMAIL)}">${esc(u.hTeam)} · ${esc(TEAM_EMAIL)}</a>`:"");
   $id("homeBtn").hidden=!(S.fromHome&&!S.home);$id("homeTxt").textContent=u.home;}
-function menuOpen(on){$id("menuPop").hidden=!on;$id("menuBtn").setAttribute("aria-expanded",on);if(on)$id("menuReg").focus();}
+// 서비스 문의(팀 이메일): 정해지면 여기에만 적는다. 비어 있으면 메뉴에 줄이 나오지 않는다
+const TEAM_EMAIL="";
+function menuOpen(on){$id("menuPop").hidden=!on;$id("menuBtn").setAttribute("aria-expanded",on);
+  if(on){const f=[...$id("menuPop").querySelectorAll(".menu-it")].find(e=>e.offsetParent);if(f)f.focus();}}
 $id("menuBtn").onclick=e=>{e.stopPropagation();menuOpen($id("menuPop").hidden);};
 document.addEventListener("click",e=>{if(!$id("menuPop").hidden&&!e.target.closest(".menu-w"))menuOpen(false);});
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
@@ -3175,13 +3406,16 @@ if(PREVIEW){addEventListener("message",e=>{const d=e.data;
   addRegistered("PV",d.stay);if(T[d.lang])S.lang=d.lang;S.tab=5;render();if(map)setTimeout(()=>{map.relayout();drawMarkers();},50);});
   if(window.parent!==window)window.parent.postMessage({type:"sp-preview-ready"},location.origin);}
 
+// 기간이 지난 QR(체크아웃 다음 날부터): 숙소 화면 대신 홈 + 안내. 날짜 없는 QR 은 끝나지 않는다
+const QR_OLD=!!(STAY0||REG_CODE)&&isD(qs.get("out"))&&todayStr()>qs.get("out");
+if(QR_OLD){S.home=true;S.stay="G";S.tab=0;S.qrBan="qrOld";S.codeForm=true;}
 showHomeView(S.home);
-// ?stay= 가 승인 코드 모양이면 그 숙소 하나만 받아 온다. 없으면 홈 + 안내
-if(REG_CODE){$id("hCode").value=REG_CODE;S.hMsg="finding";
+// ?stay= 가 승인 코드 모양이면 그 숙소 하나만 받아 온다. 없으면(잘못된 · 지워진 QR) 홈 위에 안내 + 코드 입력
+if(REG_CODE&&!QR_OLD){$id("hCode").value=REG_CODE;S.hMsg="finding";
   apiGet("/api/stay?code="+REG_CODE).then(j=>{
     if(j&&j.ok&&j.stay){addRegistered(j.code,j.stay);S.stay=j.code;S.tab=5;S.hMsg="";showHomeView(false);rememberStay();render();if(map)setTimeout(()=>{map.relayout();drawMarkers();},50);}
-    else{S.hMsg="notFound";render();}});}
-else if(RAW_STAY&&!STAY0&&RAW_STAY.toLowerCase()!=="g"){$id("hCode").value=RAW_STAY.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);S.hMsg="notFound";S.codeForm=true;}
+    else{S.hMsg="";S.qrBan="qrBad";S.codeForm=true;render();}});}
+else if(RAW_STAY&&!STAY0&&!QR_OLD&&RAW_STAY.toLowerCase()!=="g"){$id("hCode").value=RAW_STAY.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);S.qrBan="qrBad";S.codeForm=true;}
 rememberStay();   // QR(?stay=a · b · SBDEMA …)로 들어오면 코드(+날짜)를 이 기기에 기억
 render();drawQRs();
 apiGet("/api/dust").then(j=>{DUST=j;if(LIVE)render();});

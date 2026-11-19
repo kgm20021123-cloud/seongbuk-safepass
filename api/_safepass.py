@@ -246,6 +246,9 @@ KTO = {  # 화면 언어: (환경변수, 기본 주소, {콘텐츠 종류: 이�
 }
 
 
+NOT_TOUR = re.compile(r"병원|의원|치과|hospital|clinic|dental|医院|诊所|牙科|病院|クリニック|歯科", re.I)
+
+
 def tour(q):
     lang = (q.get("lang") or ["en"])[0]
     if lang not in KTO:
@@ -293,6 +296,8 @@ def tour(q):
             except (TypeError, ValueError):
                 continue
             seen.add(it.get("contentid"))
+            if NOT_TOUR.search(it.get("title", "")):   # 관광지 목록에 섞여 오는 병원 · 의원 · 치과는 뺀다
+                continue
             out.append({"id": it.get("contentid"), "kind": kind, "title": it.get("title", ""), "addr": it.get("addr1", ""),
                         "lat": ilat, "lng": ilng, "dist": float(it.get("dist") or 0), "img": it.get("firstimage", "")})
         return {"ok": True, "lang": lang, "count": len(out), "items": out, "src": f"한국관광공사 {env_name}"}
@@ -483,7 +488,10 @@ def translate(q):
         what = ("names of long-running local shops and restaurants; give the romanized name followed by what it is in "
                 "parentheses only when the Korean name clearly says it (e.g. 보리밥 = barley rice); never invent facts"
                 if kind == "shop" else
-                "titles of cultural events in Seoul. Translate every part, including organizer names in square "
+                "names of hospitals, pharmacies and public facilities; translate the generic parts (병원 hospital, 의원 clinic, "
+                "약국 pharmacy, 센터 center) and write proper names by sound in the target language's usual script; never invent facts"
+                if kind == "place" else
+                "titles, places, times and fees of cultural events in Seoul (₩ amounts stay as they are). Translate every part, including organizer names in square "
                 "brackets (e.g. [서울문화재단] = Seoul Foundation for Arts and Culture); a name with no common translation "
                 "is written by sound in the target language's usual script (katakana for Japanese, Chinese characters "
                 "for Chinese, Latin letters for English). Weekdays must be exact and written in the target language "
@@ -644,6 +652,8 @@ def safety(q):
                 row["hours"] = {str(d): [it.get(f"dutyTime{d}s", ""), it.get(f"dutyTime{d}c", "")] for d in range(1, 9) if it.get(f"dutyTime{d}s")}
             if name == "er" and "성북" not in row["addr"] and "종로" not in row["addr"]:
                 continue
+            if name == "er" and it.get("dutyEmcls") == "G009":   # 응급실 운영 신고기관(치과병원 등)은 빼고 권역 · 지역 응급의료센터 · 기관만
+                continue
             if name == "aed" and _mobile_aed(row["place"]):   # 이동형 AED (찾동차량 · 구급차 · 순찰차 등) 제외
                 continue
             if name == "shelter" and not row["lat"]:
@@ -773,7 +783,67 @@ def stay(q):
     return {"ok": True, "code": code, "stay": s}
 
 
+# ---------- 관공서 탭: 병·의원 · 119안전센터 · 우체국 · 대사관 ----------
+# 위치가 없는 자료(소방 · 우체국 · 대사관)는 화면이 카카오 주소 검색으로 좌표를 찾는다. 좌표를 지어내지 않는다
+ODC = "https://api.odcloud.kr/api"
+OFFICES = {
+    "fire": (ODC + "/15065056/v1/uddi:25763362-233f-4fc1-b738-fc93010f752a", "소방청 119안전센터 현황 (2025-07-01 기준)"),
+    "post": (ODC + "/15070368/v1/uddi:933fdcfa-7965-42c1-bc1a-89b976b276db", "과학기술정보통신부 우정사업본부 전국 우체국 현황 (2026-08-31 기준)"),
+}
+
+
+def _seoul_tel(t):   # 대사관 전화는 지역번호 없이 오기도 한다(모두 서울 주소) → 02 를 붙인다
+    t = (t or "").strip()
+    return "02-" + t if t and t[0] != "0" and t[0].isdigit() else t
+
+
+def offices(q):
+    name = (q.get("set") or [""])[0]
+    if name not in ("hosp", "fire", "post", "embassy"):
+        return {"ok": False, "reason": "set 은 hosp · fire · post · embassy 중 하나"}
+    key = data_key()
+    if not key:
+        return {"ok": False, "reason": ".env 에 DATA_GO_KR_KEY 가 없습니다"}
+
+    def go():
+        try:
+            if name == "hosp":
+                u = NMC + "/HsptlAsembySearchService/getHsptlMdcncListInfoInqire?" + urlencode(
+                    {"serviceKey": key, "Q0": "서울특별시", "Q1": "성북구", "pageNo": 1, "numOfRows": 1000})
+                with urlopen(Request(u, headers=UA), timeout=30) as r:
+                    items = _items(r.read().decode("utf-8", "replace"))
+                rows = []
+                for it in items:
+                    lat, lng = _num(it.get("wgs84Lat")), _num(it.get("wgs84Lon"))
+                    rows.append({"name": it.get("dutyName", ""), "kind": it.get("dutyDivNam", ""), "addr": it.get("dutyAddr", ""),
+                                 "tel": it.get("dutyTel1", ""), "lat": lat if lat and 37 < lat < 38 else None, "lng": lng if lng and 126 < lng < 128 else None,
+                                 "hours": {str(d): [it.get(f"dutyTime{d}s", ""), it.get(f"dutyTime{d}c", "")] for d in range(1, 9) if it.get(f"dutyTime{d}s")}})
+                return {"ok": True, "count": len(rows), "rows": rows, "src": "국립중앙의료원 전국 병·의원 찾기 서비스 (실시간)"}
+            if name == "embassy":
+                u = "https://apis.data.go.kr/1262000/InkoEmblgbdInfoService/getInkoEmblgbdInfoList?" + urlencode(
+                    {"serviceKey": key, "pageNo": 1, "numOfRows": 400, "returnType": "JSON"})
+                items = get_json(u, timeout=20)["response"]["body"]["items"]["item"]
+                en = {(x.get("embassy_nm") or "").strip(): x.get("addr", "") for x in items if x.get("inko_embassy_ty_cd") == "E"}
+                rows = [{"name": (x.get("embassy_nm") or "").strip(), "addr": x.get("addr", ""), "addrEn": en.get((x.get("embassy_nm") or "").strip(), ""),
+                         "tel": _seoul_tel(x.get("tel_no")), "updated": x.get("data_update_dt", "")}
+                        for x in items if x.get("inko_embassy_ty_cd") == "K" and "서울" in (x.get("addr") or "")]
+                return {"ok": True, "count": len(rows), "rows": rows, "src": "외교부 주한 외국공관 정보"}
+            url, src = OFFICES[name]
+            data = get_json(url + "?" + urlencode({"serviceKey": key, "page": 1, "perPage": 4000}), timeout=30).get("data", [])
+            if name == "fire":
+                rows = [{"name": r.get("119안전센터명", ""), "station": r.get("소방서명", ""), "addr": r.get("주소", ""), "tel": r.get("전화번호", "")}
+                        for r in data if "성북구" in (r.get("주소") or "")]
+            else:
+                rows = [{"name": r.get("우체국명", ""), "addr": r.get("주소(도로명)", "").strip(), "tel": r.get("전화번호", "")}
+                        for r in data if "성북구" in (r.get("주소(도로명)") or "")]
+            return {"ok": True, "count": len(rows), "rows": rows, "src": src}
+        except Exception as e:
+            return {"ok": False, "reason": f"{name} 호출 실패: {e}"}
+    return cached("offices:" + name, 6 * 3600, go)
+
+
 ROUTES = {
+    "offices": offices,
     "stay": stay, "safety": safety, "wifi": wifi, "toilets": toilets,"config": config, "weather": weather, "dust": dust, "translate": translate, "models": ai_models, "data": data, "events": events, "tour": tour, "walk": walk}
 
 
