@@ -822,6 +822,10 @@ body{background-image:var(--hanji-tex);font-variant-numeric:lining-nums tabular-
 @media(max-width:380px){.cal{margin:0 10px}.cal-c{min-height:48px}.cal-tag{font-size:9.5px}}
 /* 사진 없는 카드: 기와 · 문살 선화 */
 .home-ph.noimg{color:var(--celadon);background:var(--celadon-s) var(--hanji-tex)}
+/* 누르는 느낌: 누르는 동안 살짝 들어감. translate·scale 은 기존 transform 에 더해져 위치를 덮어쓰지 않는다 */
+button,.sos-mini,.sos-call,.act-sub,.walk,.rs-b,.pc-more,.num,.menu-it,.hs-btn{transition:translate .08s,scale .08s,filter .08s}
+button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.walk:active,.rs-b:active,.pc-more:active,.num:active,.menu-it:active,.hs-btn:active{translate:0 1px;scale:.97;filter:brightness(.92)}
+@media (prefers-reduced-motion:reduce){button:active,.sos-mini:active,.sos-call:active,.act-sub:active,.walk:active,.rs-b:active,.pc-more:active,.num:active,.menu-it:active,.hs-btn:active{translate:none;scale:none}}
 </style>
 <link rel="stylesheet" href="chat.css">
 </head>

@@ -112,6 +112,10 @@ body.pv-open{overflow:hidden}
 .gst{display:inline-block;font-size:.78rem;border:1px solid var(--stone);border-radius:999px;padding:0 8px;color:var(--giwa-2)}
 .gst.active{color:var(--celadon);border-color:var(--celadon)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* 누르는 느낌: 누르는 동안 살짝 들어감. translate·scale 은 기존 transform 에 더해져 위치를 덮어쓰지 않는다 */
+button{transition:translate .08s,scale .08s,filter .08s}
+button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
+@media (prefers-reduced-motion:reduce){button:active{translate:none;scale:none}}
 </style>
 <script src="qrcode.js"></script>
 </head>
@@ -125,6 +129,7 @@ body.pv-open{overflow:hidden}
 <section id="gate" class="panel" aria-labelledby="gateH">
   <h2 id="gateH" style="font-size:1.2rem">숙소 키 <span class="en">Stay key</span></h2>
   <p class="small">구청에서 받은 숙소 키를 넣어 주세요. 같은 키로 언제든 내용을 고쳐 다시 신청할 수 있습니다.<br><span class="en">Enter the stay key from the district office. Use the same key any time to update your listing.</span></p>
+  <p class="small"><b>키 관리 주의</b> · 숙소 키는 이 숙소에만 쓰는 고유한 키입니다. 키를 가진 사람은 누구나 숙소 정보 수정 신청과 손님 코드 만들기 · 끝내기를 할 수 있으니, 손님이나 다른 사람에게 알려 주지 말고 사진 · 단체 대화방 등에 올리지 마세요. 키를 잃어버렸거나 남이 알게 된 것 같으면 구청(관리자)에 「키 다시 발급」을 요청하세요. 옛 키는 바로 쓸 수 없게 되고, 새 키가 등록 정보와 이미 만든 손님 코드를 그대로 이어받습니다.<br><span class="en">Keep this key private. It belongs to your stay only — anyone with it can request changes and make or end guest codes. If you lose it or someone else learns it, ask the district office to reissue it: the old key stops working at once, and the new key keeps your listing and guest codes.</span></p>
   <form id="gateF" class="row" novalidate>
     <label for="key" class="sr">숙소 키 Stay key</label>
     <input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: AB12CD34EF56" style="flex:1 1 220px">
@@ -435,7 +440,7 @@ $("send").onclick=async()=>{const m=$("sendMsg");
   const j=await api({action:"submit",key:KEY,stay:ST});$("send").disabled=false;
   if(!j.ok){say(m,j.reason||"오류","bad");return;}
   DIRTY=false;showState({state:"pending",memo:$("state").querySelector("b").textContent,code:j.kind==="edit"?($("state").querySelector("strong")||{}).textContent:"",demo:!!document.querySelector("#state .badge")});
-  say(m,j.kind==="edit"?"수정 신청을 보냈습니다. 승인 전까지는 지금 손님 화면이 그대로 보입니다 · Update submitted":"등록 신청을 보냈습니다. 관리자가 승인하면 숙소 코드와 QR 이 나옵니다 · Submitted for approval","good");};
+  say(m,j.kind==="edit"?"수정 신청을 보냈습니다. 승인 전까지는 지금 손님 화면이 그대로 보입니다 · Update submitted":"등록 신청을 보냈습니다. 처음 한 번만 관리자가 확인 · 승인하고, 그다음부터는 이 화면에서 손님마다 손님 코드 · QR 을 직접 만듭니다 · Submitted. After a one-time approval, you make guest codes here yourself","good");};
 addEventListener("beforeunload",e=>{if(DIRTY){e.preventDefault();e.returnValue="";}});
 </script>
 </body>
