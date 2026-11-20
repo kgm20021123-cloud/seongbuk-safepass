@@ -579,7 +579,7 @@ SAFETY = {
     "pharm": (env("nmcPharmacyApi", NMC + "/ErmctInsttInfoInqireService/getParmacyListInfoInqire"), {"Q0": "서울특별시", "Q1": "성북구", "numOfRows": "500"}),
     "er": (env("nmcEmergencyApi", NMC + "/ErmctInfoInqireService/getEgytListInfoInqire"), {"Q0": "서울특별시", "numOfRows": "200"}),
     "aed": (env("nmcAedApi", NMC + "/AEDInfoInqireService/getEgytAedManageInfoInqire"), {"Q0": "서울특별시", "Q1": "성북구", "numOfRows": "1000"}),
-    "shelter": (env("civilShelterApi", "https://apis.data.go.kr/1741000/civil_defense_shelter_info"), {"cond[ROAD_NM_WHOL_ADDR::LIKE]": "성북구", "numOfRows": "100", "returnType": "json"}),
+    "shelter": (env("civilShelterApi", "https://apis.data.go.kr/1741000/civil_defense_shelter_info/info"), {"cond[ROAD_NM_WHOL_ADDR::LIKE]": "성북구", "numOfRows": "100", "returnType": "json"}),   # 성북구 122곳(2026-11-20). 200줄은 응답이 안 와서 100줄씩 여러 쪽
 }
 
 # 차에 싣고 다니는 AED(이동형)는 위치가 고정되지 않아 응급 안내에서 뺀다 — 설치 장소(place) 기준
@@ -633,16 +633,30 @@ def safety(q):
 
     def go():
         try:
-            full = url + "?" + urlencode({"serviceKey": key, "pageNo": "1", **params})
-            with urlopen(Request(full, headers=UA), timeout=5) as r:   # 5초 안에 안 오면 저장본 · 카카오로
-                raw = r.read().decode("utf-8", "replace")
-            items = _items(raw)
+            items = []
+            for page in range(1, 4 if name == "shelter" else 2):   # 대피시설만 다음 쪽까지 (최대 300곳)
+                full = url + "?" + urlencode({"serviceKey": key, "pageNo": str(page), **params})
+                # 대피시설 API 는 10번에 4번꼴로 대답 없이 멈춘다(대답하면 0.5초 안) → 3초씩 3번까지 다시
+                tries = 3 if name == "shelter" else 1
+                for t in range(tries):
+                    try:
+                        with urlopen(Request(full, headers=UA), timeout=3 if name == "shelter" else 5) as r:   # 안 오면 저장본 · 카카오로
+                            raw = r.read().decode("utf-8", "replace")
+                        break
+                    except TimeoutError:
+                        if t == tries - 1:
+                            raise
+                got = _items(raw)
+                items += got
+                if len(got) < int(params["numOfRows"]):
+                    break
         except Exception as e:
             return {"ok": False, "reason": f"{name} 호출 실패 (활용신청 · 승인 확인): {e}"}
         out = []
         for it in items:
-            lat = _num(it.get("wgs84Lat") or it.get("lat") or it.get("LAT"))
-            lng = _num(it.get("wgs84Lon") or it.get("lon") or it.get("LOT") or it.get("lng"))
+            # 대피시설은 LAT_EPSG4326 · LOT_EPST4326(제공 기관 칸 이름 오타 — 고쳐질 때를 대비해 EPSG 도 읽음)
+            lat = _num(it.get("wgs84Lat") or it.get("lat") or it.get("LAT") or it.get("LAT_EPSG4326"))
+            lng = _num(it.get("wgs84Lon") or it.get("lon") or it.get("LOT") or it.get("lng") or it.get("LOT_EPST4326") or it.get("LOT_EPSG4326"))
             row = {"name": it.get("dutyName") or it.get("org") or it.get("FCLT_NM") or "",
                    "addr": it.get("dutyAddr") or it.get("buildAddress") or it.get("ROAD_NM_WHOL_ADDR") or "",
                    "tel": it.get("dutyTel1") or it.get("clerkTel") or "",
@@ -656,8 +670,8 @@ def safety(q):
                 continue
             if name == "aed" and _mobile_aed(row["place"]):   # 이동형 AED (찾동차량 · 구급차 · 순찰차 등) 제외
                 continue
-            if name == "shelter" and not row["lat"]:
-                row["x"], row["y"] = _num(it.get("XCRD") or it.get("X")), _num(it.get("YCRD") or it.get("Y"))   # EPSG:5174 — 승인 뒤 필드 확인 필요
+            if name == "shelter" and ((it.get("OPER_STTS") or "사용중") != "사용중" or (it.get("RMV_YMD") or "").strip()):   # 안 쓰는 · 없앤 대피소 제외
+                continue
             out.append(row)
         return {"ok": True, "count": len(out), "rows": out, "src": {"pharm": "국립중앙의료원 전국 약국 정보", "er": "국립중앙의료원 전국 응급의료기관 정보",
                 "aed": "국립중앙의료원 전국 자동심장충격기(AED) 정보", "shelter": "행정안전부 민방위대피시설"}[name]}
