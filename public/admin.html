@@ -7,7 +7,6 @@
 <title>숙소 신청 관리 — 성북 세이프패스</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="qrcode.js"></script>
 <style>
 /* design.md v3 색. 빨간색은 쓰지 않는다 (반려 · 경고는 호박색) */
 :root{--hanji:#F1F2EC;--paper:#FCF9F1;--giwa:#1F2B36;--giwa-2:#56677A;--stone:#D6D4CA;--stone-2:#E6E4DC;--celadon:#2F6B5C;--celadon-s:#E1ECE7;--amber:#8A5A00;--amber-s:#F6ECD6}
@@ -46,6 +45,12 @@ button:disabled{opacity:.55;cursor:wait}
 .tag.edit{color:var(--celadon);border-color:var(--celadon);background:var(--celadon-s)}
 .tag.rejected{color:var(--giwa-2)}
 .tag.sample{background:var(--amber-s);color:var(--amber);border-color:var(--amber)}
+.tag.fresh{background:var(--amber);color:#fff;border-color:var(--amber)}
+.hist{flex:1 1 100%;border:1px solid var(--stone-2);border-radius:6px;background:#fff;padding:10px 12px;font-size:.9rem}
+.hist h4{margin:6px 0 2px;font-size:.95rem;font-weight:600}
+.hist ul{list-style:none;margin:0;padding:0}
+.keys .hist li{display:block;border-top:1px solid var(--stone-2);padding:4px 0}
+.keys .hist li:first-child{border-top:0}
 dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0;font-size:.93rem}
 dt{color:var(--giwa-2)}
 dd{margin:0;overflow-wrap:anywhere}
@@ -123,7 +128,6 @@ a{color:var(--celadon);overflow-wrap:anywhere}
 <script>
 // 관리자 키는 이 변수(AK)에만 둔다 (주소 · 브라우저 저장소에 남기지 않음). 신청 글은 숙박업자가 쓴 것이라 화면에 넣을 때 모두 esc()
 const $=id=>document.getElementById(id);
-const SITE="https://seongbuk-safepass.vercel.app/";
 const STN={pending:"대기",approved:"승인",rejected:"반려",replaced:"새 신청으로 바뀜"};
 const KIND={guesthouse:"게스트하우스",hanok:"한옥",minbak:"민박",hotel:"호텔"};
 let AK="",status="pending";
@@ -169,13 +173,14 @@ $("demoBtn").onclick=async()=>{$("demoBtn").disabled=true;const j=await api({act
 async function loadKeys(){const j=await api({action:"keys"});
   if(!j.ok){$("keys").innerHTML=`<li class="small">${esc(j.reason||"불러오지 못했습니다")}</li>`;return;}
   $("keys").innerHTML=j.items.length?j.items.slice().reverse().map(k=>`<li><span><b>${esc(k.memo)}</b>${k.demo?'<span class="tag sample">샘플</span>':""}
-      <br><span class="small">발급 ${esc(k.createdAt)} · ${k.code?`숙소 코드 ${esc(k.code)}`:"아직 승인 전"}${k.pending?" · 대기 중인 신청 있음":""}</span></span>
-      <span class="row" style="margin-top:0"><button type="button" class="warn mini" data-kid="${esc(k.kid)}" data-memo="${esc(k.memo)}">키 다시 발급</button>
-      <button type="button" class="warn mini" data-del="${esc(k.kid)}" data-memo="${esc(k.memo)}" data-code="${esc(k.code||"")}" data-pend="${k.pending?1:""}">삭제</button></span></li>`).join("")
+      ${k.new?`<span class="tag fresh">새로 ${esc(k.new)}</span>`:""}
+      <br><span class="small">발급 ${esc(k.createdAt)} · ${k.code?`숙소 번호 ${esc(k.code)}`:"아직 승인 전"}${k.pending?" · 대기 중인 신청 있음":""}</span></span>
+      <span class="row" style="margin-top:0"><button type="button" class="ghost mini" data-hist="${esc(k.kid)}" aria-expanded="false">발급 내역</button><button type="button" class="warn mini" data-kid="${esc(k.kid)}" data-memo="${esc(k.memo)}">키 다시 발급</button>
+      <button type="button" class="warn mini" data-del="${esc(k.kid)}" data-memo="${esc(k.memo)}" data-code="${esc(k.code||"")}" data-pend="${k.pending?1:""}">삭제</button></span><div class="hist" data-h="${esc(k.kid)}" hidden></div></li>`).join("")
     :'<li class="small">아직 발급한 키가 없습니다</li>';}
 /* ----- 삭제: 키 목록 · 신청 현황 둘 다 이 함수 하나 (서버 delete_stay 가 승인본 · 사진 · 신청서 · 키를 지움) ----- */
 async function delStay(kid,name,code,more,msgEl){
-  const what=code?`사이트에 올라간 숙소(코드 ${code}), 사진, 신청 기록, 숙소 키가 모두 지워집니다.\n손님이 이 QR 로 들어오면 「숙소를 찾지 못했어요」가 나옵니다 (30초 안에 반영).\n키만 바꾸려면 삭제 대신 「키 다시 발급」을 쓰세요.`
+  const what=code?`사이트에 올라간 숙소(번호 ${code}), 사진, 신청 기록, 손님 코드, 숙소 키가 모두 지워집니다.\n손님이 손님 코드 · QR 로 들어오면 「숙소를 찾지 못했어요」가 나옵니다 (1분 안팎에 반영).\n키만 바꾸려면 삭제 대신 「키 다시 발급」을 쓰세요.`
     :more?"신청 기록, 올린 사진, 숙소 키가 모두 지워집니다.":"이 숙소 키가 지워집니다. 숙박업자는 이 키를 더 쓸 수 없습니다.";
   if(!confirm(`「${name}」을(를) 삭제할까요?\n\n${what}\n\n되돌릴 수 없습니다.`))return false;
   const j=await api({action:"delete_stay",kid});
@@ -183,7 +188,17 @@ async function delStay(kid,name,code,more,msgEl){
   if($("newKey").dataset.kid===kid){$("newKey").innerHTML="";$("newKey").dataset.kid="";}   // 방금 보여 준 키를 지웠으면 화면에서도
   loadKeys();await load();
   say(msgEl,`「${name}」을(를) 삭제했습니다${j.code?` (숙소 코드 ${j.code})`:""}${j.apps?` · 신청 ${j.apps}건 함께 삭제`:""}`,"good");return true;}
-$("keys").onclick=async e=>{const del=e.target.closest("button[data-del]");
+const GSTN={active:"사용 중",expired:"끝남(체크아웃 지남)",ended:"숙박업자가 끝냄"};
+async function showHist(b){const box=$("keys").querySelector(`[data-h="${b.dataset.hist}"]`),open=box.hidden;
+  box.hidden=!open;b.setAttribute("aria-expanded",open);if(!open)return;
+  box.textContent="불러오는 중…";const j=await api({action:"history",kid:b.dataset.hist});
+  if(!j.ok){box.textContent=j.reason||"불러오지 못했습니다";return;}
+  const g=j.guests.map(x=>`<li><b>${esc(x.code)}</b> · ${esc(x.in)} – ${esc(x.out)} · ${esc(GSTN[x.state]||x.state)} <span class="small">· 만든 시각 ${esc(x.createdAt)}${x.endedAt?` · 끝낸 시각 ${esc(x.endedAt)}`:""}</span></li>`).join("");
+  const a=j.apps.map(x=>`<li>${x.kind==="edit"?"수정 신청":"새 신청"} · ${esc(STN[x.status]||x.status)} <span class="small">· 신청 ${esc(x.submittedAt)}${x.decidedAt?` · 결정 ${esc(x.decidedAt)}`:""}</span></li>`).join("");
+  box.innerHTML=`<h4>손님 코드 (숙박업자가 만듦, 최근 200개)</h4><ul>${g||'<li class="small">아직 없습니다</li>'}</ul><h4>숙소 정보 신청</h4><ul>${a||'<li class="small">없습니다</li>'}</ul>`;
+  const t=b.closest("li").querySelector(".tag.fresh");if(t)t.remove();}
+$("keys").onclick=async e=>{const h=e.target.closest("button[data-hist]");if(h){showHist(h);return;}
+  const del=e.target.closest("button[data-del]");
   if(del){del.disabled=true;await delStay(del.dataset.del,del.dataset.memo,del.dataset.code,!!del.dataset.pend,$("issueMsg"));del.disabled=false;return;}
   const b=e.target.closest("button[data-kid]");if(!b)return;
   if(!confirm(`「${b.dataset.memo}」의 키를 다시 발급할까요?\n지금 키는 바로 쓸 수 없게 됩니다. 숙소 코드 · 승인본 · 대기 신청은 새 키가 이어받습니다.`))return;
@@ -269,30 +284,19 @@ function card(a){
       if(!j.ok){box.querySelectorAll("button").forEach(x=>x.disabled=false);say(msg,j.reason||"오류","bad");return;}
       const t=d.querySelector("[data-st]");
       if(dec==="reject"){say(msg,"반려했습니다","good");t.className="tag rejected";t.textContent="반려";box.querySelectorAll(".row,.map").forEach(x=>x.remove());loadKeys();return;}
-      say(msg,a.kind==="edit"?"승인했습니다. 수정 내용이 사이트에 반영되었습니다 (30초 안에 보임). 숙소 코드 · QR 은 그대로입니다.":"승인했습니다. 사이트에 반영되었습니다 (30초 안에 보임).","good");
+      say(msg,a.kind==="edit"?"승인했습니다. 수정 내용이 사이트에 반영되었습니다 (30초 안에 보임). 이미 만든 손님 코드 · QR 은 그대로 씁니다.":"승인했습니다. 이제 숙박업자가 등록 화면에서 손님 코드 · QR 을 만들 수 있습니다.","good");
       box.querySelectorAll(".row,.map,[data-pm]").forEach(x=>x.remove());t.className="tag approved";t.textContent="승인";
-      box.querySelector(".out").appendChild(result(j.code,j.url));loadKeys();});
+      box.querySelector(".out").appendChild(result(j.code));loadKeys();});
     d.appendChild(box);placeBox(box,a);
   }else if(a.status==="approved"&&a.code){
-    const box=document.createElement("div");box.className="result";box.appendChild(result(a.code,SITE+"?stay="+a.code));d.appendChild(box);
+    const box=document.createElement("div");box.className="result";box.appendChild(result(a.code));d.appendChild(box);
   }
   return d;
 }
-function result(code,url){
-  const w=document.createElement("div"),id="e_"+code;
-  w.innerHTML=`<div class="small">숙소 코드</div><div class="code">${esc(code)}</div>
-   <div class="small" style="margin-top:8px">QR 주소: <a data-u href="" target="_blank" rel="noopener"></a></div>
-   <div class="row"><div><label for="${id}_in">체크인 날짜 (선택)</label><input type="date" id="${id}_in"></div>
-     <div><label for="${id}_out">체크아웃 날짜 (선택)</label><input type="date" id="${id}_out"></div></div>
-   <div class="small">날짜를 고르면 손님에게 줄 링크와 QR 에 날짜가 들어갑니다 (숙소 화면의 기간 · 홈 달력에 표시).</div>
-   <div class="msg" data-dm role="status"></div>
-   <div class="qr"></div>`;
-  const draw=()=>{const i=w.querySelector("#"+id+"_in").value,o=w.querySelector("#"+id+"_out").value,ok=i&&o&&o>i;
-    w.querySelector("[data-dm]").textContent=(i||o)&&!ok?"체크아웃은 체크인 다음 날 이후여야 합니다 (날짜 없이 만듭니다)":"";
-    const u=ok?url+"&in="+i+"&out="+o:url,a=w.querySelector("[data-u]");a.href=u;a.textContent=u;
-    try{const g=qrcode(0,"M");g.addData(u);g.make();w.querySelector(".qr").innerHTML=g.createImgTag(5,10,"숙소 "+code+" QR");}
-    catch(e){w.querySelector(".qr").textContent="QR 을 만들지 못했습니다";}};
-  w.querySelectorAll("input[type=date]").forEach(x=>x.onchange=draw);draw();
+function result(code){
+  const w=document.createElement("div");
+  w.innerHTML=`<div class="small">숙소 번호 (안쪽 번호 — 손님에게 주지 않음)</div><div class="code">${esc(code)}</div>
+   <div class="small" style="margin-top:6px">손님 코드 · QR 은 숙박업자가 등록 화면에서 손님마다 체크인 · 체크아웃 날짜를 넣어 만듭니다 (관리자 승인 없음). 만든 내역은 위 「숙소 키」 목록의 「발급 내역」에서 봅니다.</div>`;
   return w;
 }
 </script>

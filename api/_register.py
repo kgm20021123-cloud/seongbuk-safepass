@@ -3,8 +3,12 @@
 # - 키는 숙소마다 1개. 그 숙소의 등록 · 수정에 계속 쓴다 (관리자가 「키 다시 발급」하면 옛 키는 바로 못 쓴다)
 # - 승인하면 승인본을 Upstash 에 바로 저장 → /api/stay?code= 가 거기서 읽는다 (파일 붙여 넣기 · push 없음)
 # - 사진은 서버가 받아 크기를 줄이고 위치 정보(EXIF)를 지운 뒤 Vercel Blob 에 저장한다
-# - action: 숙박업자 open · extract · photo · submit / 관리자 list · keys · issue_key · demo_key · reissue_key · delete_stay · decide
-#   delete_stay{kid} = 숙소 통째로 지움(승인본 · 사진 · 신청서 · 키). 코드 자리 sp:code 만 남겨 다시 쓰지 않는다
+# - action: 숙박업자 open · extract · photo · submit · guest_new · guest_list · guest_end
+#           관리자 list · keys · history · issue_key · demo_key · reissue_key · delete_stay · decide
+#   delete_stay{kid} = 숙소 통째로 지움(승인본 · 사진 · 신청서 · 키 · 손님 코드). 코드 자리 sp:code 만 남겨 다시 쓰지 않는다
+# - 손님 코드: 승인된 숙소의 숙박업자가 체크인 · 체크아웃 날짜를 넣으면 관리자 없이 바로 만든다 (숙소 하루 30개).
+#   체크아웃 날 밤 12시(KST)에 저절로 끝나고, 숙박업자가 「지금 끝내기」를 누르면 그 순간 끝난다.
+#   손님은 손님 코드로만 숙소를 연다 — 처음 승인 때 생긴 숙소 코드는 안쪽 번호로만 쓰고 손님에게 주지 않는다
 # - 저장은 아래 「저장」 묶음의 store_* 함수만 쓴다. 키 · 비밀값은 환경변수에서만 읽고, 화면 · 로그에 내보내지 않는다
 import base64
 import hmac
@@ -13,7 +17,7 @@ import json
 import re
 import secrets
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -36,6 +40,9 @@ PHOTO_BYTES = 3_000_000      # 서버로 보내는 한 장 (화면이 먼저 줄
 PHOTO_EDGE = 1600            # 저장하는 사진의 긴 변
 PHOTO_PIXELS = 40_000_000    # 이보다 큰 그림은 열지 않는다 (압축 폭탄 막기)
 PHOTO_DAY = 60               # 키 하나가 하루에 올릴 수 있는 장수
+GUEST_DAY = 30               # 숙소 하나가 하루에 만들 수 있는 손님 코드 수
+GUEST_NIGHTS = 90            # 손님 코드 하나의 최대 박수
+GUEST_SHOW = 200             # 화면에 보여 주는 최근 손님 코드 수
 
 
 # ====================== 저장 (Upstash Redis REST) ======================
@@ -47,6 +54,10 @@ PHOTO_DAY = 60               # 키 하나가 하루에 올릴 수 있는 장수
 # sp:stay:<코드>  = 승인본 JSON   숙소 정보 + lat, lng, updatedAt  ← 사이트가 읽는 곳
 # sp:code:<코드>  = kid           숙소 코드가 겹치지 않게 (SET NX)
 # sp:photo:<kid>:<날짜> = 그날 올린 사진 수
+# sp:guest:<손님코드> = {code, kid, base, in, out, createdAt, endedAt}  base = 숙소 코드. 지우지 않고 남긴다
+# sp:guests:<kid> = 목록          손님 코드 (새것이 앞). 손님 코드도 sp:code 로 차지해 숙소 코드와 겹치지 않는다
+# sp:gday:<kid>:<날짜> = 그날 만든 손님 코드 수
+# sp:new:<kid>    = 관리자가 아직 안 본 새 손님 코드 · 신청 수 (관리자가 「발급 내역」을 열면 지움)
 def _redis(*cmd):
     url, token = env("UPSTASH_REDIS_REST_URL"), env("UPSTASH_REDIS_REST_TOKEN")
     if not url or not token:
@@ -172,6 +183,57 @@ def store_photo_count(kid):
     return int(n)
 
 
+def store_guest_new(g):
+    _jset(f"sp:guest:{g['code']}", g)
+    _redis("LPUSH", f"sp:guests:{g['kid']}", g["code"])
+    store_new_add(g["kid"])
+
+
+def store_guest_get(code):
+    return _jget(f"sp:guest:{code}")
+
+
+def store_guest_put(g):
+    _jset(f"sp:guest:{g['code']}", g)
+
+
+def store_guest_list(kid, n=GUEST_SHOW):
+    codes = _redis("LRANGE", f"sp:guests:{kid}", 0, n - 1) or []
+    if not codes:
+        return []
+    return [json.loads(x) for x in _redis("MGET", *[f"sp:guest:{c}" for c in codes]) if x]
+
+
+def store_guest_del_all(kid):
+    codes = _redis("LRANGE", f"sp:guests:{kid}", 0, -1) or []
+    if codes:
+        _redis("DEL", *[f"sp:guest:{c}" for c in codes])
+    _redis("DEL", f"sp:guests:{kid}", f"sp:new:{kid}")
+    return len(codes)
+
+
+def store_guest_count(kid):
+    """오늘 이 숙소가 만든 손님 코드 수 (하나 더한 값)"""
+    name = f"sp:gday:{kid}:{datetime.now(KST):%Y%m%d}"
+    n = _redis("INCR", name)
+    _redis("EXPIRE", name, 2 * 86400)
+    return int(n)
+
+
+def store_new_add(kid):
+    _redis("INCR", f"sp:new:{kid}")
+
+
+def store_new_counts(kids):
+    if not kids:
+        return {}
+    return {k: int(v or 0) for k, v in zip(kids, _redis("MGET", *[f"sp:new:{k}" for k in kids]))}
+
+
+def store_new_clear(kid):
+    _redis("DEL", f"sp:new:{kid}")
+
+
 # ====================== 사진 (Vercel Blob) ======================
 BLOB_API = "https://blob.vercel-storage.com"
 
@@ -258,6 +320,32 @@ def sheet_send(event, app):
 # ====================== 작은 도구 ======================
 def _now():
     return datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _today():
+    return datetime.now(KST).strftime("%Y-%m-%d")
+
+
+def _date(v):
+    s = _s(v, 10)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        return ""
+    try:
+        return date.fromisoformat(s).isoformat()
+    except ValueError:
+        return ""
+
+
+def guest_state(g):
+    """active = 쓸 수 있음 / ended = 숙박업자가 끝냄 / expired = 체크아웃 날이 지남 (그날 밤 12시까지는 active)"""
+    if g.get("endedAt"):
+        return "ended"
+    return "expired" if _today() > g.get("out", "") else "active"
+
+
+def _guest_view(g):
+    return {"code": g["code"], "in": g.get("in", ""), "out": g.get("out", ""), "createdAt": g.get("createdAt", ""),
+            "endedAt": g.get("endedAt", ""), "state": guest_state(g), "url": f"{SITE}?stay={g['code']}"}
 
 
 def _rand(abc, n):
@@ -503,10 +591,68 @@ def submit(b):
            "kid": rec["kid"], "memo": rec.get("memo", ""), "submittedAt": _now(), "decidedAt": "",
            "code": rec.get("code", ""), "stay": stay}
     store_app_save(app)
+    store_new_add(rec["kid"])   # 관리자 키 목록에 「새로」 표시
     rec.update(pending=app["id"], last=app["id"])
     store_key_put(key, rec)
     sheet_send("submit", app)
     return 200, {"ok": True, "id": app["id"], "kind": app["kind"]}
+
+
+def _new_code(kid):
+    for _ in range(50):
+        code = _rand(CODE_ABC, 6)
+        if store_code_take(code, kid):
+            return code
+    return ""
+
+
+def guest_new(b):
+    """손님 코드 만들기: 관리자를 거치지 않는다. 손님 개인정보는 받지 않고 날짜만 저장"""
+    _, rec = _key_rec(b)
+    if rec is None:
+        return _fail("쓸 수 없는 키입니다", 403)
+    if not rec.get("code"):
+        return _fail("관리자가 숙소를 승인한 뒤에 손님 코드를 만들 수 있습니다", 409)
+    i, o = _date(b.get("in")), _date(b.get("out"))
+    if not i or not o:
+        return _fail("체크인 · 체크아웃 날짜를 골라 주세요")
+    nights = (date.fromisoformat(o) - date.fromisoformat(i)).days
+    if nights < 1:
+        return _fail("체크아웃은 체크인 다음 날 이후로 골라 주세요")
+    if nights > GUEST_NIGHTS:
+        return _fail(f"한 번에 {GUEST_NIGHTS}박까지 만들 수 있습니다")
+    if o < _today():
+        return _fail("체크아웃 날짜가 이미 지났습니다")
+    if store_guest_count(rec["kid"]) > GUEST_DAY:
+        return _fail(f"오늘은 손님 코드를 더 만들 수 없습니다 (하루 {GUEST_DAY}개)", 429)
+    code = _new_code(rec["kid"])
+    if not code:
+        return _fail("손님 코드를 만들지 못했습니다. 다시 눌러 주세요", 500)
+    g = {"code": code, "kid": rec["kid"], "base": rec["code"], "in": i, "out": o, "createdAt": _now(), "endedAt": ""}
+    store_guest_new(g)
+    return 200, {"ok": True, "item": _guest_view(g)}
+
+
+def guest_list(b):
+    _, rec = _key_rec(b)
+    if rec is None:
+        return _fail("쓸 수 없는 키입니다", 403)
+    return 200, {"ok": True, "items": [_guest_view(g) for g in store_guest_list(rec["kid"])]}
+
+
+def guest_end(b):
+    """「지금 끝내기」: 누른 순간부터 손님 코드로 숙소가 열리지 않는다 (CDN 때문에 손님 화면에는 1분 안팎 늦게)"""
+    _, rec = _key_rec(b)
+    if rec is None:
+        return _fail("쓸 수 없는 키입니다", 403)
+    code = _s(b.get("code"), 6).upper()
+    g = store_guest_get(code) if re.fullmatch(r"[A-Z0-9]{6}", code) else None
+    if g is None or g.get("kid") != rec["kid"]:
+        return _fail("이 숙소의 손님 코드가 아닙니다", 404)
+    if not g.get("endedAt"):
+        g["endedAt"] = _now()
+        store_guest_put(g)
+    return 200, {"ok": True, "item": _guest_view(g)}
 
 
 # ====================== 관리자 ======================
@@ -526,8 +672,22 @@ def list_apps(b):
 
 
 def list_keys(b):
-    return 200, {"ok": True, "items": [{k: r.get(k) for k in ("kid", "memo", "createdAt", "demo", "code", "pending")}
-                                       for r in store_key_list()]}
+    recs = store_key_list()
+    new = store_new_counts([r["kid"] for r in recs])
+    return 200, {"ok": True, "items": [{**{k: r.get(k) for k in ("kid", "memo", "createdAt", "demo", "code", "pending")},
+                                        "new": new.get(r["kid"], 0)} for r in recs]}
+
+
+def history(b):
+    """숙소 하나의 손님 코드 발급 내역 + 신청(새 · 수정) 내역. 열면 그 숙소의 「새로」 표시를 지운다"""
+    kid = _s(b.get("kid"), 16)
+    if not re.fullmatch(r"[0-9a-f]{8}", kid):
+        return _fail("숙소 번호가 맞지 않습니다")
+    guests = [_guest_view(g) for g in store_guest_list(kid)]
+    apps = [{k: a.get(k) for k in ("id", "kind", "status", "submittedAt", "decidedAt")}
+            for a in store_app_list("") if a.get("kid") == kid]
+    store_new_clear(kid)
+    return 200, {"ok": True, "guests": guests, "apps": apps}
 
 
 def issue_key(b):
@@ -574,8 +734,9 @@ def delete_stay(b):
     blob_delete(list(dict.fromkeys(u for u in urls if photo_url_ok(u))))
     for a in apps:
         store_app_del(a["id"])
+    guests = store_guest_del_all(kid)   # 손님 코드도 이 순간부터 열리지 않는다 (sp:code 자리는 남김)
     store_key_del(key, kid)
-    return 200, {"ok": True, "code": code, "apps": len(apps)}
+    return 200, {"ok": True, "code": code, "apps": len(apps), "guests": guests}
 
 
 def decide(b):
@@ -603,12 +764,9 @@ def decide(b):
     if not (33 <= lat <= 39 and 124 <= lng <= 132):
         return _fail("위도 · 경도가 한국 범위가 아닙니다")
     code = (rec or {}).get("code") or app.get("code")
-    if not code:   # 처음 승인할 때만 새 코드
-        for _ in range(50):
-            code = _rand(CODE_ABC, 6)
-            if store_code_take(code, app["kid"]):
-                break
-        else:
+    if not code:   # 처음 승인할 때만 새 코드 (안쪽 번호. 손님에게는 숙박업자가 만든 손님 코드를 준다)
+        code = _new_code(app["kid"])
+        if not code:
             return _fail("숙소 코드를 만들지 못했습니다. 다시 눌러 주세요", 500)
     old = store_stay_get(code) or {}
     stay = {**app["stay"], "lat": round(lat, 6), "lng": round(lng, 6), "updatedAt": _now()}
@@ -622,11 +780,12 @@ def decide(b):
         rec.update(code=code, pending="" if rec.get("pending") == id_ else rec.get("pending", ""))
         store_key_put(key, rec)
     sheet_send("decide", app)
-    return 200, {"ok": True, "code": code, "url": f"{SITE}?stay={code}"}
+    return 200, {"ok": True, "code": code}
 
 
-PUBLIC = {"open": open_key, "extract": extract, "photo": photo, "submit": submit}
-ADMIN = {"list": list_apps, "keys": list_keys, "issue_key": issue_key, "demo_key": demo_key,
+PUBLIC = {"open": open_key, "extract": extract, "photo": photo, "submit": submit,
+          "guest_new": guest_new, "guest_list": guest_list, "guest_end": guest_end}
+ADMIN = {"list": list_apps, "keys": list_keys, "history": history, "issue_key": issue_key, "demo_key": demo_key,
          "reissue_key": reissue_key, "delete_stay": delete_stay, "decide": decide}
 
 

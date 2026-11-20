@@ -98,13 +98,19 @@ body.pv-open{overflow:hidden}
   body.pv-open .pv{position:sticky;inset:auto;padding:0;display:block}
   body.pv-open{overflow:auto}
 }
-/* 승인된 숙소: 손님에게 줄 링크 · QR (관리자 화면과 같은 내용) */
+/* 승인된 숙소: 손님마다 손님 코드 · QR (관리자 승인 없이 바로) */
 .qrb summary{cursor:pointer;font-family:"Gowun Dodum",sans-serif;font-size:1.15rem}
 .qrb-in{display:grid;gap:4px 20px;margin-top:8px}
 .qrb-code{font:600 1.5rem/1.2 "IBM Plex Sans KR",sans-serif;letter-spacing:.12em;color:var(--celadon)}
 .qrb a{overflow-wrap:anywhere;color:var(--celadon)}
 .qrb .qr img{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--stone-2);border-radius:6px}
 @media (min-width:640px){.qrb-in{grid-template-columns:auto minmax(0,1fr);align-items:start}.qrb .qr{grid-row:1/span 2}}
+.qrb-in{border-top:1px solid var(--stone-2);padding-top:10px}
+.glist{list-style:none;margin:6px 0 0;padding:0}
+.glist li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;border-top:1px solid var(--stone-2);padding:8px 0}
+.gcode{letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.gst{display:inline-block;font-size:.78rem;border:1px solid var(--stone);border-radius:999px;padding:0 8px;color:var(--giwa-2)}
+.gst.active{color:var(--celadon);border-color:var(--celadon)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 <script src="qrcode.js"></script>
@@ -130,22 +136,27 @@ body.pv-open{overflow:hidden}
 <div id="work" hidden>
   <div class="state" id="state" role="status"></div>
   <details class="blk qrb" id="qrBox" open hidden>
-    <summary>손님용 링크 · QR <span class="en">Guest link &amp; QR</span></summary>
-    <div class="qrb-in">
+    <summary>손님 코드 · QR <span class="en">Guest codes &amp; QR</span></summary>
+    <p class="small" style="margin:6px 0 0">손님마다 체크인 · 체크아웃 날짜를 넣고 손님 코드를 만들어 주세요. 관리자 승인 없이 바로 나옵니다. 코드는 체크아웃 날 밤 12시에 저절로 끝나고, 같은 날 다음 손님이 들어오면 「지금 끝내기」로 바로 끝낼 수 있습니다. 하루 30개까지 만들 수 있습니다.
+      <span class="en">Make a guest code for each booking. It works until midnight on the check-out day, or until you end it. Up to 30 a day.</span></p>
+    <form id="gF" class="grid" novalidate>
+      <div><label for="gIn">체크인 날짜 <span class="en">Check-in</span></label><input type="date" id="gIn"></div>
+      <div><label for="gOut">체크아웃 날짜 <span class="en">Check-out</span></label><input type="date" id="gOut"></div>
+      <div style="align-self:end;margin-top:12px"><button id="gBtn">손님 코드 만들기 <span class="en">Make guest code</span></button></div>
+    </form>
+    <p class="msg" id="qrMsg" role="status" aria-live="polite"></p>
+    <div class="qrb-in" id="gNew" hidden>
       <div class="qr" id="qrImg"></div>
       <div>
-        <p class="small" style="margin:0">숙소 코드 <span class="en">Stay code</span></p>
+        <p class="small" style="margin:0">손님 코드 <span class="en">Guest code</span></p>
         <div class="qrb-code" id="qrCode"></div>
-        <p class="small" style="margin:8px 0 0">손님에게 이 QR 이나 링크를 보내 주세요. 예약 안내 메시지에 넣거나 숙소에 붙여 두면 됩니다. <span class="en">Send this QR or link to your guests — in your booking message or posted at the stay.</span></p>
+        <p class="small" style="margin:4px 0 0" id="qrDates"></p>
+        <p class="small" style="margin:8px 0 0">이 QR 이나 링크를 이 손님에게만 보내 주세요. 손님은 홈 화면에 손님 코드를 넣어도 됩니다. <span class="en">Send this QR or link to this guest only. Guests can also type the code on the home screen.</span></p>
         <p style="margin:6px 0 0"><a id="qrUrl" href="" target="_blank" rel="noopener"></a></p>
-        <div class="grid">
-          <div><label for="qrIn">체크인 날짜 (선택) <span class="en">Check-in date (optional)</span></label><input type="date" id="qrIn"></div>
-          <div><label for="qrOut">체크아웃 날짜 (선택) <span class="en">Check-out date (optional)</span></label><input type="date" id="qrOut"></div>
-        </div>
-        <p class="small" style="margin:6px 0 0">날짜를 고르면 그 손님용 링크 · QR 이 됩니다. 손님 화면에 머무는 기간이 보입니다. <span class="en">Add dates to make a link for one guest's stay.</span></p>
-        <p class="msg" id="qrMsg" role="status"></p>
       </div>
     </div>
+    <h3 style="font-size:1.05rem;margin-top:14px">만든 손님 코드 <span class="en">Guest codes</span></h3>
+    <ul class="glist" id="gList"></ul>
   </details>
   <div class="langbar" role="group" aria-label="쓰는 언어 · 미리보기 언어 Language" id="langbar"></div>
   <div class="cols">
@@ -213,20 +224,38 @@ $("gateF").onsubmit=async e=>{e.preventDefault();
 function showState(j){
   const st={new:["새 등록","New listing"],pending:["승인 대기 중","Waiting for approval"],rejected:["반려됨 — 고쳐서 다시 신청해 주세요","Not approved — please edit and resubmit"],approved:["승인됨","Approved"]}[j.state];
   $("state").innerHTML=`<b>${esc(j.memo||"숙소")}</b><span>${esc(st[0])} <span class="en">${esc(st[1])}</span></span>
-    ${j.code?`<span class="small">숙소 코드 <strong>${esc(j.code)}</strong> · 고친 내용은 관리자가 승인하기 전까지 손님 화면에 보이지 않습니다 <span class="en">Changes show to guests after approval</span></span>`:""}
+    ${j.code?`<span class="small">고친 내용은 관리자가 승인하기 전까지 손님 화면에 보이지 않습니다 <span class="en">Changes show to guests after approval</span></span>`:""}
     ${j.demo?'<span class="badge">샘플 Sample</span>':""}`;
   showQr(j.code||"");
 }
-/* 숙소 코드가 있으면(승인된 숙소) 손님용 링크 · QR. 코드 · 주소는 공개되는 값이고 키는 넣지 않는다 */
-const SITE="https://seongbuk-safepass.vercel.app/";
-function showQr(code){$("qrBox").hidden=!code;if(!code)return;
-  $("qrCode").textContent=code;$("qrIn").value=$("qrOut").value="";$("qrBox").dataset.code=code;drawQr();}
-function drawQr(){const code=$("qrBox").dataset.code,i=$("qrIn").value,o=$("qrOut").value,ok=i&&o&&o>i;
-  say($("qrMsg"),(i||o)&&!ok?"체크아웃은 체크인 다음 날 이후로 골라 주세요 (지금은 날짜 없이 만듭니다) · Check-out must be after check-in":"","bad");
-  const u=SITE+"?stay="+encodeURIComponent(code)+(ok?"&in="+i+"&out="+o:"");$("qrUrl").href=u;$("qrUrl").textContent=u;
-  try{const g=qrcode(0,"M");g.addData(u);g.make();$("qrImg").innerHTML=g.createImgTag(5,10,"숙소 "+code+" QR");}
+/* 승인된 숙소: 손님 코드 만들기 · 목록 · 지금 끝내기. 손님 코드 · 주소는 손님에게 주는 값이고 키는 넣지 않는다 */
+const GST={active:["사용 중","Active"],expired:["끝남 · 체크아웃 지남","Ended · checked out"],ended:["끝냄","Ended by you"]};
+let GUESTS=[];
+function showQr(code){$("qrBox").hidden=!code;if(!code)return;$("gNew").hidden=true;say($("qrMsg"),"");loadGuests();}
+function drawGuest(g){if(!g)return;$("gNew").hidden=false;$("qrCode").textContent=g.code;$("qrUrl").href=g.url;$("qrUrl").textContent=g.url;
+  $("qrDates").textContent=`${g.in} – ${g.out} · 체크아웃 날 밤 12시까지 · Until midnight on ${g.out}`;
+  try{const q=qrcode(0,"M");q.addData(g.url);q.make();$("qrImg").innerHTML=q.createImgTag(5,10,"손님 코드 "+g.code+" QR");}
   catch(e){$("qrImg").textContent="QR 을 만들지 못했습니다 · Could not make the QR";}}
-$("qrIn").onchange=$("qrOut").onchange=drawQr;
+$("gF").onsubmit=async e=>{e.preventDefault();const i=$("gIn").value,o=$("gOut").value;
+  if(!i||!o||o<=i){say($("qrMsg"),"체크아웃은 체크인 다음 날 이후로 골라 주세요 · Check-out must be after check-in","bad");return;}
+  $("gBtn").disabled=true;say($("qrMsg"),"만드는 중… · Creating…");
+  const j=await api({action:"guest_new",key:KEY,in:i,out:o});$("gBtn").disabled=false;
+  if(!j.ok){say($("qrMsg"),j.reason||"만들지 못했습니다 · Could not create","bad");return;}
+  say($("qrMsg"),"손님 코드를 만들었습니다 · Guest code created","good");$("gIn").value=$("gOut").value="";drawGuest(j.item);loadGuests();};
+async function loadGuests(){const j=await api({action:"guest_list",key:KEY});
+  if(!j.ok){$("gList").innerHTML=`<li class="small">${esc(j.reason||"불러오지 못했습니다")}</li>`;return;}
+  GUESTS=j.items;
+  $("gList").innerHTML=GUESTS.length?GUESTS.map(g=>{const t=GST[g.state]||GST.ended;
+    return `<li><span><b class="gcode">${esc(g.code)}</b> <span class="small">${esc(g.in)} – ${esc(g.out)}</span> <span class="gst ${esc(g.state)}">${esc(t[0])} <span class="en">${esc(t[1])}</span></span>${g.endedAt?` <span class="small">${esc(g.endedAt.slice(5,16))}</span>`:""}</span>
+    ${g.state==="active"?`<span class="row" style="margin-top:0"><button type="button" class="ghost mini" data-qr="${esc(g.code)}">QR 보기 <span class="en">Show QR</span></button><button type="button" class="ghost mini" data-end="${esc(g.code)}">지금 끝내기 <span class="en">End now</span></button></span>`:""}</li>`;}).join("")
+    :'<li class="small">아직 만든 손님 코드가 없습니다 · No guest codes yet</li>';}
+$("gList").onclick=async e=>{const q=e.target.closest("[data-qr]");
+  if(q){drawGuest(GUESTS.find(g=>g.code===q.dataset.qr));$("gNew").scrollIntoView({block:"nearest"});return;}
+  const b=e.target.closest("[data-end]");if(!b)return;const c=b.dataset.end;
+  if(!confirm(`손님 코드 ${c} 을(를) 지금 끝낼까요?\n이 코드와 QR 로는 숙소 안내가 더 열리지 않습니다 (1분 안팎에 반영). 되돌릴 수 없습니다.\n\nEnd guest code ${c} now? This can't be undone.`))return;
+  b.disabled=true;const j=await api({action:"guest_end",key:KEY,code:c});
+  if(!j.ok){b.disabled=false;say($("qrMsg"),j.reason||"끝내지 못했습니다 · Could not end","bad");return;}
+  say($("qrMsg"),`${c} 을(를) 끝냈습니다 · Ended`,"good");if($("qrCode").textContent===c)$("gNew").hidden=true;loadGuests();};
 
 /* ---------- 칸 그리기 (구조가 바뀔 때만 다시 그린다. 글자를 칠 때는 ST 만 고친다) ---------- */
 const fid=p=>"f_"+p.replace(/\./g,"_");
