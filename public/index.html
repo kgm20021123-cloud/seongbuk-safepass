@@ -3391,7 +3391,7 @@ function admOpenList(){if(!ADMIN_KEY)return;const box=$id("admFrameBox");
   $id("admSheet").hidden=false;}
 async function admDemoKeys(){if(!ADMIN_KEY)return;const el=$id("admKeys");el.textContent="받는 중…";
   const {j}=await regPost({action:"demo_key",adminKey:ADMIN_KEY});
-  el.innerHTML=j&&j.ok?`시연 숙소 키 1개 (이 숙소의 등록 · 수정에 계속 씀. 다시 보여 주지 않으니 지금 복사해 두세요) · <a href="register.html" target="_blank" rel="noopener">숙소 등록 화면</a><br><b>${esc(j.key)}</b>`:esc((j&&j.reason)||"받지 못했어요");}
+  el.innerHTML=j&&j.ok?`시연 숙소 키 1개 (이 숙소의 등록 · 수정에 계속 씀. 다시 보여 주지 않으니 지금 복사해 두세요) · <a href="register.html" target="_blank" rel="noopener">숙소 등록 화면</a><br><b>${esc(j.key)}</b> <button type="button" class="copy" onclick="copyText(this,'${esc(j.key)}')">${esc(T4[S.lang].copy)}</button>`:esc((j&&j.reason)||"받지 못했어요");}
 
 // ---------- 이벤트 ----------
 document.getElementById("taxiX").onclick=()=>{document.getElementById("taxi").hidden=true;};
