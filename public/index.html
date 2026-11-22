@@ -2748,7 +2748,7 @@ function courseWhy(c){
   if(c.shut.length)P.push(`<p>${f(esc(v.cwShut),E({day:dn,names:c.shut.map(nm).join(", ")}))}</p>`);
   // ⑤ 쉬어 가기 · 근처 오늘 행사 (좌표가 있는 성북구 행사만)
   const fd=c.stops.find(s=>s.food);if(fd)P.push(`<p>${f(esc(v.cwFood),E({name:fd.name,kind:fd.f.k[S.lang]||fd.f.k.ko,m:fd.min}))}</p>`);
-  const td=todayStr(),evs=(D.evLive&&D.events||[]).filter(e=>e.lat&&e.lng&&e.start<=td&&e.end>=td);let best=null;
+  const td=todayStr(),evs=(D&&D.evLive&&D.events||[]).filter(e=>e.lat&&e.lng&&e.start<=td&&e.end>=td);let best=null;
   evs.forEach(e=>spots.forEach(s=>{const m=walkMin(km(s,e));if(m<=COURSE.evMin&&(!best||m<best.m))best={e,s,m};}));
   if(best){const n=evName(best.e.title);P.push(`<p>${f(esc(v.cwEv),{t:esc(n.t),stop:esc(best.s.name),m:best.m})}${n.sub}</p>`);}
   P.push(`<p class="note">${esc(v.cwNote)}</p>`);
