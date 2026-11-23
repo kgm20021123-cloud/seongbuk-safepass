@@ -1003,6 +1003,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
   <p class="taxi-k" id="taxiK"></p>
   <p class="taxi-name" id="taxiName"></p>
   <p class="taxi-addr" id="taxiAddr"></p>
+  <button type="button" class="sk-say" id="taxiSay"></button>
   <button class="taxi-x" id="taxiX"></button>
 </div>
 <div class="offbar" id="offbar" hidden></div>
@@ -1560,10 +1561,12 @@ function openTaxi(){
   document.getElementById("taxiK").textContent=u.taxiK+(S.lang==="ko"?"":" 여기로 가 주세요.");
   document.getElementById("taxiName").textContent=st.name.ko;
   document.getElementById("taxiAddr").textContent=st.info.addrKo;
+  const sb=document.getElementById("taxiSay");sb.innerHTML=IC(ICP.speaker)+" "+esc(V().sayKo);sb.onclick=()=>speak(st.name.ko+". "+st.info.addrKo,"ko",sb);
   const x=document.getElementById("taxiX");x.textContent=u.close;
   document.getElementById("taxi").hidden=false;x.focus();
 }
-document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("taxi").hidden=true;});
+function closeTaxi(){const t=document.getElementById("taxi");if(t.hidden)return;t.hidden=true;if("speechSynthesis" in window)speechSynthesis.cancel();}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTaxi();});
 
 // ---------- 한글 → 로마자 (국어의 로마자 표기법 기본 규칙, 이름 읽기 도움용) ----------
 const RR_I=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"];
@@ -3446,7 +3449,7 @@ async function admDemoKeys(){if(!ADMIN_KEY)return;const el=$id("admKeys");el.tex
   el.innerHTML=j&&j.ok?`시연 숙소 키 1개 (이 숙소의 등록 · 수정에 계속 씀. 다시 보여 주지 않으니 지금 복사해 두세요) · <a href="register.html" target="_blank" rel="noopener">숙소 등록 화면</a><br><b>${esc(j.key)}</b> <button type="button" class="copy" onclick="copyText(this,'${esc(j.key)}')">${esc(T4[S.lang].copy)}</button>`:esc((j&&j.reason)||"받지 못했어요");}
 
 // ---------- 이벤트 ----------
-document.getElementById("taxiX").onclick=()=>{document.getElementById("taxi").hidden=true;};
+document.getElementById("taxiX").onclick=closeTaxi;
 document.getElementById("lang").onchange=e=>{S.lang=e.target.value;try{localStorage.setItem("sp_lang",S.lang);}catch(_){}LANG_CHIPS=false;render();if(S.tab===0)loadTour();};
 document.getElementById("stayLayer").onchange=e=>{S.showStays=e.target.checked;drawMarkers();};
 document.querySelectorAll("#staySeg button").forEach(b=>b.onclick=()=>{S.stay=b.dataset.stay;S.zone=null;setTimeout(()=>{if(S.tab===0)loadTour();},0);if(!STAYS[S.stay].info&&S.tab===5)S.tab=0;NEAR={cs:undefined,pm:undefined,gov:undefined};render();if(S.tab===3)loadNear();});
