@@ -1,4 +1,7 @@
-# 성북 세이프패스 · 공공데이터포털 · 서울 열린데이터광장 API 자료를 받아 docs/답변참고문서 에 .md 로 저장한다
+# 성북 세이프패스 · 공공데이터포털 · 서울 열린데이터광장 API 자료를 받아 .md 로 저장한다
+# 저장: 받은 그대로 docs/답변참고문서/원본/ (정제는 청킹전/, 조각은 청킹/ — 서버는 청킹/ 만 읽는다)
+#       숙박 인허가 4종(기획서 근거용, 답변에 안 씀)은 docs/답변참고문서/원본/근거자료/
+# 받지 않고 저장 위치만 보기: --dry
 # 실행: team3_project 폴더에서 C:\김경민\h_claude\세이프패스_v1\python\python.exe tools\공공데이터_받기.py
 # 키: .env 의 DATA_GO_KR_KEY 또는 dataGoKrKey (공공데이터포털), seoulOpenDataKey (서울 열린데이터광장) — 키는 화면 · 파일에 적지 않는다
 import json
@@ -9,7 +12,9 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "답변참고문서"
+OUT = ROOT / "docs" / "답변참고문서" / "원본"
+EVID = OUT / "근거자료"
+DRY = "--dry" in sys.argv
 TODAY = date.today().isoformat()
 
 # (저장 파일 이름, 문서 제목, API 주소, 성북구만 고를 칸 이름 또는 None)
@@ -82,12 +87,12 @@ def seoul_all(key, svc):
         a += 1000
 
 
-def write_table(name, title, src, rows, cols):
+def write_table(name, title, src, rows, cols, out=OUT):
     cell = lambda v: str("" if v is None else v).replace("|", "/").replace("\n", " ").strip()
     lines = [f"# {title}", "", f"- 출처: {src}", f"- 받은 날: {TODAY}", f"- 건수: {len(rows)}", "", "## 목록", "",
              "| " + " | ".join(k for _, k in cols) + " |", "|" + "---|" * len(cols)]
     lines += ["| " + " | ".join(cell(r.get(c)) for c, _ in cols) + " |" for r in rows]
-    (OUT / f"{name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / f"{name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def seoul_main():
@@ -110,7 +115,7 @@ def seoul_main():
         try:
             rows = [r for r in seoul_all(key, ENV.get(env_name, svc)) if r.get("TRDSTATENM") == "영업/정상"]
             write_table(f"성북구_{kind}인허가_2026", f"성북구 {kind} (영업 중)",
-                        f"서울 열린데이터광장 서울시 성북구 {kind} 인허가 정보", rows, LODGING_COLS)
+                        f"서울 열린데이터광장 서울시 성북구 {kind} 인허가 정보", rows, LODGING_COLS, EVID)
             print(f"[완료] {kind}: {len(rows)}건")
         except Exception as e:
             print(f"[실패] {kind}: {e}")
@@ -141,7 +146,28 @@ def to_md(title, name, url, rows):
     (OUT / f"{name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def dry():
+    """받지 않고 어느 파일이 어디에 저장되는지만 보여 준다"""
+    show = lambda d, n: print(f"  {(d / (n + '.md')).relative_to(ROOT)}   {'(폴더 있음)' if d.is_dir() else '(폴더 없음 — 실제로 받을 때 만듦)'}")
+    print("[시험] 받지 않음. 저장될 위치:")
+    show(OUT, "서울시_문화행사정보성북구_2026")
+    for _, _, kind in LODGING:
+        show(EVID, f"성북구_{kind}인허가_2026")
+    for name, *_ in APIS:
+        show(OUT, name)
+
+
 def main():
+    if "-h" in sys.argv or "--help" in sys.argv:
+        print("사용법: python tools\\공공데이터_받기.py [--dry]")
+        print(f"  저장: {OUT.relative_to(ROOT)} (숙박 인허가 4종은 {EVID.relative_to(ROOT)})")
+        print("  --dry  받지 않고 저장 위치만 보여 줌")
+        return
+    if DRY:
+        dry()
+        return
+    OUT.mkdir(parents=True, exist_ok=True)
+    EVID.mkdir(parents=True, exist_ok=True)
     seoul_main()
     key = load_key()
     if not key:
@@ -163,7 +189,7 @@ def main():
         # 개인 실명이 들어 있는 칸은 뺀다 (문화재 소유자 · 관리자 등)
         rows = [{k: v for k, v in r.items() if k not in DROP_COLS} for r in rows]
         to_md(title, name, url, rows)
-        print(f"[완료] {title}: {len(rows)}건 → docs/답변참고문서/{name}.md")
+        print(f"[완료] {title}: {len(rows)}건 → {(OUT / (name + '.md')).relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

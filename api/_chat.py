@@ -15,6 +15,53 @@ LANGS = ("en", "zh", "ja", "ko")
 LANG_NAME = {"en": "English", "zh": "Simplified Chinese", "ja": "Japanese", "ko": "Korean"}
 STAY_SRC = "숙소 등록 정보"
 HANYANG_DOC = "서울시 한양도성 관심지점정보(영문)"
+# 성북구 20개 행정동 (영어: 국어의 로마자 표기법 · 중국어: 간체 한자 · 일본어: 한자(가타카나 읽기))
+# 챗봇이 동 이름을 제멋대로 옮기지 않도록, 답 언어의 이 글자를 그대로 쓰게 한다
+DONG_NAMES = {
+    "성북동": ("Seongbuk-dong", "城北洞", "城北洞(ソンブクドン)"),
+    "삼선동": ("Samseon-dong", "三仙洞", "三仙洞(サムソンドン)"),
+    "동선동": ("Dongseon-dong", "东仙洞", "東仙洞(トンソンドン)"),
+    "돈암1동": ("Donam 1-dong", "敦岩第1洞", "敦岩第1洞(トナムチェイルドン)"),
+    "돈암2동": ("Donam 2-dong", "敦岩第2洞", "敦岩第2洞(トナムチェイドン)"),
+    "안암동": ("Anam-dong", "安岩洞", "安岩洞(アナムドン)"),
+    "보문동": ("Bomun-dong", "普门洞", "普門洞(ポムンドン)"),
+    "정릉1동": ("Jeongneung 1-dong", "贞陵第1洞", "貞陵第1洞(チョンヌンチェイルドン)"),
+    "정릉2동": ("Jeongneung 2-dong", "贞陵第2洞", "貞陵第2洞(チョンヌンチェイドン)"),
+    "정릉3동": ("Jeongneung 3-dong", "贞陵第3洞", "貞陵第3洞(チョンヌンチェサムドン)"),
+    "정릉4동": ("Jeongneung 4-dong", "贞陵第4洞", "貞陵第4洞(チョンヌンチェサドン)"),
+    "길음1동": ("Gireum 1-dong", "吉音第1洞", "吉音第1洞(キルムチェイルドン)"),
+    "길음2동": ("Gireum 2-dong", "吉音第2洞", "吉音第2洞(キルムチェイドン)"),
+    "종암동": ("Jongam-dong", "钟岩洞", "鍾岩洞(チョンアムドン)"),
+    "월곡1동": ("Wolgok 1-dong", "月谷第1洞", "月谷第1洞(ウォルゴクチェイルドン)"),
+    "월곡2동": ("Wolgok 2-dong", "月谷第2洞", "月谷第2洞(ウォルゴクチェイドン)"),
+    "장위1동": ("Jangwi 1-dong", "长位第1洞", "長位第1洞(チャンウィチェイルドン)"),
+    "장위2동": ("Jangwi 2-dong", "长位第2洞", "長位第2洞(チャンウィチェイドン)"),
+    "장위3동": ("Jangwi 3-dong", "长位第3洞", "長位第3洞(チャンウィチェサムドン)"),
+    "석관동": ("Seokgwan-dong", "石串洞", "石串洞(ソックァンドン)"),
+}
+
+
+def dong_key(name):
+    """'돈암제1동' · '돈암 1동' · '서울 성북구 삼선동' → 표의 이름. 표에 없으면 '' """
+    if not isinstance(name, str):
+        return ""
+    k = re.sub(r"\s+", "", name)[-12:]
+    k = re.sub(r"제(\d)동$", r"\1동", k)
+    for d in DONG_NAMES:
+        if k.endswith(d):
+            return d
+    return ""
+
+
+def dong_label(key, lang):
+    if key not in DONG_NAMES:
+        return ""
+    return key if lang == "ko" else DONG_NAMES[key][("en", "zh", "ja").index(lang)]
+
+
+# 한국어 질문은 첫 검색의 최고 점수가 이보다 낮을 때만 비슷한 말을 더하는 AI 를 부른다.
+# 키워드 줄에서 드문 낱말이 하나 맞으면 약 60점, 본문에만 맞으면 2점 아래 (724조각 기준으로 재 봄)
+EXPAND_MIN = 55
 CTX_MAX = 6000      # AI 에게 주는 조각 글자 수 합계
 CHUNK_MAX = 2500    # 조각 하나에서 쓰는 글자 수
 
@@ -133,7 +180,7 @@ def search(query):
     items = chunks()
     terms = _terms(query)
     if not terms:
-        return []
+        return [], 0.0
     n = len(items)
     scored = []
     for t in terms:
@@ -163,7 +210,7 @@ def search(query):
         total += size
         if len(picked) >= 5:
             break
-    return picked
+    return picked, (ranked[0][0] if ranked else 0.0)
 
 
 def _hanyang_rows():
@@ -242,6 +289,7 @@ Rules:
 - Give guidance only. Do not make definitive legal, licensing or penalty judgments.
 - Never state weather or fine-dust numbers.
 - Documents titled "서울시 한양도성 관심지점정보(영문)" must NOT be translated, summarized or restated in any way. If you use one, write only one short sentence such as "Here is the official description of <place>." and put the exact place titles (the 제목 column) in "hanyang". The server adds the original text.
+- When you name the stay's neighborhood (dong), copy STAY.dong exactly, character for character. Never translate, romanize or change it. If STAY.dong is empty, do not name the dong.
 - Write the answer in {LANG_NAME[lang]}, plain and short (at most about 6 sentences). No markdown tables.
 
 STAY: {json.dumps(stay_ai, ensure_ascii=False) if stay_ai is not None else "null"}
@@ -275,16 +323,21 @@ def handle(body):
     weather = bool(RE_WEATHER.search(q))
     private = _private_fixed(q, stay, lang) if stay else []
 
-    # 외국어 질문은 한국어 검색어로 (규칙 8)
-    query = q
-    if not RE_HANGUL.search(q):
+    # 숙소 동 이름: 표에 있는 성북구 동만 쓴다. 「여기」만 묻는 질문도 그 동 자료를 찾도록 검색어에 붙인다
+    dk = dong_key(stay.get("dong")) if stay else ""
+    query = q + (" " + dk if dk else "")
+    docs, _ = search(query)
+    # 검색어 넓히기 (규칙 8): 외국어는 늘 한국어 검색어로. 한국어는 질문만으로 찾은 점수가 낮을 때만 AI 를 부른다
+    # (동 이름을 붙인 검색어로 재면 동 이름만으로 점수가 올라가 「약국」 같은 질문도 넓히지 않게 된다)
+    if not RE_HANGUL.search(q) or search(q)[1] < EXPAND_MIN:
         try:
             t = _to_korean(q)
-            query = " ".join([q, str(t.get("ko") or ""), str(t.get("en") or "")])
+            query = " ".join([query, str(t.get("ko") or ""), str(t.get("en") or "")])
             emergency = emergency or t.get("emergency") is True
             weather = weather or t.get("weather") is True
+            docs, _ = search(query)
         except Exception:
-            pass   # 번역이 안 되면 원래 질문으로 찾는다
+            pass   # 번역이 안 되면 첫 검색 결과를 쓴다
 
     fixed = []
     if emergency:
@@ -300,9 +353,11 @@ def handle(body):
             fixed.append(SAMPLE[lang])
         return 200, {"ok": True, "answer": "", "sources": sources, "fixed": "\n".join(fixed)}
 
-    docs = search(query)
+    stay_ai = _stay_for_ai(stay, lang) if stay else None
+    if stay_ai is not None:
+        stay_ai["dong"] = dong_label(dk, lang)   # 표에 없으면 빈칸 (AI 가 동 이름을 지어내지 않게)
     try:
-        r = _answer(q, lang, docs, _stay_for_ai(stay, lang) if stay else None, history)
+        r = _answer(q, lang, docs, stay_ai, history)
     except Exception:
         if emergency:   # 응급이면 AI 가 안 돼도 고정 문장은 보낸다
             return 200, {"ok": True, "answer": CONTACT[lang], "sources": [], "fixed": "\n".join(fixed)}

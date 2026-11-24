@@ -4,7 +4,8 @@
 # - 승인하면 승인본을 Upstash 에 바로 저장 → /api/stay?code= 가 거기서 읽는다 (파일 붙여 넣기 · push 없음)
 # - 사진은 서버가 받아 크기를 줄이고 위치 정보(EXIF)를 지운 뒤 Vercel Blob 에 저장한다
 # - action: 숙박업자 open · extract · photo · submit · guest_new · guest_list · guest_end
-#           관리자 list · keys · history · issue_key · demo_key · reissue_key · delete_stay · decide
+#           관리자 list · keys · history · issue_key · demo_key · reissue_key · delete_stay · decide · dong_missing · set_dong
+#   dong = 승인본의 성북구 행정동 이름(챗봇이 「여기」 질문을 그 동 자료로 찾는다). 관리자 화면이 핀 좌표로 카카오에서 받아 보낸다
 #   delete_stay{kid} = 숙소 통째로 지움(승인본 · 사진 · 신청서 · 키 · 손님 코드). 코드 자리 sp:code 만 남겨 다시 쓰지 않는다
 # - 손님 코드: 승인된 숙소의 숙박업자가 체크인 · 체크아웃 날짜를 넣으면 관리자 없이 바로 만든다 (숙소 하루 30개).
 #   체크아웃 날 밤 12시(KST)에 저절로 끝나고, 숙박업자가 「지금 끝내기」를 누르면 그 순간 끝난다.
@@ -23,6 +24,7 @@ from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _safepass import KST, UA, env, _ask_ai  # noqa: E402
+from _chat import dong_key  # noqa: E402  성북구 20개 행정동 표에 있는 이름만 받는다
 
 SITE = "https://seongbuk-safepass.vercel.app/"
 LANGS = ("en", "zh", "ja", "ko")
@@ -769,7 +771,7 @@ def decide(b):
         if not code:
             return _fail("숙소 코드를 만들지 못했습니다. 다시 눌러 주세요", 500)
     old = store_stay_get(code) or {}
-    stay = {**app["stay"], "lat": round(lat, 6), "lng": round(lng, 6), "updatedAt": _now()}
+    stay = {**app["stay"], "lat": round(lat, 6), "lng": round(lng, 6), "dong": dong_key(b.get("dong")), "updatedAt": _now()}
     store_stay_put(code, stay)   # 이 순간부터 사이트에 보인다
     keep = {p["url"] for p in stay.get("photos", [])}
     blob_delete([p["url"] for p in old.get("photos", []) if isinstance(p, dict) and p.get("url") not in keep
@@ -783,10 +785,33 @@ def decide(b):
     return 200, {"ok": True, "code": code}
 
 
+def dong_missing(b):
+    """승인본에 동 이름이 아직 없는 숙소 (관리자 화면이 좌표로 동을 찾아 set_dong 으로 채운다)"""
+    out = []
+    for r in store_key_list():
+        s = store_stay_get(r["code"]) if r.get("code") else None
+        if isinstance(s, dict) and not s.get("dong") and s.get("lat") and s.get("lng"):
+            out.append({"code": r["code"], "memo": r.get("memo", ""), "lat": s["lat"], "lng": s["lng"]})
+    return 200, {"ok": True, "items": out}
+
+
+def set_dong(b):
+    code, d = _s(b.get("code"), 6).upper(), dong_key(b.get("dong"))
+    if not d:
+        return _fail("성북구 행정동 이름이 아닙니다")
+    s = store_stay_get(code)
+    if not isinstance(s, dict):
+        return _fail("없는 숙소 코드입니다", 404)
+    s["dong"] = d
+    store_stay_put(code, s)
+    return 200, {"ok": True, "dong": d}
+
+
 PUBLIC = {"open": open_key, "extract": extract, "photo": photo, "submit": submit,
           "guest_new": guest_new, "guest_list": guest_list, "guest_end": guest_end}
 ADMIN = {"list": list_apps, "keys": list_keys, "history": history, "issue_key": issue_key, "demo_key": demo_key,
-         "reissue_key": reissue_key, "delete_stay": delete_stay, "decide": decide}
+         "reissue_key": reissue_key, "delete_stay": delete_stay, "decide": decide,
+         "dong_missing": dong_missing, "set_dong": set_dong}
 
 
 def handle(body):

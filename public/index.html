@@ -305,7 +305,12 @@ details.off small{color:var(--giwa-2)}
 .hostc .hbtns{grid-column:1/-1;display:flex;gap:16px;margin-top:4px}
 .hostc .av .ic{stroke:#fff}
 .stay-act.stick{position:sticky;bottom:0;z-index:5;background:var(--hanji);border-top:1px solid var(--stone-2);margin:16px -16px 0;padding:10px 16px}
-@media(max-width:950px){.stay-act.stick{bottom:calc(82px + env(safe-area-inset-bottom))}}
+@media(max-width:950px){.stay-act.stick{bottom:calc(59px + env(safe-area-inset-bottom))}}   /* 아래 탭 줄 높이(59px)에 딱 붙임 */
+/* 옆으로 밀어 탭을 넘겼을 때: 민 쪽에서 새 내용이 살짝 들어옴 */
+@keyframes swl{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes swr{from{transform:translateX(-24px);opacity:.4}to{transform:none;opacity:1}}
+#list.sw-l{animation:swl .22s ease-out}#list.sw-r{animation:swr .22s ease-out}
+@media(prefers-reduced-motion:reduce){#list.sw-l,#list.sw-r{animation:none}}
 @media(min-width:600px){.gal figure{flex-basis:70%}}
 .stay-act{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
 .act-main{background:var(--giwa);color:#fff;border:0;border-radius:6px;padding:10px 14px;font-weight:600;font-size:14px}
@@ -371,6 +376,9 @@ select.zone{display:block;width:100%;min-width:0}
   .app,.app.nodemo{grid-template-columns:1fr;height:auto;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
   .panel{border-right:0;overflow:visible}
   #map{min-height:44vh;border-top:1px solid var(--stone)}
+  #map.docked{min-height:0;height:56vh;margin:6px 0 12px;border:1px solid var(--stone);border-radius:12px;overflow:hidden}   /* 버튼 바로 아래로 펼친 지도 */
+  #map.docked .mapchips{flex-wrap:nowrap;overflow-x:auto;right:12px;scrollbar-width:none}#map.docked .mapchips::-webkit-scrollbar{display:none}   /* 칩은 한 줄 · 옆으로 넘김 */
+  #map.docked .mapctl{top:62px}
   .demo{border-left:0;border-top:1px solid var(--stone)}
   .logo small{display:none}
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;background:var(--paper);border-top:1px solid var(--stone);border-bottom:0;padding:0 0 env(safe-area-inset-bottom)}
@@ -524,7 +532,9 @@ svg.i{width:1em;height:1em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-wi
 .hbtn svg.i{font-size:15px}
 .lgw{position:relative;display:inline-flex;align-items:center}
 .lgw svg.i{position:absolute;left:9px;font-size:15px;color:var(--giwa-2);pointer-events:none}
-.lgw select.lang{padding-left:29px}
+/* 아이폰 Safari 는 기본 모양 select 의 왼쪽 여백을 무시해 글자가 지구 아이콘과 겹친다 → 기본 모양을 끄고 ⌄ 는 직접 그림 */
+.lgw select.lang{padding-left:29px;padding-right:28px;-webkit-appearance:none;appearance:none}
+.lgw::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:2px solid var(--giwa-2);border-bottom:2px solid var(--giwa-2);transform:rotate(45deg);pointer-events:none}
 
 /* 패스: 이 화면의 하나뿐인 강조 */
 .pass{margin:16px 16px 6px;border-radius:18px;border-color:var(--stone)}
@@ -606,9 +616,9 @@ main.home{padding-bottom:140px}
 /* 머리줄: 로고 = 홈 링크, 언어 = 늘 보이는 🌐 버튼 */
 a.logo{color:inherit;text-decoration:none;border-radius:8px}
 a.logo:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
-.hd-lang select.lang{height:40px;border-radius:999px;padding:0 12px 0 31px;font-size:14px;max-width:118px;cursor:pointer}
+.hd-lang select.lang{height:40px;border-radius:999px;padding:0 30px 0 31px;font-size:14px;max-width:124px;cursor:pointer}
 .menu-pop .menu-it:first-child{border-top:0}
-@media(max-width:380px){.logo b .kn{display:none}.hd-lang select.lang{padding-right:6px}}
+@media(max-width:380px){.logo b .kn{display:none}.hd-lang select.lang{padding-right:24px}.hd-lang.lgw::after{right:10px}}
 .home-pass{width:min(520px,100%);background:var(--paper);border-radius:18px;padding:22px 22px 20px}
 .home-t{margin:0;font-family:var(--serif);font-weight:400;font-synthesis:none;font-size:28px;line-height:1.25;color:var(--giwa)}
 .home-s{margin:6px 0 18px;font-size:15.5px;line-height:1.55;color:var(--giwa-2)}
@@ -1368,7 +1378,7 @@ function rideHtml(){const r=RIDE[S.lang];
     `<p class="note">${esc(r.tr)}</p><p class="srcl">${esc(r.src)} · <a href="https://world.seoul.go.kr/service/movement/public-transportation/" target="_blank" rel="noopener">world.seoul.go.kr</a> · <a href="http://www.seoulmetro.co.kr/en/page.do?menuIdx=719" target="_blank" rel="noopener">seoulmetro.co.kr</a></p></div>`;}
 // 카카오맵 대중교통 길찾기: 숙소 → 장소
 function busUrl(name,lat,lng){return walkUrl(name,lat,lng).replace("/link/by/walk/","/link/by/traffic/");}
-function walkLink(name,lat,lng){return `<a class="walk" href="${walkUrl(name,lat,lng)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(T4[S.lang].walkDir)}</a><a class="walk" href="${busUrl(name,lat,lng)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(T6[S.lang].bus)}</a>${routeBtn(name,lat,lng)}`;}
+function walkLink(name,lat,lng){return `<button type="button" class="walk rbtn wgo" aria-expanded="false" onclick="event.stopPropagation();walkGo(${lat},${lng},'${esc(String(name)).replace(/'/g,"")}',this)">${esc(T4[S.lang].walkDir)}</button><a class="walk" href="${busUrl(name,lat,lng)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(T6[S.lang].bus)}</a>${routeBtn(name,lat,lng)}`;}
 const walkMin=d=>Math.max(1,Math.round(d*WALK.detour*1000/WALK.mpm));   // 직선거리 × 1.5, 분속 80m (카카오맵 도보 결과와 비슷하게 맞춤)
 // ---------- 숙소 상세 (시연용 가상 데이터 · 에어비앤비식 구성) ----------
 // 지금은 숙소 A만 · 사진: public/stay/a1.jpg … a5.jpg (없으면 사진 칸만 안 보임, .png 도 됨)
@@ -1839,7 +1849,7 @@ window.SP_CHAT_CONTEXT=()=>{const st=STAYS[S.stay],i=st.info;if(S.home||!i)retur
   const x=STAYX[S.stay],L=["en","zh","ja","ko"],by=f=>Object.fromEntries(L.map(l=>[l,f(l)]));
   const rules=x?[by(l=>T7[l].quiet+" "+x.quiet),by(l=>T7[l].noSmoke),...x.rules.map(r=>r[1])]:[];
   const notes=by(l=>x?[...x.high.map(([,a,b])=>(a?a[l]+": ":"")+b[l]),...x.safe.map(s=>s[1][l])].join(" / "):"");
-  return{lang:S.lang,stay:{kind:S.stay==="B"?"hanok":"guesthouse",name:st.name,addrKo:i.addrKo,addrEn:i.addrEn,
+  return{lang:S.lang,stay:{kind:S.stay==="B"?"hanok":"guesthouse",name:st.name,dong:(DONG[S.stay]||{}).ko||"",addrKo:i.addrKo,addrEn:i.addrEn,
     checkIn:i.checkIn,checkOut:i.checkOut,tel:i.tel,email:"",wifi:i.wifi,wifiPw:i.wifiPw,amen:x?x.amen:[],rules,notes,sample:true}};};
 document.getElementById("app").classList.add("nodemo");   // 시연판은 관리자 모드에서만 (☰ → 관리자 모드)
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1957,6 +1967,7 @@ function render(){
   tabList.splice(3,0,[6,T10[S.lang]]);   // 행사 다음에 「교통」
   if(STAYS[S.stay].info)tabList.unshift([5,T4[S.lang].tab]);
   tabList.push([7,T16[S.lang].tab]);   // 8번째: 관공서
+  TAB_SEQ=tabList.map(x=>x[0]);   // 옆으로 밀어 탭 넘기기 순서 (아래 탭 줄 순서 그대로)
   const tb=document.getElementById("tabs");tb.style.gridTemplateColumns=`repeat(${tabList.length},1fr)`;
   tb.innerHTML=tabList.map(([i,lab])=>`<button role="tab" aria-selected="${i===S.tab}" onclick="setTab(${i})">${esc(lab)}</button>`).join("");
   document.querySelectorAll("#staySeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.stay===S.stay));
@@ -1969,7 +1980,7 @@ function sortedSpots(){const st=STAYS[S.stay],bad=eff()!=="good";
   return SPOTS.map(s=>({...s,dist:km(st,s)})).sort((a,b)=>bad?(b.indoor-a.indoor)||(a.dist-b.dist):a.dist-b.dist);}
 function sortedFood(){const st=STAYS[S.stay];return FOOD.map(f=>({...f,dist:km(st,f)})).sort((a,b)=>a.dist-b.dist);}
 
-function renderList(){renderList0();const L=document.getElementById("list");if(L)L.insertAdjacentHTML("afterbegin",todayBanners());}
+function renderList(){const k=DOCKKEY;undockMap();renderList0();const L=document.getElementById("list");if(L)L.insertAdjacentHTML("afterbegin",todayBanners());fillWalkD();if(k)redock(k);}
 function renderList0(){
   const t=T[S.lang],u=T2[S.lang],L=document.getElementById("list"),st=STAYS[S.stay];
   const srcLink=k=>`<a href="${SBEN(k)}" target="_blank" rel="noopener">${esc(u.source)}</a>`;
@@ -1979,7 +1990,7 @@ function renderList0(){
   }else if(S.tab===0){
     L.innerHTML=courseHtml()+sortedSpots().map((s,i)=>{const o=openState(s);return `<div class="item" onclick="focusPlace('${s.ko}')">
       <span class="no" style="background:${s.indoor?"var(--ok)":"var(--warn)"}">${i+1}</span>
-      <h3>${esc(nm(s))}${S.lang==="ko"?"":`<span class="orig">${esc(s.ko)}</span>`}${sayBtn(s.ko,"ko",V().sayKo)}</h3><span class="d">${fmt(s.dist)}</span>
+      <h3>${esc(nm(s))}${S.lang==="ko"?"":`<span class="orig">${esc(s.ko)}</span>`}${sayBtn(s.ko,"ko",V().sayKo)}</h3><span class="d" data-wd="${esc(s.ko)}">${fmtW(s)}</span>
       <div class="meta"><span class="chip ${s.indoor?"in":"out"}">${s.indoor?t.indoor:t.outdoor}</span>${SLOPE.has(s.ko)?`<span class="chip slope">${esc(V().slope)}</span>`:""}${s.gu==="jn"?`<span class="chip ext">${t.outside}</span>`:""}${s.gu==="bd"?`<span class="chip bd">${esc(u.border)}</span>`:""}${esc(s.d[S.lang])}${sayBtn(s.d[S.lang],S.lang)}</div>
       <div class="hrs"><span class="chip ${o.cls}">${esc(o.txt)}</span>${o.line?`<span>${esc(o.line)}</span>`:""}${s.tel?`<span>${IC(ICP.phone)} ${s.tel}</span>`:""}${s.src==="gu"?srcLink(s.key):`<span class="note">${esc(u.other)}</span>`}${walkLink(s.ko,s.lat,s.lng)}${skBtn({place:s.ko,placeT:nm(s),addr:s.addr||""})}${map?rvBtn(s.lat,s.lng,nm(s)):""}${wrongBtn(s.ko)}</div>
       ${s.addr?`<div class="addr">${esc(s.addr)}</div>`:""}
@@ -1989,7 +2000,7 @@ function renderList0(){
   }else if(S.tab===1){
     L.innerHTML=sortedFood().map((f,i)=>`<div class="item" onclick="focusPlace('${f.ko}')">
       <span class="no" style="background:var(--food)">${i+1}</span>
-      <h3>${esc(nm(f))}${S.lang==="ko"?"":`<span class="orig">${esc(f.ko)}</span>`}</h3><span class="d">${fmt(f.dist)}</span>
+      <h3>${esc(nm(f))}${S.lang==="ko"?"":`<span class="orig">${esc(f.ko)}</span>`}</h3><span class="d" data-wd="${esc(f.ko)}">${fmtW(f)}</span>
       <div class="meta"><span class="chip">${esc(t.orae)}</span>${esc(f.k[S.lang])}</div><div class="hrs">${walkLink(f.ko,f.lat,f.lng)}${skBtn({place:f.ko,placeT:nm(f)})}${wrongBtn(f.ko)}</div></div>`).join("")+centHtml()
       +`<p class="sec">${esc(T3[S.lang].menuT)}</p><input class="srch" id="mq" type="search" placeholder="${esc(T3[S.lang].menuPh)}" value="${esc(S.mq||"")}" oninput="S.mq=this.value;menuSearch()"><div class="mfil" id="mfil"></div><div id="mres"></div>`
       +(D?`<p class="srcl">${esc(D.sources.menu)}</p>`:"");
@@ -2116,6 +2127,22 @@ function holiHtml(){
   return `<div class="holi"><b>${esc(t.h)} · ${esc(L4(h.n))}</b> <span class="num">${f(h.s)}${h.e!==h.s?"–"+f(h.e):""}</span><small>${esc(t.t)}</small></div>`;
 }
 const T10={en:"Transit",zh:"交通",ja:"交通",ko:"교통"};
+// 휴대전화: 내용 부분을 옆으로 밀면 옆 탭으로. 원래 옆으로 넘기는 곳(사진 줄 · 칩 줄 등), 입력 칸, 화면 양 끝 24px(아이폰 뒤로 가기 손짓)은 제외
+let TAB_SEQ=[],SWP=null;
+(function(){const L=document.getElementById("list");if(!L)return;
+  L.addEventListener("touchstart",e=>{SWP=null;if(e.touches.length!==1||S.home||!matchMedia("(max-width:950px)").matches)return;
+    const t=e.touches[0];if(t.clientX<24||t.clientX>innerWidth-24)return;
+    for(let el=e.target;el&&el!==L;el=el.parentElement){if(/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)||el.id==="map")return;
+      const ox=getComputedStyle(el).overflowX;if((ox==="auto"||ox==="scroll")&&el.scrollWidth>el.clientWidth+2)return;}
+    SWP={x:t.clientX,y:t.clientY,at:Date.now()};},{passive:true});
+  L.addEventListener("touchcancel",()=>{SWP=null;});
+  L.addEventListener("touchend",e=>{if(!SWP)return;const t=e.changedTouches[0],dx=t.clientX-SWP.x,dy=t.clientY-SWP.y,ms=Date.now()-SWP.at;SWP=null;
+    if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||ms>800)return;   // 가로로 충분히, 빠르게 민 것만
+    const k=TAB_SEQ.indexOf(S.tab),n=k+(dx<0?1:-1);if(k<0||n<0||n>=TAB_SEQ.length)return;
+    setTab(TAB_SEQ[n]);
+    const top=L.getBoundingClientRect().top;if(top<0)window.scrollTo(0,scrollY+top-8);   // 목록 중간에서 넘겼으면 새 탭 맨 위로
+    L.classList.remove("sw-l","sw-r");void L.offsetWidth;L.classList.add(dx<0?"sw-l":"sw-r");},{passive:true});
+  L.addEventListener("animationend",()=>L.classList.remove("sw-l","sw-r"));})();
 function setTab(i){if(S.home)leaveHome();if(i!==S.tab){S.wxFull=false;S.wx=null;}S.tab=i;
   if(i===7){loadLife();loadOffices();if(SOSM==="me"&&!ME&&SOSLOC!=="busy")sosLocate();}   // 관공서: SOS 처럼 열 때 내 위치를 한 번 묻는다
   render();if(i===3){loadNear();loadLife();}}
@@ -2242,7 +2269,7 @@ const T12={
        ["Earthquake · fire · disaster","Fire: leave the building, then call 119. Earthquake: protect your head, then move to an open space.","Follow the alerts in the Emergency Ready App."]],
   eraT:"Emergency Ready App (Ministry of the Interior and Safety)",eraD:"Free disaster alerts and shelter maps in 22 languages.",android:"Android",ios:"iPhone",
   route:"Directions",routeT:"Open walking directions in",kakaoM:"Kakao Map",naverM:"Naver Map",googleM:"Google Maps",
-  wk:"≈{m} min walk",
+  wk:"≈{m} min walk",walkMe:"From your location",walkStay:"From your stay",
   layers:["Sights","Toilets","Wi-Fi","Safety","Food"],
   skT:"Show this to a Korean",skNote:"The main sentence is always in Korean.",skPick:"Choose a sentence",skSym:"Symptom",skIng:"Ingredient",
   listen:"Listen",stop:"Stop",sayKo:"Hear it in Korean",noVoice:"This device has no voice for this language.",
@@ -2277,7 +2304,7 @@ const T12={
        ["地震 · 火灾 · 灾害","火灾：先离开建筑再拨打119。地震：先保护头部，再到空旷的地方。","按照 Emergency Ready App 的提示行动。"]],
   eraT:"Emergency Ready App（行政安全部）",eraD:"22种语言的免费灾害警报和避难所地图。",android:"安卓",ios:"iPhone",
   route:"路线",routeT:"用以下地图查看步行路线",kakaoM:"Kakao Map",naverM:"Naver 地图",googleM:"Google 地图",
-  wk:"步行约{m}分",
+  wk:"步行约{m}分",walkMe:"从当前位置出发",walkStay:"从住处出发",
   layers:["景点","洗手间","Wi-Fi","安全","美食"],
   skT:"给韩国人看",skNote:"主句始终用韩文显示。",skPick:"选择句子",skSym:"症状",skIng:"食材",
   listen:"朗读",stop:"停止",sayKo:"听韩语发音",noVoice:"此设备没有该语言的语音。",
@@ -2312,7 +2339,7 @@ const T12={
        ["地震・火事・災害","火事：建物の外に出てから119へ。地震：頭を守り、揺れが収まったら広い場所へ。","Emergency Ready App の案内に従います。"]],
   eraT:"Emergency Ready App（行政安全部）",eraD:"22言語で災害アラートと避難所マップを無料で。",android:"Android",ios:"iPhone",
   route:"道案内",routeT:"徒歩ルートを開くアプリ",kakaoM:"Kakao Map",naverM:"NAVER マップ",googleM:"Google マップ",
-  wk:"徒歩約{m}分",
+  wk:"徒歩約{m}分",walkMe:"現在地から",walkStay:"宿から",
   layers:["観光","トイレ","Wi-Fi","安全","グルメ"],
   skT:"韓国の人に見せる",skNote:"メインの文はいつも韓国語です。",skPick:"文を選ぶ",skSym:"症状",skIng:"食材",
   listen:"読み上げ",stop:"停止",sayKo:"韓国語の発音を聞く",noVoice:"この端末にはこの言語の音声がありません。",
@@ -2347,7 +2374,7 @@ const T12={
        ["지진 · 화재 등 재난","불: 건물 밖으로 나간 뒤 119. 지진: 머리를 보호하고, 흔들림이 멈추면 넓은 곳으로.","안전디딤돌 앱 안내를 따라요."]],
   eraT:"안전디딤돌 (Emergency Ready App · 행정안전부)",eraD:"22개 언어 재난 알림 · 대피소 지도, 무료.",android:"안드로이드",ios:"아이폰",
   route:"길찾기",routeT:"걸어가는 길을 열 지도",kakaoM:"카카오맵",naverM:"네이버 지도",googleM:"구글 지도",
-  wk:"걸어서 약 {m}분",
+  wk:"걸어서 약 {m}분",walkMe:"내 위치에서",walkStay:"숙소에서",
   layers:["관광","화장실","와이파이","안전","음식"],
   skT:"한국인에게 보여 주기",skNote:"큰 문장은 항상 한국어로 보여 줘요.",skPick:"문장 고르기",skSym:"증상",skIng:"재료",
   listen:"읽어 주기",stop:"멈추기",sayKo:"한국어 발음 듣기",noVoice:"이 기기에는 이 언어 음성이 없어요.",
@@ -2370,7 +2397,7 @@ const WALK={detour:1.5,mpm:80};
 const SLOPE=new Set(["숙정문","한양도성 (성북동 구간)","북정마을","말바위안내소","낙산공원","낙산정","심우장"]);   // 오르막 · 계단이 많은 곳
 
 // ---------- 공통 ----------
-let ME=null;   // 「내 위치」를 누르면 이 화면 안에서만 씀 (저장 · 전송 안 함)
+let ME=null;   // 「내 위치」: 저장하지 않음. 서버로는 도보 경로 계산에만 POST 본문으로 보냄 (walkApi)
 const ORIGIN=()=>ME?{...ME,me:true}:STAYS[S.stay];
 const wkTxt=d=>V().wk.replace("{m}",walkMin(d));
 function toast(t){let el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";el.setAttribute("role","status");document.body.appendChild(el);}
@@ -2443,7 +2470,7 @@ const sayBtn=(text,l,label)=>{const ok=hasVoice(l),lab=label||V().listen;return 
 
 // ---------- SOS ----------
 const SAFE={};   // 서버(/api/safety) · 카카오 장소검색 결과
-// 거리 기준: 기본은 내 위치(SOS 를 열 때 한 번 묻는다, 이 화면 안에서만 씀 · 저장 · 전송 안 함).
+// 거리 기준: 기본은 내 위치(SOS 를 열 때 한 번 묻는다, 저장하지 않음 · 서버로는 도보 경로 계산에만).
 // 숙소가 있으면 「숙소 기준」으로 바꿀 수 있다. 위치를 못 쓰면 숙소, 숙소도 없으면 거리 없이(속으로만 성북구청 가까운 순)
 let SOSM="me",SOSLOC="",SOS_RET=null;   // SOSLOC: "" · "busy" · "fail"
 const sosHasStay=()=>{const st=STAYS[S.stay];return !!(st&&st.info);};
@@ -2757,20 +2784,41 @@ function courseWhy(c){
   P.push(`<p class="note">${esc(v.cwNote)}</p>`);
   return `<details class="cr"${S.crOpen?" open":""} ontoggle="S.crOpen=this.open"><summary>${esc(v.crT)}</summary>${P.join("")}</details>`;
 }
+const CW={};   // 구간(출발>도착) → 틈길 도보 분. 「지도에서 보기」로 받으면 목록 숫자도 이 값으로
+const legK=(a,b)=>ll6(a)+">"+ll6(b);
+function courseReal(c){let prev=STAYS[S.stay],t=0;c.stops.forEach(s=>{const w=CW[legK(prev,s)];if(w)s.min=w;t+=s.min;prev=s;});c.total=t;return c;}
 function courseHtml(){
-  const v=V(),bad=eff()!=="good";if(S.courseIndoor==null)S.courseIndoor=bad;const c=makeCourse(S.courseIndoor);if(!c.stops.length)return "";
+  const v=V(),bad=eff()!=="good";if(S.courseIndoor==null)S.courseIndoor=bad;const c=courseReal(makeCourse(S.courseIndoor));if(!c.stops.length)return "";
   return `<div class="course"><h3>${IC(ICP.walk)} ${esc(v.courseT)} <button type="button" class="seg-mini" onclick="S.courseIndoor=!S.courseIndoor;renderList()">${esc(S.courseIndoor?v.courseSun:v.courseRain)}</button></h3>
     <ol>${c.stops.map(s=>`<li><span class="cm">+${s.min}′</span>${esc(s.name)}${s.food?` <span class="chip">${esc(v.courseFood)}</span>`:""}</li>`).join("")}</ol>
-    <p class="note">${esc(v.courseTotal.replace("{m}",c.total))}</p>${courseWhy(c)}<button type="button" class="act-sub course-go" onclick="drawCourse()">${esc(v.courseMap)}</button></div>`;
+    <p class="note">${esc(v.courseTotal.replace("{m}",c.total))}</p>${courseWhy(c)}<button type="button" class="act-sub course-go wgo" aria-expanded="false" onclick="drawCourse(this)">${esc(v.courseMap)}</button></div>`;
 }
 let courseObjs=[];
-function drawCourse(){if(!map)return;courseObjs.forEach(o=>o.setMap(null));courseObjs=[];const c=makeCourse(S.courseIndoor),st=STAYS[S.stay];
-  const path=[new kakao.maps.LatLng(st.lat,st.lng),...c.stops.map(s=>new kakao.maps.LatLng(s.lat,s.lng))];
-  courseObjs.push(new kakao.maps.Polyline({map,path,strokeWeight:7,strokeColor:"#fff",strokeOpacity:.9,zIndex:5}));
-  courseObjs.push(new kakao.maps.Polyline({map,path,strokeWeight:4,strokeColor:"#2F6B5C",strokeOpacity:.95,strokeStyle:"shortdash",zIndex:6}));
-  const b=new kakao.maps.LatLngBounds();path.forEach(p=>b.extend(p));
-  c.stops.forEach((s,i)=>courseObjs.push(new kakao.maps.CustomOverlay({map,position:path[i+1],yAnchor:1,zIndex:21,content:`<div class="cpin"><b>${i+1}</b>${esc(s.name)}<small>+${s.min}′</small></div>`})));
-  map.setBounds(b,60,60,60,60);if(matchMedia("(max-width:950px)").matches)document.getElementById("map").scrollIntoView({behavior:"smooth"});}
+let courseSeq=0;
+const cpin=(i,s,m)=>`<div class="cpin"><b>${i+1}</b>${esc(s.name)}<small>+${m}′</small></div>`;
+// 숙소 → 1 → 2 … 구간마다 /api/walk(틈길)로 실제 길을 받아 도로를 따라 그림. 받기 전 · 못 받은 구간은 점선 직선
+function drawCourse(btn){if(!map)return;
+  if(btn&&matchMedia("(max-width:950px)").matches){const host=btn.closest(".course");if(DOCK===host){dockMap(null);return;}dockMap(host,"course");btn.setAttribute("aria-expanded","true");}
+  routeObjs.forEach(o=>o.setMap(null));routeObjs=[];
+  courseObjs.forEach(o=>o.setMap(null));courseObjs=[];const c=courseReal(makeCourse(S.courseIndoor)),st=STAYS[S.stay],seq=++courseSeq;
+  const pts=[st,...c.stops],LL=p=>new kakao.maps.LatLng(p.lat,p.lng),path=pts.map(LL);
+  const line=(pp,dash)=>{const a=new kakao.maps.Polyline({map,path:pp,strokeWeight:7,strokeColor:"#fff",strokeOpacity:.9,zIndex:5}),
+    b=new kakao.maps.Polyline({map,path:pp,strokeWeight:4,strokeColor:"#2F6B5C",strokeOpacity:.95,strokeStyle:dash?"shortdash":"solid",zIndex:6});courseObjs.push(a,b);return [a,b];};
+  const tmp=line(path,true);
+  const pins=c.stops.map((s,i)=>{const o=new kakao.maps.CustomOverlay({map,position:path[i+1],yAnchor:1,zIndex:21,content:cpin(i,s,s.min)});courseObjs.push(o);return o;});
+  const fit=pp=>{const b=new kakao.maps.LatLngBounds();pp.forEach(p=>b.extend(p));map.setBounds(b,60,60,60,60);};
+  fit(path);mapIntoView();
+  Promise.all(c.stops.map((s,i)=>walkApi(pts[i],[s]).catch(()=>null))).then(rs=>{
+    if(seq!==courseSeq||!rs.some(j=>j&&j.ok&&j.path))return;
+    tmp.forEach(o=>o.setMap(null));const all=[];
+    rs.forEach((j,i)=>{const a=pts[i],z=c.stops[i];
+      if(j&&j.ok&&j.path&&j.path.length>1){const pp=[LL(a),...j.path.map(q=>new kakao.maps.LatLng(q[0],q[1])),LL(z)];line(pp,false);all.push(...pp);
+        const mn=j.min?Math.max(1,Math.round(j.min)):Math.max(1,Math.round(j.dist/80));CW[legK(a,z)]=mn;pins[i].setContent(cpin(i,z,mn));}
+      else{line([LL(a),LL(z)],true);all.push(LL(a),LL(z));}});
+    fit(all);
+    // 목록의 코스 칸만 새 숫자로 다시 그림 (지도는 그 칸 바로 뒤에 있어서 그대로)
+    const old=document.querySelector("#list .course");if(old){old.outerHTML=courseHtml();
+      if(DOCKKEY==="course"){DOCK=document.querySelector("#list .course");const nb=DOCK&&DOCK.querySelector(".course-go");if(nb)nb.setAttribute("aria-expanded","true");}}});}
 
 // ---------- 한식 메뉴 태그 (이름으로 추정) ----------
 function menuTags(m){const k=m.ko+" "+(m.en||"");const has=a=>a.some(w=>k.includes(w));
@@ -2915,7 +2963,7 @@ function myLocation(){
   if(!map)return;
   if(!navigator.geolocation){mapToast(v.meNo);return;}
   btn.classList.add("busy");
-  navigator.geolocation.getCurrentPosition(p=>{   // 위치는 이 화면에서 점을 찍는 데만 쓰고 저장 · 전송하지 않음
+  navigator.geolocation.getCurrentPosition(p=>{   // 위치는 저장하지 않음 (점 찍기 · 거리 · 도보 경로 계산에만)
     btn.classList.remove("busy");btn.classList.add("on");ME={lat:p.coords.latitude,lng:p.coords.longitude};SAFE.key=null;if(!document.getElementById("sos").hidden)loadSafety();
     const ll=new kakao.maps.LatLng(p.coords.latitude,p.coords.longitude);
     if(meOv)meOv.setMap(null);if(meCircle)meCircle.setMap(null);
@@ -2980,29 +3028,74 @@ function centerHome(){
   requestAnimationFrame(()=>{map.relayout();map.setCenter(home);setTimeout(()=>map.setCenter(home),120);});
 }
 let routeObjs=[],routeSeq=0;
-// 숙소 → 장소 도보 경로를 지도에 그림. 서버(/api/walk)가 틈길 엔진의 '안전한 길'(CCTV가 많은 길 우선)을 계산, 없으면 OpenStreetMap 도보 경로.
-// 실패하면 직선 점선 + 직선거리 기준 예상 시간으로 대신 표시
-function showRoute(lat,lng,label){
+// 도보 경로는 서버(/api/walk)의 틈길 엔진이 계산. 출발점: 내 위치를 이미 허락했으면 내 위치(SOS · 관공서와 같은 기준), 아니면 숙소
+// 숙소 출발은 GET(같은 길은 CDN 이 7일 저장). 내 위치 출발은 POST 본문으로만 보냄 — 주소 · 기록 · 저장에 남지 않고 외부 길찾기로 넘기지 않음
+function walkFrom(force){if(force!=="stay"){const o=sosOrigin();if(o.me)return o;}return STAYS[S.stay];}
+const ll6=p=>`${(+p.lat).toFixed(6)},${(+p.lng).toFixed(6)}`;
+function walkApi(from,tos){
+  return (from.me?fetch("/api/walk",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({from:[from.lat,from.lng],to:tos.map(t=>[t.lat,t.lng])})})
+    :fetch(`/api/walk?from=${ll6(from)}&to=${tos.map(ll6).join(";")}`)).then(r=>r.json());}
+// 장소 카드의 거리 · 시간 (숙소 출발, 틈길 계산). 오기 전 · 못 받은 곳은 직선 어림값
+const WD={};let WDBUSY=false;
+const wdKey=(stay,p)=>stay+"|"+ll6(p);
+const wdPlace=ko=>[...SPOTS,...FOOD].find(x=>x.ko===ko);
+function fmtW(p){const w=WD[wdKey(S.stay,p)];if(!w)return fmt(p.dist);
+  return (w.dist<1000?w.dist+" m":(w.dist/1000).toFixed(1)+" km")+(w.dist<=3000?`<small class="wk">${esc(V().wk.replace("{m}",w.min))}</small>`:"");}
+function updWD(){const st=STAYS[S.stay];document.querySelectorAll("#list [data-wd]").forEach(e=>{const p=wdPlace(e.dataset.wd);if(p)e.innerHTML=fmtW({...p,dist:km(st,p)});});}
+function fillWalkD(){if(WDBUSY)return;const stay=S.stay,need=[];
+  document.querySelectorAll("#list [data-wd]").forEach(e=>{const p=wdPlace(e.dataset.wd);if(p&&!(wdKey(stay,p) in WD)&&!need.includes(p))need.push(p);});
+  if(!need.length)return;const ask=need.slice(0,40);WDBUSY=true;
+  walkApi(STAYS[stay],ask).then(j=>{ask.forEach((p,i)=>{const it=j&&j.ok&&j.items?j.items[i]:j&&j.ok&&ask.length===1?j:null;
+      WD[wdKey(stay,p)]=it&&it.dist?{dist:it.dist,min:Math.max(1,Math.round(it.min||it.dist/80))}:0;});})
+    .catch(()=>{}).finally(()=>{WDBUSY=false;if(stay===S.stay)updWD();});}
+// 휴대전화: 지도를 누른 버튼의 카드 바로 아래로 옮겨 펼침 (지도는 하나 — 다시 누르면 원래 자리로 접음)
+let DOCK=null,DOCKKEY=null,MAPSPOT=null;
+function dockMap(host,key){const m=document.getElementById("map");if(!m)return;
+  if(!MAPSPOT){MAPSPOT=document.createComment("map");m.parentNode.insertBefore(MAPSPOT,m);}
+  document.querySelectorAll('.wgo[aria-expanded="true"]').forEach(b=>b.setAttribute("aria-expanded","false"));
+  if(host){host.insertAdjacentElement("afterend",m);m.classList.add("docked");}
+  else{MAPSPOT.parentNode.insertBefore(m,MAPSPOT.nextSibling);m.classList.remove("docked");}
+  DOCK=host||null;DOCKKEY=host?key:null;if(map)requestAnimationFrame(()=>map.relayout());}
+function undockMap(){if(DOCK)dockMap(null);}
+function redock(k){const L=document.getElementById("list");if(!L)return;
+  const host=k==="course"?L.querySelector(".course"):(([...L.querySelectorAll("[data-wd]")].find(e=>e.dataset.wd===k))||{closest:()=>null}).closest(".item");
+  if(!host)return;dockMap(host,k);const b=host.querySelector(k==="course"?".course-go":".wgo");if(b)b.setAttribute("aria-expanded","true");}
+matchMedia("(max-width:950px)").addEventListener("change",e=>{if(!e.matches)undockMap();});
+function mapIntoView(){const m=document.getElementById("map");
+  if(m.classList.contains("docked"))m.scrollIntoView({behavior:"smooth",block:"nearest"});
+  else if(matchMedia("(max-width:950px)").matches)m.scrollIntoView({behavior:"smooth",block:"start"});}   // 펼치지 않았으면 목록 아래 지도로
+function walkGo(lat,lng,name,btn){
+  if(!map){window.open(walkUrl(name,lat,lng),"_blank","noopener");return;}   // 지도를 못 불렀을 때만 카카오맵으로
+  const p=wdPlace(name),label=p?nm(p):name;
+  if(matchMedia("(max-width:950px)").matches){const host=btn.closest(".item,.blk")||btn.parentElement;
+    if(DOCK===host){dockMap(null);return;}dockMap(host,p?p.ko:null);btn.setAttribute("aria-expanded","true");}
+  showRoute(lat,lng,label);}
+// 출발점 → 장소 도보 경로를 지도에 그림. 실패하면: 내 위치 출발이면 숙소 출발로 다시, 숙소 출발도 안 되면 직선 점선
+function showRoute(lat,lng,label,force){
   if(!map)return;
-  if(matchMedia("(max-width:950px)").matches)document.getElementById("map").scrollIntoView({behavior:"smooth",block:"start"});   // 휴대전화는 지도가 목록 아래에 있음routeObjs.forEach(o=>o.setMap(null));routeObjs=[];
-  const seq=++routeSeq,st=STAYS[S.stay],a=new kakao.maps.LatLng(st.lat,st.lng),b=new kakao.maps.LatLng(lat,lng);
-  const tag=m=>`<div class="ov">${esc(label)}<small>${esc(T4[S.lang].walkT.replace("{m}",m))}</small></div>`;
-  const ov=new kakao.maps.CustomOverlay({map,position:b,content:tag(walkMin(km(st,{lat,lng}))),yAnchor:1,zIndex:20});
+  mapIntoView();routeObjs.forEach(o=>o.setMap(null));routeObjs=[];courseObjs.forEach(o=>o.setMap(null));courseObjs=[];courseSeq++;   // 코스 선 · 핀은 지움
+  const seq=++routeSeq,o=walkFrom(force),v=V(),a=new kakao.maps.LatLng(o.lat,o.lng),b=new kakao.maps.LatLng(lat,lng);
+  const tag=m=>`<div class="ov">${esc(label)}<small>${esc((o.me?v.walkMe:v.walkStay)+" · "+T4[S.lang].walkT.replace("{m}",m))}</small></div>`;
+  const ov=new kakao.maps.CustomOverlay({map,position:b,content:tag(walkMin(km(o,{lat,lng}))),yAnchor:1,zIndex:20});
   routeObjs.push(ov);
-  const fit=pts=>{let dLat=0.001,dLng=0.001;pts.forEach(p=>{dLat=Math.max(dLat,Math.abs(p[0]-st.lat)*1.15+0.001);dLng=Math.max(dLng,Math.abs(p[1]-st.lng)*1.15+0.001);});
-    // 숙소는 가운데 그대로, 경로 전체가 보이게 축척만 맞춤
-    map.setBounds(new kakao.maps.LatLngBounds(new kakao.maps.LatLng(st.lat-dLat,st.lng-dLng),new kakao.maps.LatLng(st.lat+dLat,st.lng+dLng)),40,40,40,40);centerHome();};
+  const fit=pts=>{let dLat=0.001,dLng=0.001;pts.forEach(p=>{dLat=Math.max(dLat,Math.abs(p[0]-o.lat)*1.15+0.001);dLng=Math.max(dLng,Math.abs(p[1]-o.lng)*1.15+0.001);});
+    // 출발점은 가운데 그대로, 경로 전체가 보이게 축척만 맞춤
+    map.setBounds(new kakao.maps.LatLngBounds(new kakao.maps.LatLng(o.lat-dLat,o.lng-dLng),new kakao.maps.LatLng(o.lat+dLat,o.lng+dLng)),40,40,40,40);
+    if(o.me){map.setCenter(a);requestAnimationFrame(()=>{map.relayout();map.setCenter(a);});}else centerHome();};
   fit([[lat,lng]]);
-  fetch(`/api/walk?from=${st.lat},${st.lng}&to=${lat},${lng}`).then(r=>r.json()).then(j=>{
+  walkApi(o,[{lat,lng}]).then(j=>{
     if(seq!==routeSeq)return;            // 그사이 다른 장소를 눌렀으면 버림
     if(!j.ok||!j.path||j.path.length<2)throw new Error(j.reason||"no route");
-    const path=[[st.lat,st.lng],...j.path,[lat,lng]];
+    const path=[[o.lat,o.lng],...j.path,[lat,lng]];
     routeObjs.push(new kakao.maps.Polyline({map,path:path.map(p=>new kakao.maps.LatLng(p[0],p[1])),strokeWeight:7,strokeColor:"#F3F4EF",strokeOpacity:0.9,zIndex:3}));
     routeObjs.push(new kakao.maps.Polyline({map,path:path.map(p=>new kakao.maps.LatLng(p[0],p[1])),strokeWeight:4,strokeColor:"#2F6B5C",strokeOpacity:0.95,zIndex:4}));
-    ov.setContent(tag(j.min?Math.max(1,Math.round(j.min)):Math.max(1,Math.round(j.dist/80))));   // 틈길 엔진은 경사·계단·신호 대기까지 넣은 시간, 아니면 분속 80m
+    const m=j.min?Math.max(1,Math.round(j.min)):Math.max(1,Math.round(j.dist/80));   // 틈길 엔진은 경사·계단·신호 대기까지 넣은 시간, 아니면 분속 80m
+    ov.setContent(tag(m));
+    if(!o.me){WD[wdKey(S.stay,{lat,lng})]={dist:j.dist,min:m};updWD();}   // 카드 숫자도 같은 결과로
     fit(path);
   }).catch(e=>{
     if(seq!==routeSeq)return;
+    if(o.me)return showRoute(lat,lng,label,"stay");
     console.warn("도보 경로를 받지 못해 직선으로 표시:",e);
     routeObjs.push(new kakao.maps.Polyline({map,path:[a,b],strokeWeight:3,strokeColor:"#26384A",strokeOpacity:0.6,strokeStyle:"shortdash",zIndex:3}));
   });

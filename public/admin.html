@@ -108,6 +108,8 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
   <div id="newKey"></div>
   <h3 style="font-size:1.05rem;margin-top:16px">발급한 키</h3>
   <ul class="keys" id="keys"></ul>
+  <div class="row" style="margin-top:10px"><button type="button" class="ghost" id="dongBtn">승인된 숙소 동 채우기</button></div>
+  <div class="msg" id="dongMsg" role="status" aria-live="polite"></div>
 </section>
 
 <section aria-labelledby="th">
@@ -229,6 +231,19 @@ function kakao$(){return KK||(KK=fetch("/api/config").then(r=>r.json()).then(j=>
   if(!j.kakaoJsKey)return no();const s=document.createElement("script");
   s.src="https://dapi.kakao.com/v2/maps/sdk.js?appkey="+encodeURIComponent(j.kakaoJsKey)+"&autoload=false&libraries=services";
   s.onload=()=>window.kakao&&kakao.maps?kakao.maps.load(()=>ok(kakao)):no();s.onerror=no;document.head.appendChild(s);})).catch(()=>{KK=null;throw 0;}));}
+// 좌표 → 성북구 행정동 이름 (카카오). 못 찾으면 빈 값 — 지어내지 않는다
+function dongOf(lat,lng){return kakao$().then(k=>new Promise(ok=>new k.maps.services.Geocoder().coord2RegionCode(+lng,+lat,(r,st)=>{
+  const h=st===k.maps.services.Status.OK&&r.find(x=>x.region_type==="H");ok(h&&h.region_2depth_name==="성북구"?h.region_3depth_name:"");}))).catch(()=>"");}
+// 이미 승인된 숙소: 승인 때 정한 좌표로 동 이름을 한 번 채운다
+$("dongBtn").onclick=async()=>{const m=$("dongMsg"),b=$("dongBtn");b.disabled=true;say(m,"동 이름이 없는 숙소를 찾는 중…");
+  const j=await api({action:"dong_missing"});
+  if(!j.ok){b.disabled=false;say(m,j.reason||"불러오지 못했습니다","bad");return;}
+  let ok=0;const miss=[];
+  for(const s of j.items){const d=await dongOf(s.lat,s.lng);
+    const r=d?await api({action:"set_dong",code:s.code,dong:d}):{ok:false};
+    if(r.ok)ok++;else miss.push(s.memo||s.code);}
+  b.disabled=false;
+  say(m,!j.items.length?"모든 승인 숙소에 동 이름이 있습니다.":`${ok}곳 채웠습니다.`+(miss.length?` 못 찾은 곳(성북구 밖이거나 지도 오류): ${miss.join(", ")}`:""),miss.length?"bad":"good");};
 function placeBox(box,a){
   const lat=box.querySelector("[data-lat]"),lng=box.querySelector("[data-lng]"),m=box.querySelector("[data-pm]"),mapEl=box.querySelector(".map");
   let map=null,mk=null;
@@ -281,7 +296,8 @@ function card(a){
     box.querySelectorAll("button[data-d]").forEach(b=>b.onclick=async()=>{
       const dec=b.dataset.d,body={action:"decide",id:a.id,decision:dec};
       if(dec==="approve"){body.lat=box.querySelector("[data-lat]").value.trim();body.lng=box.querySelector("[data-lng]").value.trim();
-        if(!body.lat||!body.lng){say(msg,"위도 · 경도를 넣어 주세요","bad");return;}}
+        if(!body.lat||!body.lng){say(msg,"위도 · 경도를 넣어 주세요","bad");return;}
+        body.dong=await dongOf(body.lat,body.lng);}   // 핀 위치의 행정동 (챗봇용. 못 찾으면 빈 값으로 승인)
       else if(!confirm("이 신청을 반려할까요? 숙박업자는 같은 키로 고쳐서 다시 신청할 수 있습니다."))return;
       box.querySelectorAll("button").forEach(x=>x.disabled=true);say(msg,"처리 중…");
       const j=await api(body);

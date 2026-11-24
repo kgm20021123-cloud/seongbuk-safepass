@@ -6,6 +6,8 @@
 .claude/settings.local.json
 .vercel/
 node_modules/
+# 숏폼 영상 작업 폴더(영상 · node_modules) — 서비스에 필요 없음
+video/
 
 # 깃허브에는 배포할 서비스만 올린다 — Claude 작업용 파일·팀 내부 문서는 올리지 않는다
 .claude/
