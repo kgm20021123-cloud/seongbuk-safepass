@@ -670,7 +670,7 @@ def list_apps(b):
             s = json.loads(cur[a["code"]]) if a.get("code") and cur.get(a["code"]) else None
             if s:
                 a["prev"] = {"lat": s.get("lat"), "lng": s.get("lng")}
-    return 200, {"ok": True, "items": items}
+    return 200, {"ok": True, "items": items, "view": bool(b.get("_view"))}   # view = 보기 전용 키로 들어옴
 
 
 def list_keys(b):
@@ -685,11 +685,13 @@ def history(b):
     kid = _s(b.get("kid"), 16)
     if not re.fullmatch(r"[0-9a-f]{8}", kid):
         return _fail("숙소 번호가 맞지 않습니다")
-    guests = [_guest_view(g) for g in store_guest_list(kid)]
+    view = bool(b.get("_view"))   # 보기 전용: 손님 코드(그 숙소 화면이 열리는 열쇠)는 숨기고, 「새로」 표시도 지우지 않음
+    guests = [] if view else [_guest_view(g) for g in store_guest_list(kid)]
     apps = [{k: a.get(k) for k in ("id", "kind", "status", "submittedAt", "decidedAt")}
             for a in store_app_list("") if a.get("kid") == kid]
-    store_new_clear(kid)
-    return 200, {"ok": True, "guests": guests, "apps": apps}
+    if not view:
+        store_new_clear(kid)
+    return 200, {"ok": True, "guests": guests, "apps": apps, "guestsHidden": view}
 
 
 def issue_key(b):
@@ -812,6 +814,8 @@ PUBLIC = {"open": open_key, "extract": extract, "photo": photo, "submit": submit
 ADMIN = {"list": list_apps, "keys": list_keys, "history": history, "issue_key": issue_key, "demo_key": demo_key,
          "reissue_key": reissue_key, "delete_stay": delete_stay, "decide": decide,
          "dong_missing": dong_missing, "set_dong": set_dong}
+# 보기 전용 관리자 키(ADMIN_VIEW_KEY, 2026-11-26 팀 요청 — 홈 화면에 공개): 아래 action 만. 승인 · 반려 · 삭제 · 키 발급 · 동 채우기는 못 함
+VIEW_OK = {"list", "keys", "history", "dong_missing"}
 
 
 def handle(body):
@@ -820,9 +824,13 @@ def handle(body):
         if a in PUBLIC:
             return PUBLIC[a](body)
         if a in ADMIN:
-            if not _secret_ok(body.get("adminKey"), "ADMIN_KEY"):
-                return _fail("관리자 키가 맞지 않습니다", 403)
-            return ADMIN[a](body)
+            if _secret_ok(body.get("adminKey"), "ADMIN_KEY"):
+                return ADMIN[a]({**body, "_view": False})
+            if _secret_ok(body.get("adminKey"), "ADMIN_VIEW_KEY"):
+                if a not in VIEW_OK:
+                    return _fail("보기 전용 관리자 키로는 바꿀 수 없습니다", 403)
+                return ADMIN[a]({**body, "_view": True})
+            return _fail("관리자 키가 맞지 않습니다", 403)
         return _fail("없는 action 입니다")
     except Exception as e:
         print(f"[register] {a} 오류: {type(e).__name__}: {e}"[:300], flush=True)

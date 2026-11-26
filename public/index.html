@@ -641,6 +641,16 @@ a.logo:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
 .home-ban[hidden]{display:none}
 @media(max-width:380px){.home-pass{padding:20px 16px 18px}.home-perf::before{left:-22px}.home-perf::after{right:-22px}.home-code{--cell:40px;--gap:5px;font-size:24px}}
 
+.home-note{max-width:560px;margin:22px auto 0;padding:16px 18px;border-radius:12px;background:var(--paper);border:1px solid var(--stone);border-left:4px solid var(--celadon);color:var(--giwa)}
+.home-note h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.home-note-s{font-size:11.5px;font-weight:400;color:var(--giwa-2);border:1px solid var(--stone);border-radius:4px;padding:0 5px}
+.home-note dl{margin:0;display:grid;gap:10px}
+.home-note dt{font-size:13px;color:var(--giwa-2)}
+.home-note dd{margin:2px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.home-note-c{font:600 17px/1.3 "IBM Plex Sans KR",sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+.home-note-h{flex-basis:100%;font-size:12.5px;color:var(--giwa-2)}
+@media(max-width:600px){.home-note{margin:18px 16px 0}}
+body.admview .adm-nv{display:none}
 .home-rows{max-width:1180px;margin:0 auto}
 .home-row{margin-top:30px}
 .home-rh{display:flex;align-items:center;gap:12px;padding:0 16px;margin-bottom:12px}
@@ -911,6 +921,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
     </div>
    </div>
   </section>
+  <aside class="home-note" id="hNote" aria-labelledby="hNoteT"></aside>
   <div class="home-rows" id="hRows"></div>
 </main>
 <div class="sheet" id="hsheet" hidden onclick="if(event.target===this)hsClose()"><div class="hs-box" role="dialog" aria-modal="true" aria-labelledby="hsT" id="hsBox"></div></div>
@@ -948,7 +959,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
     <div class="demo-tog-row"><button type="button" class="demo-tog" onclick="const d=document.getElementById('demoPanel');d.classList.toggle('fold');this.textContent=d.classList.contains('fold')?'시연 패널 펼치기 ▾':'시연 패널 접기 ▴'">시연 패널 접기 ▴</button></div>
     <div>
       <h4>0. 관리자</h4>
-      <div class="adm-row"><button type="button" class="demo-tog" onclick="admOpenList()">숙소 신청 현황 열기</button><button type="button" class="demo-tog" onclick="admDemoKeys()">시연 숙소 키 받기</button></div>
+      <div class="adm-row"><button type="button" class="demo-tog" onclick="admOpenList()">숙소 신청 현황 열기</button><button type="button" class="demo-tog adm-nv" onclick="admDemoKeys()">시연 숙소 키 받기</button></div>
       <div id="admKeys" class="note"></div>
       <p class="note">홈 시연 코드: 숙소 A <b>SBDEMA</b> · 숙소 B <b>SBDEMB</b></p>
     </div>
@@ -3158,6 +3169,7 @@ const T13={
   wxT:"Weather",dustT:"Fine dust",todayT:"Today's notices",
   pharmT:"Pharmacies",pharmS:"Pharmacies open now near you are on the SOS screen.",erT:"Emergency rooms",erS:"The nearest emergency rooms are on the SOS screen.",
   callT:"Emergency numbers",e119:"Fire and ambulance",e112:"Police",openSos:"Open the SOS screen",
+  noteT:"Demo codes to try SafePass",noteS:"Sample",noteA:"Stay A code",noteAH:"Enter it in “Find my stay” above.",noteR:"Stay registration key",noteV:"View-only admin key",noteVH:"Can only view applications — cannot approve or delete.",
   adminT:"Admin mode",adminL:"Admin key",adminGo:"Enter",adminBad:"The admin key is not correct.",adminNet:"Could not reach the server. Try again."},
  zh:{menu:"菜单",lang:"语言",reg:"住宿登记申请",admin:"管理员模式",adminOff:"退出管理员模式",home:"首页",
   privT:"隐私说明",privD:"本设备只保存住宿代码和日期（方便再次打开）以及语言、字号等画面设置，不保存姓名或电话。您的位置只在此画面中使用，不会保存，也不会发送到我们的服务器。",
@@ -3171,6 +3183,7 @@ const T13={
   wxT:"天气",dustT:"细颗粒物",todayT:"今日提醒",
   pharmT:"药店",pharmS:"附近正在营业的药店可在SOS页面查看。",erT:"急诊室",erS:"最近的急诊室可在SOS页面查看。",
   callT:"紧急电话",e119:"火灾·急救",e112:"警察",openSos:"打开SOS页面",
+  noteT:"体验 SafePass 的演示代码",noteS:"示例",noteA:"住宿A代码",noteAH:"请输入到上方的“查找我的住宿”。",noteR:"住宿登记密钥",noteV:"仅查看的管理员密钥",noteVH:"只能查看申请，不能批准或删除。",
   adminT:"管理员模式",adminL:"管理员密钥",adminGo:"进入",adminBad:"管理员密钥不正确。",adminNet:"无法连接服务器，请重试。"},
  ja:{menu:"メニュー",lang:"言語",reg:"宿泊施設の登録申請",admin:"管理者モード",adminOff:"管理者モードを終了",home:"ホーム",
   privT:"プライバシー",privD:"この端末に保存するのは、宿泊コードと日付（あとで開き直すため）と、言語・文字サイズなどの画面設定だけです。名前や電話番号は保存しません。現在地はこの画面の中だけで使い、保存もサーバーへの送信もしません。",
@@ -3184,6 +3197,7 @@ const T13={
   wxT:"天気",dustT:"PM",todayT:"今日のお知らせ",
   pharmT:"薬局",pharmS:"今開いている近くの薬局はSOS画面で確認できます。",erT:"救急室",erS:"近くの救急室はSOS画面で確認できます。",
   callT:"緊急連絡先",e119:"火事・救急",e112:"警察",openSos:"SOS画面を開く",
+  noteT:"SafePass お試し用デモコード",noteS:"サンプル",noteA:"宿泊先Aのコード",noteAH:"上の「宿泊先を探す」に入力してください。",noteR:"宿泊先登録キー",noteV:"閲覧専用の管理者キー",noteVH:"申請を見るだけで、承認・削除はできません。",
   adminT:"管理者モード",adminL:"管理者キー",adminGo:"入る",adminBad:"管理者キーが正しくありません。",adminNet:"サーバーに接続できませんでした。もう一度お試しください。"},
  ko:{menu:"메뉴",lang:"언어",reg:"숙소 등록 신청",admin:"관리자 모드",adminOff:"관리자 모드 끝내기",home:"홈으로",
   privT:"개인정보 안내",privD:"이 기기에는 숙소 코드와 날짜(다시 열 수 있도록), 언어 · 글자 크기 같은 화면 설정만 저장해요. 이름이나 전화번호는 저장하지 않아요. 내 위치는 이 화면 안에서만 쓰고, 저장하거나 서버로 보내지 않아요.",
@@ -3197,6 +3211,7 @@ const T13={
   wxT:"날씨",dustT:"미세먼지",todayT:"오늘 알림",
   pharmT:"약국",pharmS:"지금 문을 연 가까운 약국은 SOS 화면에서 볼 수 있어요.",erT:"응급실",erS:"가까운 응급실은 SOS 화면에서 볼 수 있어요.",
   callT:"비상 연락처",e119:"화재·구급",e112:"경찰",openSos:"SOS 화면 열기",
+  noteT:"세이프패스 체험용 시연 코드",noteS:"샘플",noteA:"숙소 A 숙소 코드",noteAH:"위 「나의 숙소 찾기」에 넣어 보세요.",noteR:"숙소 등록 키",noteV:"보기 전용 관리자 키",noteVH:"신청 현황만 볼 수 있고 승인 · 삭제는 못 해요.",
   adminT:"관리자 모드",adminL:"관리자 키",adminGo:"들어가기",adminBad:"관리자 키가 맞지 않아요.",adminNet:"서버에 연결하지 못했어요. 다시 해 주세요."}
 };
 ICP.train='<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4M8.5 14h.01M15.5 14h.01"/>';
@@ -3257,11 +3272,17 @@ function homeData(){
     {ph:hPh("","phone"),title:u.callT,line:`119, 112, 1330, 120`,sheet:`<div class="hs-tel">${[["119",u.e119],["112",u.e112],["1330",t.h1.replace(/^1330\s*/,"")],["120",t.h2.replace(/^120\s*/,"")]].map(([n,l])=>`<a href="tel:${n}"><b>${n}</b><span>${esc(l)}</span></a>`).join("")}</div>`}];
   return R;
 }
+// 홈 공지: 체험용 시연 코드 (2026-11-26 팀 요청 — 홈에 공개). 손님 코드는 넣지 않는다. 진짜 관리자 키는 절대 넣지 않는다
+const HOME_NOTE={stayA:"SBDEMA",reg:"DEMO-RUTV5I6K35YP",view:"VIEW-JFFSATQ2VNUY"};
+function renderNote(u){const c=T4[S.lang].copy,row=(t,v,h)=>`<dt>${esc(t)}</dt><dd><span class="home-note-c">${esc(v)}</span><button type="button" class="copy" data-v="${esc(v)}" onclick="copyText(this,this.dataset.v)">${esc(c)}</button><span class="home-note-h">${esc(h)}</span></dd>`;
+  $id("hNote").innerHTML=`<h2 id="hNoteT">${esc(u.noteT)} <span class="home-note-s">${esc(u.noteS)}</span></h2><dl>
+    ${row(u.noteA,HOME_NOTE.stayA,u.noteAH)}${row(u.noteR,HOME_NOTE.reg,"☰ → "+u.reg)}${row(u.noteV,HOME_NOTE.view,"☰ → "+u.admin+" · "+u.noteVH)}</dl>`;}
 function renderHome(){
   const u=T13[S.lang];
   heroGate(u);$id("hHeroS").textContent=u.heroS;$id("hT").textContent=u.findT;$id("hS").textContent=u.findS;$id("hGo").textContent=u.find;
   $id("hCode").setAttribute("aria-label",u.code);$id("hCode").setAttribute("aria-describedby","hS");
   $id("hMsg").textContent=S.hMsg?u[S.hMsg]:"";
+  renderNote(u);
   $id("hBan").hidden=!S.qrBan;$id("hBan").textContent=S.qrBan?u[S.qrBan]:"";   // 잘못된 QR · 기간이 끝난 QR
   const R=homeData(),box=$id("hRows");
   // 다시 그려도 가로 위치 · 초점을 지킨다
@@ -3521,7 +3542,7 @@ document.addEventListener("click",e=>{if(!$id("menuPop").hidden&&!e.target.close
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
   if(!$id("menuPop").hidden){menuOpen(false);$id("menuBtn").focus();}else if(!$id("hsheet").hidden)hsClose();else if(!$id("admDlg").hidden)admClose();});
 // 관리자 모드: 키는 이 변수에만 (코드 · 주소 · 브라우저 저장소에 남기지 않음 → 새로고침하면 다시 입력)
-var ADMIN_KEY="";   // var: render() 가 먼저 불려도 읽을 수 있게
+var ADMIN_KEY="",ADMIN_VIEW=false;   // var: render() 가 먼저 불려도 읽을 수 있게. ADMIN_VIEW = 보기 전용 키
 const regPost=body=>fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json().then(j=>({st:r.status,j}))).catch(()=>({st:0,j:null}));
 function adminMenu(){menuOpen(false);if(ADMIN_KEY){location.reload();return;}const u=T13[S.lang];
   $id("admT").textContent=u.adminT;$id("admL").textContent=u.adminL;$id("admGo").textContent=u.adminGo;$id("admX").textContent=u.close;$id("admMsg").textContent="";
@@ -3530,14 +3551,14 @@ function admClose(){$id("admDlg").hidden=true;$id("admKey").value="";$id("menuBt
 $id("admForm").onsubmit=async e=>{e.preventDefault();const k=$id("admKey").value.trim(),u=T13[S.lang];if(!k)return;
   $id("admGo").disabled=true;const {st,j}=await regPost({action:"list",status:"pending",adminKey:k});$id("admGo").disabled=false;
   if(!j||!j.ok){$id("admMsg").textContent=st===403?u.adminBad:u.adminNet;return;}
-  ADMIN_KEY=k;$id("admKey").value="";$id("admDlg").hidden=true;document.body.classList.add("admin");
+  ADMIN_KEY=k;ADMIN_VIEW=!!j.view;document.body.classList.toggle("admview",ADMIN_VIEW);$id("admKey").value="";$id("admDlg").hidden=true;document.body.classList.add("admin");
   if(S.home){S.fromHome=true;showHomeView(false);}
   $id("app").classList.remove("nodemo");$id("demoBtn").setAttribute("aria-pressed","true");render();if(map)setTimeout(()=>{map.relayout();drawMarkers();},50);};
 function admOpenList(){if(!ADMIN_KEY)return;const box=$id("admFrameBox");
   if(!box.firstChild){const f=document.createElement("iframe");f.className="adm-frame";f.title="숙소 신청 현황";f.src="admin.html";
     f.addEventListener("load",()=>{if(ADMIN_KEY)f.contentWindow.postMessage({type:"sp-admin-key",key:ADMIN_KEY},location.origin);});box.appendChild(f);}
   $id("admSheet").hidden=false;}
-async function admDemoKeys(){if(!ADMIN_KEY)return;const el=$id("admKeys");el.textContent="받는 중…";
+async function admDemoKeys(){if(!ADMIN_KEY||ADMIN_VIEW)return;const el=$id("admKeys");el.textContent="받는 중…";
   const {j}=await regPost({action:"demo_key",adminKey:ADMIN_KEY});
   el.innerHTML=j&&j.ok?`시연 숙소 키 1개 (이 숙소의 등록 · 수정에 계속 씀. 다시 보여 주지 않으니 지금 복사해 두세요) · <a href="register.html" target="_blank" rel="noopener">숙소 등록 화면</a><br><b>${esc(j.key)}</b> <button type="button" class="copy" onclick="copyText(this,'${esc(j.key)}')">${esc(T4[S.lang].copy)}</button>`:esc((j&&j.reason)||"받지 못했어요");}
 

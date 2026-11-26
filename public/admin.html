@@ -55,6 +55,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0;font-si
 dt{color:var(--giwa-2)}
 dd{margin:0;overflow-wrap:anywhere}
 .result{border-top:1px solid var(--stone-2);margin-top:12px;padding-top:10px}
+body.view .nv{display:none!important} /* 보기 전용 관리자 키: 바꾸는 버튼은 숨김 (서버도 막음) */
 .code{font:600 1.6rem/1 "IBM Plex Sans KR",sans-serif;letter-spacing:.12em;color:var(--celadon);font-variant-numeric:tabular-nums}
 .qr img{display:block;max-width:100%;height:auto;margin-top:8px;background:#fff}
 .newkey{border:1px solid var(--celadon);background:var(--celadon-s);border-radius:6px;padding:10px 12px;margin-top:10px}
@@ -96,10 +97,11 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
 </section>
 
 <div id="main" hidden>
+<p class="msg good" id="viewNote" hidden>보기 전용 관리자 키로 들어왔습니다. 신청 현황과 키 목록만 볼 수 있고, 승인 · 반려 · 삭제 · 키 발급은 할 수 없습니다. 손님 코드는 보이지 않습니다.</p>
 <section aria-labelledby="kh">
   <h2 id="kh">숙소 키</h2>
   <p class="small" style="margin:0">숙소마다 키 1개. 숙박업자는 이 키로 등록하고, 나중에 같은 키로 고쳐서 다시 신청합니다. 새 키는 <strong>지금 한 번만</strong> 보여 줍니다.</p>
-  <form id="issueF" class="row" novalidate>
+  <form id="issueF" class="row nv" novalidate>
     <div><label for="memo">숙소 이름 메모</label><input id="memo" maxlength="60" placeholder="예: 성북동 ○○ 게스트하우스"></div>
     <button id="issueBtn">숙소 키 발급</button>
     <button type="button" class="ghost" id="demoBtn">시연 키 받기</button>
@@ -108,7 +110,7 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
   <div id="newKey"></div>
   <h3 style="font-size:1.05rem;margin-top:16px">발급한 키</h3>
   <ul class="keys" id="keys"></ul>
-  <div class="row" style="margin-top:10px"><button type="button" class="ghost" id="dongBtn">승인된 숙소 동 채우기</button></div>
+  <div class="row nv" style="margin-top:10px"><button type="button" class="ghost" id="dongBtn">승인된 숙소 동 채우기</button></div>
   <div class="msg" id="dongMsg" role="status" aria-live="polite"></div>
 </section>
 
@@ -136,7 +138,7 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
 const $=id=>document.getElementById(id);
 const STN={pending:"대기",approved:"승인",rejected:"반려",replaced:"새 신청으로 바뀜"};
 const KIND={guesthouse:"게스트하우스",hanok:"한옥",minbak:"민박",hotel:"호텔"};
-let AK="",status="pending";
+let AK="",status="pending";let VIEW=false;
 
 async function api(body){
   try{const r=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,adminKey:AK})});return await r.json();}
@@ -154,6 +156,7 @@ $("akF").onsubmit=async e=>{e.preventDefault();
   const j=await api({action:"list",status});
   $("akBtn").disabled=false;
   if(!j.ok){AK="";say($("akMsg"),j.reason||"오류","bad");return;}
+  VIEW=!!j.view;document.body.classList.toggle("view",VIEW);$("viewNote").hidden=!VIEW;
   $("ak").value="";$("login").hidden=true;$("main").hidden=false;$("out").hidden=false;draw(j.items);loadKeys();};
 $("out").onclick=()=>{AK="";location.reload();};
 // 세이프패스 관리자 모드(index.html)가 이 화면을 품을 때: 키는 같은 출처 postMessage 로만 받는다 (주소에 넣지 않음)
@@ -181,8 +184,8 @@ async function loadKeys(){const j=await api({action:"keys"});
   $("keys").innerHTML=j.items.length?j.items.slice().reverse().map(k=>`<li><span><b>${esc(k.memo)}</b>${k.demo?'<span class="tag sample">샘플</span>':""}
       ${k.new?`<span class="tag fresh">새로 ${esc(k.new)}</span>`:""}
       <br><span class="small">발급 ${esc(k.createdAt)} · ${k.code?`숙소 번호 ${esc(k.code)}`:"아직 승인 전"}${k.pending?" · 대기 중인 신청 있음":""}</span></span>
-      <span class="row" style="margin-top:0"><button type="button" class="ghost mini" data-hist="${esc(k.kid)}" aria-expanded="false">발급 내역</button><button type="button" class="warn mini" data-kid="${esc(k.kid)}" data-memo="${esc(k.memo)}">키 다시 발급</button>
-      <button type="button" class="warn mini" data-del="${esc(k.kid)}" data-memo="${esc(k.memo)}" data-code="${esc(k.code||"")}" data-pend="${k.pending?1:""}">삭제</button></span><div class="hist" data-h="${esc(k.kid)}" hidden></div></li>`).join("")
+      <span class="row" style="margin-top:0"><button type="button" class="ghost mini" data-hist="${esc(k.kid)}" aria-expanded="false">발급 내역</button><button type="button" class="warn mini nv" data-kid="${esc(k.kid)}" data-memo="${esc(k.memo)}">키 다시 발급</button>
+      <button type="button" class="warn mini nv" data-del="${esc(k.kid)}" data-memo="${esc(k.memo)}" data-code="${esc(k.code||"")}" data-pend="${k.pending?1:""}">삭제</button></span><div class="hist" data-h="${esc(k.kid)}" hidden></div></li>`).join("")
     :'<li class="small">아직 발급한 키가 없습니다</li>';}
 /* ----- 삭제: 키 목록 · 신청 현황 둘 다 이 함수 하나 (서버 delete_stay 가 승인본 · 사진 · 신청서 · 키를 지움) ----- */
 async function delStay(kid,name,code,more,msgEl){
@@ -201,8 +204,8 @@ async function showHist(b){const box=$("keys").querySelector(`[data-h="${b.datas
   if(!j.ok){box.textContent=j.reason||"불러오지 못했습니다";return;}
   const g=j.guests.map(x=>`<li><b>${esc(x.code)}</b> · ${esc(x.in)} – ${esc(x.out)} · ${esc(GSTN[x.state]||x.state)} <span class="small">· 만든 시각 ${esc(x.createdAt)}${x.endedAt?` · 끝낸 시각 ${esc(x.endedAt)}`:""}</span></li>`).join("");
   const a=j.apps.map(x=>`<li>${x.kind==="edit"?"수정 신청":"새 신청"} · ${esc(STN[x.status]||x.status)} <span class="small">· 신청 ${esc(x.submittedAt)}${x.decidedAt?` · 결정 ${esc(x.decidedAt)}`:""}</span></li>`).join("");
-  box.innerHTML=`<h4>손님 코드 (숙박업자가 만듦, 최근 200개)</h4><ul>${g||'<li class="small">아직 없습니다</li>'}</ul><h4>숙소 정보 신청</h4><ul>${a||'<li class="small">없습니다</li>'}</ul>`;
-  const t=b.closest("li").querySelector(".tag.fresh");if(t)t.remove();}
+  box.innerHTML=`<h4>손님 코드 (숙박업자가 만듦, 최근 200개)</h4><ul>${j.guestsHidden?'<li class="small">보기 전용 키에서는 손님 코드를 숨깁니다</li>':g||'<li class="small">아직 없습니다</li>'}</ul><h4>숙소 정보 신청</h4><ul>${a||'<li class="small">없습니다</li>'}</ul>`;
+  const t=!VIEW&&b.closest("li").querySelector(".tag.fresh");if(t)t.remove();}
 $("keys").onclick=async e=>{const h=e.target.closest("button[data-hist]");if(h){showHist(h);return;}
   const del=e.target.closest("button[data-del]");
   if(del){del.disabled=true;await delStay(del.dataset.del,del.dataset.memo,del.dataset.code,!!del.dataset.pend,$("issueMsg"));del.disabled=false;return;}
@@ -278,12 +281,12 @@ function card(a){
    ${row("방",[{private:"개인실",entire:"집 전체",shared:"다인실"}[r.type],r.guests?r.guests+"인":"",(s.photos||[]).length?"사진 "+s.photos.length+"장":""].filter(Boolean).join(" · "))}
    ${row("체크인 · 아웃",[s.checkIn,s.checkOut].filter(Boolean).join(" / "))}${row("대표 전화",s.tel)}${row("대표 이메일",s.email)}
    ${row("신청 시각",a.submittedAt)}${row("결정 시각",a.decidedAt)}</dl>
-   <div class="row" style="margin-top:0"><button type="button" class="ghost mini" data-pv>손님 화면으로 미리보기</button><button type="button" class="warn mini" data-del>숙소 삭제</button></div>`;
+   <div class="row" style="margin-top:0"><button type="button" class="ghost mini" data-pv>손님 화면으로 미리보기</button><button type="button" class="warn mini nv" data-del>숙소 삭제</button></div>`;
   d.querySelector("[data-del]").onclick=async e=>{const b=e.currentTarget;b.disabled=true;
     if(!await delStay(a.kid,n.ko||n.en||a.memo||"이 숙소",a.code||"",true,$("listMsg")))b.disabled=false;else $("listMsg").scrollIntoView({block:"nearest"});};
   d.querySelector("[data-pv]").onclick=()=>pvOpen({...s,lat:a.lat||(a.prev&&a.prev.lat),lng:a.lng||(a.prev&&a.prev.lng)});
   if(a.status==="pending"){
-    const box=document.createElement("div");box.className="result";
+    const box=document.createElement("div");box.className="result nv";
     box.innerHTML=`<h3 style="font-size:1.05rem">숙소 위치</h3>
      <div class="map" hidden aria-label="숙소 위치 지도 (핀을 끌어 옮길 수 있음)"></div>
      <div class="row"><div><label for="lat_${esc(a.id)}">위도</label><input id="lat_${esc(a.id)}" data-lat inputmode="decimal" placeholder="예: 37.5894"></div>

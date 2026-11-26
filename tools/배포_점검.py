@@ -100,7 +100,9 @@ else:
 
 # 3) 키 값이 다른 파일에 들어갔는지
 # 키 칸만 본다 (이름에 KEY · Key 가 들어간 것). 서비스 이름(culturalEventInfo, LOCALDATA_… 등)은 코드에 원래 들어 있어도 되는 값
-secrets = [v for k, v in envv.items() if "key" in k.lower() and len(v) >= 12 and not v.startswith("http")]
+# ADMIN_VIEW_KEY(보기 전용 관리자 키)는 홈 화면에 일부러 공개한다 — 2026-11-26 팀 결정. 이 키 하나만 예외
+PUBLIC_OK = {"ADMIN_VIEW_KEY"}
+secrets = [v for k, v in envv.items() if "key" in k.lower() and k not in PUBLIC_OK and len(v) >= 12 and not v.startswith("http")]
 secrets = [s for v in secrets for s in v.split(",") if len(s.strip()) >= 12]
 leak = []
 for f in files:
