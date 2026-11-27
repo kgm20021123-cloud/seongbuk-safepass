@@ -420,12 +420,14 @@ def handle(body):
 
     extra = []
     # 한양도성 영문 설명: 원문 그대로 + 출처 (규칙 10)
+    # 출처는 원문 제목이 맞든 안 맞든 이 문서를 인용했으면 한 번 붙인다 (성북구청 한양도성 문서에는 붙이지 않는다)
     if any(c["doc"] == HANYANG_DOC for c in used):
         rows = _hanyang_rows()
         for title in r.get("hanyang") or []:
             row = rows.get(str(title).strip().lower())
             if row:
-                extra.append(f"{row[0]}: \"{row[1]}\"\n{HANYANG_NOTE}")
+                extra.append(f"{row[0]}: \"{row[1]}\"")
+        extra.append(HANYANG_NOTE)
     # 오래된 자료의 기준일 (규칙 9)
     for d in sources:
         if d in OLD_DOCS:
