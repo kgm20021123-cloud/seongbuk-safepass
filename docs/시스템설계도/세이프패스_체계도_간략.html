@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>성북 세이프패스 체계도 (간략)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#fff}
+  svg{display:block;width:2000px;height:1070px;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+  .t{font-size:38px;font-weight:700;text-anchor:middle}
+  .b{font-size:25px;font-weight:400;text-anchor:middle;fill:#2b2f36}
+  .lb{font-size:25px;font-weight:700}
+</style>
+</head>
+<body>
+<!-- 2026-11-26 기준. 흐름 · 크기 · 색은 팀원 정책제안 그림, 내용은 시스템설계도(지금 서비스)에 맞춤 -->
+<svg viewBox="0 0 2000 1070" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ttl">
+  <title id="ttl">성북 세이프패스 체계도 (간략)</title>
+  <defs>
+    <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b5a"/></marker>
+    <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3a6db5"/></marker>
+    <marker id="aS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#55607a"/></marker>
+    <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d7263d"/></marker>
+  </defs>
+
+  <!-- 위 줄 -->
+  <text x="664" y="26" class="lb" fill="#2f6b5a" text-anchor="middle">① 등록 신청 · 승인</text>
+  <text x="1338" y="26" class="lb" fill="#2f6b5a" text-anchor="middle">② 체크인 때 QR 전달</text>
+
+  <rect x="30" y="52" width="592" height="302" rx="10" fill="#2f6b5a"/>
+  <text x="326" y="152" class="t" fill="#fff">성북구청</text>
+  <text x="326" y="250" class="b" style="fill:#fff">숙소 등록 신청 확인 · 승인</text>
+  <text x="326" y="290" class="b" style="fill:#fff">숙소 키 발급 · 정보 관리</text>
+
+  <rect x="706" y="54" width="590" height="298" rx="10" fill="#e3ede8" stroke="#2f6b5a" stroke-width="3"/>
+  <text x="1001" y="152" class="t" fill="#2f6b5a">등록 숙소</text>
+  <text x="1001" y="250" class="b">숙박업자가 숙소 등록 신청</text>
+  <text x="1001" y="290" class="b">승인 뒤 손님마다 QR 발급</text>
+
+  <rect x="1382" y="54" width="588" height="298" rx="10" fill="#e6edf8" stroke="#3a6db5" stroke-width="3"/>
+  <text x="1676" y="152" class="t" fill="#2d5fa8">외국인 관광객</text>
+  <text x="1676" y="250" class="b">QR 한 번 스캔 (앱 설치 없음)</text>
+  <text x="1676" y="290" class="b">영어 · 중국어 · 일본어 · 한국어</text>
+
+  <!-- ①: 숙소가 신청(←), 구청이 승인(→) -->
+  <path d="M698,178 L638,178" stroke="#2f6b5a" stroke-width="4" marker-end="url(#aG)"/>
+  <text x="664" y="160" class="b" style="font-size:20px;fill:#2f6b5a">신청</text>
+  <path d="M630,228 L690,228" stroke="#2f6b5a" stroke-width="4" marker-end="url(#aG)"/>
+  <text x="664" y="262" class="b" style="font-size:20px;fill:#2f6b5a">승인</text>
+  <path d="M1305,203 L1367,203" stroke="#2f6b5a" stroke-width="4" marker-end="url(#aG)"/>
+
+  <!-- ③ 갈래 -->
+  <text x="1190" y="410" class="lb" fill="#2d5fa8" text-anchor="middle">③ 내 숙소 기준 · 필요한 순간에 안내</text>
+  <path d="M1676,354 L1676,438" stroke="#3a6db5" stroke-width="3.5" fill="none"/>
+  <path d="M910,438 L1768,438" stroke="#3a6db5" stroke-width="3.5" fill="none"/>
+  <path d="M910,438 L910,456" stroke="#3a6db5" stroke-width="3.5" marker-end="url(#aB)"/>
+  <path d="M1339,438 L1339,456" stroke="#3a6db5" stroke-width="3.5" marker-end="url(#aB)"/>
+  <path d="M1768,438 L1768,456" stroke="#3a6db5" stroke-width="3.5" marker-end="url(#aB)"/>
+
+  <!-- 가운데 줄 -->
+  <rect x="30" y="437" width="592" height="282" rx="10" fill="#ebedf0"/>
+  <text x="326" y="525" class="t" fill="#4f5d75">공공데이터 · AI 연계</text>
+  <text x="326" y="600" class="b">기상청 · 에어코리아 · 한국관광공사 · 서울시</text>
+  <text x="326" y="638" class="b">국립중앙의료원 · 행정안전부 · 소방청</text>
+  <text x="326" y="676" class="b">AI 챗봇 · 번역은 공식 문서 근거로만</text>
+  <path d="M630,589 L692,589" stroke="#55607a" stroke-width="4" marker-end="url(#aS)"/>
+
+  <rect x="707" y="461" width="406" height="256" rx="10" fill="#faf8ef" stroke="#e5e0cc" stroke-width="3"/>
+  <text x="910" y="536" class="t" fill="#1f2329">오늘 안내</text>
+  <text x="910" y="618" class="b">날씨 · 미세먼지 · 축제</text>
+  <text x="910" y="656" class="b">날씨에 맞춘 반나절 코스</text>
+
+  <rect x="1136" y="461" width="406" height="256" rx="10" fill="#faf8ef" stroke="#e5e0cc" stroke-width="3"/>
+  <text x="1339" y="536" class="t" fill="#1f2329">생활 정보</text>
+  <text x="1339" y="618" class="b">쓰레기 배출 · 교통 · 와이파이</text>
+  <text x="1339" y="656" class="b">가까운 시설 · 걷는 길</text>
+
+  <rect x="1565" y="461" width="406" height="256" rx="10" fill="#f8e1e5" stroke="#d7263d" stroke-width="3"/>
+  <text x="1768" y="536" class="t" fill="#d7263d">SOS</text>
+  <text x="1768" y="604" class="b">112 · 119 · 1330</text>
+  <text x="1768" y="642" class="b">한국어 숙소 주소 카드</text>
+  <text x="1768" y="680" class="b">응급실 · 약국 · AED · 대피소</text>
+
+  <!-- 아래 줄 -->
+  <path d="M910,727 L910,792" stroke="#55607a" stroke-width="4" stroke-dasharray="12,8" marker-end="url(#aS)"/>
+  <path d="M1768,727 L1768,792" stroke="#d7263d" stroke-width="4" marker-end="url(#aR)"/>
+
+  <rect x="707" y="814" width="824" height="213" rx="10" fill="#fff" stroke="#55607a" stroke-width="3" stroke-dasharray="14,8"/>
+  <text x="1119" y="906" class="b" style="fill:#4f5d75"><tspan font-weight="700">④ 환류 (도입 시)</tspan>: 「정보가 틀렸어요」 신고</text>
+  <text x="1119" y="946" class="b" style="fill:#4f5d75">→ 구청이 정보 갱신 · 언어별 · 시간대별 수요 파악</text>
+  <path d="M707,920 L326,920 L326,735" stroke="#55607a" stroke-width="4" stroke-dasharray="12,8" fill="none" marker-end="url(#aS)"/>
+
+  <rect x="1565" y="814" width="406" height="213" rx="10" fill="#fff" stroke="#d7263d" stroke-width="3"/>
+  <text x="1768" y="906" class="b" style="fill:#d7263d;font-weight:700">연계 기관</text>
+  <text x="1768" y="946" class="b" style="fill:#d7263d;font-weight:700">경찰 · 소방 · 1330</text>
+</svg>
+</body>
+</html>
