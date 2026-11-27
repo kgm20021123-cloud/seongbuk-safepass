@@ -507,8 +507,10 @@ body.night .sosbtn{animation:sospulse 1.6s ease-in-out infinite}
 /* 사용법: 실제 화면에서 그 버튼만 밝게 비추고(구멍) 옆에 말풍선, 아래(또는 위)에 넘기기 막대 */
 .onb{position:fixed;inset:0;z-index:250}
 .onb[hidden]{display:none}
-.onb-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(20,28,36,.66);pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
+.onb-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(20,28,36,.66);pointer-events:none}
 .onb-tip{position:fixed;width:min(340px,calc(100vw - 32px));background:var(--paper);color:var(--giwa);border-radius:14px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.onb-tip::before{content:"";position:absolute;left:var(--ax,50%);width:14px;height:14px;background:var(--paper);transform:translateX(-50%) rotate(45deg)}
+.onb-tip.down::before{top:-7px}.onb-tip.up::before{bottom:-7px}
 .onb-tip h3{margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--serif);font-weight:400;font-synthesis:none;font-size:19px}
 .onb-tip h3 small{font-family:var(--sans);font-size:13.5px;color:var(--giwa-2)}
 .onb-tip p{margin:0;font-size:15.5px;line-height:1.55}
@@ -517,6 +519,7 @@ body.night .sosbtn{animation:sospulse 1.6s ease-in-out infinite}
 .onb-lang button.on{background:var(--giwa);color:#fff}
 .onb-bar{position:fixed;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:14px;padding:8px 8px 8px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .onb-bar.bot{bottom:calc(12px + env(safe-area-inset-bottom))}.onb-bar.top{top:12px}
+@media(min-width:951px){.onb-bar.top{top:6px;padding:4px 4px 4px 14px}.onb-bar.top button{min-height:40px}}
 .onb-dots{display:flex;gap:5px;flex:1}.onb-dots i{width:7px;height:7px;border-radius:50%;background:var(--stone)}.onb-dots i.on{background:var(--celadon);width:18px;border-radius:4px}
 .onb-bar button{min-height:44px;padding:0 14px;font-size:15px}
 .onb-bar .act-sub{border:0;background:none;color:var(--giwa-2);text-decoration:underline;text-underline-offset:3px}
@@ -3000,15 +3003,16 @@ function renderOnb(){
   onbPlace();requestAnimationFrame(()=>requestAnimationFrame(onbPlace));
   el.querySelector(".act-main").focus({preventScroll:true});
 }
-// 구멍 · 말풍선 · 막대 자리: 대상이 화면 아래쪽이면 막대는 위, 말풍선은 대상 위
+// 구멍 · 말풍선 · 막대 자리. 막대: PC는 늘 위 가운데, 휴대전화는 대상이 아래쪽이면 위로(아래 탭을 가리지 않게)
+// 말풍선: 대상 아래에 자리가 있으면 아래, 없으면 위. 꼬리(화살표)가 대상 가운데를 가리킴
 function onbPlace(){const el=document.getElementById("onb");if(el.hidden)return;const es=onbEls(ONBL[ONB]);if(!es.length)return;
   const rs=es.map(e=>e.getBoundingClientRect()),g=6,L=Math.min(...rs.map(r=>r.left))-g,T=Math.min(...rs.map(r=>r.top))-g,R=Math.max(...rs.map(r=>r.right))+g,B=Math.max(...rs.map(r=>r.bottom))+g;
   const W=innerWidth,H=innerHeight,hole=el.querySelector(".onb-hole"),tip=el.querySelector(".onb-tip"),bar=el.querySelector(".onb-bar");
   Object.assign(hole.style,{left:L+"px",top:T+"px",width:(R-L)+"px",height:(B-T)+"px"});
-  const low=(T+B)/2>H*.55;bar.className="onb-bar "+(low?"top":"bot");
-  const th=tip.offsetHeight,tw=tip.offsetWidth,bh=bar.offsetHeight+24;
-  let y=low?T-12-th:B+12;y=Math.max(low?bh:12,Math.min(y,H-th-(low?12:bh)));
-  tip.style.left=Math.max(16,Math.min((L+R)/2-tw/2,W-tw-16))+"px";tip.style.top=y+"px";}
+  const top=matchMedia("(min-width:951px)").matches||(T+B)/2>H*.55;bar.className="onb-bar "+(top?"top":"bot");
+  const th=tip.offsetHeight,tw=tip.offsetWidth,bh=bar.getBoundingClientRect()[top?"bottom":"height"]+(top?10:24),minY=top?bh:12,maxY=H-th-(top?12:bh);
+  const down=B+14<=maxY||T-14-th<minY,y=Math.max(minY,Math.min(down?B+14:T-14-th,maxY)),x=Math.max(16,Math.min((L+R)/2-tw/2,W-tw-16));
+  tip.className="onb-tip "+(down?"down":"up");tip.style.left=x+"px";tip.style.top=y+"px";tip.style.setProperty("--ax",Math.max(18,Math.min((L+R)/2-x,tw-18))+"px");}
 // 누르면 다음, 옆으로 밀면 다음 · 이전, Esc 닫기 · 화살표
 (()=>{const el=document.getElementById("onb");let x0=null;
   el.addEventListener("click",e=>{if(!e.target.closest(".onb-tip,.onb-bar"))onbGo(1);});
