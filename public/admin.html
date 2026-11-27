@@ -183,7 +183,7 @@ async function loadKeys(){const j=await api({action:"keys"});
   if(!j.ok){$("keys").innerHTML=`<li class="small">${esc(j.reason||"불러오지 못했습니다")}</li>`;return;}
   $("keys").innerHTML=j.items.length?j.items.slice().reverse().map(k=>`<li><span><b>${esc(k.memo)}</b>${k.demo?'<span class="tag sample">샘플</span>':""}
       ${k.new?`<span class="tag fresh">새로 ${esc(k.new)}</span>`:""}
-      <br><span class="small">발급 ${esc(k.createdAt)} · ${k.code?`숙소 번호 ${esc(k.code)}`:"아직 승인 전"}${k.pending?" · 대기 중인 신청 있음":""}</span></span>
+      <br><span class="small">발급 ${esc(k.createdAt)} · ${k.code?`숙소 번호 ${esc(k.code)} (숙소 관리용 번호 — 승인된 정보와 손님 코드를 잇는 데 씀, 손님에게 주지 않음)`:"아직 승인 전"}${k.pending?" · 대기 중인 신청 있음":""}</span></span>
       <span class="row" style="margin-top:0"><button type="button" class="ghost mini" data-hist="${esc(k.kid)}" aria-expanded="false">발급 내역</button><button type="button" class="warn mini nv" data-kid="${esc(k.kid)}" data-memo="${esc(k.memo)}">키 다시 발급</button>
       <button type="button" class="warn mini nv" data-del="${esc(k.kid)}" data-memo="${esc(k.memo)}" data-code="${esc(k.code||"")}" data-pend="${k.pending?1:""}">삭제</button></span><div class="hist" data-h="${esc(k.kid)}" hidden></div></li>`).join("")
     :'<li class="small">아직 발급한 키가 없습니다</li>';}
@@ -318,7 +318,7 @@ function card(a){
 }
 function result(code){
   const w=document.createElement("div");
-  w.innerHTML=`<div class="small">숙소 번호 (안쪽 번호 — 손님에게 주지 않음)</div><div class="code">${esc(code)}</div>
+  w.innerHTML=`<div class="small">숙소 번호 (숙소 관리용 번호 — 승인된 정보와 손님 코드를 잇는 데 씀, 손님에게 주지 않음)</div><div class="code">${esc(code)}</div>
    <div class="small" style="margin-top:6px">손님 코드 · QR 은 숙박업자가 등록 화면에서 손님마다 체크인 · 체크아웃 날짜를 넣어 만듭니다 (관리자 승인 없음). 만든 내역은 위 「숙소 키」 목록의 「발급 내역」에서 봅니다.</div>`;
   return w;
 }

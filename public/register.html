@@ -19,6 +19,9 @@ header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
 header svg{color:var(--celadon);flex:none}
 header h1{font-size:1.45rem}
 header p{margin:0;color:var(--giwa-2);font-size:.9rem}
+.home-link{margin-left:auto;align-self:flex-start;white-space:nowrap;color:var(--celadon);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.draft{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+@media(max-width:520px){header{flex-wrap:wrap}.home-link{order:-1;flex-basis:100%;text-align:right;padding:0}header>div{flex:1 1 0;min-width:0}}
 .en{color:var(--giwa-2);font-size:.86em;font-weight:400}
 button .en{color:inherit;opacity:.85}
 .small{font-size:.86rem;color:var(--giwa-2)}
@@ -124,6 +127,7 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
 <header>
   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
   <div><h1>숙소 등록 <span class="en">Register your stay</span></h1><p>성북 세이프패스 — 외국인 손님용 안내에 숙소를 올립니다</p></div>
+  <a class="home-link" href="./">세이프패스 홈 <span class="en">Home</span></a>
 </header>
 
 <section id="gate" class="panel" aria-labelledby="gateH">
@@ -227,7 +231,7 @@ $("gateF").onsubmit=async e=>{e.preventDefault();
   if(!j.ok){say($("gateMsg"),j.reason||"열지 못했습니다","bad");return;}
   KEY=k;$("key").value="";$("gate").hidden=true;$("work").hidden=false;$("bar").hidden=false;
   ST=Object.assign(blank(),j.stay);ST.room=Object.assign(blank().room,j.stay.room||{});
-  showState(j);renderAll();postPv();window.scrollTo(0,0);};
+  showState(j);renderAll();postPv();window.scrollTo(0,0);await draftOffer();};
 function showState(j){
   const st={new:["새 등록","New listing"],pending:["승인 대기 중","Waiting for approval"],rejected:["반려됨 — 고쳐서 다시 신청해 주세요","Not approved — please edit and resubmit"],approved:["승인됨","Approved"]}[j.state];
   $("state").innerHTML=`<b>${esc(j.memo||"숙소")}</b><span>${esc(st[0])} <span class="en">${esc(st[1])}</span></span>
@@ -427,7 +431,7 @@ function bindPhotos(){const pick=$("pick");if(pick)pick.onchange=()=>{addPhotos(
 
 /* ---------- 미리보기: index.html?preview=1 을 품고, 같은 출처 postMessage 로 숙소 · 언어만 보낸다 (키는 보내지 않는다) ---------- */
 let pvT=0;
-function postPv(){if(!PV_READY||!ST)return;$("pvF").contentWindow.postMessage({type:"sp-preview",stay:ST,lang:LANG},location.origin);}
+function postPv(){if(DIRTY)draftSave();if(!PV_READY||!ST)return;$("pvF").contentWindow.postMessage({type:"sp-preview",stay:ST,lang:LANG},location.origin);}
 function postPvSoon(){clearTimeout(pvT);pvT=setTimeout(postPv,350);}
 addEventListener("message",e=>{if(e.origin===location.origin&&e.source===$("pvF").contentWindow&&e.data&&e.data.type==="sp-preview-ready"){PV_READY=true;postPv();}});
 $("pvBtn").onclick=()=>{document.body.classList.add("pv-open");$("pvX").focus();postPv();};
@@ -441,9 +445,21 @@ $("send").onclick=async()=>{const m=$("sendMsg");
   $("send").disabled=true;say(m,"보내는 중… · Sending…");
   const j=await api({action:"submit",key:KEY,stay:ST});$("send").disabled=false;
   if(!j.ok){say(m,j.reason||"오류","bad");return;}
-  DIRTY=false;showState({state:"pending",memo:$("state").querySelector("b").textContent,code:j.kind==="edit"?($("state").querySelector("strong")||{}).textContent:"",demo:!!document.querySelector("#state .badge")});
+  DIRTY=false;draftDel();showState({state:"pending",memo:$("state").querySelector("b").textContent,code:j.kind==="edit"?($("state").querySelector("strong")||{}).textContent:"",demo:!!document.querySelector("#state .badge")});
   say(m,j.kind==="edit"?"수정 신청을 보냈습니다. 승인 전까지는 지금 손님 화면이 그대로 보입니다 · Update submitted":"등록 신청을 보냈습니다. 처음 한 번만 관리자가 확인 · 승인하고, 그다음부터는 이 화면에서 손님마다 손님 코드 · QR 을 직접 만듭니다 · Submitted. After a one-time approval, you make guest codes here yourself","good");};
 addEventListener("beforeunload",e=>{if(DIRTY){e.preventDefault();e.returnValue="";}});
+/* ---------- 임시저장: 적던 칸을 이 기기 브라우저에만 (7일). 키는 남기지 않고, 키를 거른 값(해시 앞 16자)으로 어느 숙소 것인지만 가린다 ---------- */
+const DRAFT_DAYS=7;let DRAFT_ID="";
+async function draftId(){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("sp-draft:"+KEY));return [...new Uint8Array(b)].slice(0,8).map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){return "";}}
+function draftGet(){try{const x=JSON.parse(localStorage.getItem("sp_reg_draft")||"null");if(!x||Date.now()-x.at>DRAFT_DAYS*864e5){localStorage.removeItem("sp_reg_draft");return null;}return x;}catch(e){return null;}}
+function draftSave(){if(!DRAFT_ID||!ST)return;try{localStorage.setItem("sp_reg_draft",JSON.stringify({id:DRAFT_ID,at:Date.now(),st:ST,unsure:[...UNSURE]}));}catch(e){}}
+function draftDel(){try{localStorage.removeItem("sp_reg_draft");}catch(e){}}
+async function draftOffer(){DRAFT_ID=await draftId();const x=draftGet();if(!x||x.id!==DRAFT_ID)return;
+  const t=new Date(x.at),w=`${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}`,box=document.createElement("div");
+  box.className="draft";box.innerHTML=`<span>이 기기에 적던 내용이 있습니다 (${esc(w)} 저장) <span class="en">You have unsent changes on this device</span></span><button type="button" class="mini">이어서 쓰기 <span class="en">Continue</span></button><button type="button" class="ghost mini">버리기 <span class="en">Discard</span></button>`;
+  $("state").after(box);const [ok,no]=box.querySelectorAll("button");
+  ok.onclick=()=>{ST=Object.assign(blank(),x.st);ST.room=Object.assign(blank().room,x.st.room||{});UNSURE=new Set(x.unsure||[]);DIRTY=true;box.remove();renderAll();postPv();};
+  no.onclick=()=>{draftDel();box.remove();};}
 </script>
 </body>
 </html>
