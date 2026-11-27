@@ -477,6 +477,9 @@ def translate(q):
                 "names of hospitals, pharmacies and public facilities; translate the generic parts (병원 hospital, 의원 clinic, "
                 "약국 pharmacy, 센터 center) and write proper names by sound in the target language's usual script; never invent facts"
                 if kind == "place" else
+                "spots inside subway stations (출입구 exit, 게이트 fare gate, 환승통로 transfer passage, 화장실 restroom, "
+                "B1층 basement level 1, 방면 toward); keep every number exactly; never invent facts"
+                if kind == "where" else
                 "titles, places, times and fees of cultural events in Seoul (₩ amounts stay as they are). Translate every part, including organizer names in square "
                 "brackets (e.g. [서울문화재단] = Seoul Foundation for Arts and Culture); a name with no common translation "
                 "is written by sound in the target language's usual script (katakana for Japanese, Chinese characters "
@@ -912,13 +915,40 @@ def offices(q):
     return cached("offices:" + name, 6 * 3600, go)
 
 
+# ---------- 지하철 물품보관함: 서울교통공사 (서울 열린데이터광장 OA-22489) ----------
+LOCKER_STN = {"한성대입구": "4", "성신여대입구": "4", "길음": "4", "보문": "6", "안암": "6", "고려대": "6",
+              "월곡": "6", "상월곡": "6", "돌곶이": "6", "석계": "6"}   # 성북구 역 + 석계(성북구 · 노원구 경계)
+
+
+def lockers(q):
+    key, svc = env("seoulOpenDataKey"), "tbTrfcCmdtyLckrPstn"
+    if not key:
+        return {"ok": False, "reason": ".env 에 seoulOpenDataKey 가 없습니다"}
+
+    def go():
+        try:
+            rows = get_json(f"http://openapi.seoul.go.kr:8088/{quote(key)}/json/{svc}/1/1000/", timeout=10).get(svc, {}).get("row", [])
+        except Exception as e:
+            return {"ok": False, "reason": f"물품보관함 호출 실패: {e}"}
+        out = []
+        for r in rows:
+            name = str(r.get("LCKR_NM") or "").strip()
+            stn = re.sub(r"[\d~\-\s]+$", "", name)   # 「성신여대입구14~42」 → 성신여대입구 (뒤의 숫자는 보관함 칸 번호)
+            if LOCKER_STN.get(stn) == str(r.get("LINE") or "").strip():
+                out.append({"stn": stn, "line": LOCKER_STN[stn], "where": str(r.get("PSTN_DTL") or "").strip()})
+        out.sort(key=lambda x: (x["line"], list(LOCKER_STN).index(x["stn"])))
+        return {"ok": True, "count": len(out), "rows": out,
+                "src": f"서울 열린데이터광장 서울교통공사_물품보관함 위치정보 (OA-22489) · {datetime.now(KST):%Y-%m-%d} 받음"}
+    return cached("lockers", 12 * 3600, go)
+
+
 def persona(q):
     import _chat   # _chat 이 이 파일을 불러오므로 여기서 늦게 불러온다
     return _chat.persona_public()
 
 
 ROUTES = {
-    "offices": offices, "persona": persona,
+    "offices": offices, "persona": persona, "lockers": lockers,
     "stay": stay, "safety": safety, "wifi": wifi, "toilets": toilets,"config": config, "weather": weather, "dust": dust, "translate": translate, "models": ai_models, "data": data, "events": events, "tour": tour, "walk": walk}
 
 

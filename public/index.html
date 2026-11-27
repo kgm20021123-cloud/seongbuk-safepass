@@ -1384,6 +1384,42 @@ const RIDE={
   src:"출처: 서울특별시 영문 누리집 「Public Transportation」, 서울교통공사 「Single-journey ticket」, Visit Seoul(서울관광재단)"}
 };
 const RIDEOPEN=[true,false,false];   // 목록을 다시 그려도 펼친 상태 유지
+// 지하철 물품보관함 · 유실물 (대중교통 탭). 보관함: /api/lockers (서울 열린데이터광장 OA-22489).
+// 유실물: 서울시 미디어허브 2022-01-14 · 서울시 교통 누리집 2025-06 기사의 사실만 우리 말로 (공공누리 4유형이라 문장은 옮기지 않음)
+const LKSTN={"한성대입구":{en:"Hansung Univ.",zh:"汉城大入口",ja:"漢城大入口"},"성신여대입구":{en:"Sungshin Women's Univ.",zh:"诚信女大入口",ja:"誠信女大入口"},
+  "길음":{en:"Gireum",zh:"吉音",ja:"吉音"},"보문":{en:"Bomun",zh:"普门",ja:"普門"},"안암":{en:"Anam",zh:"安岩",ja:"安岩"},"고려대":{en:"Korea Univ.",zh:"高丽大",ja:"高麗大"},
+  "월곡":{en:"Wolgok",zh:"月谷",ja:"月谷"},"상월곡":{en:"Sangwolgok",zh:"上月谷",ja:"上月谷"},"돌곶이":{en:"Dolgoji",zh:"石串",ja:"トルコジ"},"석계":{en:"Seokgye",zh:"石溪",ja:"石渓"}};
+const T17={
+  en:{lkT:"Lockers in subway stations",lkD:"Seoul Metro lockers (T-locker) at stations in Seongbuk.",lkLine:"Line {n}",lkStn:"{s} Station",lkEdge:"on the Seongbuk–Nowon border",
+      lkLoad:"Loading the locker list…",lkFail:"Couldn't load the locker list right now.",lkSrc:"Source: Seoul Open Data Plaza, Seoul Metro locker locations",
+      lfT:"Left something on the subway?",lf1:"Call the Seoul Metro customer center at 1577-1234. Tell them the time of the train, the car you were in and where you left it.",
+      lf2:"Line 4 items go to the Chungmuro Lost & Found Center (Lines 3 and 4). Line 6 items go to the Taereung Lost & Found Center at Taereung-ipgu Station (Lines 6 and 7). Open weekdays 9:00–18:00.",
+      lf3:"You can also search found items at lost112.go.kr (Korean National Police Agency). Bring your ID when you pick up.",call:"Call 1577-1234",lfSrc:"Source: Seoul Metropolitan Government news (2022, 2025)"},
+  zh:{lkT:"地铁站储物柜",lkD:"首尔交通公社在城北区各站设置的储物柜（T-locker）。",lkLine:"{n}号线",lkStn:"{s}站",lkEdge:"位于城北区与芦原区交界",
+      lkLoad:"正在加载储物柜列表…",lkFail:"暂时无法加载储物柜列表。",lkSrc:"出处：首尔开放数据广场 首尔交通公社储物柜位置",
+      lfT:"把东西忘在地铁上了？",lf1:"请拨打首尔交通公社客服中心 1577-1234，告诉对方乘车时间、所在车厢和物品放置的位置。",
+      lf2:"4号线的失物送到忠武路失物招领中心（3、4号线）。6号线的失物送到太陵入口站的太陵失物招领中心（6、7号线）。工作日 9:00–18:00。",
+      lf3:"也可以在 lost112.go.kr（韩国警察厅）查询拾得物。领取时请携带身份证件。",call:"拨打 1577-1234",lfSrc:"出处：首尔市新闻（2022、2025年）"},
+  ja:{lkT:"地下鉄駅のコインロッカー",lkD:"城北区の駅にあるソウル交通公社のロッカー（T-locker）です。",lkLine:"{n}号線",lkStn:"{s}駅",lkEdge:"城北区と蘆原区の境",
+      lkLoad:"ロッカーの一覧を読み込み中…",lkFail:"いまはロッカーの一覧を読み込めません。",lkSrc:"出典：ソウル開放データ広場 ソウル交通公社ロッカー位置情報",
+      lfT:"地下鉄に忘れ物をしたら",lf1:"ソウル交通公社のお客様センター 1577-1234 に電話し、乗った時刻・乗っていた車両・置いた場所を伝えてください。",
+      lf2:"4号線の忘れ物は忠武路遺失物センター（3・4号線）、6号線は泰陵入口駅の泰陵遺失物センター（6・7号線）に届きます。平日 9:00〜18:00。",
+      lf3:"lost112.go.kr（警察庁）でも拾得物を検索できます。受け取るときは身分証を持って行ってください。",call:"1577-1234 に電話",lfSrc:"出典：ソウル市ニュース（2022年・2025年）"},
+  ko:{lkT:"지하철역 물품보관함",lkD:"성북구 역에 있는 서울교통공사 물품보관함(T-locker)이에요.",lkLine:"{n}호선",lkStn:"{s}역",lkEdge:"성북구 · 노원구 경계",
+      lkLoad:"물품보관함 목록을 불러오는 중…",lkFail:"지금은 물품보관함 목록을 불러오지 못했어요.",lkSrc:"출처: 서울 열린데이터광장 서울교통공사 물품보관함 위치정보",
+      lfT:"지하철에 물건을 두고 내렸다면",lf1:"서울교통공사 고객센터 1577-1234에 전화해 탄 시각, 탔던 칸, 물건을 둔 곳을 알려 주세요.",
+      lf2:"4호선 유실물은 충무로 유실물센터(3·4호선), 6호선은 태릉입구역의 태릉 유실물센터(6·7호선)로 가요. 평일 9:00~18:00.",
+      lf3:"lost112.go.kr(경찰청)에서도 습득물을 찾아볼 수 있어요. 찾으러 갈 때는 신분증을 가져가세요.",call:"1577-1234 전화",lfSrc:"출처: 서울시 소식 (2022년 · 2025년)"}};
+let LK=null;   // /api/lockers 결과 (처음 대중교통 탭을 열 때 한 번 받음)
+function lockerHtml(){const w=T17[S.lang];
+  if(!LK){LK={busy:true};apiGet("/api/lockers").then(j=>{LK=j&&j.ok?j:{fail:true};if(S.tab===6&&!S.home)renderList();}).catch(()=>{LK={fail:true};if(S.tab===6&&!S.home)renderList();});}
+  const rows=LK.rows?LK.rows.map(r=>{const nm=S.lang==="ko"||!LKSTN[r.stn]?r.stn:LKSTN[r.stn][S.lang],a=trText("where",r.where);
+      return `<div class="sos-it"><div><b>${esc(w.lkStn.replace("{s}",nm))} (${esc(w.lkLine.replace("{n}",r.line))})</b>${S.lang==="ko"?"":`<small lang="ko">${esc(r.stn)}역</small>`}${r.stn==="석계"?`<small>${esc(w.lkEdge)}</small>`:""}
+        <small>${esc(a||r.where)}</small>${a?`<small lang="ko">${esc(r.where)} <span class="sos-ai">${esc(T5[S.lang].ai)}</span></small>`:""}</div></div>`;}).join("")
+    :`<p class="note">${esc(LK.fail?w.lkFail:w.lkLoad)}</p>`;
+  return `<div class="blk"><h3>${esc(w.lkT)}</h3><p class="note">${esc(w.lkD)}</p>${rows}<p class="srcl"><a href="https://data.seoul.go.kr/dataList/OA-22489/S/1/datasetView.do" target="_blank" rel="noopener">${esc(w.lkSrc)}</a></p></div>
+    <div class="blk"><h3>${esc(w.lfT)}</h3><p>${esc(w.lf1)}</p><div class="hrs" style="margin:0 0 6px"><a class="sos-mini" href="tel:15771234">${IC(ICP.phone)} ${esc(w.call)}</a></div><p>${esc(w.lf2)}</p><p class="note">${esc(w.lf3)}</p>
+    <p class="srcl"><a href="https://news.seoul.go.kr/traffic/archives/514397" target="_blank" rel="noopener">${esc(w.lfSrc)}</a></p></div>`;}
 function rideHtml(){const r=RIDE[S.lang];
   const part=x=>Array.isArray(x)?`<li${x[2]?' class="tip"':""}><span>${esc(x[1])}</span></li>`
     :x.b?`<li class="band b${x.c}">${esc(x.b)}</li>`
@@ -2031,7 +2067,7 @@ function renderList0(){
     L.innerHTML=holiHtml()+`
       <div class="blk"><h3>${esc(T6[S.lang].gT)}</h3><p><b>${esc(T6[S.lang].gStn)}</b> · ${esc(STN[(STAYS[S.stay].info||{}).stn||"hansung"].n[S.lang])} · ${esc(T4[S.lang].walk.replace("{m}",walkMin(km(STAYS[S.stay],STN.hansung))))}</p><div class="hrs" style="margin:0 0 4px">${walkLink(STN.hansung.n.ko,STN.hansung.lat,STN.hansung.lng)}</div><p>${esc(T6[S.lang].gTap)}</p></div>
       `+rideHtml()+`
-      <div class="blk"><h3>${esc(t.pass)}</h3><p>${esc(t.passTxt)}</p><p>${esc(T6[S.lang].pPrice)}</p><p>${esc(T6[S.lang].pWhere)}</p><p>${esc(T6[S.lang].pCard)}</p><p class="note">${esc(T6[S.lang].pNot)}</p><p class="note">${esc(T6[S.lang].pReg)}</p><p class="note">${IC(ICP.bulb)} ${esc(T6[S.lang].pDisc)}</p><p class="note">${esc(T6[S.lang].pAsk)}</p><p class="srcl"><a href="https://world.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">${esc(T6[S.lang].pSrc)}</a></p></div>`;
+      <div class="blk"><h3>${esc(t.pass)}</h3><p>${esc(t.passTxt)}</p><p>${esc(T6[S.lang].pPrice)}</p><p>${esc(T6[S.lang].pWhere)}</p><p>${esc(T6[S.lang].pCard)}</p><p class="note">${esc(T6[S.lang].pNot)}</p><p class="note">${esc(T6[S.lang].pReg)}</p><p class="note">${IC(ICP.bulb)} ${esc(T6[S.lang].pDisc)}</p><p class="note">${esc(T6[S.lang].pAsk)}</p><p class="srcl"><a href="https://world.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">${esc(T6[S.lang].pSrc)}</a></p></div>`+lockerHtml();
   }else if(S.tab===7){
     // 관공서 탭. 결과가 올 때마다 다시 그려도 대사관 검색 칸의 입력 · 커서를 지킨다
     const a=document.activeElement,typing=a&&a.id==="embQ"?a.selectionStart:null;
