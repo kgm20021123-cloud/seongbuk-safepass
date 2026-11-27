@@ -2,7 +2,7 @@
   "regions": ["icn1"],
   "functions": {
     "api/sp.py": {
-      "includeFiles": "{api/**,docs/답변참고문서/청킹/**}",
+      "includeFiles": "{api/**,docs/답변참고문서/청킹/**,docs/페르소나.md}",
       "maxDuration": 180
     }
   },

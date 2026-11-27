@@ -78,8 +78,19 @@
     log.appendChild(box2);
   }
 
+  // 이름 · 첫 인사는 docs/페르소나.md 에서 (/api/persona). 못 받으면 위 T 의 문장을 쓴다
+  var P = null;
+  function loadPersona() {
+    fetch("/api/persona").then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ok && d.name && d.hello) { P = d; applyLang(); }
+    }).catch(function () {});
+  }
+  function pt(k) {
+    return P && P[k === "title" ? "name" : "hello"][lang] || T[lang][k];
+  }
+
   function applyLang() {
-    var t = T[lang];
+    var t = { open: T[lang].open, title: pt("title"), close: T[lang].close, ph: T[lang].ph, send: T[lang].send };
     fab.setAttribute("aria-label", t.open);
     fab.title = t.open;
     box.setAttribute("aria-label", t.title);
@@ -93,7 +104,7 @@
   function open() {
     lang = context().lang;
     applyLang();
-    if (!log.childNodes.length) { addBot({ answer: T[lang].hello }); addExamples(); }
+    if (!log.childNodes.length) { addBot({ answer: pt("hello") }); addExamples(); }
     box.hidden = false;
     fab.hidden = true;
     fab.setAttribute("aria-expanded", "true");
@@ -207,6 +218,7 @@
     lang = context().lang;
     applyLang();
     watchSOS();
+    loadPersona();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);

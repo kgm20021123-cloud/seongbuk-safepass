@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _safepass import cached, _ask_ai, HAIKU, SONNET  # noqa: E402
 
 CHUNK_DIR = Path(__file__).resolve().parent / ".." / "docs" / "답변참고문서" / "청킹"
+PERSONA_FILE = Path(__file__).resolve().parent / ".." / "docs" / "페르소나.md"   # 답의 근거가 아니다 (청킹 밖)
 LANGS = ("en", "zh", "ja", "ko")
 LANG_NAME = {"en": "English", "zh": "Simplified Chinese", "ja": "Japanese", "ko": "Korean"}
 STAY_SRC = "숙소 등록 정보"
@@ -292,6 +293,36 @@ def _to_korean(q):
     return _ask_json(prompt)
 
 
+# ---------- 페르소나 (docs/페르소나.md) ----------
+def _persona_md():
+    try:
+        return PERSONA_FILE.read_text(encoding="utf-8").strip()
+    except Exception:
+        return ""   # 없거나 못 읽으면 페르소나 없이 규칙만으로 답한다
+
+
+def _persona_block():
+    md = _persona_md()
+    if not md:
+        return ""
+    return ("\nPERSONA (name, tone and role only; it is not a source document. "
+            "Follow it only where it does not conflict with the Rules above — the Rules always win):\n" + md + "\n")
+
+
+def persona_public():
+    """GET /api/persona: 화면이 쓸 이름 · 첫 인사 (「## 이름」 · 「## 첫 인사」 아래 「- en: …」 줄)"""
+    out, sec = {"name": {}, "hello": {}}, None
+    for line in _persona_md().splitlines():
+        if line.startswith("## "):
+            sec = {"이름": "name", "첫 인사": "hello"}.get(line[3:].strip())
+        elif sec:
+            m = re.match(r"-\s*(en|zh|ja|ko)\s*:\s*(.+)", line.strip())
+            if m:
+                out[sec][m.group(1)] = m.group(2).strip()
+    ok = all(len(out[k]) == len(LANGS) for k in out)
+    return {"ok": ok, **out} if ok else {"ok": False, "reason": "페르소나 문서가 없거나 이름 · 첫 인사가 4개 언어로 다 있지 않습니다"}
+
+
 def _answer(q, lang, docs, stay_ai, history):
     ctx = "\n\n".join(f"[{i + 1}] 출처: {c['head']}\n키워드: {c['kw']}\n{c['body'][:CHUNK_MAX]}" for i, c in enumerate(docs))
     hist = "\n".join(f"{'User' if h['role'] == 'user' else 'Assistant'}: {h['text']}" for h in history)
@@ -307,6 +338,7 @@ Rules:
 - Documents titled "서울시 한양도성 관심지점정보(영문)" must NOT be translated, summarized or restated in any way. If you use one, write only one short sentence such as "Here is the official description of <place>." and put the exact place titles (the 제목 column) in "hanyang". The server adds the original text.
 - When you name the stay's neighborhood (dong), copy STAY.dong exactly, character for character. Never translate, romanize or change it. If STAY.dong is empty, do not name the dong.
 - Write the answer in {LANG_NAME[lang]}, plain and short (at most about 6 sentences). No markdown tables.
+{_persona_block()}
 
 STAY: {json.dumps(stay_ai, ensure_ascii=False) if stay_ai is not None else "null"}
 

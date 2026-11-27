@@ -912,8 +912,13 @@ def offices(q):
     return cached("offices:" + name, 6 * 3600, go)
 
 
+def persona(q):
+    import _chat   # _chat 이 이 파일을 불러오므로 여기서 늦게 불러온다
+    return _chat.persona_public()
+
+
 ROUTES = {
-    "offices": offices,
+    "offices": offices, "persona": persona,
     "stay": stay, "safety": safety, "wifi": wifi, "toilets": toilets,"config": config, "weather": weather, "dust": dust, "translate": translate, "models": ai_models, "data": data, "events": events, "tour": tour, "walk": walk}
 
 
