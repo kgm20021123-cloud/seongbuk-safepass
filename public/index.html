@@ -60,7 +60,7 @@ select.lang{height:32px;border:1px solid var(--stone);border-radius:6px;padding:
 
 /* 세 칸: 정보 · 지도 · 시연판 */
 .app{display:grid;grid-template-columns:400px 1fr 300px;height:calc(100% - 56px)}
-.app.nodemo{grid-template-columns:400px 1fr}
+.app.nodemo{grid-template-columns:minmax(400px,min(58%,680px)) 1fr}   /* 정보 칸 58%, 680px 까지 (정보가 주인공, 글줄이 너무 길어지지 않게) */
 .app.nodemo .demo{display:none}
 .panel{background:var(--hanji);overflow:auto;border-right:1px solid var(--stone);display:flex;flex-direction:column}
 .demo{background:var(--paper);border-left:1px solid var(--stone);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:18px}
@@ -154,6 +154,11 @@ select.lang{height:32px;border:1px solid var(--stone);border-radius:6px;padding:
 .blk{padding:16px 0;border-bottom:1px solid var(--stone-2)}
 .blk h3{margin:0 0 6px;font-family:var(--serif);font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .blk p{margin:4px 0;font-size:13.5px;line-height:1.6;max-width:62ch}
+details.fold{padding:4px 0}details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:48px;gap:8px}
+details.fold>summary::-webkit-details-marker{display:none}details.fold>summary h3{margin:0;flex:1}
+details.fold>summary::after{content:"+";font-size:22px;line-height:1;color:var(--giwa-2)}details.fold[open]>summary::after{content:"−"}
+.fold-n{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--giwa-2);background:var(--stone-2);border-radius:10px;padding:1px 8px}
+.fold-b{padding:0 0 12px}
 .big{font-family:var(--serif);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .near{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;padding:5px 0}
 .near > span:last-child{color:var(--giwa);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -184,6 +189,9 @@ select.lang{height:32px;border:1px solid var(--stone);border-radius:6px;padding:
 .holi{background:var(--amber-s);border-left:3px solid var(--amber);border-radius:6px;padding:10px 12px;margin:8px 0 4px;font-size:13.5px}
 .holi b{color:var(--amber)}.holi small{display:block;font-size:12.5px;color:var(--giwa);margin-top:2px}
 .evchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.subtabs{display:flex;gap:6px;margin:14px 0 12px;overflow-x:auto}
+.subtabs button{flex:0 0 auto;min-height:40px;border:1px solid var(--stone);background:var(--paper);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;color:var(--giwa)}
+.subtabs button[aria-selected="true"]{background:var(--giwa);border-color:var(--giwa);color:#fff}
 .evchips button{border:1px solid var(--stone);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--giwa)}
 .evchips button.on{background:var(--giwa);border-color:var(--giwa);color:#fff}
 .near>span{min-width:0;overflow-wrap:anywhere}
@@ -304,6 +312,15 @@ details.off small{color:var(--giwa-2)}
 .hostc b{display:block;font-size:14.5px}.hostc small{display:block;font-size:12.5px;color:var(--giwa-2)}
 .hostc .hbtns{grid-column:1/-1;display:flex;gap:16px;margin-top:4px}
 .hostc .av .ic{stroke:#fff}
+/* 정보 칸이 600px 이상일 때(일반 모드, 화면 1035px 이상 = 58%가 600px): 서로 따로 읽는 항목만 2열 */
+@media(min-width:1035px){
+  .app.nodemo .facts{grid-template-columns:auto 1fr auto 1fr;gap:8px 14px}   /* 이름 · 값 두 쌍씩 한 줄 */
+  .app.nodemo .facts dd{grid-column:2/-1}                                     /* 값은 한 줄을 다 쓰고 */
+  .app.nodemo .facts dd.fi,.app.nodemo .facts dd.fo{grid-column:auto}        /* 체크인 | 체크아웃만 나란히 */
+  .app.nodemo .gal figure{flex-basis:42%}                                     /* 사진은 두 장 반이 보이게 */
+  .app.nodemo .hl{grid-template-columns:1fr 1fr;column-gap:20px}               /* 특징 · 규칙 · 안전 줄 */
+  .app.nodemo .amen{grid-template-columns:repeat(3,1fr)}                      /* 편의시설 */
+}
 .stay-act.stick{position:sticky;bottom:0;z-index:5;background:var(--hanji);border-top:1px solid var(--stone-2);margin:16px -16px 0;padding:10px 16px}
 @media(max-width:950px){.stay-act.stick{bottom:calc(59px + env(safe-area-inset-bottom))}}   /* 아래 탭 줄 높이(59px)에 딱 붙임 */
 /* 옆으로 밀어 탭을 넘겼을 때: 민 쪽에서 새 내용이 살짝 들어옴 */
@@ -1384,6 +1401,18 @@ const RIDE={
   src:"출처: 서울특별시 영문 누리집 「Public Transportation」, 서울교통공사 「Single-journey ticket」, Visit Seoul(서울관광재단)"}
 };
 const RIDEOPEN=[true,false,false];   // 목록을 다시 그려도 펼친 상태 유지
+// 긴 탭은 앞의 keep 개 묶음만 펼치고 나머지는 제목 줄만(누르면 펼침). 안의 항목 수를 제목 옆에. 다시 그려도 펼친 상태 유지
+const FOLDOPEN={};
+const TGROUP=[[5],[0,1,2],[6],[3,4],[7]],TLAST={};let TABLAB={};
+const T18={en:{1:"Explore",3:"Living & help"},zh:{1:"游玩",3:"生活·帮助"},ja:{1:"おでかけ",3:"生活・ヘルプ"},ko:{1:"둘러보기",3:"생활·도움"}};
+function subTabs(){const g=TGROUP.find(x=>x.includes(S.tab)),m=g?g.filter(i=>i in TABLAB):[];if(m.length<2)return "";
+  TLAST[TGROUP.indexOf(g)]=S.tab;
+  return `<div class="subtabs" role="tablist">${m.map(i=>`<button type="button" role="tab" aria-selected="${i===S.tab}" onclick="setTab(${i})">${esc(TABLAB[i])}</button>`).join("")}</div>`;}
+function foldIn(L,keep){let i=0;[...L.children].forEach(b=>{const h=b.classList.contains("blk")&&b.querySelector(":scope>h3");if(!h)return;
+  if(i++<keep)return;const k=S.tab+"|"+i,n=b.querySelectorAll(".sos-it").length,d=document.createElement("details"),sm=document.createElement("summary");
+  d.className="blk fold";d.open=!!FOLDOPEN[k];d.addEventListener("toggle",()=>{FOLDOPEN[k]=d.open;});
+  if(n>1)h.insertAdjacentHTML("beforeend",`<span class=\"fold-n\">${n}</span>`);sm.appendChild(h);b.classList.remove("blk");b.classList.add("fold-b");
+  b.before(d);d.append(sm,b);});}
 // 지하철 물품보관함 · 유실물 (대중교통 탭). 보관함: /api/lockers (서울 열린데이터광장 OA-22489).
 // 유실물: 서울시 미디어허브 2022-01-14 · 서울시 교통 누리집 2025-06 기사의 사실만 우리 말로 (공공누리 4유형이라 문장은 옮기지 않음)
 const LKSTN={"한성대입구":{en:"Hansung Univ.",zh:"汉城大入口",ja:"漢城大入口"},"성신여대입구":{en:"Sungshin Women's Univ.",zh:"诚信女大入口",ja:"誠信女大入口"},
@@ -1512,7 +1541,7 @@ const AMEN={wifi:{en:"Wi-Fi",zh:"Wi-Fi",ja:"Wi-Fi",ko:"와이파이"},ac:{en:"Ai
  wash:{en:"Washing machine",zh:"洗衣机",ja:"洗濯機",ko:"세탁기"},kitchen:{en:"Kitchen",zh:"厨房",ja:"キッチン",ko:"주방"},fridge:{en:"Refrigerator",zh:"冰箱",ja:"冷蔵庫",ko:"냉장고"},
  dryer:{en:"Hair dryer",zh:"吹风机",ja:"ドライヤー",ko:"헤어드라이어"},towel:{en:"Towels & toiletries",zh:"毛巾和洗漱用品",ja:"タオル・アメニティ",ko:"수건 · 세면도구"},bag:{en:"Luggage storage",zh:"行李寄存",ja:"荷物預かり",ko:"짐 보관"},
  bed:{en:"Fresh bedding",zh:"干净床品",ja:"清潔な寝具",ko:"깨끗한 침구"},tea:{en:"Tea set",zh:"茶具",ja:"茶器セット",ko:"다기 세트"},yard:{en:"Courtyard",zh:"庭院",ja:"中庭",ko:"마당"},bath:{en:"Bathtub",zh:"浴缸",ja:"浴槽",ko:"욕조"}};
-let SHOWAMEN=false;
+let SHOWAMEN=false,SHOWSPOT=false;   // SHOWSPOT: 관광지 모두 보기
 function galHtml(x){
   return `<div class="gal" id="gal">`+x.photos.map(([f,cap],i)=>`<figure><img src="stay/${f}.jpg" alt="${esc(L4(cap))}" loading="${i?"lazy":"eager"}" onerror="galFail(this,'${f}')"><figcaption>${esc(L4(cap))}</figcaption></figure>`).join("")+`</div>`;
 }
@@ -1535,13 +1564,16 @@ function stayHtmlX(){
   const tl=trashLine();
   // 역까지 시간은 좌표로 계산한 값을 그대로 (위 · 아래 숫자가 어긋나지 않게)
   const hTitle=a=>a?esc(L4(a)):`${esc(stn.n[S.lang])} · ${esc(u.walk.replace("{m}",mins))}`;
-  return galHtml(x)+`<p class="kind">${esc(L4(x.kind))}</p>
-    <ul class="hl">${x.high.map(([k,a,b])=>row(k,hTitle(a),esc(L4(b)))).join("")}</ul>
+  // 주소 · 기간 · 와이파이 · 전화를 사진보다 먼저
+  return `
     <dl class="facts">
       <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"?"":`<span class="ko-addr">${esc(i.addrKo)}</span>${koHint()}`}</dd>
       ${periodHtml(i)}
       <dt>${esc(u.wifi)}</dt><dd><span class="num">${esc(i.wifi)}</span> <span class="pw">${esc(u.pw)} <span class="num">${esc(i.wifiPw)}</span></span> <button type="button" class="copy" onclick="copyText(this,'${esc(i.wifiPw)}')">${esc(u.copy)}</button></dd>
+      <dt>${esc(u.tel)}</dt><dd><a class="num" href="tel:${i.tel.replace(/-/g,"")}">${esc(i.tel)}</a></dd>
     </dl>
+    `+galHtml(x)+`<p class="kind">${esc(L4(x.kind))}</p>
+    <ul class="hl">${x.high.map(([k,a,b])=>row(k,hTitle(a),esc(L4(b)))).join("")}</ul>
     ${notesHtml()}
     <h3 class="sx">${esc(v.amen)}</h3>
     <ul class="amen">${am.map(k=>`<li>${ico(k)}${esc(L4(AMEN[k]))}</li>`).join("")}</ul>
@@ -1580,12 +1612,14 @@ function stayHtmlR(){
   const rules=(s.quiet?row("quiet",esc(v.quiet),esc(s.quiet)):"")+(s.noSmoke?row("smoke",esc(v.noSmoke),""):"")
     +(tl?row("trash",esc(v.trashDay),tl+` · <a href="#" onclick="setTab(3);return false">${esc(v.trashMore)}</a>`):"")
     +(s.rules||[]).map(r=>row("",esc(Lr(r)),"")).join("");
-  return galHtmlR(s.photos||[])+(kl?`<p class="kind">${esc(kl)}</p>`:"")+(high?`<ul class="hl">${high}</ul>`:"")+`
+  // 주소 · 기간 · 와이파이를 사진보다 먼저
+  return `
     <dl class="facts">
       <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"||!i.addrEn?"":`<span class="ko-addr">${esc(i.addrKo)}</span>${koHint()}`}</dd>
       ${periodHtml(i)}
       ${i.wifi||i.wifiPw?`<dt>${esc(u.wifi)}</dt><dd><span class="num">${esc(i.wifi)}</span>${i.wifiPw?` <span class="pw">${esc(u.pw)} <span class="num">${esc(i.wifiPw)}</span></span> <button type="button" class="copy" data-v="${esc(i.wifiPw)}" onclick="copyText(this,this.dataset.v)">${esc(u.copy)}</button>`:""}</dd>`:""}
     </dl>
+    `+galHtmlR(s.photos||[])+(kl?`<p class="kind">${esc(kl)}</p>`:"")+(high?`<ul class="hl">${high}</ul>`:"")+`
     ${intro?`<h3 class="sx">${esc(w.about)}</h3><p class="host-notes">${esc(intro)}</p>`:""}
     ${notesHtml()}
     ${amen.length?`<h3 class="sx">${esc(v.amen)}</h3><ul class="amen">${am.map(k=>`<li>${ico(k)}${esc(L4(AMEN[k]))}</li>`).join("")}</ul>
@@ -1976,8 +2010,8 @@ function renderWeather(){
   const {w,d,live,nowH,tmin,tmax,rainH,pmax,dOk,worst,dg,sum,ic,srcTxt}=wxCalc();
   const box=document.getElementById("wx");box.className="wx "+eff();
   const btn=(k,label,val,sub)=>`<button aria-expanded="${S.wx===k}" onclick="openWx('${k}')"><small>${esc(label)}</small><b>${val}</b><i>${esc(sub)}</i></button>`;
-  if(S.tab!==5&&!S.wxFull&&!S.wx){   // 내 숙소 밖의 탭: 판정 한 줄 + 기온 + 미세먼지 (누르면 펼침)
-    box.innerHTML=`<button class="wx-mini" onclick="S.wxFull=true;renderWeather()" aria-expanded="false"><span class="ic" aria-hidden="true">${ic}</span><b>${esc(sum[0])}</b><span class="m">${tRange(tmin,tmax)}${dg?` · ${esc(w.dust)} <span class="lv lv${dg}">${esc(w.lv[dg])}</span>`:""}</span><span class="more">${esc(T5[S.lang].more)}</span></button>`;
+  if(!S.wxFull&&!S.wx){   // 모든 탭(내 숙소 포함): 판정 한 줄 + 기온 + 미세먼지 (누르면 펼침)
+    box.innerHTML=`<button class="wx-mini" onclick="S.wxFull=true;renderWeather()" aria-expanded="false"><span class="ic" aria-hidden="true">${ic}</span><b>${esc(sum[0])}</b><span class="m">${tRange(tmin,tmax)}${dg&&eff()!=="dust"?` · ${esc(w.dust)} <span class="lv lv${dg}">${esc(w.lv[dg])}</span>`:""}</span><span class="more">${esc(T5[S.lang].more)}</span></button>`;
     return;
   }
   let html=`<div class="hd"><b>${esc(w.title)}</b><small>${esc(srcTxt)}</small></div>
@@ -2020,8 +2054,12 @@ function render(){
   if(STAYS[S.stay].info)tabList.unshift([5,T4[S.lang].tab]);
   tabList.push([7,T16[S.lang].tab]);   // 8번째: 관공서
   TAB_SEQ=tabList.map(x=>x[0]);   // 옆으로 밀어 탭 넘기기 순서 (아래 탭 줄 순서 그대로)
-  const tb=document.getElementById("tabs");tb.style.gridTemplateColumns=`repeat(${tabList.length},1fr)`;
-  tb.innerHTML=tabList.map(([i,lab])=>`<button role="tab" aria-selected="${i===S.tab}" onclick="setTab(${i})">${esc(lab)}</button>`).join("");
+  // 아래 탭은 묶음 5칸(둘러보기 = 관광지 · 먹거리 · 축제, 생활·도움 = 생활 · 도움). 묶음 안은 목록 맨 위 작은 탭(subTabs)
+  TABLAB=Object.fromEntries(tabList);
+  const groups=TGROUP.map(g=>g.filter(i=>i in TABLAB)).filter(g=>g.length);
+  const tb=document.getElementById("tabs");tb.style.gridTemplateColumns=`repeat(${groups.length},1fr)`;
+  tb.innerHTML=groups.map(g=>{const on=g.includes(S.tab),k=TGROUP.indexOf(TGROUP.find(x=>x.includes(g[0]))),go=on?S.tab:(g.includes(TLAST[k])?TLAST[k]:g[0]);
+    return `<button role="tab" aria-selected="${on}" onclick="setTab(${go})">${esc(g.length>1?T18[S.lang][k]:TABLAB[g[0]])}</button>`;}).join("");
   document.querySelectorAll("#staySeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.stay===S.stay));
   document.querySelectorAll("#wSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===S.w));
   renderList(); drawMarkers(); renderMapType(); if(PC)renderPlaceCard();
@@ -2032,7 +2070,7 @@ function sortedSpots(){const st=STAYS[S.stay],bad=eff()!=="good";
   return SPOTS.map(s=>({...s,dist:km(st,s)})).sort((a,b)=>bad?(b.indoor-a.indoor)||(a.dist-b.dist):a.dist-b.dist);}
 function sortedFood(){const st=STAYS[S.stay];return FOOD.map(f=>({...f,dist:km(st,f)})).sort((a,b)=>a.dist-b.dist);}
 
-function renderList(){const k=DOCKKEY;undockMap();renderList0();const L=document.getElementById("list");if(L)L.insertAdjacentHTML("afterbegin",todayBanners());fillWalkD();if(k)redock(k);}
+function renderList(){const k=DOCKKEY;undockMap();renderList0();const L=document.getElementById("list");if(L)L.insertAdjacentHTML("afterbegin",subTabs()+todayBanners());fillWalkD();if(k)redock(k);}
 function renderList0(){
   const t=T[S.lang],u=T2[S.lang],L=document.getElementById("list"),st=STAYS[S.stay];
   const srcLink=k=>`<a href="${SBEN(k)}" target="_blank" rel="noopener">${esc(u.source)}</a>`;
@@ -2040,14 +2078,16 @@ function renderList0(){
   if(S.tab===5){
     L.innerHTML=holiHtml()+stayHtml();
   }else if(S.tab===0){
-    L.innerHTML=courseHtml()+sortedSpots().map((s,i)=>{const o=openState(s);return `<div class="item" onclick="focusPlace('${s.ko}')">
+    const sp=sortedSpots(),vT=T7[S.lang];   // 처음엔 6곳만
+    L.innerHTML=courseHtml()+sp.slice(0,SHOWSPOT?sp.length:6).map((s,i)=>{const o=openState(s);return `<div class="item" onclick="focusPlace('${s.ko}')">
       <span class="no" style="background:${s.indoor?"var(--ok)":"var(--warn)"}">${i+1}</span>
       <h3>${esc(nm(s))}${S.lang==="ko"?"":`<span class="orig">${esc(s.ko)}</span>`}${sayBtn(s.ko,"ko",V().sayKo)}</h3><span class="d" data-wd="${esc(s.ko)}">${fmtW(s)}</span>
       <div class="meta"><span class="chip ${s.indoor?"in":"out"}">${s.indoor?t.indoor:t.outdoor}</span>${SLOPE.has(s.ko)?`<span class="chip slope">${esc(V().slope)}</span>`:""}${s.gu==="jn"?`<span class="chip ext">${t.outside}</span>`:""}${s.gu==="bd"?`<span class="chip bd">${esc(u.border)}</span>`:""}${esc(s.d[S.lang])}${sayBtn(s.d[S.lang],S.lang)}</div>
       <div class="hrs"><span class="chip ${o.cls}">${esc(o.txt)}</span>${o.line?`<span>${esc(o.line)}</span>`:""}${s.tel?`<span>${IC(ICP.phone)} ${s.tel}</span>`:""}${s.src==="gu"?srcLink(s.key):`<span class="note">${esc(u.other)}</span>`}${walkLink(s.ko,s.lat,s.lng)}${skBtn({place:s.ko,placeT:nm(s),addr:s.addr||""})}${map?rvBtn(s.lat,s.lng,nm(s)):""}${wrongBtn(s.ko)}</div>
       ${s.addr?`<div class="addr">${esc(s.addr)}</div>`:""}
       ${hyHtml(s.hy)}
-      ${eff()!=="good"&&s.indoor&&i===0?`<div class="why">${esc(eff()==="rain"?t.whyRain:t.whyDust)}</div>`:""}</div>`}).join("")+srcLine+tourHtml();
+      ${eff()!=="good"&&s.indoor&&i===0?`<div class="why">${esc(eff()==="rain"?t.whyRain:t.whyDust)}</div>`:""}</div>`}).join("")
+      +(sp.length>6?`<button type="button" class="more" onclick="SHOWSPOT=!SHOWSPOT;renderList()">${esc(SHOWSPOT?vT.showLess:vT.showAll.replace("{n}",sp.length))}</button>`:"")+srcLine+tourHtml();
     loadTour();
   }else if(S.tab===1){
     L.innerHTML=sortedFood().map((f,i)=>`<div class="item" onclick="focusPlace('${f.ko}')">
@@ -2067,11 +2107,11 @@ function renderList0(){
     L.innerHTML=holiHtml()+`
       <div class="blk"><h3>${esc(T6[S.lang].gT)}</h3><p><b>${esc(T6[S.lang].gStn)}</b> · ${esc(STN[(STAYS[S.stay].info||{}).stn||"hansung"].n[S.lang])} · ${esc(T4[S.lang].walk.replace("{m}",walkMin(km(STAYS[S.stay],STN.hansung))))}</p><div class="hrs" style="margin:0 0 4px">${walkLink(STN.hansung.n.ko,STN.hansung.lat,STN.hansung.lng)}</div><p>${esc(T6[S.lang].gTap)}</p></div>
       `+rideHtml()+`
-      <div class="blk"><h3>${esc(t.pass)}</h3><p>${esc(t.passTxt)}</p><p>${esc(T6[S.lang].pPrice)}</p><p>${esc(T6[S.lang].pWhere)}</p><p>${esc(T6[S.lang].pCard)}</p><p class="note">${esc(T6[S.lang].pNot)}</p><p class="note">${esc(T6[S.lang].pReg)}</p><p class="note">${IC(ICP.bulb)} ${esc(T6[S.lang].pDisc)}</p><p class="note">${esc(T6[S.lang].pAsk)}</p><p class="srcl"><a href="https://world.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">${esc(T6[S.lang].pSrc)}</a></p></div>`+lockerHtml();
+      <div class="blk"><h3>${esc(t.pass)}</h3><p>${esc(t.passTxt)}</p><p>${esc(T6[S.lang].pPrice)}</p><p>${esc(T6[S.lang].pWhere)}</p><p>${esc(T6[S.lang].pCard)}</p><p class="note">${esc(T6[S.lang].pNot)}</p><p class="note">${esc(T6[S.lang].pReg)}</p><p class="note">${IC(ICP.bulb)} ${esc(T6[S.lang].pDisc)}</p><p class="note">${esc(T6[S.lang].pAsk)}</p><p class="srcl"><a href="https://world.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">${esc(T6[S.lang].pSrc)}</a></p></div>`+lockerHtml();foldIn(L,1);
   }else if(S.tab===7){
     // 관공서 탭. 결과가 올 때마다 다시 그려도 대사관 검색 칸의 입력 · 커서를 지킨다
     const a=document.activeElement,typing=a&&a.id==="embQ"?a.selectionStart:null;
-    L.innerHTML=holiHtml()+officeHtml();
+    L.innerHTML=holiHtml()+officeHtml();foldIn(L,1);
     if(typing!=null){const q=document.getElementById("embQ");if(q){q.focus();q.setSelectionRange(typing,typing);}}
   }else if(S.tab===3){
     if(!D){L.innerHTML=`<p class="note">…</p>`;return;}
@@ -2256,10 +2296,10 @@ const T9={en:{all:"All",seoulT:"Big festivals across Seoul",seoulN:"From Seoul's
  ko:{all:"전체",seoulT:"서울 곳곳의 큰 축제",seoulN:"서울시 문화행사 데이터 · 누르면 길 안내",more:"서울시 공식 행사 페이지도 보기"}};
 function seoulHtml(){
   const v=T9[S.lang],u3=T3[S.lang],st=STAYS[S.stay],td=todayStr(),list=(D&&D.seoul)||[];
-  return `<p class="sec">${esc(v.seoulT)}</p>`+(list.length?`<p class="note" style="margin:0 0 6px">${esc(v.seoulN)}</p>`+list.map((e,i)=>`<div class="ev"${e.lat?` onclick="focusSeoul(${i})" style="cursor:pointer"`:""}><span class="when">${esc(evRange(e.start,e.end))}</span>${e.start<=td?` <span class="chip in">${esc(u3.ongoing)}</span>`:""}
+  return `<details class="fold"${FOLDOPEN.seoul?" open":""} ontoggle="FOLDOPEN.seoul=this.open"><summary><p class="sec" style="margin:0;flex:1">${esc(v.seoulT)}${list.length>1?` <span class="fold-n">${list.length}</span>`:""}</p></summary>`+(list.length?`<p class="note" style="margin:0 0 6px">${esc(v.seoulN)}</p>`+list.map((e,i)=>`<div class="ev"${e.lat?` onclick="focusSeoul(${i})" style="cursor:pointer"`:""}><span class="when">${esc(evRange(e.start,e.end))}</span>${e.start<=td?` <span class="chip in">${esc(u3.ongoing)}</span>`:""}
       <h3>${esc(e.title)}</h3>${aiLine("event",e.title)}<p class="note" style="margin:0">${esc(e.gu)} · ${esc(evT(e.place))}${e.time?" · "+esc(evT(e.time)):""}</p>
       <div class="hrs"><span class="chip">${esc(T5[S.lang].outGu)}</span><span class="chip ${e.free==="무료"?"in":""}">${esc(e.free==="무료"?u3.free:u3.paid)}</span>${e.lat?`<span class="d" style="color:var(--navy);font-weight:700">${fmt(km(st,e))}</span>`+busLinkOnly(e.place,e.lat,e.lng):""}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(u3.more)}</a>`:""}</div></div>`).join(""):"")
-    +`<p class="srcl"><a href="https://world.seoul.go.kr/category/news/events-announcements/" target="_blank" rel="noopener">${esc(v.more)} ↗</a></p>`;
+    +`<p class="srcl"><a href="https://world.seoul.go.kr/category/news/events-announcements/" target="_blank" rel="noopener">${esc(v.more)} ↗</a></p></details>`;
 }
 function focusSeoul(i){const e=D.seoul[i];if(e&&e.lat)showRoute(e.lat,e.lng,e.place);}
 function busLinkOnly(name,lat,lng){return `<a class="walk" href="${busUrl(name,lat,lng)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(T6[S.lang].bus)}</a>`;}
@@ -2779,7 +2819,7 @@ function todayBanners(){
   if(night)add("night",`${IC(ICP.moon)} ${esc(v.bNight)} <a href="#" onclick="setTab(3);return false">${esc(v.bNightGo)}</a>`);
   const rainH=S.w==="rain"?(n.h+2)%24:(S.w==="live"&&LIVE?((LIVE.hours.find(x=>x.pop>=60)||{}).h):null);
   if(rainH!=null)add("rain",`${IC(ICP.umb)} ${esc(v.bRain.replace("{h}",rainH))} <a href="#" onclick="setTab(0);return false">${esc(v.bRainGo)}</a>`);
-  if(eff()==="dust")add("dust",`${IC(ICP.mask)} ${esc(v.bDust)}`);
+  // 미세먼지 띠는 위 날씨 한 줄과 겹쳐 뺌
   if(D&&D.trash){const z=D.trash[S.zone!=null?S.zone:defaultZone()],ds=z.general.split("+").map(x=>"일월화수목금토".indexOf(x.trim()));
     if(ds.includes(n.wd)&&n.h<+z.end.slice(0,2)){const bag=API.bag&&API.bag.rows&&API.bag.rows[0];
       add("trash",`${IC(ICP.trash)} ${esc(v.bTrash.replace("{s}",z.start).replace("{e}",z.end))}${bag?" "+esc(v.bTrashBag.replace("{shop}",bag["판매소명"]||bag["업소명"]||"")):""} <a href="#" onclick="setTab(3);return false">${esc(T[S.lang].tabs[3][0])} ›</a>`);}}
@@ -3331,7 +3371,7 @@ function renderNote(u){const c=T4[S.lang].copy,row=(t,v,h)=>`<dt>${esc(t)}</dt><
   $id("hNote").innerHTML=`<div class="hs-head"><h2 id="hNoteT">${esc(u.noteT)} ${tag}</h2><button type="button" class="hs-x" onclick="noteClose()" aria-label="${esc(u.close)}">${IC('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><dl>
     ${row(u.noteA,HOME_NOTE.stayA,u.noteAH)}${row(u.noteR,HOME_NOTE.reg,"☰ → "+u.reg)}${row(u.noteV,HOME_NOTE.view,"☰ → "+u.admin+" · "+u.noteVH)}</dl>`;}
 // 홈을 열 때 한 번 자동으로 띄우고(페이지를 새로 열 때마다), 닫은 뒤에는 hNoteBtn 으로 다시 연다
-let NOTE_FROM=null,NOTE_AUTO=false;
+let NOTE_FROM=null;
 function noteOpen(){NOTE_FROM=document.activeElement;$id("noteDlg").hidden=false;document.body.classList.add("noscroll");$id("hNote").querySelector(".hs-x").focus();}
 function noteClose(){const s=$id("noteDlg");if(s.hidden)return;s.hidden=true;document.body.classList.remove("noscroll");
   const f=NOTE_FROM&&NOTE_FROM!==document.body&&NOTE_FROM.offsetParent?NOTE_FROM:[...document.querySelectorAll(".home-note-link")].find(b=>b.offsetParent);if(f)f.focus({preventScroll:true});NOTE_FROM=null;}
@@ -3340,7 +3380,7 @@ function renderHome(){
   heroGate(u);$id("hHeroS").textContent=u.heroS;$id("hT").textContent=u.findT;$id("hS").textContent=u.findS;$id("hGo").textContent=u.find;
   $id("hCode").setAttribute("aria-label",u.code);$id("hCode").setAttribute("aria-describedby","hS");
   $id("hMsg").textContent=S.hMsg?u[S.hMsg]:"";
-  renderNote(u);if(!NOTE_AUTO){NOTE_AUTO=true;noteOpen();}
+  renderNote(u);   // 시연 코드 창은 자동으로 열지 않고, 카드 안 링크로만 연다
   $id("hBan").hidden=!S.qrBan;$id("hBan").textContent=S.qrBan?u[S.qrBan]:"";   // 잘못된 QR · 기간이 끝난 QR
   const R=homeData(),box=$id("hRows");
   // 다시 그려도 가로 위치 · 초점을 지킨다
@@ -3414,8 +3454,8 @@ function periodHtml(i){const c=codeOf(S.stay),d=c?stayDates():null,v=T14[S.lang]
   const fd=s=>`${md(s)} (${dn[wdOf(s)]})`;
   if(d&&!S.editDates){const td=todayStr(),n=diffD(d.in,d.out),m=diffD(d.in,td)+1;
     const st=td<d.in?(diffD(td,d.in)===1?v.untilTom:v.until.replace("{d}",diffD(td,d.in))):td===d.out?v.outToday:td>d.out?v.past:v.nights.replace("{n}",n).replace("{m}",m);
-    return `<dt>${esc(v.ci)}</dt><dd class="num">${esc(fd(d.in))}${i.checkIn?" "+esc(i.checkIn):""}</dd>
-      <dt>${esc(v.co)}</dt><dd class="num">${esc(fd(d.out))}${i.checkOut?" "+esc(i.checkOut):""}</dd>
+    return `<dt>${esc(v.ci)}</dt><dd class="num fi">${esc(fd(d.in))}${i.checkIn?" "+esc(i.checkIn):""}</dd>
+      <dt>${esc(v.co)}</dt><dd class="num fo">${esc(fd(d.out))}${i.checkOut?" "+esc(i.checkOut):""}</dd>
       <dt>${esc(v.period)}</dt><dd><b class="stay-n">${esc(st)}</b> <button type="button" class="copy" onclick="S.editDates=true;renderList()">${esc(v.change)}</button></dd>`;}
   // 날짜를 모를 때: 시간 줄 + 손님이 날짜 고르기
   return `${i.checkIn||i.checkOut?`<dt>${esc(u.ci)} / ${esc(u.co)}</dt><dd class="num">${esc(i.checkIn||"–")} / ${esc(i.checkOut||"–")}</dd>`:""}
