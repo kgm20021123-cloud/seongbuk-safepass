@@ -23,7 +23,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _safepass import KST, UA, env, _ask_ai  # noqa: E402
+from _safepass import KST, UA, env, _ask_ai, SONNET  # noqa: E402
 from _chat import dong_key  # noqa: E402  성북구 20개 행정동 표에 있는 이름만 받는다
 
 SITE = "https://seongbuk-safepass.vercel.app/"
@@ -540,7 +540,7 @@ def extract(b):
     if len(text) > TEXT_MAX:
         return _fail(f"글이 너무 깁니다 ({TEXT_MAX:,}자 이하)")
     try:
-        raw = _ask_ai(PROMPT % text.strip())
+        raw = _ask_ai(PROMPT % text.strip(), SONNET)   # 긴 소개글에서 칸을 고르고 애매하면 비우는 판단이라 Sonnet
         draft = json.loads(re.sub(r"^```(?:json)?|```$", "", raw.strip()).strip())
     except Exception as e:
         print(f"[register] 자동 채우기 실패: {type(e).__name__}: {e}"[:300], flush=True)

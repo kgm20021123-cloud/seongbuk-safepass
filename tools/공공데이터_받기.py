@@ -2,7 +2,7 @@
 # 저장: 받은 그대로 docs/답변참고문서/원본/ (정제는 청킹전/, 조각은 청킹/ — 서버는 청킹/ 만 읽는다)
 #       숙박 인허가 4종(기획서 근거용, 답변에 안 씀)은 docs/답변참고문서/원본/근거자료/
 # 받지 않고 저장 위치만 보기: --dry
-# 실행: team3_project 폴더에서 C:\김경민\h_claude\세이프패스_v1\python\python.exe tools\공공데이터_받기.py
+# 실행: team3_project 폴더에서 python tools\공공데이터_받기.py
 # 키: .env 의 DATA_GO_KR_KEY 또는 dataGoKrKey (공공데이터포털), seoulOpenDataKey (서울 열린데이터광장) — 키는 화면 · 파일에 적지 않는다
 import json
 import sys

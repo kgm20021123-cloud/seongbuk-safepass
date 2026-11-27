@@ -355,31 +355,21 @@ def get_json_auth(url, k, timeout=12):
         return json.loads(r.read().decode("utf-8"))
 
 
-def _pick_claude(client):
-    """Claude 모델: 키로 목록을 조회해 가장 새 Haiku (목록은 새것이 앞). 404 가 나면 목록부터 다시 본다"""
-    if env("CLAUDE_MODEL"):
-        return env("CLAUDE_MODEL")
-    if "claude" not in _models:
-        ids = [m.id for m in client.models.list(limit=100)]
-        _models["claude"] = next((i for i in ids if "haiku" in i), "")
-        if not _models["claude"]:
-            raise RuntimeError("Haiku 모델을 목록에서 찾지 못함")
-    return _models["claude"]
+# Claude 모델은 이 둘만 쓴다 (2026-11-27 팀 결정): 짧고 형식이 정해진 일은 Haiku, 긴 문서를 읽고 판단하는 일은 Sonnet
+HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
+CLAUDE_TIMEOUT = {HAIKU: 45.0, SONNET: 90.0}   # Sonnet 은 느려서 더 기다린다 (vercel.json maxDuration 보다 짧게)
 
 
-def _ask_claude(prompt):
+def _ask_claude(prompt, model):
     """Claude(공식 SDK). 답은 JSON 문자열만 돌려준다. 실패하면 예외 → 다음 AI 로"""
     import anthropic   # requirements.txt. 설치 안 됐으면 ImportError → Groq 로 넘어감
-    client = anthropic.Anthropic(api_key=env("CLAUDE_API_KEY"), timeout=45.0, max_retries=0)   # 재시도 대신 다음 AI 로
-    model = _pick_claude(client)
-    try:
-        msg = client.messages.create(
-            model=model, max_tokens=16000, output_config={"effort": "low"},
-            system="Reply with one JSON object only. No code fences, no text before or after it.",
-            messages=[{"role": "user", "content": prompt}])
-    except anthropic.NotFoundError:
-        _models.pop("claude", None)   # 모델 이름이 바뀌었을 수 있다 → 다음에 목록을 다시 본다
-        raise
+    if model not in CLAUDE_TIMEOUT:
+        raise ValueError(f"쓰지 않기로 한 Claude 모델: {model}")
+    client = anthropic.Anthropic(api_key=env("CLAUDE_API_KEY"), timeout=CLAUDE_TIMEOUT[model], max_retries=0)   # 재시도 대신 다음 AI 로
+    msg = client.messages.create(
+        model=model, max_tokens=16000, output_config={"effort": "low"},
+        system="Reply with one JSON object only. No code fences, no text before or after it.",
+        messages=[{"role": "user", "content": prompt}])
     if msg.stop_reason in ("max_tokens", "refusal"):
         raise RuntimeError(f"답을 끝내지 못함 ({msg.stop_reason})")
     text = "".join(b.text for b in msg.content if b.type == "text").strip()
@@ -389,14 +379,14 @@ def _ask_claude(prompt):
     return text[i:j + 1], model
 
 
-def _ask_ai(prompt):
-    """Claude → Groq(여러 키 차례로) → Gemini. 결과는 JSON 문자열.
+def _ask_ai(prompt, model=HAIKU):
+    """Claude(model: HAIKU 또는 SONNET) → Groq(여러 키 차례로) → Gemini. 결과는 JSON 문자열.
     어느 AI 가 답했는지는 서버 로그에 한 줄 남긴다([ai] …). 키 값은 남기지 않는다"""
     errs = []
     if env("CLAUDE_API_KEY"):
         try:
-            out, model = _ask_claude(prompt)
-            print(f"[ai] claude {model}", flush=True)
+            out, used = _ask_claude(prompt, model)
+            print(f"[ai] claude {used}", flush=True)
             return out
         except Exception as e:
             errs.append(f"claude: {type(e).__name__}: {str(e)[:120]}")
@@ -456,11 +446,7 @@ def _ask_ai(prompt):
 def ai_models(q):
     """확인용: 지금 고른 모델 이름"""
     out = {"ok": True}
-    try:
-        import anthropic
-        out["claude"] = _pick_claude(anthropic.Anthropic(api_key=env("CLAUDE_API_KEY"), max_retries=0)) if env("CLAUDE_API_KEY") else "(키 없음)"
-    except Exception as e:
-        out["claude"] = f"목록 실패: {type(e).__name__}"
+    out["claude"] = f"{HAIKU} · {SONNET}" if env("CLAUDE_API_KEY") else "(키 없음)"
     g = [x.strip() for x in env("GROQ_API_KEYS").split(",") if x.strip()]
     m = [x.strip() for x in env("GEMINI_API_KEYS").split(",") if x.strip()]
     try:

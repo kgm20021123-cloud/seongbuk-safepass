@@ -1,15 +1,16 @@
 # .env 정리: 키 값은 그대로 옮기고, 중복을 없애고, 서비스 주소 · 이름을 채운다. 세이프패스 config.json 의 카카오 키도 모은다.
-# 실행: team3_project 폴더에서  C:\김경민\h_claude\세이프패스_v1\python\python.exe tools\env_정리.py
+# 실행: team3_project 폴더에서  python tools\env_정리.py
 # 원래 .env 는 .env.백업_날짜시각 으로 남긴다 (.gitignore 의 .env.* 에 걸려 깃허브에 안 올라감). 화면에는 키 값이 나오지 않는다.
 import hashlib
 import json
+import os
 import shutil
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENV = ROOT / ".env"
-SAFEPASS_CFG = Path(r"C:\김경민\h_claude\세이프패스_v3\config.json")
+SAFEPASS_CFG = Path(os.environ.get("SAFEPASS_V3_CFG") or ROOT / "없음")
 
 
 def read_env(p):

@@ -2182,17 +2182,17 @@ function menuSearch(){
   const box=document.getElementById("mres");if(!box)return;
   if(!D){box.innerHTML=`<p class="note">…</p>`;return;}
   const q=(S.mq||"").trim().toLowerCase(),u3=T3[S.lang];
-  const F=S.mf||(S.mf={spice:3,veg:false,pork:false,sea:false,nut:false}),v=V();
-  const ok=m=>{const g=menuTags(m);return g.spice<=F.spice&&(!F.veg||g.veg)&&(!F.pork||!g.pork)&&(!F.sea||!g.sea)&&(!F.nut||!g.nut);};
+  const F=S.mf||(S.mf={spice:3,pork:false,sea:false,nut:false}),v=V();
+  const ok=m=>{const g=menuTags(m);return g.spice<=F.spice&&(!F.pork||!g.pork)&&(!F.sea||!g.sea)&&(!F.nut||!g.nut);};
   const fil=document.getElementById("mfil");
   if(fil)fil.innerHTML=`<span class="t">${esc(v.fTitle)}</span><select aria-label="${esc(v.fSpice)}" onchange="S.mf.spice=+this.value;menuSearch()">${[0,1,2,3].map(n=>`<option value="${n}"${F.spice===n?" selected":""}>${esc(v.fSpice)} ${n}</option>`).join("")}</select>`
-    +[["veg",v.fVeg],["pork",v.fPork],["sea",v.fSea],["nut",v.fNut]].map(([k,l])=>`<button type="button" aria-pressed="${F[k]}" onclick="S.mf.${k}=!S.mf.${k};menuSearch()">${esc(l)}</button>`).join("");
-  const anyF=F.spice<3||F.veg||F.pork||F.sea||F.nut;
+    +[["pork",v.fPork],["sea",v.fSea],["nut",v.fNut]].map(([k,l])=>`<button type="button" aria-pressed="${F[k]}" onclick="S.mf.${k}=!S.mf.${k};menuSearch()">${esc(l)}</button>`).join("");
+  const anyF=F.spice<3||F.pork||F.sea||F.nut;
   const list=(q||anyF)?D.menu.filter(m=>(!q||[m.ko,m.en,m.rom,m.ja,m.zh].some(x=>x&&x.toLowerCase().includes(q)))&&ok(m)).slice(0,12)
     :MENU_PICK.map(k=>D.menu.find(m=>m.ko===k)).filter(Boolean);
   box.innerHTML=list.length?list.map(m=>{const main=S.lang==="ko"?m.ko:(m[S.lang]||m.en);
     const alt=[m.ko,m.rom,S.lang!=="en"?m.en:"",S.lang!=="ja"?m.ja:"",S.lang!=="zh"?m.zh:""].filter(x=>x&&x!==main);
-    const g=menuTags(m),tags=[g.spice?`${IC(ICP.pepper)}×${g.spice} ${esc(v.tSpicy)}`:"",g.veg?esc(v.tVeg):"",g.pork?esc(v.tPork):"",g.sea?esc(v.tSea):"",g.nut?esc(v.tNut):""].filter(Boolean);   // 글자만 esc (아이콘 HTML 은 그대로)
+    const g=menuTags(m),tags=[g.spice?`${IC(ICP.pepper)}×${g.spice} ${esc(v.tSpicy)}`:"",g.pork?esc(v.tPork):"",g.sea?esc(v.tSea):"",g.nut?esc(v.tNut):""].filter(Boolean);   // 글자만 esc (아이콘 HTML 은 그대로)
     return `<div class="menu"><b>${esc(main)}</b> <span class="chip">${esc(m.cat)}</span>${sayBtn(m.ko,"ko",v.sayKo)}<div class="alt">${alt.map(esc).join(" · ")}</div>${tags.length?`<div>${tags.map(x=>`<span class="mtag">${x}</span>`).join("")}</div>`:""}${S.lang==="en"&&m.enDesc?`<p>${esc(m.enDesc)}</p>`:""}<div class="hrs" style="margin-top:4px">${skBtn({menu:m.ko,menuT:main})}</div></div>`;}).join("")
     :`<p class="note">${esc(u3.menuNone)}</p>`;
 }
@@ -2306,8 +2306,8 @@ const T12={
   onbNext:"Next",onbSkip:"Skip",onbDone:"Start",onbSos:"The red SOS button is always at the bottom right.",onbHome:"Tip: open the browser menu and choose “Add to Home Screen”.",
   onbTrash:"Days: {d} · {s}–{e} · in front of your building",onbTrash2:"General waste: volume-rate bag · recyclables: clear bag · food waste: food-waste bag",
   courseT:"Today's half-day course",courseRain:"Indoor version (rain / fine dust)",courseSun:"Outdoor version",courseMap:"Show on map",courseTotal:"Total ≈{m} min walking",courseFood:"Snack stop",crT:"Why this course?",cwInRain:"Rain is forecast today (up to {p}%), so we picked mostly indoor places.",cwInDust:"Fine dust is '{lv}', so we picked mostly indoor places. Wear a mask between stops.",cwInPick:"This is the indoor version: only places you can see inside, whatever the weather.",cwOutRain:"Outdoor version. Rain is forecast (up to {p}%), so take an umbrella.",cwOutDust:"Outdoor version. Fine dust is '{lv}', so wear a mask.",cwGood:["No rain today and fine dust is '{lv}', so we included outdoor places too.", "No rain this {day} and fine dust is '{lv}'. We linked places you walk outside as well."],cwGoodN:["No rain today, so we included outdoor places too.", "No rain this {day}. We linked places you walk outside as well."],cwCold:"It drops to {t}°C, so dress warmly.",cwHot:"It reaches {t}°C, so bring water.",cwStart:["We change the starting point every day. Today you start at {name}, {m} min on foot from {from}.", "Today's start is {name}, a {m}-min walk from {from}."],cwFromS:"your stay",cwFromG:"Seongbuk-gu Office",cwLeg:["Every leg is within {max} min on foot. Longest: {a} → {b}.", "Even the longest walk takes just {max} min ({a} → {b})."],cwShut:"Places closed today ({day}) are left out: {names}.",cwHrs:"Open today {o}–{c}",cwSoon:"Closed from next month (months {m}), so now is the time to see it this year.",cwInDry:"Indoors, so the weather won't matter.",cwFood:"End with a break at {name} ({kind}), {m} min on foot from the last stop.",cwEv:"An event, “{t}”, is on today nearby, {m} min on foot from {stop}.",cwNote:"Hours and events can change. Please check before you go.",cwTheme:{"wall": "Today's course follows the Seoul City Wall, built in 1396. You meet it at {n} places.", "tomb": "This course visits two Joseon royal tombs.", "house": "This course links old homes of Seongbuk-dong: {n} hanok where writers and artists lived in the 1930s.", "museum": "Two indoor exhibitions in a row, so the weather won't matter."},
-  fTitle:"Filter (estimated from the dish name — please ask staff to be sure)",fSpice:"Max spice",fVeg:"Vegetarian",fPork:"No pork",fSea:"No seafood",fNut:"No nuts",
-  tSpicy:"spicy",tVeg:"vegetarian?",tPork:"pork",tSea:"seafood",tNut:"nuts",
+  fTitle:"Filter (estimated from the dish name — please ask staff to be sure)",fSpice:"Max spice",fPork:"No pork",fSea:"No seafood",fNut:"No nuts",
+  tSpicy:"spicy",tPork:"pork",tSea:"seafood",tNut:"nuts",
   wrong:"Wrong info?",wrongT:"What's wrong?",wrongR:["Closed / moved","Wrong hours","Wrong location","Other"],wrongSend:"Send",thanks:"Thank you! (saved on this device only)",
   textSize:"Text size",contrast:"High contrast",slope:"Uphill · many stairs",offline:"You're offline — saved information is shown.",sample:"sample"},
  zh:{rv:"街景",rvOn:"已开启街景 — 点击地图上的蓝色道路。",rvNone:"这附近没有街景照片，请点蓝线上的位置。",rvShot:"照片由 Kakao 拍摄，可能不是最新。",acc:"无障碍卫生间",bell:"紧急呼叫铃",sos:"SOS",sosT:"紧急求助",close:"关闭",call:"拨打",
@@ -2341,8 +2341,8 @@ const T12={
   onbNext:"下一步",onbSkip:"跳过",onbDone:"开始",onbSos:"红色SOS按钮一直在右下角。",onbHome:"提示：打开浏览器菜单，选择“添加到主屏幕”。",
   onbTrash:"投放日：{d} · {s}–{e} · 放在建筑门前",onbTrash2:"一般垃圾：计量垃圾袋 · 可回收物：透明袋 · 厨余：厨余专用袋",
   courseT:"今日半日路线",courseRain:"室内版（下雨 / 细颗粒物）",courseSun:"户外版",courseMap:"在地图上查看",courseTotal:"步行共约{m}分钟",courseFood:"小吃站",crT:"为什么是这条路线？",cwInRain:"今天有雨（最高{p}%），所以主要选了室内景点。",cwInDust:"细颗粒物为“{lv}”，所以主要选了室内景点。途中请戴口罩。",cwInPick:"这是室内版：只连起了不受天气影响、可在室内参观的地方。",cwOutRain:"户外版。今天有雨（最高{p}%），请带伞。",cwOutDust:"户外版。细颗粒物为“{lv}”，请戴口罩。",cwGood:["今天无雨，细颗粒物也是“{lv}”，所以也选了户外景点。", "{day}无雨，细颗粒物为“{lv}”，也连起了户外步行的地方。"],cwGoodN:["今天无雨，所以也选了户外景点。", "{day}无雨，也连起了户外步行的地方。"],cwCold:"气温低至{t}°C，请穿暖和些。",cwHot:"白天最高{t}°C，请带水。",cwStart:["每天更换起点。今天从{name}出发，距{from}步行{m}分钟。", "今天的起点是{name}，从{from}步行{m}分钟。"],cwFromS:"住处",cwFromG:"城北区厅",cwLeg:["每段步行都在{max}分钟以内。最长一段：{a} → {b}。", "最长的一段也只需步行{max}分钟（{a} → {b}）。"],cwShut:"今天（{day}）闭馆的地方已去掉：{names}。",cwHrs:"今天开放 {o}–{c}",cwSoon:"下个月起闭馆（{m}月），想今年去请趁现在。",cwInDry:"在室内，不受天气影响。",cwFood:"最后在{name}（{kind}）歇歇脚，离上一站步行{m}分钟。",cwEv:"今天附近有活动“{t}”，从{stop}步行{m}分钟。",cwNote:"开放时间和活动可能变动，出发前请再确认。",cwTheme:{"wall": "今天的路线沿着汉阳都城走，在{n}处与1396年修建的朝鲜都城相遇。", "tomb": "这条路线一并参观两座朝鲜王陵。", "house": "这条路线串起城北洞的老宅：{n}座20世纪30年代文人、艺术家住过的韩屋。", "museum": "连着两处室内展览，不受天气影响。"},
-  fTitle:"筛选（根据菜名推测，请向店员确认）",fSpice:"最高辣度",fVeg:"素食",fPork:"不含猪肉",fSea:"不含海鲜",fNut:"不含坚果",
-  tSpicy:"辣",tVeg:"素食?",tPork:"猪肉",tSea:"海鲜",tNut:"坚果",
+  fTitle:"筛选（根据菜名推测，请向店员确认）",fSpice:"最高辣度",fPork:"不含猪肉",fSea:"不含海鲜",fNut:"不含坚果",
+  tSpicy:"辣",tPork:"猪肉",tSea:"海鲜",tNut:"坚果",
   wrong:"信息有误？",wrongT:"哪里有误？",wrongR:["已关闭 / 已搬迁","时间不对","位置不对","其他"],wrongSend:"提交",thanks:"谢谢！（仅保存在本设备）",
   textSize:"字号",contrast:"高对比度",slope:"上坡 · 台阶多",offline:"当前离线，显示已保存的信息。",sample:"示例"},
  ja:{rv:"ロードビュー",rvOn:"ロードビュー：地図の青い道をタップしてください。",rvNone:"この近くにはロードビュー写真がありません。青い線の上をタップしてください。",rvShot:"写真は Kakao 撮影で、古い場合があります。",acc:"多目的トイレ",bell:"非常ベル",sos:"SOS",sosT:"緊急ヘルプ",close:"閉じる",call:"電話",
@@ -2376,8 +2376,8 @@ const T12={
   onbNext:"次へ",onbSkip:"スキップ",onbDone:"はじめる",onbSos:"赤いSOSボタンはいつも右下にあります。",onbHome:"ヒント：ブラウザのメニューから「ホーム画面に追加」を選べます。",
   onbTrash:"曜日：{d} · {s}–{e} · 建物の前に",onbTrash2:"一般ゴミ：指定袋 · 資源ゴミ：透明な袋 · 生ゴミ：生ゴミ用の袋",
   courseT:"今日の半日コース",courseRain:"屋内版（雨・PM）",courseSun:"屋外版",courseMap:"地図で見る",courseTotal:"徒歩合計 約{m}分",courseFood:"ひと休み",crT:"なぜこのコース？",cwInRain:"今日は雨の予報（最大{p}%）なので、屋内で見られる場所を中心に選びました。",cwInDust:"PMが「{lv}」なので屋内中心に選びました。移動中はマスクを。",cwInPick:"屋内版です。天気に関係なく中で見られる場所だけをつなぎました。",cwOutRain:"屋外版です。雨の予報（最大{p}%）があるので傘を。",cwOutDust:"屋外版です。PMが「{lv}」なのでマスクを。",cwGood:["今日は雨の予報がなく、PMも「{lv}」なので屋外の場所も選びました。", "{day}曜日は雨の予報がなく、PMも「{lv}」。外を歩く場所もつなぎました。"],cwGoodN:["今日は雨の予報がないので、屋外の場所も選びました。", "{day}曜日は雨の予報がありません。外を歩く場所もつなぎました。"],cwCold:"気温が{t}°Cまで下がるので暖かい服装で。",cwHot:"日中は{t}°Cまで上がるので水を。",cwStart:["出発点は毎日変わります。今日は{from}から歩いて{m}分の{name}から。", "今日の出発点は{name}。{from}から歩いて{m}分です。"],cwFromS:"宿",cwFromG:"城北区庁",cwLeg:["区間はどれも徒歩{max}分以内。いちばん長いのは {a} → {b}。", "いちばん長い区間でも徒歩{max}分（{a} → {b}）。"],cwShut:"今日（{day}）休みの場所は外しました：{names}。",cwHrs:"今日 {o}–{c} 開館",cwSoon:"来月から休館（{m}月）。今年見るなら今のうちに。",cwInDry:"屋内なので天気を気にせず見られます。",cwFood:"最後は{name}（{kind}）でひと休み。前の場所から歩いて{m}分。",cwEv:"今日近くで「{t}」が開かれています。{stop}から歩いて{m}分。",cwNote:"開館時間・行事は変わることがあります。行く前にもう一度確認を。",cwTheme:{"wall": "今日は漢陽都城に沿うコース。1396年築の朝鮮の都城に{n}か所で出会います。", "tomb": "朝鮮王陵2か所をあわせて巡るコースです。", "house": "城北洞の旧宅をつなぐコース。1930年代の文人・芸術家が暮らした韓屋{n}軒を歩いて巡ります。", "museum": "屋内展示2か所をつなぎ、天気を気にせず回れるコースです。"},
-  fTitle:"絞り込み（料理名からの推定です。お店の人に確認してください）",fSpice:"辛さの上限",fVeg:"ベジタリアン",fPork:"豚肉なし",fSea:"魚介なし",fNut:"ナッツなし",
-  tSpicy:"辛い",tVeg:"ベジ?",tPork:"豚肉",tSea:"魚介",tNut:"ナッツ",
+  fTitle:"絞り込み（料理名からの推定です。お店の人に確認してください）",fSpice:"辛さの上限",fPork:"豚肉なし",fSea:"魚介なし",fNut:"ナッツなし",
+  tSpicy:"辛い",tPork:"豚肉",tSea:"魚介",tNut:"ナッツ",
   wrong:"情報がちがう？",wrongT:"どこがちがいますか？",wrongR:["閉店・移転","時間がちがう","場所がちがう","その他"],wrongSend:"送る",thanks:"ありがとうございます！（この端末にだけ保存）",
   textSize:"文字サイズ",contrast:"ハイコントラスト",slope:"上り坂・階段が多い",offline:"オフラインです。保存した情報を表示しています。",sample:"サンプル"},
  ko:{rv:"로드뷰",rvOn:"로드뷰 켜짐 — 지도의 파란 길을 눌러 보세요.",rvNone:"이 근처에는 로드뷰 사진이 없어요. 파란 선 위를 눌러 보세요.",rvShot:"카카오가 찍은 사진이라 지금과 다를 수 있어요.",acc:"장애인 화장실",bell:"비상벨",sos:"SOS",sosT:"긴급 도움",close:"닫기",call:"전화",
@@ -2411,8 +2411,8 @@ const T12={
   onbNext:"다음",onbSkip:"건너뛰기",onbDone:"시작하기",onbSos:"빨간 SOS 버튼은 언제나 오른쪽 아래에 있어요.",onbHome:"팁: 브라우저 메뉴에서 「홈 화면에 추가」를 누르면 앱처럼 쓸 수 있어요.",
   onbTrash:"요일: {d} · {s}~{e} · 건물 앞에",onbTrash2:"일반 쓰레기: 종량제 봉투 · 재활용: 투명 봉투 · 음식물: 음식물 봉투",
   courseT:"오늘의 반나절 코스",courseRain:"실내 버전 (비 · 미세먼지)",courseSun:"야외 버전",courseMap:"지도에서 보기",courseTotal:"총 걸어서 약 {m}분",courseFood:"쉬어 가기",crT:"왜 이 코스?",cwInRain:"오늘 비 소식(최대 {p}%)이 있어 실내에서 볼 수 있는 곳 위주로 골랐어요.",cwInDust:"미세먼지가 '{lv}'이라 실내 위주로 골랐어요. 옮겨 다닐 때는 마스크를 쓰세요.",cwInPick:"실내 버전이에요. 날씨와 상관없이 안에서 둘러볼 수 있는 곳만 이었어요.",cwOutRain:"야외 버전이에요. 오늘 비 소식(최대 {p}%)이 있으니 우산을 챙기세요.",cwOutDust:"야외 버전이에요. 미세먼지가 '{lv}'이니 마스크를 쓰세요.",cwGood:["오늘은 비 소식이 없고 미세먼지도 '{lv}'이라 야외까지 넓게 골랐어요.", "{day}요일은 비 소식이 없고 미세먼지도 '{lv}'이에요. 바깥을 걷는 곳까지 함께 이었어요."],cwGoodN:["오늘은 비 소식이 없어 야외까지 넓게 골랐어요.", "{day}요일은 비 소식이 없어요. 바깥을 걷는 곳까지 함께 이었어요."],cwCold:"기온이 {t}°C까지 내려가니 따뜻하게 입으세요.",cwHot:"한낮에는 {t}°C까지 오르니 물을 챙기세요.",cwStart:["매일 출발점을 바꿔요. 오늘은 {from}에서 걸어서 {m}분 걸리는 {name}부터예요.", "오늘은 {name}에서 출발해요. {from}에서 걸어서 {m}분 거리예요."],cwFromS:"숙소",cwFromG:"성북구청",cwLeg:["곳과 곳 사이는 모두 걸어서 {max}분 안이에요. 가장 긴 구간: {a} → {b}.", "가장 오래 걷는 구간도 {max}분이면 돼요 ({a} → {b})."],cwShut:"오늘({day}) 쉬는 곳은 뺐어요: {names}.",cwHrs:"오늘 {o}–{c} 운영",cwSoon:"다음 달부터 쉬어요({m}월 휴관). 올해 보려면 지금이 좋아요.",cwInDry:"실내라 날씨 걱정 없이 볼 수 있어요.",cwFood:"마지막엔 {name}({kind})에서 쉬어 가요. 앞 장소에서 걸어서 {m}분이에요.",cwEv:"근처에서 오늘 「{t}」 행사가 열려요. {stop}에서 걸어서 {m}분이에요.",cwNote:"운영 시간 · 행사는 바뀔 수 있어요. 가기 전에 한 번 더 확인해 주세요.",cwTheme:{"wall": "오늘은 한양도성을 따라가는 코스예요. 1396년에 쌓은 조선의 도성을 {n}곳에서 만나요.", "tomb": "조선 왕릉 두 곳을 함께 둘러보는 코스예요.", "house": "성북동 옛집을 잇는 코스예요. 1930년대 문인 · 예술가가 살던 한옥 {n}곳을 걸어서 봐요.", "museum": "실내 전시 두 곳을 이어, 날씨 걱정 없이 둘러보는 코스예요."},
-  fTitle:"거르기 (메뉴 이름으로 추정 — 꼭 가게에 확인하세요)",fSpice:"맵기 최대",fVeg:"채식",fPork:"돼지고기 없음",fSea:"해산물 없음",fNut:"견과류 없음",
-  tSpicy:"매움",tVeg:"채식?",tPork:"돼지고기",tSea:"해산물",tNut:"견과류",
+  fTitle:"거르기 (메뉴 이름으로 추정 — 꼭 가게에 확인하세요)",fSpice:"맵기 최대",fPork:"돼지고기 없음",fSea:"해산물 없음",fNut:"견과류 없음",
+  tSpicy:"매움",tPork:"돼지고기",tSea:"해산물",tNut:"견과류",
   wrong:"정보가 틀렸어요",wrongT:"무엇이 틀렸나요?",wrongR:["문을 닫음 / 옮김","시간이 다름","위치가 다름","기타"],wrongSend:"보내기",thanks:"고마워요! (이 기기에만 저장돼요)",
   textSize:"글자 크기",contrast:"고대비",slope:"오르막 · 계단 많음",offline:"인터넷이 끊겼어요. 저장된 정보를 보여 줘요.",sample:"샘플"}
 };
@@ -2852,9 +2852,8 @@ function menuTags(m){const k=m.ko+" "+(m.en||"");const has=a=>a.some(w=>k.includ
   const spice=has(["불닭","매운","얼큰","짬뽕","낙지볶음","쭈꾸미"])?3:has(["김치","고추장","떡볶이","제육","닭갈비","육개장","비빔","찌개","볶음"])?2:has(["고추","양념"])?1:0;
   const pork=has(["돼지","삼겹","목살","제육","보쌈","족발","순대","돈가스","돈까스","수육","김치찌개","부대"]);
   const sea=has(["해물","해산","굴","오징어","낙지","문어","새우","조개","홍합","게","꽃게","생선","회","고등어","갈치","명태","황태","북어","멸치","전복","장어","조기","대구","꼬막","주꾸미","쭈꾸미","어묵","미역"]);
-  const meat=pork||has(["소고기","쇠고기","불고기","갈비","육회","닭","오리","곰탕","설렁탕","갈비탕","육개장","고기","순대","편육","사골","도가니","꼬리","곱창","막창","양곰탕","너비아니"]);
   const nut=has(["땅콩","호두","잣","아몬드","견과"]);
-  return {spice,pork,sea,veg:!meat&&!sea&&!has(["탕","찌개","국","전골"]),nut};}
+  return {spice,pork,sea,nut};}
 
 // ---------- 정보가 틀렸어요 (시연용: 이 기기에만 저장) ----------
 let WRONG=null;

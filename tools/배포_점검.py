@@ -1,5 +1,5 @@
 # 깃허브 · Vercel 에 올리기 전 점검 (키 값은 화면에 절대 나오지 않음)
-# 실행: team3_project 폴더에서  C:\김경민\h_claude\세이프패스_v1\python\python.exe tools\배포_점검.py
+# 실행: team3_project 폴더에서  python tools\배포_점검.py
 #  1) .gitignore 가 .env 를 막는지
 #  2) 올라갈 파일 목록 · 큰 파일
 #  3) 올라갈 파일 안에 .env 의 키 값이 그대로 들어 있지 않은지

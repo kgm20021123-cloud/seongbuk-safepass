@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _safepass import cached, _ask_ai  # noqa: E402
+from _safepass import cached, _ask_ai, HAIKU, SONNET  # noqa: E402
 
 CHUNK_DIR = Path(__file__).resolve().parent / ".." / "docs" / "답변참고문서" / "청킹"
 LANGS = ("en", "zh", "ja", "ko")
@@ -84,6 +84,12 @@ CONTACT = {
     "ja": "詳しくは1330（観光通訳、24時間）または120（ソウル茶山コールセンター）にお問い合わせください。",
     "ko": "자세한 내용은 1330(관광 통역, 24시간) 또는 120(서울 다산콜센터)에 문의해 주세요.",
 }
+JUDGE = {   # 법 · 허가 · 처벌을 묻는 질문: AI 답 뒤에 붙인다 (AI 는 판정을 단정하지 않는다)
+    "en": "I can't make legal, licensing or penalty judgments. Please ask the responsible authority (1330 tourist interpretation, 24 h · 120 Seoul Dasan Call Center).",
+    "zh": "我无法对法律、许可或处罚作出判断。请向相关机关咨询（1330旅游翻译，24小时 · 120首尔茶山呼叫中心）。",
+    "ja": "法律・許可・処罰についての判断はできません。担当機関にお問い合わせください（1330 観光通訳、24時間 ・ 120 ソウル茶山コールセンター）。",
+    "ko": "법 · 허가 · 처벌에 대한 판단은 할 수 없어요. 담당 기관에 문의해 주세요(1330 관광 통역, 24시간 · 120 서울 다산콜센터).",
+}
 SAMPLE = {"en": "(Sample stay information)", "zh": "（示例住宿信息）", "ja": "（サンプル宿泊情報）", "ko": "(샘플 숙소 정보)"}
 WIFI_PW = {
     "en": "Wi-Fi name: {wifi} · Password: {pw}",
@@ -113,15 +119,25 @@ OLD_NOTE = {
 RE_EMERGENCY = re.compile(
     r"hurt|injur|bleed|blood|\bcut\b|\bpain|sick|fever|ambulance|\bfire\b|burn|thief|stolen|steal|robbed|"
     r"\blost\b|emergency|accident|attack|faint|can'?t breathe|unconscious|"
+    r"breath|seizure|chok|collaps|passed out|"
     r"아파|아프|다쳤|다치|피가|피 나|불이|불났|화재|연기|도둑|도난|훔쳐|잃어버|길을 잃|길 잃|응급|구급|사고|쓰러|숨을 못|"
+    r"숨을 안|숨 안|숨이|호흡|의식|기절|심장|경련|발작|질식|목에 걸|"
     r"疼|痛|受伤|流血|着火|火灾|失火|小偷|被偷|被盗|偷了|迷路|急救|救护车|事故|生病|发烧|晕倒|"
-    r"痛い|怪我|けが|ケガ|出血|火事|火災|泥棒|盗まれ|迷子|道に迷|救急|事故|病気|熱が|倒れ",
+    r"呼吸|昏迷|意识|心脏|抽搐|窒息|噎|"
+    r"痛い|怪我|けが|ケガ|出血|火事|火災|泥棒|盗まれ|迷子|道に迷|救急|事故|病気|熱が|倒れ|"
+    r"息が|呼吸|意識|気絶|心臓|けいれん|痙攣|発作|窒息|喉に詰ま",
     re.I)
 RE_WEATHER = re.compile(
     r"weather|\brain|snow|temperature|forecast|umbrella|fine dust|air quality|\bpm ?(2\.5|10)\b|\bdust\b|"
     r"날씨|비 ?와|비가|비 올|눈 ?와|눈이|기온|미세먼지|우산|추워|더워|"
     r"天气|下雨|下雪|气温|雾霾|空气质量|雨伞|"
     r"天気|雨|雪|気温|黄砂|微細粉|PM2\.5|傘",
+    re.I)
+RE_JUDGE = re.compile(
+    r"illegal|\blegal|\blaw\b|licen[cs]|permit|\bfine[ds]\b|\bfine (?:for|of)\b|penalt|punish|"
+    r"불법|합법|위법|무허가|허가|벌금|과태료|처벌|고소|소송|"
+    r"违法|非法|合法|许可|罚款|罚金|处罚|"
+    r"違法|不法|合法|許可|罰金|罰則|過料|処罰",
     re.I)
 RE_WIFI_PW = re.compile(r"password|passcode|비밀번호|비번|패스워드|密码|パスワード", re.I)
 RE_TEL = re.compile(r"phone|telephone|call the (host|owner)|전화|연락처|电话|電話|連絡先", re.I)
@@ -257,8 +273,8 @@ def _private_fixed(q, stay, lang):
 
 
 # ---------- AI ----------
-def _ask_json(prompt):
-    data = json.loads(_ask_ai(prompt))
+def _ask_json(prompt, model=HAIKU):
+    data = json.loads(_ask_ai(prompt, model))
     if not isinstance(data, dict):
         raise ValueError("JSON 객체가 아닙니다")
     return data
@@ -303,7 +319,7 @@ Recent conversation:
 Question: {q}
 
 Return JSON only: {{"answer": "...", "used_docs": [numbers of documents you actually used], "used_stay": true/false, "hanyang": ["exact title", ...], "found": true/false}}"""
-    return _ask_json(prompt)
+    return _ask_json(prompt, SONNET)   # 긴 문서 조각을 읽고 근거 · 모름 규칙을 지켜야 해서 Sonnet
 
 
 # ---------- 본체 ----------
@@ -383,10 +399,14 @@ def handle(body):
         if d in OLD_DOCS:
             extra.append(OLD_NOTE[lang].format(y=OLD_DOCS[d], doc=d))
     # 근거가 없으면 문의처 (규칙 2 · 3)
+    judge = bool(RE_JUDGE.search(q))
     if r.get("found") is False or not sources:
         sources = [] if r.get("found") is False else sources
-        if not ("1330" in answer and "120" in answer):
+        if not ("1330" in answer and "120" in answer) and not judge:   # JUDGE 에 같은 문의처가 있다
             extra.append(CONTACT[lang])
+    # 법 · 허가 · 처벌 질문 (AI 답변 규칙: 판정 단정 금지)
+    if judge:
+        extra.append(JUDGE[lang])
     # 샘플 숙소 표시 (규칙 7)
     if used_stay and stay.get("sample") is True:
         extra.append(SAMPLE[lang])

@@ -1,13 +1,14 @@
 # 키 이름 확인: .env 와 세이프패스 config.json 의 "이름"과 "상태"만 보여 준다. 키 값은 화면에 나오지 않는다.
-# 실행: team3_project 폴더에서  C:\김경민\h_claude\세이프패스_v1\python\python.exe tools\키_이름_확인.py
+# 실행: team3_project 폴더에서  python tools\키_이름_확인.py
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = {
     "team3 .env": ROOT / ".env",
-    "세이프패스 v3 config.json": Path(r"C:\김경민\h_claude\세이프패스_v3\config.json"),
+    "세이프패스 v3 config.json": Path(os.environ.get("SAFEPASS_V3_CFG") or ROOT / "없음"),
 }
 
 
