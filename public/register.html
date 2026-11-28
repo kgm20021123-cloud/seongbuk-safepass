@@ -164,6 +164,7 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
         <p class="small" style="margin:4px 0 0" id="qrDates"></p>
         <p class="small" style="margin:8px 0 0">이 QR 이나 링크를 이 손님에게만 보내 주세요. 손님은 홈 화면에 손님 코드를 넣어도 됩니다. <span class="en">Send this QR or link to this guest only. Guests can also type the code on the home screen.</span></p>
         <p style="margin:6px 0 0"><a id="qrUrl" href="" target="_blank" rel="noopener"></a></p>
+        <p class="row" style="margin:10px 0 0"><button type="button" class="ghost mini" id="qrDl">QR 내려받기 <span class="en">Download QR</span></button><button type="button" class="ghost mini" id="qrCopy">링크 복사 <span class="en">Copy link</span></button><button type="button" class="ghost mini" id="qrShare">공유하기 <span class="en">Share</span></button></p>
       </div>
     </div>
     <h3 style="font-size:1.05rem;margin-top:14px">만든 손님 코드 <span class="en">Guest codes</span></h3>
@@ -243,10 +244,29 @@ function showState(j){
 const GST={active:["사용 중","Active"],expired:["끝남 · 체크아웃 지남","Ended · checked out"],ended:["끝냄","Ended by you"]};
 let GUESTS=[];
 function showQr(code){$("qrBox").hidden=!code;if(!code)return;$("gNew").hidden=true;say($("qrMsg"),"");loadGuests();}
-function drawGuest(g){if(!g)return;$("gNew").hidden=false;$("qrCode").textContent=g.code;$("qrUrl").href=g.url;$("qrUrl").textContent=g.url;
+let CURG=null;   // 위 상자에 보이는 손님 코드
+function drawGuest(g){if(!g)return;CURG=g;$("gNew").hidden=false;$("qrCode").textContent=g.code;$("qrUrl").href=g.url;$("qrUrl").textContent=g.url;
   $("qrDates").textContent=`${g.in} – ${g.out} · 체크아웃 날 밤 12시까지 · Until midnight on ${g.out}`;
   try{const q=qrcode(0,"M");q.addData(g.url);q.make();$("qrImg").innerHTML=q.createImgTag(5,10,"손님 코드 "+g.code+" QR");}
   catch(e){$("qrImg").textContent="QR 을 만들지 못했습니다 · Could not make the QR";}}
+/* QR 그림(PNG): QR + 손님 코드 + 날짜. 손님 코드 · 주소만 넣고 키는 넣지 않는다 */
+function guestPng(g){const q=qrcode(0,"M");q.addData(g.url);q.make();const n=q.getModuleCount(),cell=10,pad=40,Q=n*cell,W=Math.max(Q+pad*2,560),x0=(W-Q)/2,H=Q+pad*2+96;
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#000";
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(x0+k*cell,pad+r*cell,cell,cell);
+  x.textAlign="center";x.fillStyle="#1f2d3a";x.font="bold 34px sans-serif";x.fillText(g.code,W/2,Q+pad*2+30);
+  x.font="20px sans-serif";x.fillStyle="#4a5a6a";x.fillText(`성북 세이프패스 · ${g.in} – ${g.out}`,W/2,Q+pad*2+66);
+  return new Promise(res=>c.toBlob(res,"image/png"));}
+const shareText=g=>`성북 세이프패스 숙소 안내 · Seongbuk SafePass stay guide\n손님 코드 Guest code: ${g.code} (${g.in} – ${g.out})`;
+$("qrDl").onclick=async()=>{const g=CURG;if(!g)return;const b=await guestPng(g);if(!b)return;
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`세이프패스_손님코드_${g.code}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+$("qrCopy").onclick=async()=>{const g=CURG;if(!g)return;
+  try{await navigator.clipboard.writeText(g.url);say($("qrMsg"),"링크를 복사했습니다 · Link copied","good");}catch(e){say($("qrMsg"),"복사하지 못했습니다. 링크를 길게 눌러 복사해 주세요 · Could not copy","bad");}};
+$("qrShare").onclick=async()=>{const g=CURG;if(!g)return;const t=shareText(g);
+  try{const b=await guestPng(g),f=b&&new File([b],`safepass_${g.code}.png`,{type:"image/png"});
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"성북 세이프패스",text:t+"\n"+g.url});return;}
+    if(navigator.share){await navigator.share({title:"성북 세이프패스",text:t,url:g.url});return;}
+  }catch(e){if(e&&e.name==="AbortError")return;}
+  $("qrCopy").click();};   // 공유 창이 없는 브라우저(PC 등)는 링크 복사로
 $("gF").onsubmit=async e=>{e.preventDefault();const i=$("gIn").value,o=$("gOut").value;
   if(!i||!o||o<=i){say($("qrMsg"),"체크아웃은 체크인 다음 날 이후로 골라 주세요 · Check-out must be after check-in","bad");return;}
   $("gBtn").disabled=true;say($("qrMsg"),"만드는 중… · Creating…");

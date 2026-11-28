@@ -149,6 +149,7 @@ select.lang{height:32px;border:1px solid var(--stone);border-radius:6px;padding:
 /* 작은 글자 링크 줄: 보이는 모양은 그대로, 눌리는 범위만 위아래 8px · 좌우 6px 넓힘 (줄바꿈된 줄끼리 겹치지 않게 줄 간격 16px) */
 .hrs{row-gap:16px}
 .hrs>:is(a,button){position:relative}
+.hbr{flex-basis:100%;height:0}.hrs>.hbr:first-child{display:none}   /* 길 버튼 앞 줄바꿈 */
 .hrs>:is(a,button)::after{content:"";position:absolute;inset:-8px -6px}
 .say{position:relative;z-index:1}   /* 바로 위 줄의 「듣기」 버튼이 넓힌 범위보다 먼저 눌리게 */
 .addr{grid-column:2/4;font-size:13.5px;color:var(--giwa-2)}
@@ -233,7 +234,9 @@ html,body{overflow-x:clip}
 .pc-it.big{padding-top:0;padding-right:28px}
 .pc-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}.pc-h b{font-size:14px}.pc-it.big .pc-h b{font-size:16.5px;font-family:var(--serif)}
 .pc-it small{display:block;font-size:14px;color:var(--giwa-2);margin-top:2px;overflow-wrap:anywhere}.pc-it small a{color:var(--celadon);font-weight:600}
-.pc-act{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font-size:14.5px}
+.pc-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch;margin-top:8px;font-size:14.5px}
+.pc-act>*{box-sizing:border-box;width:100%;min-height:38px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center}
+#pcard .pc-act>*{border:0;border-radius:6px;background:var(--celadon);color:#fff;padding:7px 10px;font-size:14.5px;font-weight:700;line-height:1.3;text-decoration:none}   /* 자세히 보기(링크)도 같은 버튼 모양 */   /* 핀 카드 버튼: 칸을 정해 두어 크기가 바뀌어도 자리가 안 흔들림 */
 .pc-act a,.pc-act button{color:var(--celadon);font-weight:700;font-size:14.5px}
 .pc-act button{border:0;background:var(--celadon);color:#fff;border-radius:6px;padding:7px 12px;cursor:pointer}
 .pc-name{background:none;border:0;padding:4px 0;font:inherit;font-weight:700;color:var(--celadon);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
@@ -281,6 +284,11 @@ details.off small{color:var(--giwa-2)}
 .ov{background:var(--paper);border:1px solid var(--stone);border-radius:4px;padding:4px 8px;font-size:12px;font-weight:600;white-space:nowrap;transform:translateY(-46px)}
 .pin{width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 3px rgba(38,56,74,.45);display:flex;align-items:center;justify-content:center}
 .pin span{transform:rotate(45deg);color:#fff;font-size:11px;font-weight:700}
+.pin.hot{transform:rotate(-45deg) scale(1.35);filter:brightness(.85) saturate(1.2);box-shadow:0 2px 6px rgba(38,56,74,.6)}.pin.dim{transform:rotate(-45deg) scale(.85);opacity:.75}   /* 관공서: 펼친 칸 핀 · 나머지 */
+.kvt{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:15px}.kvt th{text-align:left;font-weight:600;padding:8px 10px 8px 0;white-space:nowrap;vertical-align:top;color:var(--giwa-2)}.kvt td{padding:8px 0}.kvt tr+tr{border-top:1px solid var(--stone)}
+.sortt{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14.5px;line-height:1.45}.sortt th,.sortt td{text-align:left;vertical-align:top;padding:8px 6px}.sortt thead th{font-weight:600;color:var(--giwa-2);border-bottom:2px solid var(--stone)}.sortt tbody th{font-weight:700;width:7em;word-break:keep-all}.sortt th:first-child{padding-left:0}.sortt tbody tr+tr{border-top:1px solid var(--stone)}.sortt td+td{border-left:1px solid var(--stone)}
+.bagt{width:100%;border-collapse:collapse;margin:4px 0 10px;font-size:15px}.bagt th{text-align:left;font-weight:600;padding:8px 8px 8px 0;white-space:nowrap}.bagt td{text-align:center;padding:8px 4px;border-left:1px solid var(--stone)}.bagt td b{display:block;font-weight:700}.bagt tr+tr{border-top:1px solid var(--stone)}
+.dong-more{margin-left:6px;border:1px solid var(--stone);background:var(--paper);border-radius:999px;padding:2px 10px;font:inherit;font-size:14px;color:var(--celadon);cursor:pointer;vertical-align:2px}
 .pin.home{background:var(--giwa);width:30px;height:30px}
 .dot{width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 2px rgba(38,56,74,.6)}
 .install-tip{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:99;background:var(--giwa);color:#fff;border-radius:8px;padding:12px 40px 12px 14px;font-size:14.5px;line-height:1.55}
@@ -1170,10 +1178,10 @@ const SPOTS = [
   {ko:"정릉",q:"서울 정릉 신덕왕후",lat:37.6026,lng:127.0118,indoor:false,gu:"sb",src:"gu",key:472,addr:"서울 성북구 아리랑로19길 116",hrs:ALL7("06:00","18:00"),
    n:{en:"Jeongneung Royal Tomb",zh:"贞陵",ja:"貞陵"},
    d:{en:"Tomb of Queen Sindeok, wife of Joseon's founder King Taejo. Simple early-Joseon style with a forest path.",zh:"朝鲜开国君主太祖之妃神德王后的陵墓，朝鲜初期简朴风格，有林间步道。",ja:"朝鮮を建国した太祖の妃・神徳王后の陵。朝鮮初期の素朴な様式で、森の散策路がある。",ko:"태조의 왕비 신덕왕후의 능. 조선 초기의 소박한 양식, 숲길이 있다."},why:{"ko": "조선을 세운 태조의 왕비 신덕왕후의 능이에요. 조선 초기의 소박한 양식을 보고 숲길도 걸을 수 있어요.", "en": "Tomb of Queen Sindeok, wife of King Taejo who founded Joseon. See the simple early-Joseon style and walk the forest path.", "zh": "朝鲜开国君主太祖之妃神德王后的陵墓。可以看到朝鲜初期的简朴样式，还能走林间小路。", "ja": "朝鮮を建国した太祖の妃・神徳王后の陵。朝鮮初期の素朴な様式を見て、森の道も歩けます。"},tag:"tomb"},
-  {ko:"숙정문",q:"숙정문",lat:37.5958,lng:126.9813,indoor:false,gu:"bd",src:"gu",key:473,hy:13,addr:"서울 종로구 삼청동",hrs:null,
+  {ko:"숙정문",q:"숙정문",lat:37.5958,lng:126.9813,indoor:false,gu:"bd",src:"gu",key:473,hy:13,hrs:null,
    n:{en:"Sukjeongmun Gate",zh:"肃靖门",ja:"粛靖門"},
    d:{en:"North gate of the Seoul City Wall, built in 1396 on a steep mountain trail. Reopened to the public in 2006.",zh:"汉阳都城北门，建于1396年，位于陡峭山路上，2006年重新开放。",ja:"漢陽都城の北門。1396年築、険しい山道にある。2006年に一般公開を再開。",ko:"한양도성의 북문(1396). 가파른 산길에 있으며 2006년 다시 개방됐다."},why:{"ko": "1396년에 세운 한양도성의 북문이에요. 가파른 산길 위에 있고, 2006년에 다시 개방됐어요.", "en": "North gate of the Seoul City Wall, built in 1396. It sits on a steep mountain trail and reopened in 2006.", "zh": "建于1396年的汉阳都城北门，位于陡峭山路上，2006年重新开放。", "ja": "1396年に建てられた漢陽都城の北門。険しい山道の上にあり、2006年に再び公開されました。"},tag:"wall"},
-  {ko:"혜화문",q:"혜화문",lat:37.5877,lng:127.0034,indoor:false,gu:"bd",src:"gu",key:474,hy:17,addr:"서울 종로구 혜화동",hrs:null,
+  {ko:"혜화문",q:"혜화문",lat:37.5877,lng:127.0034,indoor:false,gu:"bd",src:"gu",key:474,hy:17,hrs:null,
    n:{en:"Hyehwamun Gate",zh:"惠化门",ja:"恵化門"},
    d:{en:"Small northeast gate of the Seoul City Wall, first built in 1397 and restored in 1992. A short walk from Hansung Univ. Station.",zh:"汉阳都城东北侧的小门，始建于1397年，1992年复原。距汉城大入口站步行不远。",ja:"漢陽都城の北東の小門。1397年創建、1992年に復元。漢城大入口駅から歩いてすぐ。",ko:"한양도성 동북쪽 소문(1397년 축조, 1992년 복원). 한성대입구역에서 가깝다."},why:{"ko": "한양도성의 동북쪽 작은 문이에요. 1397년에 처음 쌓고 1992년에 다시 세웠어요.", "en": "The small northeast gate of the Seoul City Wall, first built in 1397 and restored in 1992.", "zh": "汉阳都城东北侧的小门，始建于1397年，1992年复原。", "ja": "漢陽都城の北東の小門。1397年に築かれ、1992年に復元されました。"},tag:"wall"},
   {ko:"심우장",q:"심우장",lat:37.5977,lng:126.9994,indoor:false,gu:"sb",src:"gu",key:476,addr:"서울 성북구 성북로29길 24",hrs:ALL7("09:00","18:00"),
@@ -1187,26 +1195,26 @@ const SPOTS = [
    hrs:{2:["10:00","16:00"],3:["10:00","16:00"],4:["10:00","16:00"],5:["10:00","16:00"],6:["10:00","16:00"]},closedMonths:[12,1,2,3],
    n:{en:"Choi Sun-u's House",zh:"崔淳雨故居",ja:"崔淳雨旧宅"},
    d:{en:"1930s hanok of art historian Choi Sun-u, saved by citizens through the National Trust. Closed Dec–Mar.",zh:"美术史学家崔淳雨的20世纪30年代韩屋，由市民通过国民信托保存。12–3月闭馆。",ja:"美術史家・崔淳雨の1930年代の韓屋。市民がナショナル・トラストで守った。12〜3月休館。",ko:"미술사학자 최순우의 1930년대 한옥. 시민 모금(내셔널트러스트)으로 지켰다. 12~3월 휴관."},why:{"ko": "미술사학자 최순우가 살던 1930년대 한옥이에요. 시민들이 모금(내셔널트러스트)으로 지켜 낸 집이에요.", "en": "1930s hanok of art historian Choi Sun-u, saved by citizens' donations through the National Trust.", "zh": "美术史学家崔淳雨居住过的20世纪30年代韩屋，是市民通过国民信托募捐保存下来的。", "ja": "美術史家・崔淳雨が暮らした1930年代の韓屋。市民の募金（ナショナル・トラスト）で守られた家です。"},tag:"house"},
-  {ko:"한양도성 (성북동 구간)",q:"한양도성 성북동",lat:37.5946,lng:126.9990,indoor:false,gu:"sb",src:"gu",key:479,addr:"성북동 일대 (한양도성 순성길)",hrs:null,
+  {ko:"한양도성 (성북동 구간)",q:"한양도성 성북동",lat:37.5946,lng:126.9990,indoor:false,gu:"sb",src:"gu",key:479,hrs:null,
    n:{en:"Seoul City Wall (Seongbuk-dong section)",zh:"汉阳都城（城北洞段）",ja:"漢陽都城（城北洞区間）"},
    d:{en:"18.6 km Joseon city wall built in 1396. Walk the trail along the ridge above Seongbuk-dong.",zh:"1396年修建、全长18.6公里的朝鲜都城城墙，可沿城北洞上方山脊步行。",ja:"1396年築、全長18.6kmの朝鮮の都城。城北洞の上の尾根に沿って歩ける。",ko:"1396년 쌓은 18.6km의 도성. 성북동 위 능선을 따라 걸을 수 있다."},why:{"ko": "1396년에 쌓은 18.6km 도성 가운데, 성북동 위 능선 구간을 직접 걸어 볼 수 있어요.", "en": "Walk the ridge section above Seongbuk-dong of the 18.6 km city wall built in 1396.", "zh": "可以亲自走一走1396年修建、全长18.6公里的都城中城北洞上方的山脊段。", "ja": "1396年築、全長18.6kmの都城のうち、城北洞の上の尾根区間を実際に歩けます。"},tag:"wall"},
   {ko:"길상사",q:"길상사 성북동",lat:37.5995,lng:126.9946,indoor:false,gu:"sb",src:"gu",key:480,addr:"서울 성북구 선잠로5길 68",hrs:"gilsangsa",
    n:{en:"Gilsangsa Temple",zh:"吉祥寺",ja:"吉祥寺（キルサンサ）"},
    d:{en:"Buddhist temple opened in 1997 on the grounds of a former traditional house. Quiet woods and two old zelkova trees.",zh:"1997年在原传统宅院旧址上开设的寺庙，林木幽静，有两棵古榉树。",ja:"1997年、かつての伝統家屋の跡に開かれた寺。静かな林と2本の古いケヤキ。",ko:"1997년 옛 대원각 터에 문을 연 절. 조용한 숲과 오래된 느티나무 두 그루."},why:{"ko": "옛 대원각 터에 1997년 문을 연 절이에요. 조용한 숲과 오래된 느티나무 두 그루가 있어요.", "en": "A temple opened in 1997 on the site of the former Daewongak. Quiet woods and two old zelkova trees.", "zh": "1997年在原大苑阁旧址上开设的寺庙，有幽静的树林和两棵古榉树。", "ja": "旧大苑閣の跡に1997年に開かれた寺。静かな林と2本の古いケヤキがあります。"}},
-  {ko:"성북구립미술관",q:"성북구립미술관",lat:37.5927,lng:126.9985,indoor:true,gu:"sb",src:"ex",hrs:null,
+  {ko:"성북구립미술관",q:"성북구립미술관",lat:37.5927,lng:126.9985,indoor:true,gu:"sb",src:"ex",hrs:null,addr:"서울 성북구 성북로 134",
    n:{en:"Seongbuk Museum of Art",zh:"城北区立美术馆",ja:"城北区立美術館"},
    d:{en:"District art museum on Seongbuk-ro. Indoor option.",zh:"城北路上的区立美术馆，室内可选。",ja:"城北路の区立美術館。屋内の選択肢。",ko:"성북로의 구립 미술관. 실내 대안."},why:{"ko": "성북로에 있는 구립 미술관이에요.", "en": "The district's public art museum on Seongbuk-ro.", "zh": "位于城北路的区立美术馆。", "ja": "城北路にある区立美術館です。"},tag:"museum"},
-  {ko:"성북선잠박물관",q:"성북선잠박물관",lat:37.5925,lng:126.9970,indoor:true,gu:"sb",src:"ex",hrs:null,
+  {ko:"성북선잠박물관",q:"성북선잠박물관",lat:37.5925,lng:126.9970,indoor:true,gu:"sb",src:"ex",hrs:null,addr:"서울 성북구 성북로 96",
    n:{en:"Seongbuk Seonjam Museum",zh:"城北先蚕博物馆",ja:"城北先蚕博物館"},
    d:{en:"Museum on the royal silkworm rite. Indoor option.",zh:"介绍王室先蚕祭的博物馆，室内可选。",ja:"王室の先蚕祭を紹介する博物館。屋内の選択肢。",ko:"왕실 선잠제를 소개하는 박물관. 실내 대안."},why:{"ko": "왕실의 누에 제사인 선잠제를 소개하는 박물관이에요.", "en": "A museum on Seonjamje, the royal rite for silkworms.", "zh": "介绍王室蚕神祭祀“先蚕祭”的博物馆。", "ja": "王室の蚕の祭祀・先蚕祭を紹介する博物館です。"},tag:"museum"},
-  {ko:"낙산공원",q:"낙산공원",lat:37.5806,lng:127.0072,indoor:false,gu:"jn",src:"ex",hy:20,hrs:null,
+  {ko:"낙산공원",q:"낙산공원",lat:37.5806,lng:127.0072,indoor:false,gu:"jn",src:"ex",hy:20,hrs:null,addr:"서울 종로구 낙산길 41",
    n:{en:"Naksan Park",zh:"骆山公园",ja:"駱山公園"},
    d:{en:"City wall park with night views, near Hansung Univ. Station.",zh:"可欣赏夜景的城墙公园，靠近汉城大入口站。",ja:"夜景が見える城壁公園。漢城大入口駅の近く。",ko:"야경이 좋은 성곽 공원. 한성대입구역에서 가깝다."},why:{"ko": "한양도성을 따라 자리한 공원으로, 야경이 좋은 곳이에요.", "en": "A park along the city wall, known for its night views.", "zh": "沿汉阳都城而建的公园，夜景很好。", "ja": "漢陽都城に沿った公園で、夜景がよい場所です。"},tag:"wall"},
   // v2: 한양도성 관심지점(서울역사박물관) 중 숙소 근처 3곳 추가
-  {ko:"북정마을",q:"북정마을",lat:37.5953,lng:127.0016,indoor:false,gu:"sb",src:"ex",hy:16,hrs:null,addr:"서울 성북구 성북동 (한양도성 아래)",
+  {ko:"북정마을",q:"북정마을",lat:37.5953,lng:127.0016,indoor:false,gu:"sb",src:"ex",hy:16,hrs:null,
    n:{en:"Bukjeong Village",zh:"北井村",ja:"北井（プクチョン）村"},
    d:{en:"Hillside village just below the city wall, with old alleys and views over Seongbuk-dong.",zh:"位于城墙下方的山坡村落，保留老胡同，可俯瞰城北洞。",ja:"城壁のすぐ下の坂の村。古い路地と城北洞の眺め。",ko:"성곽 바로 아래 언덕 마을. 옛 골목과 성북동 전망."},why:{"ko": "한양도성 바로 아래 언덕 마을이에요. 옛 골목을 걸으며 성북동을 내려다볼 수 있어요.", "en": "A hillside village right below the city wall. Walk old alleys and look out over Seongbuk-dong.", "zh": "就在城墙下方的山坡村落，走在老胡同里能俯瞰城北洞。", "ja": "城壁のすぐ下の坂の村。古い路地を歩きながら城北洞を見下ろせます。"},tag:"wall"},
-  {ko:"말바위안내소",q:"말바위안내소",lat:37.5925,lng:126.9853,indoor:false,gu:"bd",src:"ex",hy:14,hrs:null,addr:"서울 종로구 삼청동 (북악산 구간)",
+  {ko:"말바위안내소",q:"말바위안내소",lat:37.5925,lng:126.9853,indoor:false,gu:"bd",src:"ex",hy:14,hrs:null,
    n:{en:"Malbawi Information Center",zh:"马岩咨询处",ja:"マルバウィ案内所"},
    d:{en:"Entry point to the Bugaksan section of the city wall, toward Sukjeongmun Gate.",zh:"北岳山城墙段的入口，可通往肃靖门。",ja:"北岳山区間の城壁への入口。粛靖門方面へ。",ko:"숙정문으로 이어지는 북악산 구간 출입 지점."},why:{"ko": "숙정문으로 이어지는 북악산 구간 한양도성 길이 여기서 시작돼요.", "en": "The Bugaksan section of the city wall trail toward Sukjeongmun Gate starts here.", "zh": "通往肃靖门的北岳山段城墙步道从这里开始。", "ja": "粛靖門へ続く北岳山区間の城壁の道がここから始まります。"},tag:"wall"},
   {ko:"낙산정",q:"낙산정",lat:37.5838,lng:127.0081,indoor:false,gu:"jn",src:"ex",hy:21,hrs:null,
@@ -1238,9 +1246,9 @@ const T2 = {
  en:{notListed:"not listed",dayN:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],openNow:"Open now",closedNow:"Closed now",closedSeason:"Closed this season",noHrs:"Hours not listed. Check before you go",
    hrsSeason:"(hours may vary in summer and winter)",gilsang:"Apr–Sep 03:30–19:00 · Oct–Mar 03:30–20:00",closedOn:"Closed",source:"Seongbuk-gu Office",other:"other source",border:"Jongno-gu address · on the Seongbuk border",
    tabs2:["Festivals","Seongbuk-gu"],thisMonth:"This month",next:"Coming up",later:"Other festivals",onHold:"On hold during restoration (as of 2019) — check first",exact:"Exact dates are not on the Seongbuk-gu site. Check before you go.",
-   trashT:"Garbage day for your area",trashDays:"{dong}: {days}, put out 18:00–20:00",trashRule:"Put it in front of your building. Collection starts after 19:00. Don't put it out the day before a public holiday (unless it's a Sunday).",
-   bags:"Bag prices (Seongbuk-gu)",bagsTxt:"General waste 5ℓ ₩130 · 10ℓ ₩250 · 20ℓ ₩490 / Food waste 1ℓ ₩100 · 2ℓ ₩190 · 3ℓ ₩300",
-   tip:"Tea bags, eggshells, fruit seeds and bones go in general waste, not food waste.",trashCall:"Cleaning Administration Division",
+   trashT:"Garbage day for your area",trashDays:"{dong}: {days}, put out 18:00–20:00",
+   bags:"Bag prices (Seongbuk-gu)",
+   trashCall:"Cleaning Administration Division",
    centerT:"Your community center",money:"Money",moneyTxt:"Banks: Mon–Fri 09:00–16:00 · ATMs: all day except 22:00–08:00 · Exchange cash with your passport and keep the receipt to change back.",
    srcLine:"Source: Seongbuk-gu Office English website (sb.go.kr/en), checked Oct 2026",
    e119:"Fire · ambulance (free, interpreters in EN/ZH/JA/MN/VI)",e112:"Police",e1588:"Interpretation in 17 languages",hosp:"Large hospital nearby",hospTxt:"Korea University Anam Hospital · 73 Goryeo-daero",
@@ -1248,9 +1256,9 @@ const T2 = {
  zh:{notListed:"未公布",dayN:["周日","周一","周二","周三","周四","周五","周六"],openNow:"营业中",closedNow:"已关闭",closedSeason:"本季闭馆",noHrs:"未公布时间，出发前请确认",
    hrsSeason:"（夏冬季时间可能不同）",gilsang:"4–9月 03:30–19:00 · 10–3月 03:30–20:00",closedOn:"休息",source:"城北区厅",other:"其他来源",border:"地址属钟路区 · 城北区边界",
    tabs2:["节庆","城北区"],thisMonth:"本月",next:"即将举行",later:"其他节庆",onHold:"因修复暂停（2019年信息）— 请先确认",exact:"城北区网站未公布具体日期，出发前请确认。",
-   trashT:"您所在区域的垃圾投放日",trashDays:"{dong}：{days}，18:00–20:00 投放",trashRule:"放在建筑门前，19:00后收集。公休日前一天不要投放（周日除外）。",
-   bags:"垃圾袋价格（城北区）",bagsTxt:"一般垃圾 5ℓ ₩130 · 10ℓ ₩250 · 20ℓ ₩490 / 厨余 1ℓ ₩100 · 2ℓ ₩190 · 3ℓ ₩300",
-   tip:"茶包、蛋壳、果核、骨头属于一般垃圾，不是厨余。",trashCall:"清扫行政科",
+   trashT:"您所在区域的垃圾投放日",trashDays:"{dong}：{days}，18:00–20:00 投放",
+   bags:"垃圾袋价格（城北区）",
+   trashCall:"清扫行政科",
    centerT:"所在洞居民中心",money:"钱",moneyTxt:"银行：周一至周五 09:00–16:00 · ATM：22:00–08:00以外均可 · 凭护照换钱，保留收据以便换回。",
    srcLine:"来源：城北区厅英文网站（sb.go.kr/en），2026年10月确认",
    e119:"火警 · 急救（免费，提供英中日蒙越语口译）",e112:"报警",e1588:"17种语言口译",hosp:"附近大型医院",hospTxt:"高丽大学安岩医院 · 高丽大路73",
@@ -1258,9 +1266,9 @@ const T2 = {
  ja:{notListed:"記載なし",dayN:["日","月","火","水","木","金","土"],openNow:"営業中",closedNow:"営業時間外",closedSeason:"今の季節は休館",noHrs:"時間の記載なし。行く前に確認を",
    hrsSeason:"（夏・冬は時間が変わる場合あり）",gilsang:"4〜9月 03:30–19:00 · 10〜3月 03:30–20:00",closedOn:"休み",source:"城北区庁",other:"その他の出典",border:"住所は鍾路区 · 城北区との境界",
    tabs2:["お祭り","城北区"],thisMonth:"今月",next:"これから",later:"そのほかのお祭り",onHold:"復元工事のため休止中（2019年時点）— 事前に確認を",exact:"城北区のサイトに正確な日付はありません。行く前に確認してください。",
-   trashT:"あなたの地域のごみの日",trashDays:"{dong}：{days}、18:00–20:00 に出す",trashRule:"建物の前に出してください。収集は19:00以降。祝日の前日は出さないでください（日曜を除く）。",
-   bags:"ごみ袋の値段（城北区）",bagsTxt:"一般ごみ 5ℓ ₩130 · 10ℓ ₩250 · 20ℓ ₩490 / 生ごみ 1ℓ ₩100 · 2ℓ ₩190 · 3ℓ ₩300",
-   tip:"ティーバッグ・卵の殻・果物の種・骨は生ごみではなく一般ごみです。",trashCall:"清掃行政課",
+   trashT:"あなたの地域のごみの日",trashDays:"{dong}：{days}、18:00–20:00 に出す",
+   bags:"ごみ袋の値段（城北区）",
+   trashCall:"清掃行政課",
    centerT:"最寄りの住民センター",money:"お金",moneyTxt:"銀行：月〜金 09:00–16:00 · ATM：22:00–08:00以外 · 両替はパスポートで。再両替用にレシートを保管。",
    srcLine:"出典：城北区庁 英語サイト（sb.go.kr/en）、2026年10月確認",
    e119:"火災・救急（無料、英中日・モンゴル語・ベトナム語の通訳）",e112:"警察",e1588:"17言語の通訳",hosp:"近くの大きな病院",hospTxt:"高麗大学校安岩病院 · 高麗大路73",
@@ -1268,9 +1276,9 @@ const T2 = {
  ko:{notListed:"미기재",dayN:["일","월","화","수","목","금","토"],openNow:"지금 운영 중",closedNow:"지금 운영 시간 아님",closedSeason:"휴관 기간",noHrs:"운영 시간 미기재 · 가기 전에 확인하세요",
    hrsSeason:"(하절기·동절기에 달라질 수 있음)",gilsang:"4~9월 03:30–19:00 · 10~3월 03:30–20:00",closedOn:"휴무",source:"성북구청",other:"그 밖의 출처",border:"주소는 종로구 · 성북구 경계",
    tabs2:["축제","성북구 공식"],thisMonth:"이번 달",next:"다가오는 축제",later:"그 밖의 축제",onHold:"선잠단지 복원으로 중단 (2019년 기준) — 먼저 확인 필요",exact:"성북구청 누리집에 정확한 날짜가 없어요. 가기 전에 확인하세요.",
-   trashT:"내 숙소 지역 쓰레기 배출일",trashDays:"{dong}: {days}, 18:00–20:00에 내놓기",trashRule:"건물 앞에 내놓으세요. 19시 이후 수거합니다. 공휴일 전날은 내놓지 마세요 (일요일 제외).",
-   bags:"종량제 봉투 가격 (성북구)",bagsTxt:"일반 5ℓ 130원 · 10ℓ 250원 · 20ℓ 490원 / 음식물 1ℓ 100원 · 2ℓ 190원 · 3ℓ 300원",
-   tip:"티백, 달걀 껍데기, 과일 씨, 뼈는 음식물이 아니라 일반쓰레기예요.",trashCall:"청소행정과",
+   trashT:"내 숙소 지역 쓰레기 배출일",trashDays:"{dong}: {days}, 18:00–20:00에 내놓기",
+   bags:"종량제 봉투 가격 (성북구)",
+   trashCall:"청소행정과",
    centerT:"내 지역 주민센터",money:"돈",moneyTxt:"은행 평일 09:00–16:00 · ATM 22:00–08:00 제외 이용 · 환전은 여권 지참, 재환전용 영수증 보관.",
    srcLine:"출처: 성북구청 영문 누리집 (sb.go.kr/en), 2026년 10월 확인",
    e119:"화재 · 구급 (무료, 영·중·일·몽골·베트남어 통역)",e112:"경찰",e1588:"17개 언어 통역",hosp:"가까운 큰 병원",hospTxt:"고려대학교 안암병원 · 고려대로 73",
@@ -1328,25 +1336,25 @@ const T4={
 function walkUrl(name,lat,lng){const st=STAYS[S.stay],from=STAYS[S.stay].info?st.name.ko:"성북구청";
   return "https://map.kakao.com/link/by/walk/"+encodeURIComponent(from)+","+st.lat+","+st.lng+"/"+encodeURIComponent(name)+","+lat+","+lng;}
 const T6={
- en:{bus:"Bus · subway",gT:"Getting around",gStn:"Nearest subway",gTap:"Tap your card when you get on AND off the bus — transfers are then discounted.",
+ en:{gT:"Getting around",gStn:"Nearest subway",gTap:"Tap your card when you get on AND off the bus — transfers are then discounted.",
   pWhere:"Buy the card (₩3,000) at the new ticket machines in Line 1–8 stations, or at convenience stores near Line 9, Ui-Sinseol and Sillim Line stations. Recharge at kiosks inside stations.",
   pCard:"From 17 Mar 2026, the new ticket machines at 273 stations on Lines 1–8 accept Visa · Mastercard and Kakao Pay · Naver Pay (about 3.7% fee).",
   pNot:"Covered: subways within Seoul (incl. Gimpo Airport Station; you can get OFF at Incheon Airport T1/T2) and Seoul city, village, night and circular buses. Not covered: Sinbundang Line, GTX, stations outside Seoul, express and airport buses, buses from other regions.",
   pPrice:"Valid from the first train (4 AM) on the day you charge it until the last train of the last day. No advance charging.",pReg:"Register your card on the Tmoney Card & Pay website (QR code on the back) — without it, no refund. Refund = charged − used − ₩500. Foreigners without a Korean bank account can get a refund at the Tmoney headquarters.",pDisc:"Pass holders get discounts: Seoul Botanic Park 50%, Seoul Grand Park 50%, Seoul Namsan & Donhwamun Traditional Theaters 20–30%, The Painters 30%.",pAsk:"Questions: 120 (Dasan Call Center) · 1644-0088 (Tmoney Customer Center)",pSrc:"Source: Seoul Metropolitan Government, Climate Card (world.seoul.go.kr) · press release 2026-03-16",
   myAddr:"My stay address (show to a taxi driver)"},
- zh:{bus:"公交·地铁",gT:"出行方式",gStn:"最近的地铁站",gTap:"乘坐公交车时，上车和下车都要刷卡，这样换乘才有优惠。",
+ zh:{gT:"出行方式",gStn:"最近的地铁站",gTap:"乘坐公交车时，上车和下车都要刷卡，这样换乘才有优惠。",
   pWhere:"卡（₩3,000）可在1~8号线车站的新型售票机购买，或在9号线、牛耳新设线、新林线车站附近的便利店购买。在站内充值机充值。",
   pCard:"自2026年3月17日起，1~8号线273个车站的新型售票机可使用 Visa · Mastercard 及 Kakao Pay · Naver Pay（约3.7%手续费）。",
   pNot:"可用：首尔市内地铁（含金浦机场站；仁川机场T1/T2只能下车）、首尔市内 · 村 · 夜间 · 循环公交。不可用：新盆唐线、GTX、首尔以外车站、快线和机场巴士、外地公交。",
   pPrice:"从充值当天首班车（凌晨4点）起，到最后一天末班车为止。不能提前充值。",pReg:"请在 Tmoney Card & Pay 网站登记卡片（卡背面有二维码），否则不能退款。退款 = 充值金额 − 已用金额 − ₩500。没有韩国银行账户的外国人可到 Tmoney 总部退款。",pDisc:"持卡优惠：首尔植物园 50%、首尔大公园 50%、首尔南山 · 敦化门国乐堂 20–30%、The Painters 30%。",pAsk:"咨询：120（茶山呼叫中心）· 1644-0088（Tmoney 客服）",pSrc:"来源：首尔特别市「Climate Card」· 2026-03-16 新闻稿",
   myAddr:"我的住宿地址（给出租车司机看）"},
- ja:{bus:"バス・地下鉄",gT:"移動のしかた",gStn:"最寄りの地下鉄駅",gTap:"バスは乗るときと降りるときの両方でカードをタッチすると、乗り換えが割引になります。",
+ ja:{gT:"移動のしかた",gStn:"最寄りの地下鉄駅",gTap:"バスは乗るときと降りるときの両方でカードをタッチすると、乗り換えが割引になります。",
   pWhere:"カード（₩3,000）は1～8号線の駅の新しい券売機、または9号線・牛耳新設線・新林線の駅近くのコンビニで。チャージは駅のチャージ機で。",
   pCard:"2026年3月17日から、1～8号線273駅の新しい券売機で Visa・Mastercard、Kakao Pay・Naver Pay が使えます（手数料 約3.7%）。",
   pNot:"使える：ソウル市内の地下鉄（金浦空港駅を含む。仁川空港T1/T2は降車のみ）、ソウルの市内・マウル・深夜・循環バス。使えない：新盆唐線、GTX、ソウル市外の駅、急行・空港バス、他地域のバス。",
   pPrice:"チャージした日の始発（午前4時）から最終日の終電まで。事前チャージはできません。",pReg:"Tmoney Card & Pay サイトでカード登録を（裏面のQRコード）。登録しないと払い戻しできません。払い戻し＝チャージ額−利用額−₩500。韓国の銀行口座がない外国人は Tmoney 本社で払い戻し。",pDisc:"パス所持者の割引：ソウル植物園 50%、ソウル大公園 50%、ソウル南山・敦化門国楽堂 20–30%、The Painters 30%。",pAsk:"問い合わせ：120（茶山コールセンター）· 1644-0088（Tmoney カスタマーセンター）",pSrc:"出典：ソウル特別市「Climate Card」· 2026-03-16 報道資料",
   myAddr:"宿泊先の住所（タクシーの運転手に見せる）"},
- ko:{bus:"버스·지하철",gT:"이동 방법",gStn:"가까운 지하철역",gTap:"버스는 탈 때와 내릴 때 모두 카드를 대야 환승 할인이 됩니다.",
+ ko:{gT:"이동 방법",gStn:"가까운 지하철역",gTap:"버스는 탈 때와 내릴 때 모두 카드를 대야 환승 할인이 됩니다.",
   pWhere:"카드(3,000원)는 1~8호선 역 새 발매기나, 9호선 · 우이신설선 · 신림선 역 근처 편의점에서 사요. 충전은 역 안 충전기에서.",
   pCard:"2026년 3월 17일부터 1~8호선 273개 역 새 발매기에서 해외 비자 · 마스터카드, 카카오페이 · 네이버페이로 살 수 있어요 (이용료 약 3.7%).",
   pNot:"되는 곳: 서울 안 지하철(김포공항역 포함, 인천공항 1·2터미널은 내리기만) · 서울 시내 · 마을 · 심야 · 순환버스. 안 되는 곳: 신분당선, GTX, 서울 밖 역, 광역 · 공항버스, 다른 지역 버스.",
@@ -1454,13 +1462,39 @@ const RIDEOPEN=[true,false,false];   // 목록을 다시 그려도 펼친 상태
 // 긴 탭은 앞의 keep 개 묶음만 펼치고 나머지는 제목 줄만(누르면 펼침). 안의 항목 수를 제목 옆에. 다시 그려도 펼친 상태 유지
 const FOLDOPEN={};
 const TGROUP=[[5],[0,1,2],[6],[3,4],[7]],TLAST={};let TABLAB={};
+// 쓰레기 내놓는 규칙 표 (안 내놓는 날은 성북구청 누리집 생활쓰레기 배출 안내)
+const TRSH={en:{where:"Where",whereV:"In front of your building",no:"Don't put out",noV:"Saturday evening · the evening before a weekday holiday",ask:"Questions"},
+  zh:{where:"投放地点",whereV:"建筑门前",no:"不要投放",noV:"周六晚上 · 工作日公休日前一天晚上",ask:"咨询"},
+  ja:{where:"出す場所",whereV:"建物の前",no:"出さない日",noV:"土曜の夜 · 平日の祝日の前夜",ask:"問い合わせ"},
+  ko:{where:"내놓는 곳",whereV:"건물 앞",no:"안 내놓는 날",noV:"토요일 저녁 · 평일 공휴일 전날 저녁",ask:"문의"}};
+// 무엇을 어디에 버리나 — 성북구청 누리집 「동별 생활쓰레기 배출 및 수거시간 일정표」(최종 수정 2026-07-15)에 적힌 품목만. 공공누리 3유형이라 글을 옮기지 않고 사실만 표로
+const TSORT={en:{h:"What goes where?",k:"Type",i:"What",w:"How",src:"Source: Seongbuk-gu Office website, household waste guide (updated 2026-07-15)",
+    rows:[["trash","General waste","Tissue · wet wipes · receipts · coated paper · gum · animal bones · tea bags · rubber gloves · eggshells · fruit seeds · dried coffee grounds · herbal medicine dregs","Volume-rate bag"],
+      ["bowl","Food waste","Food before or after cooking · fruit · rice and grains · flour · vegetables · snacks","Food-waste bag"],
+      ["recycle","Recycling","Paper · scrap metal · glass bottles · plastic","Clear bag, tied, or bundled with string"],
+      ["","Special bag","Clothes · shoes · bags · blankets · pillows · dolls · glass or ceramic dishes · flowerpots · broken glass · rubber hoses · string · sponges · gel ice packs","Special standard bag (sold at bag shops). Wearable clothes and shoes go in clothing bins"]]},
+  zh:{h:"什么扔到哪里？",k:"种类",i:"物品",w:"方法",src:"出处：城北区厅网站 生活垃圾投放指南（2026-07-15 更新）",
+    rows:[["trash","一般垃圾","纸巾 · 湿巾 · 收据 · 覆膜纸 · 口香糖 · 动物骨头 · 茶包 · 橡胶手套 · 蛋壳 · 果核 · 晾干的咖啡渣 · 中药渣","计量收费垃圾袋"],
+      ["bowl","厨余垃圾","烹饪前后的食物 · 水果 · 米和谷物 · 面粉 · 蔬菜 · 零食","厨余专用袋"],
+      ["recycle","可回收","纸 · 废金属 · 玻璃瓶 · 塑料","装入透明袋扎好，或用绳子捆好"],
+      ["","特殊袋","衣服 · 鞋 · 包 · 被子 · 枕头 · 玩偶 · 玻璃或陶瓷器皿 · 花盆 · 碎玻璃 · 橡胶软管 · 绳子 · 海绵 · 凝胶冰袋","特殊规格袋（在垃圾袋销售点购买）。还能穿的衣服和鞋放进旧衣回收箱"]]},
+  ja:{h:"何をどこに捨てる？",k:"種類",i:"もの",w:"出し方",src:"出典：城北区庁ホームページ 生活ごみの出し方（2026-07-15 更新）",
+    rows:[["trash","一般ごみ","ティッシュ · ウェットティッシュ · レシート · コーティング紙 · ガム · 動物の骨 · ティーバッグ · ゴム手袋 · 卵の殻 · 果物の種 · 乾かしたコーヒーかす · 漢方薬のかす","従量制ごみ袋"],
+      ["bowl","生ごみ","調理前後の食べ物 · 果物 · 米や穀物 · 小麦粉 · 野菜 · お菓子","生ごみ専用袋"],
+      ["recycle","リサイクル","紙 · 金属くず · ガラス瓶 · プラスチック","透明な袋に入れて縛るか、ひもで縛る"],
+      ["","特殊袋","服 · 靴 · かばん · 布団 · 枕 · ぬいぐるみ · ガラスや陶磁器の食器 · 植木鉢 · 割れたガラス · ゴムホース · ひも · スポンジ · ジェル保冷剤","特殊規格袋（袋の販売所で購入）。まだ着られる服や靴は衣類回収箱へ"]]},
+  ko:{h:"무엇을 어디에 버려요?",k:"구분",i:"무엇을",w:"어떻게",src:"출처: 성북구청 누리집 「동별 생활쓰레기 배출 및 수거시간 일정표」(최종 수정 2026-07-15)",
+    rows:[["trash","일반쓰레기","휴지 · 물티슈 · 영수증 · 코팅된 종이 · 껌 · 동물 뼈 · 티백 · 고무장갑 · 달걀 껍데기 · 과일 씨 · 말린 커피 찌꺼기 · 한약재","일반 종량제 봉투"],
+      ["bowl","음식물","조리 전·후 음식 · 과일 · 쌀·보리 · 밀가루 · 채소 · 과자","음식물 종량제 봉투"],
+      ["recycle","재활용","종이 · 고철 · 유리병 · 플라스틱","투명한 봉투에 담아 묶거나 끈으로 묶어서"],
+      ["","특수마대","옷 · 신발 · 가방 · 이불 · 베개 · 인형 · 유리그릇 · 사기그릇 · 도자기 · 화분 · 깨진 유리 · 고무호스 · 끈 · 스펀지 · 젤 아이스팩","특수규격봉투 (봉투 판매소에서 구입). 다시 입을 수 있는 옷 · 신발은 의류수거함"]]}};
 const T18={en:{1:"Explore",3:"Living & help"},zh:{1:"游玩",3:"生活·帮助"},ja:{1:"おでかけ",3:"生活・ヘルプ"},ko:{1:"둘러보기",3:"생활·도움"}};
 function subTabs(){const g=TGROUP.find(x=>x.includes(S.tab)),m=g?g.filter(i=>i in TABLAB):[];if(m.length<2)return "";
   TLAST[TGROUP.indexOf(g)]=S.tab;
   return `<div class="subtabs" role="tablist">${m.map(i=>`<button type="button" role="tab" aria-selected="${i===S.tab}" onclick="setTab(${i})">${esc(TABLAB[i])}</button>`).join("")}</div>`;}
 function foldIn(L,keep){let i=0;[...L.children].forEach(b=>{const h=b.classList.contains("blk")&&b.querySelector(":scope>h3");if(!h)return;
   if(i++<keep)return;const k=S.tab+"|"+i,n=b.querySelectorAll(".sos-it").length,d=document.createElement("details"),sm=document.createElement("summary");
-  d.className="blk fold";d.open=!!FOLDOPEN[k];d.addEventListener("toggle",()=>{FOLDOPEN[k]=d.open;});
+  d.className="blk fold";d.open=!!FOLDOPEN[k];d.addEventListener("toggle",()=>{FOLDOPEN[k]=d.open;if(S.tab===7&&map)drawMarkers();});
   if(n>1)h.insertAdjacentHTML("beforeend",`<span class=\"fold-n\">${n}</span>`);sm.appendChild(h);b.classList.remove("blk");b.classList.add("fold-b");
   b.before(d);d.append(sm,b);});}
 // 지하철 물품보관함 · 유실물 (대중교통 탭). 보관함: /api/lockers (서울 열린데이터광장 OA-22489).
@@ -1472,22 +1506,22 @@ const T17={
   en:{lkT:"Lockers in subway stations",lkD:"Seoul Metro lockers (T-locker) at stations in Seongbuk.",lkLine:"Line {n}",lkStn:"{s} Station",lkEdge:"on the Seongbuk–Nowon border",
       lkLoad:"Loading the locker list…",lkFail:"Couldn't load the locker list right now.",lkSrc:"Source: Seoul Open Data Plaza, Seoul Metro locker locations",
       lfT:"Left something on the subway?",lf1:"Call the Seoul Metro customer center at 1577-1234. Tell them the time of the train, the car you were in and where you left it.",
-      lf2:"Line 4 items go to the Chungmuro Lost & Found Center (Lines 3 and 4). Line 6 items go to the Taereung Lost & Found Center at Taereung-ipgu Station (Lines 6 and 7). Open weekdays 9:00–18:00.",
+      lf2:"Line 4: Chungmuro Lost & Found Center (Lines 3 and 4)\nLine 6: Taereung Lost & Found Center, Taereung-ipgu Station (Lines 6 and 7)\nWeekdays 9:00–18:00",
       lf3:"You can also search found items at lost112.go.kr (Korean National Police Agency). Bring your ID when you pick up.",call:"Call 1577-1234",lfSrc:"Source: Seoul Metropolitan Government news (2022, 2025)"},
   zh:{lkT:"地铁站储物柜",lkD:"首尔交通公社在城北区各站设置的储物柜（T-locker）。",lkLine:"{n}号线",lkStn:"{s}站",lkEdge:"位于城北区与芦原区交界",
       lkLoad:"正在加载储物柜列表…",lkFail:"暂时无法加载储物柜列表。",lkSrc:"出处：首尔开放数据广场 首尔交通公社储物柜位置",
       lfT:"把东西忘在地铁上了？",lf1:"请拨打首尔交通公社客服中心 1577-1234，告诉对方乘车时间、所在车厢和物品放置的位置。",
-      lf2:"4号线的失物送到忠武路失物招领中心（3、4号线）。6号线的失物送到太陵入口站的太陵失物招领中心（6、7号线）。工作日 9:00–18:00。",
+      lf2:"4号线：忠武路失物招领中心（3、4号线）\n6号线：太陵入口站 太陵失物招领中心（6、7号线）\n工作日 9:00–18:00",
       lf3:"也可以在 lost112.go.kr（韩国警察厅）查询拾得物。领取时请携带身份证件。",call:"拨打 1577-1234",lfSrc:"出处：首尔市新闻（2022、2025年）"},
   ja:{lkT:"地下鉄駅のコインロッカー",lkD:"城北区の駅にあるソウル交通公社のロッカー（T-locker）です。",lkLine:"{n}号線",lkStn:"{s}駅",lkEdge:"城北区と蘆原区の境",
       lkLoad:"ロッカーの一覧を読み込み中…",lkFail:"いまはロッカーの一覧を読み込めません。",lkSrc:"出典：ソウル開放データ広場 ソウル交通公社ロッカー位置情報",
       lfT:"地下鉄に忘れ物をしたら",lf1:"ソウル交通公社のお客様センター 1577-1234 に電話し、乗った時刻・乗っていた車両・置いた場所を伝えてください。",
-      lf2:"4号線の忘れ物は忠武路遺失物センター（3・4号線）、6号線は泰陵入口駅の泰陵遺失物センター（6・7号線）に届きます。平日 9:00〜18:00。",
+      lf2:"4号線：忠武路遺失物センター（3・4号線）\n6号線：泰陵入口駅 泰陵遺失物センター（6・7号線）\n平日 9:00〜18:00",
       lf3:"lost112.go.kr（警察庁）でも拾得物を検索できます。受け取るときは身分証を持って行ってください。",call:"1577-1234 に電話",lfSrc:"出典：ソウル市ニュース（2022年・2025年）"},
   ko:{lkT:"지하철역 물품보관함",lkD:"성북구 역에 있는 서울교통공사 물품보관함(T-locker)이에요.",lkLine:"{n}호선",lkStn:"{s}역",lkEdge:"성북구 · 노원구 경계",
       lkLoad:"물품보관함 목록을 불러오는 중…",lkFail:"지금은 물품보관함 목록을 불러오지 못했어요.",lkSrc:"출처: 서울 열린데이터광장 서울교통공사 물품보관함 위치정보",
       lfT:"지하철에 물건을 두고 내렸다면",lf1:"서울교통공사 고객센터 1577-1234에 전화해 탄 시각, 탔던 칸, 물건을 둔 곳을 알려 주세요.",
-      lf2:"4호선 유실물은 충무로 유실물센터(3·4호선), 6호선은 태릉입구역의 태릉 유실물센터(6·7호선)로 가요. 평일 9:00~18:00.",
+      lf2:"4호선: 충무로 유실물센터(3·4호선)\n6호선: 태릉입구역 태릉 유실물센터(6·7호선)\n평일 9:00~18:00",
       lf3:"lost112.go.kr(경찰청)에서도 습득물을 찾아볼 수 있어요. 찾으러 갈 때는 신분증을 가져가세요.",call:"1577-1234 전화",lfSrc:"출처: 서울시 소식 (2022년 · 2025년)"}};
 let LK=null;   // /api/lockers 결과 (처음 대중교통 탭을 열 때 한 번 받음)
 function lockerHtml(){const w=T17[S.lang];
@@ -1497,7 +1531,7 @@ function lockerHtml(){const w=T17[S.lang];
         <small>${esc(a||r.where)}</small>${a?`<small lang="ko">${esc(r.where)} <span class="sos-ai">${esc(T5[S.lang].ai)}</span></small>`:""}</div></div>`;}).join("")
     :`<p class="note">${esc(LK.fail?w.lkFail:w.lkLoad)}</p>`;
   return `<div class="blk"><h3>${esc(w.lkT)}</h3><p class="note">${esc(w.lkD)}</p>${rows}<p class="srcl"><a href="https://data.seoul.go.kr/dataList/OA-22489/S/1/datasetView.do" target="_blank" rel="noopener">${esc(w.lkSrc)}</a></p></div>
-    <div class="blk"><h3>${esc(w.lfT)}</h3><p>${esc(w.lf1)}</p><div class="hrs" style="margin:0 0 6px"><a class="sos-mini" href="tel:15771234">${IC(ICP.phone)} ${esc(w.call)}</a></div><p>${esc(w.lf2)}</p><p class="note">${esc(w.lf3)}</p>
+    <div class="blk"><h3>${esc(w.lfT)}</h3><p>${esc(w.lf1)}</p><div class="hrs" style="margin:0 0 6px"><a class="sos-mini" href="tel:15771234">${IC(ICP.phone)} ${esc(w.call)}</a></div><p style="white-space:pre-line">${esc(w.lf2)}</p><p class="note">${esc(w.lf3)}</p>
     <p class="srcl"><a href="https://news.seoul.go.kr/traffic/archives/514397" target="_blank" rel="noopener">${esc(w.lfSrc)}</a></p></div>`;}
 function rideHtml(){const r=RIDE[S.lang];
   const part=x=>Array.isArray(x)?`<li${x[2]?' class="tip"':""}><span>${esc(x[1])}</span></li>`
@@ -1508,8 +1542,7 @@ function rideHtml(){const r=RIDE[S.lang];
     g.p.map(part).join("")+`</ol></details>`).join("")+
     `<p class="note">${esc(r.tr)}</p><p class="srcl">${esc(r.src)} · <a href="https://world.seoul.go.kr/service/movement/public-transportation/" target="_blank" rel="noopener">world.seoul.go.kr</a> · <a href="http://www.seoulmetro.co.kr/en/page.do?menuIdx=719" target="_blank" rel="noopener">seoulmetro.co.kr</a></p></div>`;}
 // 카카오맵 대중교통 길찾기: 숙소 → 장소
-function busUrl(name,lat,lng){return walkUrl(name,lat,lng).replace("/link/by/walk/","/link/by/traffic/");}
-function walkLink(name,lat,lng){return `<button type="button" class="walk rbtn wgo" aria-expanded="false" onclick="event.stopPropagation();walkGo(${lat},${lng},'${esc(String(name)).replace(/'/g,"")}',this)">${esc(T4[S.lang].walkDir)}</button><a class="walk" href="${busUrl(name,lat,lng)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(T6[S.lang].bus)}</a>${routeBtn(name,lat,lng)}`;}
+function walkLink(name,lat,lng){return `<span class="hbr" aria-hidden="true"></span><button type="button" class="walk rbtn wgo" aria-expanded="false" onclick="event.stopPropagation();walkGo(${lat},${lng},'${esc(String(name)).replace(/'/g,"")}',this)">${esc(T4[S.lang].walkDir)}</button>${routeBtn(name,lat,lng)}`;}
 const walkMin=d=>Math.max(1,Math.round(d*WALK.detour*1000/WALK.mpm));   // 직선거리 × 1.5, 분속 80m (카카오맵 도보 결과와 비슷하게 맞춤)
 // ---------- 숙소 상세 (시연용 가상 데이터 · 에어비앤비식 구성) ----------
 // 지금은 숙소 A만 · 사진: public/stay/a1.jpg … a5.jpg (없으면 사진 칸만 안 보임, .png 도 됨)
@@ -1852,6 +1885,10 @@ function centerHtml(){
   if(!c)return "";
   return `<div class="near"><span><b>${esc(u5.center)}</b> ${showKo()?esc(c["주민센터명"]):`${esc(trCenter(c["주민센터명"],c["행정동"]))} <span class="orig">${esc(c["주민센터명"])}</span>`}<small>${esc(c["주소"])} · ${IC(ICP.phone)} ${esc(c["전화번호"]||"")} ${walkLink(c["주민센터명"],c.lat,c.lng)}</small></span><span>${fmt(c.d)}</span></div>`;
 }
+// 종량제 봉투 값 표 (성북구, 원래 bagsTxt 글과 같은 값)
+function bagTable(){const u3=T3[S.lang],won=n=>S.lang==="ko"?n+"원":"₩"+n;
+  const row=(ic,lab,a)=>`<tr><th>${IC(ic)} ${esc(lab)}</th>${a.map(([v,w])=>`<td>${v}ℓ<b>${won(w)}</b></td>`).join("")}</tr>`;
+  return `<table class="bagt">${row(ICP.trash,u3.gen,[[5,130],[10,250],[20,490]])}${row(ICP.bowl,u3.food,[[1,100],[2,190],[3,300]])}</table>`;}
 function bagHtml(){
   const j=API.bag,u5=T5[S.lang];if(!j||!j.ok)return "";
   const dong=S.stay==="B"?"성북동":"삼선동";
@@ -2171,19 +2208,20 @@ function renderList0(){
     const u3=T3[S.lang],dg=DONG[S.stay],today=new Date().getDay();
     const zi=S.zone!=null?S.zone:defaultZone(),z=D.trash[zi];
     const dIdx=str=>str.split("+").map(x=>"일월화수목금토".indexOf(x.trim())).filter(i=>i>=0);
-    const dline=(lab,str)=>{const ds=dIdx(str),on=ds.includes(today);
-      return `<span>${esc(lab)}</span><span class="${on?"today":""}">${ds.length===6&&!ds.includes(6)?esc(u3.exSat):ds.map(i=>u.dayN[i]).join(" · ")}${on?" "+IC(ICP.check)+" "+esc(u3.today):""}</span>`;};
+    const dline=(ic,lab,str)=>{const ds=dIdx(str),on=ds.includes(today);
+      return `<span>${IC(ic)} ${esc(lab)}</span><span class="${on?"today":""}">${ds.length===6&&!ds.includes(6)?esc(u3.exSat):ds.map(i=>u.dayN[i]).join(" · ")}${on?" "+IC(ICP.check)+" "+esc(u3.today):""}</span>`;};
     const opts=D.trash.map((x,i)=>[i,x]).sort((a,b)=>parseInt(a[1].zone)-parseInt(b[1].zone)||a[1].areas[0].localeCompare(b[1].areas[0]))
       .map(([i,x])=>`<option value="${i}"${i===zi?" selected":""}>${esc(showKo()?x.areas.join(", ")+" ("+x.zone+")":x.areas.map(romanDong).join(", ")+" · "+x.areas.join(", "))}</option>`).join("");
     const near=(arr,n)=>arr.map(p=>({...p,d:km(st,p)})).sort((a,b)=>a.d-b.d).slice(0,n);
     const nearHtml=(k)=>NEAR[k]===null?`<p class="note">${esc(t.nomap)}</p>`:(NEAR[k]||[]).map(p=>`<div class="near"><span>${esc(p.name)}</span><span>${fmt(p.d)}</span></div>`).join("")||`<p class="note">…</p>`;
     const isToday=dIdx(z.general).includes(today);
     L.innerHTML=`<div class="blk"><h3>${esc(u.trashT)} ${isToday?`<span class="tag live">${esc(T3[S.lang].today)}</span>`:""}</h3>
-        <p class="big">${esc(showKo()?z.areas.join(", "):z.areas.map(romanDong).join(", "))}</p>
-        <div class="days">${dline(u3.gen,z.general)}${dline(u3.food,z.food)}${dline(u3.rec,z.recycle)}<span>${esc(u3.putOut)}</span><span>${esc(z.start)}–${esc(z.end)}</span></div>
-        <label class="note">${esc(u3.zoneL)} <select class="zone" onchange="S.zone=+this.value;renderList()">${opts}</select></label>
-        <p>${esc(u.trashRule)}${sayBtn(u.trashRule+" "+t.trashHow,S.lang)}</p><p>${esc(t.trashHow)}</p><p class="note">${IC(ICP.bulb)} ${esc(u.tip)}</p><p class="note">${esc(showKo()?(z.dept||u.trashCall):u.trashCall)} ${IC(ICP.phone)} ${esc(z.tel||"02-2241-4400")}</p></div>
-      <div class="blk"><h3>${esc(u.bags)}</h3><p>${esc(u.bagsTxt)}</p>${bagHtml()}</div>
+        <p class="big">${esc(showKo()?z.areas.join(", "):z.areas.map(romanDong).join(", "))} <button type="button" class="dong-more" aria-expanded="${!!S.zoneOpen}" onclick="S.zoneOpen=!S.zoneOpen;renderList()">${esc(u3.zoneL)} ${S.zoneOpen?"▴":"▾"}</button></p>
+        ${S.zoneOpen?`<label class="note">${esc(u3.zoneL)} <select class="zone" onchange="S.zone=+this.value;renderList()">${opts}</select></label>`:""}
+        <div class="days">${dline(ICP.trash,u3.gen,z.general)}${dline(ICP.bowl,u3.food,z.food)}${dline(ICP.recycle,u3.rec,z.recycle)}<span>${IC(ICP.clock)} ${esc(u3.putOut)}</span><span>${esc(z.start)}–${esc(z.end)}</span></div>
+        ${(()=>{const r=TRSH[S.lang],tr=(ic,k,v)=>`<tr><th>${ic?IC(ic)+" ":""}${esc(k)}</th><td>${esc(v)}</td></tr>`;return `<table class="kvt">${tr(0,r.where,r.whereV)}${tr(0,r.no,r.noV)}<tr><th>${IC(ICP.phone)} ${esc(r.ask)}</th><td>${esc(showKo()?(z.dept||u.trashCall):u.trashCall)} ${esc(z.tel||"02-2241-4400")}</td></tr></table>`;})()}</div>
+        ${(()=>{const w=TSORT[S.lang];return `<div class="blk"><h3>${esc(w.h)}</h3><table class="sortt"><thead><tr><th>${esc(w.k)}</th><th>${esc(w.i)}</th><th>${esc(w.w)}</th></tr></thead><tbody>${w.rows.map(([ic,k,a,b])=>`<tr><th>${ic?IC(ICP[ic])+" ":""}${esc(k)}</th><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table><p class="srcl">${esc(w.src)}</p></div>`;})()}
+      <div class="blk"><h3>${esc(u.bags)}</h3>${bagTable()}${bagHtml()}</div>
       <div class="blk"><h3>${esc(u3.toiletT)}</h3>${near(D.toilets,3).map(p=>`<div class="near"><span>${withRoman(p.name)}<small>${esc(trOpen(p.open))}${p.addr?" · "+esc(p.addr):""}${p.accessible?` · <b>${IC(ICP.access)} ${esc(V().acc)}</b>`:""}${p.bell?` · ${IC(ICP.bell)} ${esc(V().bell)}`:""}</small></span><span>${fmt(p.d)}</span></div>`).join("")}</div>
       <div class="blk"><h3>${esc(u3.wifiT)}</h3>${near(D.wifi,3).map(p=>`<div class="near"><span>${withRoman(p.name)} <span class="chip ${p.indoor?"in":"out"}">${p.indoor?t.indoor:t.outdoor}</span><small>${esc(p.addr)}</small></span><span>${fmt(p.d)}</span></div>`).join("")}</div>
       <div class="blk"><h3>${esc(t.cs)} <span class="tag live">${esc(t.live)}</span></h3>${nearHtml("cs")}</div>
@@ -2351,11 +2389,10 @@ function seoulHtml(){
   const v=T9[S.lang],u3=T3[S.lang],st=STAYS[S.stay],td=todayStr(),list=(D&&D.seoul)||[];
   return `<details class="fold"${FOLDOPEN.seoul?" open":""} ontoggle="FOLDOPEN.seoul=this.open"><summary><p class="sec" style="margin:0;flex:1">${esc(v.seoulT)}${list.length>1?` <span class="fold-n">${list.length}</span>`:""}</p></summary>`+(list.length?`<p class="note" style="margin:0 0 6px">${esc(v.seoulN)}</p>`+list.map((e,i)=>`<div class="ev"${e.lat?` onclick="focusSeoul(${i})" style="cursor:pointer"`:""}><span class="when">${esc(evRange(e.start,e.end))}</span>${e.start<=td?` <span class="chip in">${esc(u3.ongoing)}</span>`:""}
       <h3>${esc(e.title)}</h3>${aiLine("event",e.title)}<p class="note" style="margin:0">${esc(e.gu)} · ${esc(evT(e.place))}${e.time?" · "+esc(evT(e.time)):""}</p>
-      <div class="hrs"><span class="chip">${esc(T5[S.lang].outGu)}</span><span class="chip ${e.free==="무료"?"in":""}">${esc(e.free==="무료"?u3.free:u3.paid)}</span>${e.lat?`<span class="d" style="color:var(--navy);font-weight:700">${fmt(km(st,e))}</span>`+busLinkOnly(e.place,e.lat,e.lng):""}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(u3.more)}</a>`:""}</div></div>`).join(""):"")
+      <div class="hrs"><span class="chip">${esc(T5[S.lang].outGu)}</span><span class="chip ${e.free==="무료"?"in":""}">${esc(e.free==="무료"?u3.free:u3.paid)}</span>${e.lat?`<span class="d" style="color:var(--navy);font-weight:700">${fmt(km(st,e))}</span>`+routeBtn(e.place,e.lat,e.lng):""}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(u3.more)}</a>`:""}</div></div>`).join(""):"")
     +`<p class="srcl"><a href="https://world.seoul.go.kr/category/news/events-announcements/" target="_blank" rel="noopener">${esc(v.more)} ↗</a></p></details>`;
 }
 function focusSeoul(i){const e=D.seoul[i];if(e&&e.lat)showRoute(e.lat,e.lng,e.place);}
-function busLinkOnly(name,lat,lng){return `<a class="walk" href="${busUrl(name,lat,lng)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(T6[S.lang].bus)}</a>`;}
 function focusEv(i){const e=D.events[i];showRoute(e.lat,e.lng,e.place);}
 // 시연판: 숫자로 본 성북
 function renderStats(){
@@ -2590,7 +2627,7 @@ const routeBtn=(name,lat,lng)=>`<button type="button" class="walk rbtn" onclick=
 
 // ---------- 한국인에게 보여 주기 ----------
 let SK={ctx:{},id:"taxi",fill:{}},wakeLock=null;
-function showKorean(ctx,id){SK={ctx:ctx||{},id:id||(ctx&&ctx.addr?"taxi":ctx&&ctx.menu?"order":ctx&&ctx.place?"way":"help"),fill:{sym:0,ing:0}};renderSK();
+function showKorean(ctx,id){SK={ctx:ctx||{},id:id||(ctx&&ctx.place?"go":ctx&&ctx.addr?"taxi":ctx&&ctx.menu?"order":"help"),fill:{sym:0,ing:0}};renderSK();
   document.getElementById("skr").hidden=false;
   try{if("wakeLock" in navigator)navigator.wakeLock.request("screen").then(l=>wakeLock=l).catch(()=>{});}catch(e){}}
 function closeSK(){document.getElementById("skr").hidden=true;try{if(wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}}
@@ -2751,19 +2788,20 @@ const HGROUP={hosp:["종합병원","병원","요양병원","보건소"],clinic:[
 const OFFX=[
  // 성북구청: 대표번호는 공식 자료로 확인하지 못해 비워 두고 120 안내만
  {k:"gu",ko:"성북구청",addr:"서울특별시 성북구 보문로 168",tel:"",src:"국립중앙의료원 AED 정보의 설치 주소 · 성북구청 누리집",url:"https://www.sb.go.kr/en/index.do"},
+ {k:"sbps",ko:"서울성북경찰서",n:{en:"Seongbuk Police Station",zh:"首尔城北警察署",ja:"ソウル城北警察署"},addr:"서울특별시 성북구 보문로 170",tel:"",src:"서울성북경찰서 누리집",url:"https://www.smpa.go.kr/sb/"},
  {k:"imm",ko:"서울출입국·외국인청",n:{en:"Seoul Immigration Office",zh:"首尔出入境·外国人厅",ja:"ソウル出入国・外国人庁"},addr:"서울특별시 송파구 정의로 55",tel:"1345",
   src:"법무부 출입국·외국인정책본부 공지 (2026-10-02)",url:"https://immigration.go.kr/bbs/immigration/47/611051/artclView.do"},
  {k:"mwc",ko:"서울특별시 성북외국인주민센터",n:{en:"Seongbuk Foreign Residents' Center (Seoul)",zh:"首尔市城北外国居民中心",ja:"ソウル市城北外国人住民センター"},addr:"서울특별시 성북구 종암로 129, 302호",tel:"02-2138-3100",
   src:"성북외국인주민센터 누리집 「오시는 길」",url:"http://www.sbmwc.or.kr/main/sub.html?pageCode=4"}];
 const OFF={};
 function loadOffices(){["hosp","fire","post","embassy"].forEach(k=>{if(OFF[k])return;OFF[k]={loading:true};
-  apiGet("/api/offices?set="+k).then(j=>{OFF[k]=j&&j.ok?j:{fail:true};offGeo();if(S.tab===7&&!S.home)renderList();});});}
+  apiGet("/api/offices?set="+k).then(j=>{OFF[k]=j&&j.ok?j:{fail:true};offGeo();if(S.tab===7&&!S.home){renderList();if(map)drawMarkers();}});});}
 // 소방 · 우체국 · 옮겨 적은 기관: 주소 → 좌표 (카카오 지도가 있을 때 한 번만)
 function offGeo(){if(!window.kakao||!kakao.maps||!kakao.maps.services)return;
   const gc=new kakao.maps.services.Geocoder(),OK=kakao.maps.services.Status.OK;
   [OFF.fire&&OFF.fire.rows,OFF.post&&OFF.post.rows,OFFX].forEach(rows=>{if(!rows||rows.geo)return;rows.geo=true;let left=rows.length;
     rows.forEach(p=>{const m=p.addr.match(/^.*?(?:로|길)\s?\d+(?:-\d+)?(?=[\s,(]|$)/);
-      gc.addressSearch(m?m[0]:p.addr,(r,s)=>{if(s===OK&&r[0]){p.lat=+r[0].y;p.lng=+r[0].x;}if(--left===0&&S.tab===7&&!S.home)renderList();});});});}
+      gc.addressSearch(m?m[0]:p.addr,(r,s)=>{if(s===OK&&r[0]){p.lat=+r[0].y;p.lng=+r[0].x;}if(--left===0&&S.tab===7&&!S.home){renderList();if(map)drawMarkers();}});});});}
 // 대사관 나라 이름: 브라우저의 나라 이름(한국어)으로 나라 코드를 찾고, 화면 언어 이름으로 바꾼다
 let CC=null;
 function ccOf(n){if(!CC){CC={};const dn=new Intl.DisplayNames(["ko"],{type:"region"}),A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -2804,7 +2842,7 @@ function officeHtml(){
     return `<div class="sos-it"><div>${p.disp?`<b>${esc(p.disp)}</b>${showKo()?"":`<small lang="ko">${esc(p.name)}</small>`}`:facName(p.name)}${extra||""}<small>${esc(p.addr||"")}</small>${bits.length?`<small>${bits.join(" · ")}</small>`:""}</div>
       <div class="sos-act">${p.tel?`<a class="sos-mini" href="tel:${p.tel.replace(/[^0-9]/g,"")}">${esc(v.call)}</a>`:""}${p.lat!=null?`<button type="button" class="sos-mini" onclick="routeChooser('${esc(p.name).replace(/'/g,"")}',${p.lat},${p.lng})">${esc(v.route)}</button>`:""}</div></div>`;};
   const st=k=>{const x=OFF[k];return !x||x.loading?`<p class="note">${esc(v.loading)}</p>`:x.fail?`<p class="note">${esc(v.failed)}</p>`:"";};
-  const sec=(h,body,src)=>`<div class="blk"><h3>${esc(h)}</h3>${body}${src?`<p class="srcl">${src}</p>`:""}</div>`;
+  const sec=(h,body,src,k)=>`<div class="blk"${k?` data-off="${k}"`:""}><h3>${esc(h)}</h3>${body}${src?`<p class="srcl">${src}</p>`:""}</div>`;
   const kindL=k=>showKo()?k:(w.kind[k]||k);
   // 병·의원: 종류 고르기 + 가까운 10곳
   const hk=S.hk||"all",hj=OFF.hosp;
@@ -2812,7 +2850,8 @@ function officeHtml(){
   const hosp=st("hosp")||chips+`<p class="note">${esc(w.near10)}</p>`+near(hj.rows.filter(r=>hk==="all"||HGROUP[hk].includes(r.kind))).slice(0,10).map(p=>it(p,`<small><span class="chip">${esc(kindL(p.kind))}</span></small>`)).join("");
   // 경찰 (sp_data 지구대 · 파출소, 주소 검색 좌표)
   const u3=T3[S.lang],polK=n=>n.endsWith("지구대")?u3.jigu:u3.pachul;
-  const pol=D?near(D.police).slice(0,3).map(p=>it({...p,disp:showKo()?"":`${trPolice(p.name)}`,name:p.name},`<small>${esc(showKo()?polK(p.name)+" · ":"")}${esc(trStation(p.station))}</small>`)).join("")+`<p class="note">${esc(u3.call112)}</p>`:"";
+  const sbps=OFFX.find(x=>x.k==="sbps");
+  const pol=D?it(near([{...sbps,name:sbps.ko,disp:showKo()?"":sbps.n[S.lang]}])[0])+near(D.police).slice(0,3).map(p=>it({...p,disp:showKo()?"":`${trPolice(p.name)}`,name:p.name},`<small>${esc(showKo()?polK(p.name)+" · ":"")}${esc(trStation(p.station))}</small>`)).join("")+`<p class="note">${esc(u3.call112)}</p>`:"";
   // 구청 · 주민센터
   const ox=k=>OFFX.find(x=>x.k===k),xn=x=>near([{...x,name:x.ko,disp:showKo()||!x.n?"":x.n[S.lang]}])[0];   // 거리도 같이
   const gu=ox("gu");
@@ -2826,11 +2865,11 @@ function officeHtml(){
   const imm=ox("imm"),mwc=ox("mwc");
   const srcA=x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`;
   return `<div class="blk"><h3>${esc(v.nearT)} <small>${esc(from)}</small></h3>${baseCtl("off","offBase")}</div>`
-    +sec(w.hosp,hosp,hj&&hj.src?esc(hj.src):"")
-    +sec(w.police,pol,D?esc(D.sources.police):"")
-    +sec(w.gov,gov,srcA(gu))
-    +sec(w.fire,fire,OFF.fire&&OFF.fire.src?esc(OFF.fire.src):"")
-    +sec(w.post,post,OFF.post&&OFF.post.src?esc(OFF.post.src):"")
+    +sec(w.hosp,hosp,hj&&hj.src?esc(hj.src):"","hosp")
+    +sec(w.police,pol,D?esc(D.sources.police)+" · "+srcA(sbps):"","police")
+    +sec(w.gov,gov,srcA(gu),"gov")
+    +sec(w.fire,fire,OFF.fire&&OFF.fire.src?esc(OFF.fire.src):"","fire")
+    +sec(w.post,post,OFF.post&&OFF.post.src?esc(OFF.post.src):"","post")
     +sec(w.imm,it(xn(imm),`<small>${esc(w.immNote)}</small>`),srcA(imm))
     +sec(w.mwc,it(xn(mwc)),srcA(mwc))
     +sec(w.emb,emb,OFF.embassy&&OFF.embassy.src?esc(OFF.embassy.src):"")
@@ -3094,10 +3133,10 @@ function pcItem(p,big,pick){
   const name=showKo()?esc(p.place_name):withRoman(p.place_name),nmH=big||!pick?`<b>${name}</b>`:`<button type="button" class="pc-name" onclick="pcPick('${pick[0]}',${pick[1]})">${name}</button>`;
   return `<div class="pc-it${big?" big":""}"><div class="pc-h">${nmH}${pcat(p.category_group_code)?`<span class="chip">${esc(pcat(p.category_group_code))}</span>`:""}</div>
     <small>${esc(p.road_address_name||p.address_name)} · ${d} ${esc(v.away)}${p.phone?` · <a href="tel:${p.phone.replace(/[^0-9]/g,"")}">${esc(p.phone)}</a>`:""}</small>
-    ${big?`<div class="pc-act"><a href="${esc(p.place_url)}" target="_blank" rel="noopener">${esc(v.kakao)}</a>${pcWalk(p.place_name,p.lat,p.lng)}${skBtn({place:p.place_name,addr:p.road_address_name||p.address_name})}${sayBtn(p.place_name,"ko",V().sayKo)}${rvBtn(p.lat,p.lng,p.place_name)}</div>`:""}</div>`;
+    ${big?`<div class="pc-act"><a href="${esc(p.place_url)}" target="_blank" rel="noopener">${esc(v.kakao)}</a>${pcWalk(p.place_name,p.lat,p.lng)}${skBtn({place:p.place_name,addr:p.road_address_name||p.address_name})}${rvBtn(p.lat,p.lng,p.place_name)}</div>`:""}</div>`;
 }
 // 핀 카드 길 버튼: 앱 지도에 걷는 길(내 위치 또는 숙소에서) · 버스·지하철 · 다른 앱 길찾기
-const pcWalk=(name,lat,lng)=>`<button type="button" onclick="pcRoute(${lat},${lng},'${esc(String(name)).replace(/'/g,"")}')">${esc(T4[S.lang].walkDir)}</button><a class="walk" href="${busUrl(name,lat,lng)}" target="_blank" rel="noopener">${esc(T6[S.lang].bus)}</a>${routeBtn(name,lat,lng)}`;
+const pcWalk=(name,lat,lng)=>`<button type="button" onclick="pcRoute(${lat},${lng},'${esc(String(name)).replace(/'/g,"")}')">${esc(T4[S.lang].walkDir)}</button>${routeBtn(name,lat,lng)}`;
 // 근처 목록의 가게 이름을 누르면 그 가게를 위 큰 카드로 (경로는 「걸어가는 길」을 눌러야 그림)
 function pcPick(k,i){const p=PC&&PC[k]&&PC[k][i];if(!p)return;PC.hit=p;PC.inBld=PC.inBld.filter(x=>x!==p);PC.rest=PC.rest.filter(x=>x!==p);renderPlaceCard();document.getElementById("pcard").scrollTop=0;}
 const rvBtn=(lat,lng,name)=>`<button type="button" class="rbtn" onclick="event.stopPropagation();openRv(${lat},${lng},'${esc(String(name||"")).replace(/'/g,"")}')">${esc(V().rv)}</button>`;
@@ -3108,7 +3147,7 @@ function renderPlaceCard(){
   if(PC.custom){const p=PC.custom,d=p.dm<1000?Math.round(p.dm)+" m":(p.dm/1000).toFixed(1)+" km";
     el.innerHTML=h+`<div class="pc-it big"><div class="pc-h"><b>${showKo()?esc(p.name):withRoman(p.name)}</b><span class="chip">${esc(V().layers[["sight","toilet","wifi","safe","food"].indexOf(p.k)])}</span></div>
       ${p.addr?`<small>${esc(p.addr)}</small>`:""}${p.note?`<small>${esc(trOpen(p.note))}</small>`:""}<small>${d} · ${esc(wkTxt(p.dm/1000))} ${esc(ME?V().fromMe:V().fromStay)}</small>${p.tel?`<small><a href="tel:${p.tel.replace(/[^0-9]/g,"")}">${esc(p.tel)}</a></small>`:""}
-      <div class="pc-act"><button type="button" onclick="pcRoute(${p.lat},${p.lng},'${esc(p.name).replace(/'/g,"")}')">${esc(T4[S.lang].walkDir)}</button>${routeBtn(p.name,p.lat,p.lng)}${skBtn({place:p.name,addr:p.addr||""})}${sayBtn(p.name,"ko",V().sayKo)}${rvBtn(p.lat,p.lng,p.name)}</div></div>`;el.hidden=false;return;}
+      <div class="pc-act"><button type="button" onclick="pcRoute(${p.lat},${p.lng},'${esc(p.name).replace(/'/g,"")}')">${esc(T4[S.lang].walkDir)}</button>${routeBtn(p.name,p.lat,p.lng)}${skBtn({place:p.name,addr:p.addr||""})}${rvBtn(p.lat,p.lng,p.name)}</div></div>`;el.hidden=false;return;}
   if(PC.loading)h+=`<p class="note">${esc(v.loading)}</p>`;
   else{
     if(PC.hit)h+=pcItem(PC.hit,true);
@@ -3186,8 +3225,16 @@ function drawMarkers(){
   else if(S.tab===1&&API.cent&&API.cent.ok){sortedFood().forEach((f,i)=>add(f.lat,f.lng,pinHtml("",i+1,"#8C3B4A"),5));API.cent.rows.filter(c=>c.lat).forEach(c=>{add(c.lat,c.lng,pinHtml("","百","#8C3B4A"),5);bounds.extend(new kakao.maps.LatLng(c.lat,c.lng));});}
   else if(S.tab===1)sortedFood().forEach((f,i)=>{add(f.lat,f.lng,pinHtml("",i+1,"#d6336c"),5);bounds.extend(new kakao.maps.LatLng(f.lat,f.lng));});
   else if(S.tab===2&&D){D.events.filter(e=>e.lat).forEach(e=>{add(e.lat,e.lng,pinHtml("",IC(ICP.star),"#ae3ec9"),5);bounds.extend(new kakao.maps.LatLng(e.lat,e.lng));});}
-  else if(S.tab===7&&D){   // 관공서: 가까운 경찰 3곳 (생활 탭에서 옮김)
-    D.police.filter(p=>p.lat!=null).map(p=>({...p,d:km(st,p)})).sort((a,b)=>a.d-b.d).slice(0,3).forEach(p=>{add(p.lat,p.lng,pinHtml("","P","#364fc7"),6);bounds.extend(new kakao.maps.LatLng(p.lat,p.lng));});}
+  else if(S.tab===7){   // 관공서: 종류마다 가까운 곳 (목록과 같은 거리 기준). 펼친 칸의 핀은 크고 진하게
+    const o=sosOrigin(),b=o.none?st:o,nr=(rows,n)=>(rows||[]).filter(p=>p&&p.lat!=null).map(p=>({...p,d:km(b,p)})).sort((x,y)=>x.d-y.d).slice(0,n);
+    const open=k=>!!document.querySelector(`#list details[open]>[data-off="${k}"]`),any=["hosp","police","gov","fire","post"].some(open);
+    const cat=(k,rows,lab,col)=>rows.forEach(p=>{const on=open(k);add(p.lat,p.lng,pinHtml(on?"hot":any?"dim":"",lab,col),on?8:6);bounds.extend(new kakao.maps.LatLng(p.lat,p.lng));});
+    const hk=S.hk||"all",ox=k=>OFFX.filter(x=>x.k===k&&x.lat!=null),cen=API.center&&API.center.ok?API.center.rows.filter(x=>x["위도"]).map(x=>({lat:+x["위도"],lng:+x["경도"]})):[];
+    cat("hosp",nr(OFF.hosp&&OFF.hosp.rows&&OFF.hosp.rows.filter(r=>hk==="all"||HGROUP[hk].includes(r.kind)),3),"+","#0B7285");
+    cat("police",[...ox("sbps"),...nr(D&&D.police,3)],"P","#364fc7");
+    cat("gov",[...ox("gu"),...nr(cen,1)],"i","#5C6B7A");
+    cat("fire",nr(OFF.fire&&OFF.fire.rows,1),"119","#9A6200");
+    cat("post",nr(OFF.post&&OFF.post.rows,1),"✉","#6B4FA0");}
   else if(S.tab===3&&D){
     const nr=(arr,n)=>arr.map(p=>({...p,d:km(st,p)})).sort((a,b)=>a.d-b.d).slice(0,n);
     nr(D.toilets,3).forEach(p=>{add(p.lat,p.lng,pinHtml("","T","#495057"),5);bounds.extend(new kakao.maps.LatLng(p.lat,p.lng));});
@@ -3417,8 +3464,8 @@ function homeData(){
   // 관광공사 결과가 6곳보다 적거나 실패하면, 성북구청 누리집 「성북 방문하기」 고정 목록(SPOTS)으로 6곳 이상 채운다
   if(!R.tourLoading&&R.spots.length<6){const v=T14[S.lang],have=new Set(R.spots.map(c=>c.title));
     SPOTS.filter(s=>s.src==="gu").forEach(s=>{const nm=S.lang==="ko"?s.ko:(s.n[S.lang]||s.n.en);if(R.spots.length>=12||have.has(nm))return;
-      R.spots.push({ph:hPh("","giwa"),title:nm,line:s.addr,src:v.repSrc,
-        sheet:`<p>${esc(s.d[S.lang]||s.d.en)}</p><p>${esc(s.addr)}</p><div class="hrs">${walkLink(s.q||s.ko,s.lat,s.lng)}</div><p class="note">${esc(v.repNote)}</p>`});});}
+      R.spots.push({ph:hPh("","giwa"),title:nm,line:s.addr||"",src:v.repSrc,
+        sheet:`<p>${esc(s.d[S.lang]||s.d.en)}</p>${s.addr?`<p>${esc(s.addr)}</p>`:""}<div class="hrs">${walkLink(s.q||s.ko,s.lat,s.lng)}</div><p class="note">${esc(v.repNote)}</p>`});});}
   // 3 이번 주 행사(성북) + 서울 축제
   const td=todayStr(),wk=new Date(Date.parse(td)+7*864e5).toISOString().slice(0,10),inWk=e=>e.start<=wk&&e.end>=td;
   // 행사 이름 번역은 실시간 행사 자료가 온 뒤(실패 포함) 보이는 카드 것만 한 번에 묻는다 — 저장본 카드는 곧 바뀌어서 묻지 않는다
