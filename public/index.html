@@ -483,7 +483,7 @@ body.night .sosbtn{animation:sospulse 1.6s ease-in-out infinite}
 .say{border:1px solid var(--stone);background:var(--paper);border-radius:999px;min-width:32px;height:28px;font-size:14.5px;cursor:pointer;vertical-align:middle;margin-left:4px}
 .say.on{background:var(--celadon);border-color:var(--celadon)}.say:disabled{opacity:.35;cursor:not-allowed}
 /* 오늘 배너 */
-.tbs{margin:8px 0 4px}.tbs-t{margin:0 0 4px;font-size:13.5px;font-weight:700;color:var(--giwa-2)}
+.tbs{margin:8px 0 4px}.list-h{margin:18px 0 0}.tbs-t{margin:0 0 4px;font-size:13.5px;font-weight:700;color:var(--giwa-2)}
 .tb{position:relative;background:var(--paper);border:1px solid var(--stone-2);border-left:3px solid var(--celadon);border-radius:8px;padding:8px 40px 8px 12px;margin:4px 0;font-size:15px;line-height:1.5}
 .tb a{color:var(--celadon);font-weight:700;margin-left:4px}
 .tb-x{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;font-size:18px;color:var(--giwa-2);cursor:pointer}
@@ -2294,7 +2294,7 @@ function sortedSpots(){const st=STAYS[S.stay],bad=eff()!=="good";
   return SPOTS.map(s=>({...s,dist:km(st,s)})).sort((a,b)=>(!!a.nc-!!b.nc)||(bad?(b.indoor-a.indoor)||(a.dist-b.dist):a.dist-b.dist));}
 function sortedFood(){const st=STAYS[S.stay];return FOOD.map(f=>({...f,dist:km(st,f)})).sort((a,b)=>a.dist-b.dist);}
 
-function renderList(){if(admListOn()){document.getElementById("list").innerHTML=admListHtml();return;}const k=DOCKKEY;undockMap();renderList0();const L=document.getElementById("list");if(L)L.insertAdjacentHTML("afterbegin",subTabs()+todayBanners());fillWalkD();if(k)redock(k);}
+function renderList(){if(admListOn()){document.getElementById("list").innerHTML=admListHtml();return;}const k=DOCKKEY;undockMap();renderList0();const L=document.getElementById("list");if(L){const tb=todayBanners();L.insertAdjacentHTML("afterbegin",subTabs()+tb+(tb&&TABLAB[S.tab]?`<p class="sec list-h">${esc(TABLAB[S.tab])}</p>`:""));}fillWalkD();if(k)redock(k);}
 function renderList0(){
   const t=T[S.lang],u=T2[S.lang],L=document.getElementById("list"),st=STAYS[S.stay];
   const srcLink=(k,t)=>`<a href="${t?"https://www.sb.go.kr/tour/contents.do?key="+k:SBEN(k)}" target="_blank" rel="noopener">${esc(u.source)}</a>`;
