@@ -919,9 +919,9 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
 <body>
 <div id="splash" aria-hidden="true"><img src="sp-icon-192.png" alt="" width="72" height="72"><p class="sp-a">여행객을 위한</p><p class="sp-b">성북 세이프패스</p><p class="sp-c" id="splashTr"></p></div>
 <script>
-// 로딩 화면: 휴대전화에서 자료(sp_data.json)를 받는 동안만. 적어도 0.8초, 길어도 4초, 누르면 바로 닫힘. 미리보기 · iframe · PC는 띄우지 않음
+// 로딩 화면: 휴대전화에서 앱(탭)을 켤 때 한 번, 자료(sp_data.json)를 받는 동안만. 화면을 옮길 때는 안 띄움(sessionStorage). 적어도 0.8초, 길어도 4초, 누르면 바로 닫힘. 미리보기 · iframe · PC는 띄우지 않음
 (function(){var el=document.getElementById("splash"),t0=Date.now(),done=false;
- if(/[?&]preview=1/.test(location.search)||window.top!==window.self||!matchMedia("(max-width:950px)").matches){el.remove();window.splashOff=function(){};return;}
+ if(/[?&]preview=1/.test(location.search)||window.top!==window.self||!matchMedia("(max-width:950px)").matches||(function(){try{if(sessionStorage.getItem("sp_splash"))return true;sessionStorage.setItem("sp_splash","1");}catch(e){}return false;})()){el.remove();window.splashOff=function(){};return;}
  var l="";try{l=localStorage.getItem("sp_lang")||"";}catch(e){}l=(l||navigator.language||"en").slice(0,2);
  var tr={en:"Seongbuk SafePass for travelers",zh:"为旅行者准备的城北 SafePass",ja:"旅行者のための城北 SafePass"};
  document.getElementById("splashTr").textContent=l==="ko"?"":(tr[l]||tr.en);
@@ -2735,15 +2735,16 @@ function nowK(){const d=new Date(Date.now()+9*3600e3);let h=d.getUTCHours(),m=d.
 
 // ---------- 길찾기(대중교통): 카카오맵 · 네이버 지도 · 구글 지도 ----------
 function routeUrls(name,lat,lng){
-  const o=ORIGIN(),on=o.me?(S.lang==="ko"?"내 위치":"My location"):(o.info?o.name.ko:"성북구청"),e=encodeURIComponent;
+  // 출발지는 넘기지 않는다(2026-11-28 사용자 결정): 지도 앱이 휴대전화 현재 위치에서 출발. 우리 쪽은 위치 좌표를 주소에 싣지 않음
+  const e=encodeURIComponent;
   return {
-    // 대중교통 길찾기 (2026-11-28 팀 결정 — 걸어가는 길은 앱 안 지도). 카카오맵 공식 링크: /link/by/traffic/출발,위도,경도/도착,위도,경도
-    kakao:`https://map.kakao.com/link/by/traffic/${e(on)},${o.lat},${o.lng}/${e(name)},${lat},${lng}`,
-    // 네이버 지도 앱 URL 스킴 (앱이 없으면 아래 웹 검색으로)
-    naverApp:`nmap://route/public?slat=${o.lat}&slng=${o.lng}&sname=${e(on)}&dlat=${lat}&dlng=${lng}&dname=${e(name)}&appname=${e(location.hostname||"safepass")}`,
+    // 카카오맵 공식 링크 /link/to/이름,위도,경도 (도착지만 · 이동 수단은 지정 못 함 — 공식 문서 「길찾기 바로가기」)
+    kakao:`https://map.kakao.com/link/to/${e(name)},${lat},${lng}`,
+    // 네이버 지도 앱 URL 스킴: slat · slng · sname 생략 = 「사용자의 현 위치 사용」 (NAVER Cloud 문서 경로 탐색 공통 파라미터). 앱이 없으면 웹 검색
+    naverApp:`nmap://route/public?dlat=${lat}&dlng=${lng}&dname=${e(name)}&appname=${e(location.hostname||"safepass")}`,
     naverWeb:`https://map.naver.com/p/search/${e(name)}`,
-    // 구글 지도 공식 Maps URLs: dir/?api=1
-    google:`https://www.google.com/maps/dir/?api=1&origin=${o.lat},${o.lng}&destination=${lat},${lng}&travelmode=transit`};
+    // 구글 지도 공식 Maps URLs: origin 생략 = 기기 위치(없으면 출발지 입력 칸)
+    google:`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=transit`};
 }
 let RT=null;
 function routeChooser(name,lat,lng){RT={name,lat,lng};const v=V(),u=routeUrls(name,lat,lng),el=document.getElementById("rsheet");
