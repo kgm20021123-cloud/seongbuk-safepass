@@ -55,7 +55,6 @@ header{height:56px;background:var(--hanji);border-bottom:1px solid var(--stone);
 .hd-r{margin-left:auto;display:flex;align-items:center;gap:8px}
 .hbtn{height:32px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--stone);background:transparent;border-radius:6px;padding:0 10px;font-size:12.5px;white-space:nowrap}
 .hbtn.install{background:var(--celadon);border-color:var(--celadon);color:#fff;font-weight:600}
-.hbtn.demo[aria-pressed="true"]{background:var(--giwa);border-color:var(--giwa);color:#fff}
 select.lang{height:32px;border:1px solid var(--stone);border-radius:6px;padding:0 8px;font:inherit;font-size:13px;background:var(--paper);color:var(--giwa)}
 
 /* 세 칸: 정보 · 지도 · 시연판 */
@@ -389,7 +388,6 @@ select.zone{display:block;width:100%;min-width:0}
 @media(max-width:600px){
   .hd-r{gap:6px}
   #installTxt{display:none}
-  .hbtn.demo{display:none}            /* 휴대전화에서는 시연판 버튼을 숨김 (PC에서 조작) */
   .hbtn.install{padding:0 9px}
   .logo b{font-size:17px}
 }
@@ -542,9 +540,28 @@ html[data-size="2"] .list,html[data-size="2"] .sos-body,html[data-size="2"] .skr
 html.hicon{--giwa:#000;--giwa-2:#1f1f1f;--stone:#5a5a5a;--stone-2:#8a8a8a;--celadon:#00563F;--hanji:#fff}
 html.hicon a{text-decoration:underline}html.hicon .chip{border:1px solid #000}
 /* 시연판 접기 */
-.demo.fold>div:not(.demo-tog-row),.demo.fold>p{display:none}
-.demo-tog-row{display:flex;justify-content:flex-end}
 .demo-tog{border:1px solid var(--stone);background:var(--paper);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
+.demo-more>summary{list-style:none;display:inline-block}.demo-more>summary::-webkit-details-marker{display:none}
+.demo-more[open]>summary{margin-bottom:14px}
+.demo-more-in{display:flex;flex-direction:column;gap:18px}
+.app.admlist .pass,.app.admlist #tabs,.app.admlist .mapchips{display:none}
+.adm-list{padding:18px 16px 28px}
+.adm-list h3{font-family:var(--serif);font-size:20px;font-weight:700;margin:0 0 4px;color:var(--giwa)}
+.adm-list .sub{margin:0 0 6px;color:var(--giwa-2);font-size:14px;line-height:1.5}
+.adm-grp{margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--giwa-2)}
+.adm-it{display:grid;grid-template-columns:28px 1fr;gap:2px 12px;align-items:start;width:100%;text-align:left;background:var(--paper);border:1px solid var(--stone);border-radius:10px;padding:12px 14px;margin:0 0 8px;cursor:pointer;font:inherit;color:inherit}
+.adm-it:hover,.adm-it:focus-visible{border-color:var(--celadon)}
+.adm-it .no{grid-row:1/4;width:26px;height:26px;border-radius:50%;background:var(--celadon);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.adm-it .no.smp{background:var(--giwa-2)}
+.adm-it b{font-size:16px}.adm-it small{color:var(--giwa-2);font-size:14px;line-height:1.5}
+.adm-tag{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid var(--stone);border-radius:999px;font-size:12px;font-weight:600;color:var(--giwa-2);vertical-align:2px}
+.adm-back[hidden]{display:none}
+.adm-back{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--stone);background:var(--paper)}
+.adm-back button{border:1px solid var(--stone);background:var(--paper);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;font-weight:600;color:var(--celadon);cursor:pointer}
+.adm-back span{font-size:13px;color:var(--giwa-2)}
+.adm-pin{display:flex;flex-direction:column;align-items:center;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.adm-pin{position:relative}.adm-pin em{position:absolute;top:100%;left:50%;transform:translateX(-50%)}.adm-pin.gu em{top:auto;bottom:100%;margin:0 0 4px}   /* 이름표는 핀 크기에 안 들어가게 — 핀 끝이 정확한 위치. 구청은 이름이 위 */
+.adm-pin em{margin-top:4px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.92);box-shadow:0 1px 3px rgba(38,56,74,.3);font-style:normal;font-size:12px;font-weight:700;color:var(--giwa);white-space:nowrap}
 
 /* ===== v2 디자인 층 — 규칙: docs/디자인시스템/design.md (위 규칙을 덮어쓴다) ===== */
 :root{
@@ -619,7 +636,6 @@ header{position:relative;z-index:80}
 main.home{display:none}
 body.is-home main.home{display:block}
 body.is-home .app{display:none}
-body:not(.admin) .hbtn.demo{display:none}
 .hbtn[hidden],.menu-it[hidden]{display:none}
 .menu-w{position:relative}
 .menu-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--stone);background:var(--paper);border-radius:999px;padding:0}
@@ -909,7 +925,6 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
   <div class="hd-r">
     <button type="button" class="a11y" id="aSize" onclick="cycleSize()">가</button><button type="button" class="a11y" id="aHc" onclick="toggleHc()" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
     <button class="hbtn install" id="installBtn" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg> <span id="installTxt"></span></button>
-    <button class="hbtn demo" id="demoBtn" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg> 시연</button>
     <!-- 언어: 메뉴 밖, 머리줄에 늘 보임 (🌐 + 지금 언어 이름). 기기 고유 선택 창이 떠서 휴대전화에서도 쓰기 쉽다 -->
     <span class="lgw hd-lang"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select class="lang" id="lang">
       <option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option>
@@ -993,6 +1008,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
 
 <div class="app" id="app">
   <aside class="panel">
+    <div class="adm-back" id="admBack" hidden><button type="button" onclick="admBack()">← 승인 숙소 목록</button><span>관리자 모드 · 손님에게 보이는 화면</span></div>
     <section class="pass" aria-label="Your SafePass">
       <div class="pass-top stay">
         <div class="k" id="stayK"></div>
@@ -1009,14 +1025,15 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
 
   <section id="map"><div class="mapmsg" id="mapmsg"></div><div id="kakaoMap"></div><div class="mapchips" id="mapchips"></div><div class="mapctl" id="mapctl" hidden><div class="mtype" id="mtype"></div><button type="button" class="myloc" id="myloc" onclick="myLocation()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></button><button type="button" class="myloc rvbtn" id="rvbtn" onclick="toggleRvMode()"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M9 21l3-7 3 7M8 11h8"/></svg></button></div><div class="maptoast" id="maptoast" hidden></div><div class="pcard" id="pcard" hidden role="dialog"></div><div class="rvbox" id="rvbox" hidden><div id="rvView"></div><div class="rv-top"><span id="rvTitle"></span><button type="button" class="rv-x" onclick="closeRv()" aria-label="close">×</button></div></div></section>
 
-  <aside class="demo" id="demoPanel" aria-label="시연 조작판">
-    <div class="demo-tog-row"><button type="button" class="demo-tog" onclick="const d=document.getElementById('demoPanel');d.classList.toggle('fold');this.textContent=d.classList.contains('fold')?'시연 패널 펼치기 ▾':'시연 패널 접기 ▴'">시연 패널 접기 ▴</button></div>
+  <aside class="demo" id="demoPanel" aria-label="관리자">
     <div>
       <h4>0. 관리자</h4>
-      <div class="adm-row"><button type="button" class="demo-tog" onclick="admOpenList()">숙소 신청 현황 열기</button><button type="button" class="demo-tog adm-nv" onclick="admDemoKeys()">시연 숙소 키 받기</button></div>
+      <p class="note">왼쪽에 승인된 숙소 목록, 지도에 성북구청과 숙소 위치가 보입니다. 숙소를 누르면 그 숙소의 손님 화면(내 숙소)이 열립니다.</p>
+      <div class="adm-row"><button type="button" class="demo-tog" onclick="admBack()">승인 숙소 목록</button><button type="button" class="demo-tog" onclick="admOpenList()">숙소 신청 현황 열기</button><button type="button" class="demo-tog adm-nv" onclick="admDemoKeys()">시연 숙소 키 받기</button></div>
       <div id="admKeys" class="note"></div>
       <p class="note">홈 시연 코드: 숙소 A <b>SBDEMA</b> · 숙소 B <b>SBDEMB</b></p>
     </div>
+    <details class="demo-more"><summary class="demo-tog">시연 도구 (QR · 숙소 바꾸기 등) ▾</summary><div class="demo-more-in">
     <div>
       <h4>1. QR 찍기 (같은 와이파이의 휴대전화)</h4>
       <div class="qrs">
@@ -1072,6 +1089,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
       </ol>
     </div>
     <p class="note">숙소 A · B는 가상입니다. 날씨(기상청) · 문화행사(서울 열린데이터광장) · 관광정보(한국관광공사) · 백년가게 · 주민센터 · 봉투 판매소(공공데이터포털)는 실시간으로 받아 오고, 쓰레기 요일 · 화장실 · 와이파이 · 지구대/파출소 · 한식 메뉴 · 한양도성 안내는 sp_data.json 저장본입니다. 미세먼지는 아직 시연 값입니다.</p>
+    </div></details>
   </aside>
 </div>
 <div class="taxi" id="taxi" hidden role="dialog" aria-modal="true" aria-labelledby="taxiAddr">
@@ -2096,6 +2114,7 @@ function render(){
     return `<button role="tab" aria-selected="${on}" onclick="setTab(${go})">${esc(g.length>1?T18[S.lang][k]:TABLAB[g[0]])}</button>`;}).join("");
   document.querySelectorAll("#staySeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.stay===S.stay));
   document.querySelectorAll("#wSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===S.w));
+  $id("app").classList.toggle("admlist",admListOn());$id("admBack").hidden=!(ADMIN_KEY&&!ADM.on);
   renderList(); drawMarkers(); renderMapType(); if(PC)renderPlaceCard();
   renderChips(); drawLayers(); applyA11y(); renderSOS(); document.getElementById("sosBtn").setAttribute("aria-label",V().sosT);
   renderMenu(); if(S.home)renderHome();
@@ -2104,7 +2123,7 @@ function sortedSpots(){const st=STAYS[S.stay],bad=eff()!=="good";
   return SPOTS.map(s=>({...s,dist:km(st,s)})).sort((a,b)=>bad?(b.indoor-a.indoor)||(a.dist-b.dist):a.dist-b.dist);}
 function sortedFood(){const st=STAYS[S.stay];return FOOD.map(f=>({...f,dist:km(st,f)})).sort((a,b)=>a.dist-b.dist);}
 
-function renderList(){const k=DOCKKEY;undockMap();renderList0();const L=document.getElementById("list");if(L)L.insertAdjacentHTML("afterbegin",subTabs()+todayBanners());fillWalkD();if(k)redock(k);}
+function renderList(){if(admListOn()){document.getElementById("list").innerHTML=admListHtml();return;}const k=DOCKKEY;undockMap();renderList0();const L=document.getElementById("list");if(L)L.insertAdjacentHTML("afterbegin",subTabs()+todayBanners());fillWalkD();if(k)redock(k);}
 function renderList0(){
   const t=T[S.lang],u=T2[S.lang],L=document.getElementById("list"),st=STAYS[S.stay];
   const srcLink=k=>`<a href="${SBEN(k)}" target="_blank" rel="noopener">${esc(u.source)}</a>`;
@@ -3159,6 +3178,7 @@ function drawMarkers(){
   if(!map)return;
   overlays.forEach(o=>o.setMap(null));overlays=[];routeObjs.forEach(o=>o.setMap(null));routeObjs=[];
   const st=STAYS[S.stay],add=(lat,lng,html,z)=>{const o=new kakao.maps.CustomOverlay({map,position:new kakao.maps.LatLng(lat,lng),content:html,yAnchor:1,zIndex:z});overlays.push(o);return o;};
+  if(admListOn()){admMarkers(add);return;}
   add(st.lat,st.lng,pinHtml("home",IC(ICP.home),""),10);
   const bounds=new kakao.maps.LatLngBounds();bounds.extend(new kakao.maps.LatLng(st.lat,st.lng));
   if(S.showStays&&D)D.stays.forEach(s=>add(s.lat,s.lng,`<div class="dot" title="${esc(s.name)}" style="background:${({minbak:"#7048e8",hanok:"#e8590c",lodging:"#868e96",hotel:"#1c7ed6"})[s.kind]}"></div>`,2));
@@ -3706,7 +3726,31 @@ document.addEventListener("click",e=>{if(!$id("menuPop").hidden&&!e.target.close
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
   if(!$id("menuPop").hidden){menuOpen(false);$id("menuBtn").focus();}else if(!$id("hsheet").hidden)hsClose();else if(!$id("noteDlg").hidden)noteClose();else if(!$id("admDlg").hidden)admClose();});
 // 관리자 모드: 키는 이 변수에만 (코드 · 주소 · 브라우저 저장소에 남기지 않음 → 새로고침하면 다시 입력)
-var ADMIN_KEY="",ADMIN_VIEW=false;   // var: render() 가 먼저 불려도 읽을 수 있게. ADMIN_VIEW = 보기 전용 키
+var ADMIN_KEY="",ADMIN_VIEW=false;
+// 관리자 모드 왼쪽 목록: 승인된 숙소(서버 stays, 관리자 키로만) + 시연 숙소 A · B. ADM.on = 목록을 보는 중
+var ADM={on:false,items:null,err:""};
+function admListOn(){return !!(ADMIN_KEY&&ADM&&ADM.on);}   // 함수 선언: render() 가 먼저 불려도 됨
+async function admLoad(){ADM.err="";const {j}=await regPost({action:"stays",adminKey:ADMIN_KEY});
+  if(j&&j.ok){ADM.items=j.items.filter(x=>x.stay&&x.code);ADM.items.forEach(x=>addRegistered(x.code,x.stay));}else{ADM.items=[];ADM.err=(j&&j.reason)||"승인 숙소 목록을 받지 못했습니다";}
+  if(admListOn())render();}
+function admRows(){   // [번호 표시, 코드, 이름, 한 줄 설명, 샘플?, 좌표 있음?]
+  const a=["A","B"].map(c=>({no:c,code:c,name:STAYS[c].name.ko,line:`${STAYS[c].info.addrKo} · ${(DONG[c]||{}).ko||""}`,smp:true,pos:true}));
+  const r=(ADM.items||[]).map((x,i)=>{const s=x.stay,nm=s.name||{},d=s.dong?` · ${s.dong}`:"",up=s.updatedAt?` · 승인 ${String(s.updatedAt).slice(0,10)}`:"";
+    return {no:i+1,code:x.code,name:nm.ko||nm.en||x.memo||x.code,line:`${s.addrKo||"주소 없음"}${d} · 숙소 번호 ${x.code}${up}`,smp:!!(s.sample||x.demo),pos:!!(+s.lat&&+s.lng)};});
+  return {a,r};}
+function admListHtml(){const {a,r}=admRows();
+  const it=x=>`<button type="button" class="adm-it" onclick="admPick('${x.code}')"><span class="no${x.smp?" smp":""}">${esc(String(x.no))}</span><b>${esc(x.name)}${x.smp?'<span class="adm-tag">샘플</span>':""}</b><small>${esc(x.line)}${x.pos?"":" · 지도 위치 없음"}</small></button>`;
+  return `<div class="adm-list"><h3>승인된 숙소</h3><p class="sub">누르면 그 숙소의 손님 화면(내 숙소)이 열립니다. 지도에는 성북구청과 숙소 위치가 보입니다.</p>
+    <p class="adm-grp">등록 숙소 ${ADM.items?r.length+"곳":""}</p>${ADM.items===null?'<p class="sub">받는 중…</p>':ADM.err?`<p class="sub">${esc(ADM.err)}</p>`:r.length?r.map(it).join(""):'<p class="sub">아직 승인된 숙소가 없습니다.</p>'}
+    <p class="adm-grp">시연 숙소 (가상)</p>${a.map(it).join("")}</div>`;}
+function admMarkers(add){const bounds=new kakao.maps.LatLngBounds(),gu=new kakao.maps.LatLng(GU.lat,GU.lng);bounds.extend(gu);
+  add(GU.lat,GU.lng,`<div class="adm-pin gu">${pinHtml("",IC(ICP.home),"#26384A")}<em>성북구청</em></div>`,8);
+  const {a,r}=admRows();[...r,...a].filter(x=>x.pos).forEach(x=>{const st=STAYS[x.code];if(!st)return;
+    add(st.lat,st.lng,`<button type="button" class="adm-pin" onclick="admPick('${x.code}')" title="${esc(x.name)}">${pinHtml("",esc(String(x.no)),x.smp?"#5C6B7A":"#2F6B5C")}<em>${esc(x.name)}</em></button>`,9);bounds.extend(new kakao.maps.LatLng(st.lat,st.lng));});
+  map.setBounds(bounds,60,60,60,60);}
+function admPick(code){if(!STAYS[code])return;ADM.on=false;S.stay=code;S.tab=5;S.zone=null;NEAR={cs:undefined,pm:undefined,gov:undefined};
+  closePlaceCard();render();window.scrollTo(0,0);const L=$id("list");if(L)L.scrollTop=0;}
+function admBack(){if(!ADMIN_KEY)return;ADM.on=true;closePlaceCard();render();if(ADM.items===null)admLoad();}   // var: render() 가 먼저 불려도 읽을 수 있게. ADMIN_VIEW = 보기 전용 키
 const regPost=body=>fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json().then(j=>({st:r.status,j}))).catch(()=>({st:0,j:null}));
 function adminMenu(){menuOpen(false);if(ADMIN_KEY){location.reload();return;}const u=T13[S.lang];
   $id("admT").textContent=u.adminT;$id("admL").textContent=u.adminL;$id("admGo").textContent=u.adminGo;$id("admX").textContent=u.close;$id("admMsg").textContent="";
@@ -3718,7 +3762,7 @@ $id("admForm").onsubmit=async e=>{e.preventDefault();const k=$id("admKey").value
   if(!j||!j.ok){$id("admMsg").textContent=st===403?u.adminBad:u.adminNet;return;}
   ADMIN_KEY=k;ADMIN_VIEW=!!j.view;document.body.classList.toggle("admview",ADMIN_VIEW);$id("admKey").value="";$id("admDlg").hidden=true;document.body.classList.add("admin");
   if(S.home){S.fromHome=true;showHomeView(false);}
-  $id("app").classList.remove("nodemo");$id("demoBtn").setAttribute("aria-pressed","true");render();if(map)setTimeout(()=>{map.relayout();drawMarkers();},50);};
+  $id("app").classList.remove("nodemo");ADM.on=true;admLoad();render();if(map)setTimeout(()=>{map.relayout();drawMarkers();},50);};
 function admOpenList(){if(!ADMIN_KEY)return;const box=$id("admFrameBox");
   if(!box.firstChild){const f=document.createElement("iframe");f.className="adm-frame";f.title="숙소 신청 현황";f.src="admin.html";
     f.addEventListener("load",()=>{if(ADMIN_KEY)f.contentWindow.postMessage({type:"sp-admin-key",key:ADMIN_KEY},location.origin);});box.appendChild(f);}
@@ -3733,9 +3777,6 @@ document.getElementById("lang").onchange=e=>{S.lang=e.target.value;try{localStor
 document.getElementById("stayLayer").onchange=e=>{S.showStays=e.target.checked;drawMarkers();};
 document.querySelectorAll("#staySeg button").forEach(b=>b.onclick=()=>{S.stay=b.dataset.stay;S.zone=null;setTimeout(()=>{if(S.tab===0)loadTour();},0);if(!STAYS[S.stay].info&&S.tab===5)S.tab=0;NEAR={cs:undefined,pm:undefined,gov:undefined};render();if(S.tab===3)loadNear();});
 document.querySelectorAll("#wSeg button").forEach(b=>b.onclick=()=>{S.w=b.dataset.w;S.wx=({live:null,good:"temp",rain:"rain",dust:"dust"})[S.w];render();});   // 시나리오를 누르면 해당 항목의 시간대별 보기를 함께 연다
-document.getElementById("demoBtn").onclick=e=>{const a=document.getElementById("app");a.classList.toggle("nodemo");
-  e.currentTarget.setAttribute("aria-pressed",!a.classList.contains("nodemo"));if(map)setTimeout(()=>map.relayout(),50);};
-document.getElementById("demoBtn").setAttribute("aria-pressed",!document.getElementById("app").classList.contains("nodemo"));
 // 미리보기: 부모 화면(같은 출처)이 보낸 숙소 · 언어만 받는다. 언어는 이 기기에 저장하지 않는다
 if(PREVIEW){addEventListener("message",e=>{const d=e.data;
   if(e.origin!==location.origin||e.source!==window.parent||!d||d.type!=="sp-preview"||!d.stay||typeof d.stay!=="object")return;

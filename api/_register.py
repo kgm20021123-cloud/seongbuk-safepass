@@ -4,7 +4,8 @@
 # - 승인하면 승인본을 Upstash 에 바로 저장 → /api/stay?code= 가 거기서 읽는다 (파일 붙여 넣기 · push 없음)
 # - 사진은 서버가 받아 크기를 줄이고 위치 정보(EXIF)를 지운 뒤 Vercel Blob 에 저장한다
 # - action: 숙박업자 open · extract · photo · submit · guest_new · guest_list · guest_end
-#           관리자 list · keys · history · issue_key · demo_key · reissue_key · delete_stay · decide · dong_missing · set_dong
+#           관리자 list · keys · history · issue_key · demo_key · reissue_key · delete_stay · decide · dong_missing · set_dong · stays
+#   stays = 승인된 숙소 전체(관리자 모드 왼쪽 목록 · 지도 핀). 관리자 키(보기 전용 포함)로만 — 손님 화면은 여전히 코드로 하나씩
 #   dong = 승인본의 성북구 행정동 이름(챗봇이 「여기」 질문을 그 동 자료로 찾는다). 관리자 화면이 핀 좌표로 카카오에서 받아 보낸다
 #   delete_stay{kid} = 숙소 통째로 지움(승인본 · 사진 · 신청서 · 키 · 손님 코드). 코드 자리 sp:code 만 남겨 다시 쓰지 않는다
 # - 손님 코드: 승인된 숙소의 숙박업자가 체크인 · 체크아웃 날짜를 넣으면 관리자 없이 바로 만든다 (숙소 하루 30개).
@@ -787,6 +788,16 @@ def decide(b):
     return 200, {"ok": True, "code": code}
 
 
+def list_stays(b):
+    """승인된 숙소 전체 (관리자 모드 왼쪽 목록 · 지도용). 관리자 키로 확인된 요청에서만 부른다 — 공개 목록 길은 없다"""
+    out = []
+    for r in store_key_list():
+        s = store_stay_get(r["code"]) if r.get("code") else None
+        if isinstance(s, dict):
+            out.append({"code": r["code"], "memo": r.get("memo", ""), "demo": bool(r.get("demo")), "stay": s})
+    return 200, {"ok": True, "items": out}
+
+
 def dong_missing(b):
     """승인본에 동 이름이 아직 없는 숙소 (관리자 화면이 좌표로 동을 찾아 set_dong 으로 채운다)"""
     out = []
@@ -813,9 +824,9 @@ PUBLIC = {"open": open_key, "extract": extract, "photo": photo, "submit": submit
           "guest_new": guest_new, "guest_list": guest_list, "guest_end": guest_end}
 ADMIN = {"list": list_apps, "keys": list_keys, "history": history, "issue_key": issue_key, "demo_key": demo_key,
          "reissue_key": reissue_key, "delete_stay": delete_stay, "decide": decide,
-         "dong_missing": dong_missing, "set_dong": set_dong}
+         "dong_missing": dong_missing, "set_dong": set_dong, "stays": list_stays}
 # 보기 전용 관리자 키(ADMIN_VIEW_KEY, 2026-11-26 팀 요청 — 홈 화면에 공개): 아래 action 만. 승인 · 반려 · 삭제 · 키 발급 · 동 채우기는 못 함
-VIEW_OK = {"list", "keys", "history", "dong_missing"}
+VIEW_OK = {"list", "keys", "history", "dong_missing", "stays"}
 
 
 def handle(body):
