@@ -286,6 +286,7 @@ details.off small{color:var(--giwa-2)}
 .pin span{transform:rotate(45deg);color:#fff;font-size:11px;font-weight:700}
 .pin.hot{transform:rotate(-45deg) scale(1.35);filter:brightness(.85) saturate(1.2);box-shadow:0 2px 6px rgba(38,56,74,.6)}.pin.dim{transform:rotate(-45deg) scale(.85);opacity:.75}   /* 관공서: 펼친 칸 핀 · 나머지 */
 .kvt{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:15px}.kvt th{text-align:left;font-weight:600;padding:8px 10px 8px 0;white-space:nowrap;vertical-align:top;color:var(--giwa-2)}.kvt td{padding:8px 0}.kvt tr+tr{border-top:1px solid var(--stone)}
+.gtour .kvt th{white-space:normal;width:48%;word-break:keep-all}
 .sortt{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14.5px;line-height:1.45}.sortt th,.sortt td{text-align:left;vertical-align:top;padding:8px 6px}.sortt thead th{font-weight:600;color:var(--giwa-2);border-bottom:2px solid var(--stone)}.sortt tbody th{font-weight:700;width:7em;word-break:keep-all}.sortt th:first-child{padding-left:0}.sortt tbody tr+tr{border-top:1px solid var(--stone)}.sortt td+td{border-left:1px solid var(--stone)}
 .bagt{width:100%;border-collapse:collapse;margin:4px 0 10px;font-size:15px}.bagt th{text-align:left;font-weight:600;padding:8px 8px 8px 0;white-space:nowrap}.bagt td{text-align:center;padding:8px 4px;border-left:1px solid var(--stone)}.bagt td b{display:block;font-weight:700}.bagt tr+tr{border-top:1px solid var(--stone)}
 .dong-more{margin-left:6px;border:1px solid var(--stone);background:var(--paper);border-radius:999px;padding:2px 10px;font:inherit;font-size:14px;color:var(--celadon);cursor:pointer;vertical-align:2px}
@@ -2177,7 +2178,7 @@ function renderList0(){
       ${s.addr?`<div class="addr">${esc(s.addr)}</div>`:""}
       ${hyHtml(s.hy)}
       ${eff()!=="good"&&s.indoor&&i===0?`<div class="why">${esc(eff()==="rain"?t.whyRain:t.whyDust)}</div>`:""}</div>`}).join("")
-      +(sp.length>6?`<button type="button" class="more" onclick="SHOWSPOT=!SHOWSPOT;renderList()">${esc(SHOWSPOT?vT.showLess:vT.showAll.replace("{n}",sp.length))}</button>`:"")+srcLine+tourHtml();
+      +(sp.length>6?`<button type="button" class="more" onclick="SHOWSPOT=!SHOWSPOT;renderList()">${esc(SHOWSPOT?vT.showLess:vT.showAll.replace("{n}",sp.length))}</button>`:"")+srcLine+guideTourHtml()+sbLinksHtml()+tourHtml();
     loadTour();
   }else if(S.tab===1){
     L.innerHTML=sortedFood().map((f,i)=>`<div class="item" onclick="focusPlace('${f.ko}')">
@@ -2459,7 +2460,7 @@ const T12={
        ["When you lose something","Go to the nearest police box (지구대·파출소) or call 112.","On a subway or bus: call 120 for the lost & found center."],
        ["Earthquake · fire · disaster","Fire: leave the building, then call 119. Earthquake: protect your head, then move to an open space.","Follow the alerts in the Emergency Ready App."]],
   eraT:"Emergency Ready App (Ministry of the Interior and Safety)",eraD:"Free disaster alerts and shelter maps in 22 languages.",android:"Android",ios:"iPhone",
-  route:"Directions",routeT:"Open walking directions in",kakaoM:"Kakao Map",naverM:"Naver Map",googleM:"Google Maps",
+  route:"Directions",routeT:"Open transit directions in",kakaoM:"Kakao Map",naverM:"Naver Map",googleM:"Google Maps",
   wk:"≈{m} min walk",walkMe:"From your location",walkStay:"From your stay",
   layers:["Sights","Toilets","Wi-Fi","Safety","Food"],
   skT:"Show this to a Korean",skNote:"The main sentence is always in Korean.",skPick:"Choose a sentence",skSym:"Symptom",skIng:"Ingredient",
@@ -2494,7 +2495,7 @@ const T12={
        ["丢失物品时","去最近的派出所（지구대·파출소）或拨打112。","在地铁或公交上丢失：拨打120询问失物招领中心。"],
        ["地震 · 火灾 · 灾害","火灾：先离开建筑再拨打119。地震：先保护头部，再到空旷的地方。","按照 Emergency Ready App 的提示行动。"]],
   eraT:"Emergency Ready App（行政安全部）",eraD:"22种语言的免费灾害警报和避难所地图。",android:"安卓",ios:"iPhone",
-  route:"路线",routeT:"用以下地图查看步行路线",kakaoM:"Kakao Map",naverM:"Naver 地图",googleM:"Google 地图",
+  route:"路线",routeT:"用以下地图查看公共交通路线",kakaoM:"Kakao Map",naverM:"Naver 地图",googleM:"Google 地图",
   wk:"步行约{m}分",walkMe:"从当前位置出发",walkStay:"从住处出发",
   layers:["景点","洗手间","Wi-Fi","安全","美食"],
   skT:"给韩国人看",skNote:"主句始终用韩文显示。",skPick:"选择句子",skSym:"症状",skIng:"食材",
@@ -2529,7 +2530,7 @@ const T12={
        ["物をなくしたとき","近くの交番（지구대・파출소）へ行くか112へ。","地下鉄・バスで落としたら120で遺失物センターを案内してもらえます。"],
        ["地震・火事・災害","火事：建物の外に出てから119へ。地震：頭を守り、揺れが収まったら広い場所へ。","Emergency Ready App の案内に従います。"]],
   eraT:"Emergency Ready App（行政安全部）",eraD:"22言語で災害アラートと避難所マップを無料で。",android:"Android",ios:"iPhone",
-  route:"道案内",routeT:"徒歩ルートを開くアプリ",kakaoM:"Kakao Map",naverM:"NAVER マップ",googleM:"Google マップ",
+  route:"道案内",routeT:"公共交通ルートを開くアプリ",kakaoM:"Kakao Map",naverM:"NAVER マップ",googleM:"Google マップ",
   wk:"徒歩約{m}分",walkMe:"現在地から",walkStay:"宿から",
   layers:["観光","トイレ","Wi-Fi","安全","グルメ"],
   skT:"韓国の人に見せる",skNote:"メインの文はいつも韓国語です。",skPick:"文を選ぶ",skSym:"症状",skIng:"食材",
@@ -2564,7 +2565,7 @@ const T12={
        ["물건을 잃어버렸을 때","가까운 지구대 · 파출소로 가거나 112.","지하철 · 버스에서 잃어버렸으면 120에서 유실물센터를 안내받아요."],
        ["지진 · 화재 등 재난","불: 건물 밖으로 나간 뒤 119. 지진: 머리를 보호하고, 흔들림이 멈추면 넓은 곳으로.","안전디딤돌 앱 안내를 따라요."]],
   eraT:"안전디딤돌 (Emergency Ready App · 행정안전부)",eraD:"22개 언어 재난 알림 · 대피소 지도, 무료.",android:"안드로이드",ios:"아이폰",
-  route:"길찾기",routeT:"걸어가는 길을 열 지도",kakaoM:"카카오맵",naverM:"네이버 지도",googleM:"구글 지도",
+  route:"길찾기",routeT:"대중교통 길찾기를 열 지도",kakaoM:"카카오맵",naverM:"네이버 지도",googleM:"구글 지도",
   wk:"걸어서 약 {m}분",walkMe:"내 위치에서",walkStay:"숙소에서",
   layers:["관광","화장실","와이파이","안전","음식"],
   skT:"한국인에게 보여 주기",skNote:"큰 문장은 항상 한국어로 보여 줘요.",skPick:"문장 고르기",skSym:"증상",skIng:"재료",
@@ -2599,17 +2600,17 @@ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function nowK(){const d=new Date(Date.now()+9*3600e3);let h=d.getUTCHours(),m=d.getUTCMinutes(),wd=d.getUTCDay();
   if(S.fakeH!=null){h=S.fakeH;m=0;}if(S.dayShift)wd=(wd+S.dayShift)%7;return {h,m,wd,date:todayStr()};}
 
-// ---------- 길찾기: 카카오맵 · 네이버 지도 · 구글 지도 ----------
+// ---------- 길찾기(대중교통): 카카오맵 · 네이버 지도 · 구글 지도 ----------
 function routeUrls(name,lat,lng){
   const o=ORIGIN(),on=o.me?(S.lang==="ko"?"내 위치":"My location"):(o.info?o.name.ko:"성북구청"),e=encodeURIComponent;
   return {
-    // 카카오맵 공식 링크: /link/by/walk/출발,위도,경도/도착,위도,경도
-    kakao:`https://map.kakao.com/link/by/walk/${e(on)},${o.lat},${o.lng}/${e(name)},${lat},${lng}`,
+    // 대중교통 길찾기 (2026-11-28 팀 결정 — 걸어가는 길은 앱 안 지도). 카카오맵 공식 링크: /link/by/traffic/출발,위도,경도/도착,위도,경도
+    kakao:`https://map.kakao.com/link/by/traffic/${e(on)},${o.lat},${o.lng}/${e(name)},${lat},${lng}`,
     // 네이버 지도 앱 URL 스킴 (앱이 없으면 아래 웹 검색으로)
-    naverApp:`nmap://route/walk?slat=${o.lat}&slng=${o.lng}&sname=${e(on)}&dlat=${lat}&dlng=${lng}&dname=${e(name)}&appname=${e(location.hostname||"safepass")}`,
+    naverApp:`nmap://route/public?slat=${o.lat}&slng=${o.lng}&sname=${e(on)}&dlat=${lat}&dlng=${lng}&dname=${e(name)}&appname=${e(location.hostname||"safepass")}`,
     naverWeb:`https://map.naver.com/p/search/${e(name)}`,
     // 구글 지도 공식 Maps URLs: dir/?api=1
-    google:`https://www.google.com/maps/dir/?api=1&origin=${o.lat},${o.lng}&destination=${lat},${lng}&travelmode=walking`};
+    google:`https://www.google.com/maps/dir/?api=1&origin=${o.lat},${o.lng}&destination=${lat},${lng}&travelmode=transit`};
 }
 let RT=null;
 function routeChooser(name,lat,lng){RT={name,lat,lng};const v=V(),u=routeUrls(name,lat,lng),el=document.getElementById("rsheet");
@@ -2752,36 +2753,36 @@ function renderSOS(){
 // 거리 기준은 SOS 와 같다(sosOrigin). 좌표가 없는 자료는 카카오 주소 검색으로만 찾고, 못 찾으면 거리 없이 보여 준다
 const T16={
  en:{tab:"Offices",hosp:"Hospitals & clinics",police:"Police",gov:"Gu office & community center",fire:"Fire stations (119 safety centers)",post:"Post offices",
-   emb:"Embassies in Seoul",imm:"Immigration office",mwc:"Help for foreign residents",tour:"Tourist help · tourist police",all:"All",
+   emb:"Embassies in Seoul",imm:"Immigration office",mwc:"Help for foreign residents",tour:"Tourist information · help",all:"All",
    g:{hosp:"Hospitals",clinic:"Clinics",dental:"Dental",kmed:"Korean medicine"},near10:"10 nearest",embQ:"Search by country",embNone:"No embassy matches your search.",
    embOut:"International organizations and the EU delegation are not listed ({n}). Consulates outside Seoul are not included.",embW:"Embassy",updated:"updated {d}",map:"Map",
    guN:"Seongbuk-gu Office",guNote:"For questions about life in Seoul, call 120 (Dasan Call Center, foreign languages available).",
    immNote:"Moved to a new building on Oct 19, 2026. Phone: 1345 (Immigration Contact Center).",
-   tourTxt:"We couldn't confirm a tourist information center or tourist police office inside Seongbuk-gu from official sources. Call 1330 (24 h) for interpretation, travel complaints and help reaching the tourist police.",
+   ticNote:"Daily 09:00–18:00 · free. Closed Sundays and Mondays in January, Jan 1, and Seollal and Chuseok holidays.",tourTxt:"We couldn't confirm a tourist police office inside Seongbuk-gu from official sources. Call 1330 (24 h) for interpretation, travel complaints and help reaching the tourist police.",
    kind:{"종합병원":"General hospital","병원":"Hospital","요양병원":"Long-term care hospital","의원":"Clinic","치과의원":"Dental clinic","치과병원":"Dental hospital","한의원":"Korean medicine clinic","한방병원":"Korean medicine hospital","보건소":"Public health center","기타":"Other"}},
  zh:{tab:"公共机构",hosp:"医院·诊所",police:"警察",gov:"区厅·居民中心",fire:"消防（119安全中心）",post:"邮局",
-   emb:"驻首尔大使馆",imm:"出入境管理",mwc:"外国居民支援",tour:"旅游帮助·旅游警察",all:"全部",
+   emb:"驻首尔大使馆",imm:"出入境管理",mwc:"外国居民支援",tour:"旅游咨询·帮助",all:"全部",
    g:{hosp:"医院",clinic:"诊所",dental:"牙科",kmed:"韩医"},near10:"最近的10家",embQ:"按国家搜索",embNone:"没有符合的大使馆。",
    embOut:"未列出国际机构和欧盟代表团（{n}个），也不包括首尔以外的领事馆。",embW:"大使馆",updated:"{d} 更新",map:"地图",
    guN:"城北区厅",guNote:"首尔生活咨询请拨打120（茶山呼叫中心，提供外语服务）。",
    immNote:"2026年10月19日起在新办公楼办公。电话：1345（外国人综合咨询中心）。",
-   tourTxt:"我们未能通过官方资料确认城北区内的旅游咨询处或旅游警察位置。可拨打1330（24小时），获得翻译、旅游投诉受理及联系旅游警察的帮助。",
+   ticNote:"每天 09:00–18:00 · 免费。1月的周日和周一、1月1日、春节和中秋连休闭馆。",tourTxt:"我们未能通过官方资料确认城北区内的旅游警察位置。可拨打1330（24小时），获得翻译、旅游投诉受理及联系旅游警察的帮助。",
    kind:{"종합병원":"综合医院","병원":"医院","요양병원":"疗养医院","의원":"诊所","치과의원":"牙科诊所","치과병원":"牙科医院","한의원":"韩医诊所","한방병원":"韩医医院","보건소":"保健所","기타":"其他"}},
  ja:{tab:"公的機関",hosp:"病院・クリニック",police:"警察",gov:"区庁・住民センター",fire:"消防（119安全センター）",post:"郵便局",
-   emb:"ソウルの大使館",imm:"出入国管理",mwc:"外国人住民の相談",tour:"観光の相談・観光警察",all:"すべて",
+   emb:"ソウルの大使館",imm:"出入国管理",mwc:"外国人住民の相談",tour:"観光案内・相談",all:"すべて",
    g:{hosp:"病院",clinic:"クリニック",dental:"歯科",kmed:"韓方"},near10:"近い10か所",embQ:"国名で検索",embNone:"該当する大使館がありません。",
    embOut:"国際機関とEU代表部は載せていません（{n}件）。ソウル以外の領事館も含みません。",embW:"大使館",updated:"{d} 更新",map:"地図",
    guN:"城北区庁",guNote:"ソウルでの生活の相談は120（タサン・コールセンター、外国語対応）へ。",
    immNote:"2026年10月19日から新庁舎で業務。電話：1345（外国人総合案内センター）。",
-   tourTxt:"城北区内の観光案内所・観光警察の場所は公式資料で確認できませんでした。1330（24時間）に電話すると、通訳・観光の苦情受付・観光警察への連絡を手伝ってくれます。",
+   ticNote:"毎日 09:00–18:00 · 無料。1月の日曜・月曜、1月1日、旧正月・秋夕の連休は休館。",tourTxt:"城北区内の観光警察の場所は公式資料で確認できませんでした。1330（24時間）に電話すると、通訳・観光の苦情受付・観光警察への連絡を手伝ってくれます。",
    kind:{"종합병원":"総合病院","병원":"病院","요양병원":"療養病院","의원":"クリニック","치과의원":"歯科医院","치과병원":"歯科病院","한의원":"韓方医院","한방병원":"韓方病院","보건소":"保健所","기타":"その他"}},
  ko:{tab:"관공서",hosp:"병·의원",police:"경찰",gov:"구청 · 주민센터",fire:"소방 (119안전센터)",post:"우체국",
-   emb:"서울의 대사관",imm:"출입국·외국인청",mwc:"외국인 주민 도움",tour:"관광 도움 · 관광경찰",all:"전체",
+   emb:"서울의 대사관",imm:"출입국·외국인청",mwc:"외국인 주민 도움",tour:"관광안내소 · 관광 도움",all:"전체",
    g:{hosp:"병원",clinic:"의원",dental:"치과",kmed:"한의원"},near10:"가까운 10곳",embQ:"나라 이름으로 찾기",embNone:"찾는 대사관이 없어요.",
    embOut:"국제기구 · EU 대표부는 싣지 않았어요 ({n}곳). 서울 밖 영사관도 없어요.",embW:"대사관",updated:"{d} 갱신",map:"지도",
    guN:"성북구청",guNote:"서울 생활 문의는 120 (다산콜센터, 외국어 상담 가능).",
    immNote:"2026년 10월 19일부터 새 청사에서 업무. 전화 1345 (외국인종합안내센터).",
-   tourTxt:"성북구 안의 관광안내소 · 관광경찰 위치는 공식 자료로 확인하지 못했어요. 1330(24시간)에 전화하면 통역 · 관광 불편 신고 · 관광경찰 연결을 도와줘요.",
+   ticNote:"매일 09:00~18:00 · 무료. 1월은 일·월요일, 1월 1일, 설날·추석 연휴에 쉬어요.",tourTxt:"성북구 안의 관광경찰 위치는 공식 자료로 확인하지 못했어요. 1330(24시간)에 전화하면 통역 · 관광 불편 신고 · 관광경찰 연결을 도와줘요.",
    kind:{}}};
 const HGROUP={hosp:["종합병원","병원","요양병원","보건소"],clinic:["의원"],dental:["치과의원","치과병원"],kmed:["한의원","한방병원"]};
 // 공식 누리집에서 옮겨 적은 기관 (API 없음). 좌표는 주소 검색으로만
@@ -2789,6 +2790,8 @@ const OFFX=[
  // 성북구청: 대표번호는 공식 자료로 확인하지 못해 비워 두고 120 안내만
  {k:"gu",ko:"성북구청",addr:"서울특별시 성북구 보문로 168",tel:"",src:"국립중앙의료원 AED 정보의 설치 주소 · 성북구청 누리집",url:"https://www.sb.go.kr/en/index.do"},
  {k:"sbps",ko:"서울성북경찰서",n:{en:"Seongbuk Police Station",zh:"首尔城北警察署",ja:"ソウル城北警察署"},addr:"서울특별시 성북구 보문로 170",tel:"",src:"서울성북경찰서 누리집",url:"https://www.smpa.go.kr/sb/"},
+ {k:"tic",ko:"성북역사문화센터 (관광안내소)",n:{en:"Seongbuk History and Culture Center (Tourist Information)",zh:"城北历史文化中心（旅游咨询处）",ja:"城北歴史文化センター（観光案内所）"},addr:"서울특별시 성북구 성북로21길 31",tel:"02-2241-2656",
+  src:"성북구청 문화관광 누리집 「성북역사문화센터(관광안내소)」",url:"https://www.sb.go.kr/tour/contents.do?key=78"},
  {k:"imm",ko:"서울출입국·외국인청",n:{en:"Seoul Immigration Office",zh:"首尔出入境·外国人厅",ja:"ソウル出入国・外国人庁"},addr:"서울특별시 송파구 정의로 55",tel:"1345",
   src:"법무부 출입국·외국인정책본부 공지 (2026-10-02)",url:"https://immigration.go.kr/bbs/immigration/47/611051/artclView.do"},
  {k:"mwc",ko:"서울특별시 성북외국인주민센터",n:{en:"Seongbuk Foreign Residents' Center (Seoul)",zh:"首尔市城北外国居民中心",ja:"ソウル市城北外国人住民センター"},addr:"서울특별시 성북구 종암로 129, 302호",tel:"02-2138-3100",
@@ -2862,7 +2865,7 @@ function officeHtml(){
   const er=embRows();
   const emb=st("embassy")||`<label class="note" for="embQ">${esc(w.embQ)}</label><input id="embQ" class="off-q" type="search" autocomplete="off" value="${esc(S.embQ||"")}" oninput="embSearch(this.value)">
     <div id="embList">${embListHtml()}</div><p class="note">${esc(w.embOut.replace("{n}",er.out))}</p>`;
-  const imm=ox("imm"),mwc=ox("mwc");
+  const imm=ox("imm"),mwc=ox("mwc"),tic=ox("tic");
   const srcA=x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`;
   return `<div class="blk"><h3>${esc(v.nearT)} <small>${esc(from)}</small></h3>${baseCtl("off","offBase")}</div>`
     +sec(w.hosp,hosp,hj&&hj.src?esc(hj.src):"","hosp")
@@ -2873,7 +2876,7 @@ function officeHtml(){
     +sec(w.imm,it(xn(imm),`<small>${esc(w.immNote)}</small>`),srcA(imm))
     +sec(w.mwc,it(xn(mwc)),srcA(mwc))
     +sec(w.emb,emb,OFF.embassy&&OFF.embassy.src?esc(OFF.embassy.src):"")
-    +sec(w.tour,`<p>${esc(w.tourTxt)}</p><div class="sos-act"><a class="sos-mini" href="tel:1330">1330</a></div>`,"");
+    +sec(w.tour,it(xn(tic),`<small>${esc(w.ticNote)}</small>`)+`<p>${esc(w.tourTxt)}</p><div class="sos-act"><a class="sos-mini" href="tel:1330">1330</a></div>`,srcA(tic),"tour");
 }
 function fmtD(d){return d==null?"":`${d<1?Math.round(d*1000)+" m":d.toFixed(1)+" km"}${d<=3?" · "+esc(wkTxt(d)):""}`;}
 
@@ -2982,6 +2985,34 @@ function courseWhy(c){
 const CW={};   // 구간(출발>도착) → 틈길 도보 분. 「지도에서 보기」로 받으면 목록 숫자도 이 값으로
 const legK=(a,b)=>ll6(a)+">"+ll6(b);
 function courseReal(c){let prev=STAYS[S.stay],t=0;c.stops.forEach(s=>{const w=CW[legK(prev,s)];if(w)s.min=w;t+=s.min;prev=s;});c.total=t;return c;}
+// 성북구 무료 해설 도보탐방 — 성북구청 문화관광 누리집 「성북도보탐방」에 적힌 2026년 일정만 (해설은 한국어만)
+const TGUIDE={en:{h:"Free guided walking tours (Seongbuk-gu)",d:"A free 2-hour walk with a guide, run by Seongbuk-gu. Guiding is in Korean only.",
+    when:"Apr–Nov 2026 (not Jul–Aug) · Wed, Sat, Sun · 10:00 and 14:00",how:"3–10 people · book at least 3 days ahead on the Seoul public reservation site · Questions 02-2241-2657",
+    on:"Running this month.",off:"Not running now. The 2026 season is April to November (except July–August).",more:"Details and booking",src:"Source: Seongbuk-gu Office tourism website",
+    c:[["Seongbuk-dong A · Humanities walk","Meet at Gilsangsa Temple","Wed 14:00 · Sun 10:00"],["Seongbuk-dong B · Seoul City Wall","Meet at Manhae Park","Sun 14:00"],["Seokgwan-dong","Meet at the Dolgoji origin stone","Wed · Sat 10:00"],["Jeongneung","Meet at Heungcheonsa Temple","Sat 14:00"]]},
+  zh:{h:"免费讲解徒步游（城北区）",d:"城北区运营的免费徒步游，讲解员陪同约2小时。讲解仅限韩语。",
+    when:"2026年4月–11月（7–8月除外）· 周三、周六、周日 · 10:00 和 14:00",how:"3–10人 · 至少提前3天在首尔市公共预约网站预约 · 咨询 02-2241-2657",
+    on:"本月正在运营。",off:"现在不运营。2026年的运营期为4月至11月（7–8月除外）。",more:"详情和预约",src:"出处：城北区厅文化观光网站",
+    c:[["城北洞A · 人文散步路线","集合：吉祥寺","周三 14:00 · 周日 10:00"],["城北洞B · 汉阳都城路线","集合：万海散步公园","周日 14:00"],["石串洞路线","集合：石串由来碑","周三 · 周六 10:00"],["贞陵路线","集合：兴天寺","周六 14:00"]]},
+  ja:{h:"無料ガイド付き街歩き（城北区）",d:"城北区が運営する無料の街歩き。ガイドと約2時間歩きます。解説は韓国語のみ。",
+    when:"2026年4月〜11月（7〜8月を除く）· 水・土・日 · 10:00 と 14:00",how:"3〜10人 · 3日前までにソウル市公共予約サイトで予約 · 問い合わせ 02-2241-2657",
+    on:"今月は実施中です。",off:"今は実施していません。2026年は4月〜11月（7〜8月を除く）です。",more:"詳細と予約",src:"出典：城北区庁 文化観光ホームページ",
+    c:[["城北洞A · 人文散策コース","集合：吉祥寺","水 14:00 · 日 10:00"],["城北洞B · 漢陽都城コース","集合：万海散策公園","日 14:00"],["石串洞コース","集合：トルゴジ由来碑","水 · 土 10:00"],["貞陵コース","集合：興天寺","土 14:00"]]},
+  ko:{h:"무료 해설 도보탐방 (성북구)",d:"성북구가 운영하는 무료 프로그램이에요. 해설사와 2시간쯤 걸어요. 해설은 한국어로만 해요.",
+    when:"2026년 4~11월 (7~8월 쉼) · 수 · 토 · 일 · 10시와 14시",how:"3~10명 · 3일 전까지 서울시 공공예약으로 신청 · 문의 02-2241-2657",
+    on:"이번 달에 운영해요.",off:"지금은 운영하지 않아요. 2026년 운영 기간은 4~11월(7~8월 제외)이에요.",more:"자세히 · 예약 안내",src:"출처: 성북구청 문화관광 누리집 「성북도보탐방」",
+    c:[["성북동A 인문산책 코스","길상사에서 모임","수 14시 · 일 10시"],["성북동B 한양도성 코스","만해 산책공원에서 모임","일 14시"],["석관동 코스","돌곶이유래비에서 모임","수 · 토 10시"],["정릉 코스","흥천사에서 모임","토 14시"]]}};
+function guideTourHtml(){const g=TGUIDE[S.lang],[y,m]=todayStr().split("-").map(Number),on=y===2026&&m>=4&&m<=11&&m!==7&&m!==8;
+  return `<div class="blk gtour"><h3>${IC(ICP.walk)} ${esc(g.h)}</h3><p>${esc(g.d)}</p><p class="note">${esc(on?g.on:g.off)}</p>
+    <table class="kvt">${g.c.map(([n,meet,t])=>`<tr><th>${esc(n)}</th><td>${esc(t)}<br><small>${esc(meet)}</small></td></tr>`).join("")}</table>
+    <p class="note">${esc(g.when)}<br>${esc(g.how)}</p>
+    <p><a href="https://www.sb.go.kr/tour/contents.do?key=76" target="_blank" rel="noopener">${esc(g.more)}</a></p><p class="srcl">${esc(g.src)}</p></div>`;}
+const TSBL={en:{h:"More from Seongbuk-gu Office (Korean)",map:"Tourist maps (PDF: Seongbuk 100 sights and more)",vr:"Seongbuk-dong 360° VR tour"},
+  zh:{h:"城北区厅提供的更多资料（韩语）",map:"观光地图（PDF：城北100景等）",vr:"城北洞 360° VR 游览"},
+  ja:{h:"城北区庁の資料（韓国語）",map:"観光マップ（PDF：城北100景など）",vr:"城北洞 360° VR ツアー"},
+  ko:{h:"성북구청 자료 더 보기",map:"관광지도 (PDF: 성북100경 · 성북동 예찬 · 시대의 길)",vr:"성북동 테마여행 VR (360° 사진)"}};
+function sbLinksHtml(){const t=TSBL[S.lang],a=(u,x)=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(x)}</a></li>`;
+  return `<div class="blk"><h3>${esc(t.h)}</h3><ul>${a("https://www.sb.go.kr/tour/contents.do?key=79",t.map)}${a("https://www.sb.go.kr/site/tour/sb_vr/index.html",t.vr)}</ul></div>`;}
 function courseHtml(){
   const v=V(),bad=eff()!=="good";if(S.courseIndoor==null)S.courseIndoor=bad;const c=courseReal(makeCourse(S.courseIndoor));if(!c.stops.length)return "";
   return `<div class="course"><h3>${IC(ICP.walk)} ${esc(v.courseT)} <button type="button" class="seg-mini" onclick="S.courseIndoor=!S.courseIndoor;renderList()">${esc(S.courseIndoor?v.courseSun:v.courseRain)}</button></h3>
@@ -3227,13 +3258,14 @@ function drawMarkers(){
   else if(S.tab===2&&D){D.events.filter(e=>e.lat).forEach(e=>{add(e.lat,e.lng,pinHtml("",IC(ICP.star),"#ae3ec9"),5);bounds.extend(new kakao.maps.LatLng(e.lat,e.lng));});}
   else if(S.tab===7){   // 관공서: 종류마다 가까운 곳 (목록과 같은 거리 기준). 펼친 칸의 핀은 크고 진하게
     const o=sosOrigin(),b=o.none?st:o,nr=(rows,n)=>(rows||[]).filter(p=>p&&p.lat!=null).map(p=>({...p,d:km(b,p)})).sort((x,y)=>x.d-y.d).slice(0,n);
-    const open=k=>!!document.querySelector(`#list details[open]>[data-off="${k}"]`),any=["hosp","police","gov","fire","post"].some(open);
+    const open=k=>!!document.querySelector(`#list details[open]>[data-off="${k}"]`),any=["hosp","police","gov","fire","post","tour"].some(open);
     const cat=(k,rows,lab,col)=>rows.forEach(p=>{const on=open(k);add(p.lat,p.lng,pinHtml(on?"hot":any?"dim":"",lab,col),on?8:6);bounds.extend(new kakao.maps.LatLng(p.lat,p.lng));});
     const hk=S.hk||"all",ox=k=>OFFX.filter(x=>x.k===k&&x.lat!=null),cen=API.center&&API.center.ok?API.center.rows.filter(x=>x["위도"]).map(x=>({lat:+x["위도"],lng:+x["경도"]})):[];
     cat("hosp",nr(OFF.hosp&&OFF.hosp.rows&&OFF.hosp.rows.filter(r=>hk==="all"||HGROUP[hk].includes(r.kind)),3),"+","#0B7285");
     cat("police",[...ox("sbps"),...nr(D&&D.police,3)],"P","#364fc7");
     cat("gov",[...ox("gu"),...nr(cen,1)],"i","#5C6B7A");
     cat("fire",nr(OFF.fire&&OFF.fire.rows,1),"119","#9A6200");
+    cat("tour",ox("tic"),"i","#2B8A3E");
     cat("post",nr(OFF.post&&OFF.post.rows,1),"✉","#6B4FA0");}
   else if(S.tab===3&&D){
     const nr=(arr,n)=>arr.map(p=>({...p,d:km(st,p)})).sort((a,b)=>a.d-b.d).slice(0,n);
