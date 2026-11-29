@@ -2740,6 +2740,8 @@ function routeUrls(name,lat,lng){
   return {
     // 카카오맵 공식 링크 /link/to/이름,위도,경도 (도착지만 · 이동 수단은 지정 못 함 — 공식 문서 「길찾기 바로가기」)
     kakao:`https://map.kakao.com/link/to/${e(name)},${lat},${lng}`,
+    // 카카오맵 앱 URL 스킴(공식 SDK 문서 「URL Scheme」): by=publictransit = 대중교통. sp(출발지) 생략 시 동작은 문서에 없음 → 휴대전화로 확인함. 앱이 없으면 위 웹 링크
+    kakaoApp:`kakaomap://route?ep=${lat},${lng}&by=publictransit`,
     // 네이버 지도 앱 URL 스킴: slat · slng · sname 생략 = 「사용자의 현 위치 사용」 (NAVER Cloud 문서 경로 탐색 공통 파라미터). 앱이 없으면 웹 검색
     naverApp:`nmap://route/public?dlat=${lat}&dlng=${lng}&dname=${e(name)}&appname=${e(location.hostname||"safepass")}`,
     naverWeb:`https://map.naver.com/p/search/${e(name)}`,
@@ -2749,15 +2751,16 @@ function routeUrls(name,lat,lng){
 let RT=null;
 function routeChooser(name,lat,lng){RT={name,lat,lng};const v=V(),u=routeUrls(name,lat,lng),el=document.getElementById("rsheet");
   el.innerHTML=`<div class="rs-box" role="dialog" aria-label="${esc(v.routeT)}"><p class="rs-t">${esc(v.routeT)}<small>${esc(name)}</small></p>
-    <a class="rs-b" href="${u.kakao}" target="_blank" rel="noopener">${esc(v.kakaoM)}</a>
-    <button type="button" class="rs-b" onclick="openNaver()">${esc(v.naverM)}</button>
+    <button type="button" class="rs-b" onclick="openApp('kakao')">${esc(v.kakaoM)}</button>
+    <button type="button" class="rs-b" onclick="openApp('naver')">${esc(v.naverM)}</button>
     <a class="rs-b" href="${u.google}" target="_blank" rel="noopener">${esc(v.googleM)}</a>
     <button type="button" class="rs-x" onclick="document.getElementById('rsheet').hidden=true">${esc(v.close)}</button></div>`;
   el.hidden=false;}
-function openNaver(){const u=routeUrls(RT.name,RT.lat,RT.lng);
-  if(/Android|iPhone|iPad/i.test(navigator.userAgent)){const t=Date.now();location.href=u.naverApp;
-    setTimeout(()=>{if(Date.now()-t<2200&&!document.hidden)window.open(u.naverWeb,"_blank","noopener");},1200);}
-  else window.open(u.naverWeb,"_blank","noopener");}
+// 휴대전화는 지도 앱을 먼저 열고, 1.2초 안에 앱으로 넘어가지 않으면(앱 없음) 웹으로. PC는 바로 웹
+function openApp(k){const u=routeUrls(RT.name,RT.lat,RT.lng),app=k==="kakao"?u.kakaoApp:u.naverApp,web=k==="kakao"?u.kakao:u.naverWeb;
+  if(/Android|iPhone|iPad/i.test(navigator.userAgent)){const t=Date.now();location.href=app;
+    setTimeout(()=>{if(Date.now()-t<2200&&!document.hidden)window.open(web,"_blank","noopener");},1200);}
+  else window.open(web,"_blank","noopener");}
 const routeBtn=(name,lat,lng)=>`<button type="button" class="walk rbtn" onclick="event.stopPropagation();routeChooser('${esc(String(name)).replace(/'/g,"")}',${lat},${lng})">${esc(V().route)} ▾</button>`;
 
 // ---------- 한국인에게 보여 주기 ----------
