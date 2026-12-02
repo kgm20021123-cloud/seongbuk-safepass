@@ -624,6 +624,8 @@ const VI={
 "Show indoor only":"Chỉ xem nơi trong nhà",
 "Include outdoor places":"Thêm các nơi ngoài trời",
 "Show on map":"Xem trên bản đồ",
+"Remove from map":"Xóa khỏi bản đồ",
+"Finding walking routes…":"Đang tính đường đi bộ…",
 "Total ≈{m} min walking":"Tổng cộng ≈{m} phút đi bộ",
 "Snack stop":"Chỗ ăn nhẹ",
 "Why this course?":"Vì sao chọn lộ trình này?",
