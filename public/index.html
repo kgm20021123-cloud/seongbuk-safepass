@@ -3354,8 +3354,10 @@ function showPlaceCard(ll){
     list.sort((x,y)=>x.dm-y.dm);
     // 무엇을 눌렀나: 지도 아이콘은 네이버 자료, 장소 목록은 카카오 자료라 위치가 몇 m 어긋남 → 5 m 안이거나,
     // 아이콘 14px 안, 또는 아이콘 아래 이름 글자 영역(네이버는 이름이 아이콘 밑에 있음). 목록이 가까운 순이라 가장 가까운 곳
-    const hit=list.find(p=>{const c=pr.containerPointFromCoords(new naver.maps.LatLng(p.lat,p.lng)),dx=tap.x-c.x,dy=tap.y-c.y;
+    // 카카오는 한 건물 가게들을 같은 좌표에 두는 일이 많아 지도 글자(네이버 그림)와 짝을 못 지음 → 후보가 2 m 안에 여럿이면 고르지 않고 「이 건물에 있는 곳」 목록으로
+    const cand=list.filter(p=>{const c=pr.containerPointFromCoords(new naver.maps.LatLng(p.lat,p.lng)),dx=tap.x-c.x,dy=tap.y-c.y;
       return p.dm<=5||Math.hypot(dx,dy)<=14||(Math.abs(dx)<=Math.max(14,p.place_name.length*7)&&dy>=0&&dy<=30);});
+    const hit=cand.length>1&&cand[1].dm-cand[0].dm<2?undefined:cand[0];
     const road=a&&a.road_address?a.road_address.address_name:"",bld=a&&a.road_address?a.road_address.building_name:"",jibun=a&&a.address?a.address.address_name:"";
     const nr=x=>String(x||"").replace(/^서울(특별시|시)?\s*/,"").replace(/\s+/g," ").trim();   // 「서울특별시 …」·「서울 …」 표기 차이 맞춤
     const inBld=road?list.filter(p=>p!==hit&&p.road_address_name&&nr(p.road_address_name)===nr(road)):[];
