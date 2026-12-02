@@ -12,11 +12,11 @@ from _safepass import cached, _ask_ai, HAIKU, SONNET  # noqa: E402
 
 CHUNK_DIR = Path(__file__).resolve().parent / ".." / "docs" / "답변참고문서" / "청킹"
 PERSONA_FILE = Path(__file__).resolve().parent / ".." / "docs" / "페르소나.md"   # 답의 근거가 아니다 (청킹 밖)
-LANGS = ("en", "zh", "ja", "ko")
-LANG_NAME = {"en": "English", "zh": "Simplified Chinese", "ja": "Japanese", "ko": "Korean"}
+LANGS = ("en", "zh", "ja", "ko", "vi")
+LANG_NAME = {"en": "English", "zh": "Simplified Chinese", "ja": "Japanese", "ko": "Korean", "vi": "Vietnamese"}
 STAY_SRC = "숙소 등록 정보"
 HANYANG_DOC = "서울시 한양도성 관심지점정보(영문)"
-# 성북구 20개 행정동 (영어: 국어의 로마자 표기법 · 중국어: 간체 한자 · 일본어: 한자(가타카나 읽기))
+# 성북구 20개 행정동 (영어: 국어의 로마자 표기법 · 중국어: 간체 한자 · 일본어: 한자(가타카나 읽기) · 베트남어: 영어와 같은 로마자)
 # 챗봇이 동 이름을 제멋대로 옮기지 않도록, 답 언어의 이 글자를 그대로 쓰게 한다
 DONG_NAMES = {
     "성북동": ("Seongbuk-dong", "城北洞", "城北洞(ソンブクドン)"),
@@ -57,7 +57,7 @@ def dong_key(name):
 def dong_label(key, lang):
     if key not in DONG_NAMES:
         return ""
-    return key if lang == "ko" else DONG_NAMES[key][("en", "zh", "ja").index(lang)]
+    return key if lang == "ko" else DONG_NAMES[key][("en", "zh", "ja").index("en" if lang == "vi" else lang)]
 
 
 # 한국어 질문은 첫 검색의 최고 점수가 이보다 낮을 때만 비슷한 말을 더하는 AI 를 부른다.
@@ -72,39 +72,45 @@ EMERGENCY = {
     "zh": "紧急电话：119（火灾·急救），112（警察），1330（旅游翻译，24小时）。免费拨打，可提供翻译。",
     "ja": "緊急電話：119（火災・救急）、112（警察）、1330（観光通訳、24時間）。無料で、通訳を利用できます。",
     "ko": "긴급 전화: 119(화재·구급), 112(경찰), 1330(관광 통역, 24시간). 무료이며 통역을 받을 수 있습니다.",
+    "vi": "Số khẩn cấp: 119 (cứu hỏa · cấp cứu), 112 (cảnh sát), 1330 (phiên dịch du lịch, 24 giờ). Gọi miễn phí và có phiên dịch.",
 }
 WEATHER = {
     "en": "Please check the weather notice on the pass card at the top of the screen for current weather and fine dust.",
     "zh": "当前天气和雾霾情况，请查看屏幕上方通行卡中的天气提示。",
     "ja": "現在の天気と微細粉じんは、画面上部のパスカードの天気案内をご確認ください。",
     "ko": "지금 날씨와 미세먼지는 화면 위 패스 카드의 날씨 안내를 확인해 주세요.",
+    "vi": "Thời tiết và bụi mịn hiện tại, hãy xem phần thời tiết trên thẻ ở phía trên màn hình.",
 }
 CONTACT = {
     "en": "For more help, call 1330 (tourist interpretation, 24 h) or 120 (Seoul Dasan Call Center).",
     "zh": "如需更多帮助，请拨打1330（旅游翻译，24小时）或120（首尔茶山呼叫中心）。",
     "ja": "詳しくは1330（観光通訳、24時間）または120（ソウル茶山コールセンター）にお問い合わせください。",
     "ko": "자세한 내용은 1330(관광 통역, 24시간) 또는 120(서울 다산콜센터)에 문의해 주세요.",
+    "vi": "Cần thêm trợ giúp, hãy gọi 1330 (phiên dịch du lịch, 24 giờ) hoặc 120 (Tổng đài Dasan Seoul).",
 }
 JUDGE = {   # 법 · 허가 · 처벌을 묻는 질문: AI 답 뒤에 붙인다 (AI 는 판정을 단정하지 않는다)
     "en": "I can't make legal, licensing or penalty judgments. Please ask the responsible authority (1330 tourist interpretation, 24 h · 120 Seoul Dasan Call Center).",
     "zh": "我无法对法律、许可或处罚作出判断。请向相关机关咨询（1330旅游翻译，24小时 · 120首尔茶山呼叫中心）。",
     "ja": "法律・許可・処罰についての判断はできません。担当機関にお問い合わせください（1330 観光通訳、24時間 ・ 120 ソウル茶山コールセンター）。",
     "ko": "법 · 허가 · 처벌에 대한 판단은 할 수 없어요. 담당 기관에 문의해 주세요(1330 관광 통역, 24시간 · 120 서울 다산콜센터).",
+    "vi": "Tôi không thể đưa ra phán định về pháp luật, giấy phép hay xử phạt. Hãy hỏi cơ quan phụ trách (1330 phiên dịch du lịch, 24 giờ · 120 Tổng đài Dasan Seoul).",
 }
-SAMPLE = {"en": "(Sample stay information)", "zh": "（示例住宿信息）", "ja": "（サンプル宿泊情報）", "ko": "(샘플 숙소 정보)"}
+SAMPLE = {"en": "(Sample stay information)", "zh": "（示例住宿信息）", "ja": "（サンプル宿泊情報）", "ko": "(샘플 숙소 정보)", "vi": "(Thông tin chỗ ở mẫu)"}
 WIFI_PW = {
     "en": "Wi-Fi name: {wifi} · Password: {pw}",
     "zh": "Wi-Fi 名称：{wifi} · 密码：{pw}",
     "ja": "Wi-Fi 名：{wifi} ・ パスワード：{pw}",
     "ko": "와이파이 이름: {wifi} · 비밀번호: {pw}",
+    "vi": "Tên Wi-Fi: {wifi} · Mật khẩu: {pw}",
 }
-TEL = {"en": "Stay phone: {v}", "zh": "住宿电话：{v}", "ja": "宿泊先の電話：{v}", "ko": "숙소 전화: {v}"}
-EMAIL = {"en": "Stay email: {v}", "zh": "住宿邮箱：{v}", "ja": "宿泊先のメール：{v}", "ko": "숙소 이메일: {v}"}
+TEL = {"en": "Stay phone: {v}", "zh": "住宿电话：{v}", "ja": "宿泊先の電話：{v}", "ko": "숙소 전화: {v}", "vi": "Điện thoại chỗ ở: {v}"}
+EMAIL = {"en": "Stay email: {v}", "zh": "住宿邮箱：{v}", "ja": "宿泊先のメール：{v}", "ko": "숙소 이메일: {v}", "vi": "Email chỗ ở: {v}"}
 NOT_SET = {
     "en": "This information is not registered for your stay.",
     "zh": "您的住宿未登记此信息。",
     "ja": "この情報は宿泊先に登録されていません。",
     "ko": "이 정보는 숙소에 등록되어 있지 않습니다.",
+    "vi": "Thông tin này chưa được đăng ký cho chỗ ở của bạn.",
 }
 HANYANG_NOTE = "출처: 서울역사박물관 (Seoul Museum of History)"
 # 오래된 자료: 문서 이름 → 기준 연도
@@ -114,6 +120,7 @@ OLD_NOTE = {
     "zh": "资料基准：{y}年（{doc}），可能已有变化。",
     "ja": "資料の基準日：{y}年（{doc}）。現在と異なる場合があります。",
     "ko": "자료 기준일: {y}년 ({doc}). 지금과 다를 수 있습니다.",
+    "vi": "Dữ liệu tính đến năm {y} ({doc}); có thể đã thay đổi.",
 }
 
 # ---------- 질문 종류 알아내기 (낱말) ----------
@@ -126,26 +133,32 @@ RE_EMERGENCY = re.compile(
     r"疼|痛|受伤|流血|着火|火灾|失火|小偷|被偷|被盗|偷了|迷路|急救|救护车|事故|生病|发烧|晕倒|"
     r"呼吸|昏迷|意识|心脏|抽搐|窒息|噎|"
     r"痛い|怪我|けが|ケガ|出血|火事|火災|泥棒|盗まれ|迷子|道に迷|救急|事故|病気|熱が|倒れ|"
-    r"息が|呼吸|意識|気絶|心臓|けいれん|痙攣|発作|窒息|喉に詰ま",
+    r"息が|呼吸|意識|気絶|心臓|けいれん|痙攣|発作|窒息|喉に詰ま|"
+    r"cấp cứu|bị thương|chảy máu|\bcháy\b|bỏng|trộm|bị mất|lạc đường|bị lạc|tai nạn|ngất|bất tỉnh|khó thở|"
+    r"không thở|co giật|nghẹn|\bđau\b|\bsốt\b|bị ốm|xe cứu thương",
     re.I)
 RE_WEATHER = re.compile(
     r"weather|\brain|snow|temperature|forecast|umbrella|fine dust|air quality|\bpm ?(2\.5|10)\b|\bdust\b|"
     r"날씨|비 ?와|비가|비 올|눈 ?와|눈이|기온|미세먼지|우산|추워|더워|"
     r"天气|下雨|下雪|气温|雾霾|空气质量|雨伞|"
-    r"天気|雨|雪|気温|黄砂|微細粉|PM2\.5|傘",
+    r"天気|雨|雪|気温|黄砂|微細粉|PM2\.5|傘|"
+    r"thời tiết|\bmưa\b|tuyết|nhiệt độ|bụi mịn|chất lượng không khí",
     re.I)
 RE_JUDGE = re.compile(
     r"illegal|\blegal|\blaw\b|licen[cs]|permit|\bfine[ds]\b|\bfine (?:for|of)\b|penalt|punish|"
     r"불법|합법|위법|무허가|허가|벌금|과태료|처벌|고소|소송|"
     r"违法|非法|合法|许可|罚款|罚金|处罚|"
-    r"違法|不法|合法|許可|罰金|罰則|過料|処罰",
+    r"違法|不法|合法|許可|罰金|罰則|過料|処罰|"
+    r"bất hợp pháp|hợp pháp|trái phép|giấy phép|\bphạt\b|\bluật\b",
     re.I)
-RE_WIFI_PW = re.compile(r"password|passcode|비밀번호|비번|패스워드|密码|パスワード", re.I)
-RE_TEL = re.compile(r"phone|telephone|call the (host|owner)|전화|연락처|电话|電話|連絡先", re.I)
+RE_WIFI_PW = re.compile(r"password|passcode|비밀번호|비번|패스워드|密码|パスワード|mật khẩu", re.I)
+RE_TEL = re.compile(r"phone|telephone|call the (host|owner)|전화|연락처|电话|電話|連絡先|điện thoại", re.I)
 RE_EMAIL = re.compile(r"e-?mail|이메일|메일|邮箱|邮件|メール", re.I)
 RE_HANGUL = re.compile(r"[가-힣]")
 RE_KANA = re.compile(r"[぀-ヿ]")
 RE_HAN = re.compile(r"[一-鿿]")
+# 베트남어에만 있는 글자(모음 · 성조 표시). 없으면 영어와 구별하기 어렵다
+RE_VI = re.compile(r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", re.I)
 
 
 def _answer_lang(q, screen):
@@ -156,9 +169,11 @@ def _answer_lang(q, screen):
         return "ko"
     if len(RE_HAN.findall(q)) >= 2:
         return "zh"
+    if RE_VI.search(q):
+        return "vi"
     words = re.findall(r"[A-Za-z]+", q)
     if len(words) >= 2 and sum(len(w) for w in words) >= 6:
-        return "en"
+        return "vi" if screen == "vi" else "en"   # 베트남어 화면에서 성조 없이 친 글은 베트남어로 본다
     return screen
 
 
@@ -250,8 +265,8 @@ def _stay_for_ai(stay, lang):
     for k, v in stay.items():
         if k in ("wifiPw", "tel", "email"):
             continue
-        if isinstance(v, dict) and lang in v:
-            v = v[lang] or v.get("en", "")
+        if isinstance(v, dict) and (lang in v or "en" in v):   # 베트남어 칸이 없는 숙소 글은 영어판을 준다
+            v = v.get(lang) or v.get("en", "")
         elif isinstance(v, list):
             v = [x.get(lang) or x.get("en", "") if isinstance(x, dict) else x for x in v]
         out[k] = v
@@ -316,11 +331,11 @@ def persona_public():
         if line.startswith("## "):
             sec = {"이름": "name", "첫 인사": "hello"}.get(line[3:].strip())
         elif sec:
-            m = re.match(r"-\s*(en|zh|ja|ko)\s*:\s*(.+)", line.strip())
+            m = re.match(r"-\s*(en|zh|ja|ko|vi)\s*:\s*(.+)", line.strip())
             if m:
                 out[sec][m.group(1)] = m.group(2).strip()
     ok = all(len(out[k]) == len(LANGS) for k in out)
-    return {"ok": ok, **out} if ok else {"ok": False, "reason": "페르소나 문서가 없거나 이름 · 첫 인사가 4개 언어로 다 있지 않습니다"}
+    return {"ok": ok, **out} if ok else {"ok": False, "reason": "페르소나 문서가 없거나 이름 · 첫 인사가 5개 언어로 다 있지 않습니다"}
 
 
 def _answer(q, lang, docs, stay_ai, history):

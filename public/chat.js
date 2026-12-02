@@ -2,7 +2,7 @@
 // 페이지의 다른 이름과 부딪히지 않게 즉시 실행 함수 안에 둔다. 대화 내용은 이 화면 메모리에만 둔다.
 (function () {
   "use strict";
-  var LANGS = ["en", "zh", "ja", "ko"];
+  var LANGS = ["en", "zh", "ja", "ko", "vi"];
   var T = {
     en: { open: "Ask the guide", title: "SafePass guide", ph: "Type your question", send: "Send", close: "Close",
       hello: "Hello! Ask me about your stay, daily life in Seongbuk, or travel tips.",
@@ -23,7 +23,12 @@
       hello: "안녕하세요! 숙소, 성북 생활, 여행 정보를 물어보세요.",
       wait: "찾아보는 중…", retry: "잠시 뒤 다시 물어봐 주세요.", src: "출처", exT: "이렇게 물어보세요",
       exStay: ["체크아웃은 몇 시예요?", "와이파이 비밀번호가 뭐예요?", "쓰레기는 언제 내놓아요?"],
-      exNone: ["오늘 날씨 어때요?", "쓰레기는 어떻게 분리해서 버려요?", "아프거나 위험할 때 어디로 전화해요?"] }
+      exNone: ["오늘 날씨 어때요?", "쓰레기는 어떻게 분리해서 버려요?", "아프거나 위험할 때 어디로 전화해요?"] },
+    vi: { open: "Hỏi hướng dẫn viên", title: "Hướng dẫn SafePass", ph: "Nhập câu hỏi của bạn", send: "Gửi", close: "Đóng",
+      hello: "Xin chào! Hãy hỏi tôi về chỗ ở, đời sống ở Seongbuk hoặc thông tin du lịch.",
+      wait: "Đang tìm…", retry: "Hãy hỏi lại sau giây lát.", src: "Nguồn", exT: "Bạn có thể hỏi",
+      exStay: ["Mấy giờ trả phòng?", "Mật khẩu Wi-Fi là gì?", "Khi nào mang rác ra?"],
+      exNone: ["Thời tiết hôm nay thế nào?", "Phân loại rác thế nào?", "Khi bị ốm hoặc gặp nguy hiểm thì gọi số nào?"] }
   };
   var ICON_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
   var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';

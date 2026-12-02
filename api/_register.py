@@ -28,7 +28,7 @@ from _safepass import KST, UA, env, _ask_ai, SONNET  # noqa: E402
 from _chat import dong_key  # noqa: E402  성북구 20개 행정동 표에 있는 이름만 받는다
 
 SITE = "https://seongbuk-safepass.vercel.app/"
-LANGS = ("en", "zh", "ja", "ko")
+LANGS = ("en", "zh", "ja", "ko", "vi")   # vi 는 숙박업자가 쓰는 선택 칸 — AI 칸 채우기는 4개 언어만, 비면 손님 화면이 영어판을 AI 로 옮긴다
 KINDS = ("guesthouse", "hanok", "minbak", "hotel")
 ROOMS = ("private", "entire", "shared")
 AMEN = ("wifi", "ac", "heat", "wash", "kitchen", "fridge", "dryer", "towel", "bag", "bed", "tea", "yard", "bath")

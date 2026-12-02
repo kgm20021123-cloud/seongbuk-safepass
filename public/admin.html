@@ -218,7 +218,7 @@ $("keys").onclick=async e=>{const h=e.target.closest("button[data-hist]");if(h){
 
 /* ----- 미리보기: 손님 화면(index.html?preview=1)에 같은 출처 postMessage 로 숙소만 보낸다 ----- */
 let PV_STAY=null,PV_LANG="ko";
-const PL=[["ko","한국어"],["en","English"],["zh","中文"],["ja","日本語"]];
+const PL=[["ko","한국어"],["en","English"],["zh","中文"],["ja","日本語"],["vi","Tiếng Việt"]];
 function pvPost(){$("pvF").contentWindow.postMessage({type:"sp-preview",stay:PV_STAY,lang:PV_LANG},location.origin);}
 addEventListener("message",e=>{if(e.origin===location.origin&&e.source===$("pvF").contentWindow&&e.data&&e.data.type==="sp-preview-ready")pvPost();});
 function pvOpen(stay){PV_STAY=stay;$("pv").hidden=false;

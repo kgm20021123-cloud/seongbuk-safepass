@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="sp-icon-192.png">
 <title>성북 세이프패스</title>
 <script src="qrcode.js"></script>
+<script src="vi.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -936,7 +937,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
     <button class="hbtn install" id="installBtn" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg> <span id="installTxt"></span></button>
     <!-- 언어: 메뉴 밖, 머리줄에 늘 보임 (🌐 + 지금 언어 이름). 기기 고유 선택 창이 떠서 휴대전화에서도 쓰기 쉽다 -->
     <span class="lgw hd-lang"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select class="lang" id="lang">
-      <option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option>
+      <option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option>
     </select></span>
     <div class="menu-w">
       <button type="button" class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuPop"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -973,7 +974,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
       <p class="home-hero-t" id="hHeroT"></p>
       <p class="home-hero-s" id="hHeroS"></p>
       <div class="home-langs" id="hLangs" role="group" aria-labelledby="hLangT" hidden><p id="hLangT">Choose your language</p>
-        <button type="button" lang="en" data-l="en">English</button><button type="button" lang="zh" data-l="zh">中文</button><button type="button" lang="ja" data-l="ja">日本語</button><button type="button" lang="ko" data-l="ko">한국어</button></div>
+        <button type="button" lang="en" data-l="en">English</button><button type="button" lang="zh" data-l="zh">中文</button><button type="button" lang="ja" data-l="ja">日本語</button><button type="button" lang="vi" data-l="vi">Tiếng Việt</button><button type="button" lang="ko" data-l="ko">한국어</button></div>
     </div>
     <p class="home-ban" id="hBan" role="alert" hidden></p>
     <div class="home-pass">
@@ -1625,18 +1626,18 @@ const T7={
  ko:{yrs:"호스트 {n}년째",photos:"사진",of:"/",amen:"편의시설",host:"호스트",hostBy:"호스트 {n}",speaks:"가능한 언어",reply:"보통 1시간 안에 답장",msg:"메시지",call:"전화",rules:"숙소 이용 규칙",safety:"안전 · 숙소 정보",
   quiet:"조용히 해야 하는 시간",noSmoke:"실내 금연",trashDay:"쓰레기 내놓는 날",trashMore:"분리 방법",inOut:"체크인 / 체크아웃",showAll:"{n}개 모두 보기",showLess:"접기",demo:"시연용 숙소예요. 이름 · 사진 · 호스트 · 주소는 지어낸 값이에요."}
 };
-const LANGN={ko:{en:"Korean",zh:"韩语",ja:"韓国語",ko:"한국어"},en:{en:"English",zh:"英语",ja:"英語",ko:"영어"},zh:{en:"Chinese",zh:"中文",ja:"中国語",ko:"중국어"},ja:{en:"Japanese",zh:"日语",ja:"日本語",ko:"일본어"}};
+const LANGN={ko:{en:"Korean",zh:"韩语",ja:"韓国語",ko:"한국어",vi:"Tiếng Hàn"},en:{en:"English",zh:"英语",ja:"英語",ko:"영어",vi:"Tiếng Anh"},zh:{en:"Chinese",zh:"中文",ja:"中国語",ko:"중국어",vi:"Tiếng Trung"},ja:{en:"Japanese",zh:"日语",ja:"日本語",ko:"일본어",vi:"Tiếng Nhật"}};
 // 승인 숙소 상세 화면: 방 한 줄(정해진 낱말로 만들어 번역이 필요 없음) · 대표 연락처 · 소개. 끝에 s 가 붙은 이름은 2개 이상일 때 (영어만)
 const T15={
  en:{kinds:{guesthouse:"Guesthouse",hanok:"Hanok stay",minbak:"Minbak homestay",hotel:"Hotel"},rooms:{private:"Private room",entire:"Entire place",shared:"Shared room"},
   guest:"{n} guest",guests:"{n} guests",double:"{n} double bed",doubles:"{n} double beds",single:"{n} single bed",singles:"{n} single beds",floor:"{n} floor bedding (yo)",floors:"{n} sets of floor bedding (yo)",
-  bathP:"Private bathroom",bathPs:"{n} private bathrooms",bathS:"{n} shared bathroom",bathSs:"{n} shared bathrooms",contact:"Contact the property",email:"Email",about:"About this place"},
+  bathP:"Private bathroom",bathPs:"{n} private bathrooms",bathS:"{n} shared bathroom",bathSs:"{n} shared bathrooms",contact:"Contact the property",aiStay:"Some of this stay's text is an AI translation of its English version.",email:"Email",about:"About this place"},
  zh:{kinds:{guesthouse:"民宿",hanok:"韩屋",minbak:"家庭民宿",hotel:"酒店"},rooms:{private:"独立房间",entire:"整套房源",shared:"合住房间"},
-  guest:"{n}位",double:"{n}张双人床",single:"{n}张单人床",floor:"{n}套地铺",bathP:"独立卫生间",bathPs:"{n}间独立卫生间",bathS:"{n}间共用卫生间",contact:"住宿联系方式",email:"邮件",about:"住宿介绍"},
+  guest:"{n}位",double:"{n}张双人床",single:"{n}张单人床",floor:"{n}套地铺",bathP:"独立卫生间",bathPs:"{n}间独立卫生间",bathS:"{n}间共用卫生间",contact:"住宿联系方式",aiStay:"部分住宿介绍由AI从英文版翻译。",email:"邮件",about:"住宿介绍"},
  ja:{kinds:{guesthouse:"ゲストハウス",hanok:"韓屋",minbak:"民泊",hotel:"ホテル"},rooms:{private:"個室",entire:"一棟貸し",shared:"相部屋"},
-  guest:"{n}名",double:"ダブルベッド{n}台",single:"シングルベッド{n}台",floor:"布団{n}組",bathP:"専用バスルーム",bathPs:"専用バスルーム{n}室",bathS:"共用バスルーム{n}室",contact:"宿の連絡先",email:"メール",about:"宿の紹介"},
+  guest:"{n}名",double:"ダブルベッド{n}台",single:"シングルベッド{n}台",floor:"布団{n}組",bathP:"専用バスルーム",bathPs:"専用バスルーム{n}室",bathS:"共用バスルーム{n}室",contact:"宿の連絡先",aiStay:"宿の案内の一部は英語版からのAI翻訳です。",email:"メール",about:"宿の紹介"},
  ko:{kinds:{guesthouse:"게스트하우스",hanok:"한옥",minbak:"민박",hotel:"호텔"},rooms:{private:"개인실",entire:"집 전체",shared:"다인실"},
-  guest:"{n}인",double:"더블 침대 {n}개",single:"싱글 침대 {n}개",floor:"요 {n}채",bathP:"전용 욕실",bathPs:"전용 욕실 {n}개",bathS:"공용 욕실 {n}개",contact:"숙소 대표 연락처",email:"이메일",about:"숙소 소개"}
+  guest:"{n}인",double:"더블 침대 {n}개",single:"싱글 침대 {n}개",floor:"요 {n}채",bathP:"전용 욕실",bathPs:"전용 욕실 {n}개",bathS:"공용 욕실 {n}개",contact:"숙소 대표 연락처",aiStay:"숙소 글 일부는 영어판을 AI 가 옮긴 것이에요.",email:"이메일",about:"숙소 소개"}
 };
 const STAYX={
  A:{photos:[["a1",{en:"Building entrance on a quiet side street",zh:"安静小巷里的建筑入口",ja:"静かな路地の建物入口",ko:"조용한 골목의 건물 입구"}],
@@ -1715,13 +1716,17 @@ function stayHtmlX(){
 }
 // 승인 숙소(st.reg): 숙소 A 와 같은 상세 화면. 숙박업자가 쓴 글이라 모두 esc, 따옴표 안 JS 문자열에는 넣지 않는다
 // 사진은 서버(_register.py)가 우리 Blob 저장소 주소인지 확인한 것만 들어온다. 개인 이름 대신 숙소 대표 연락처 카드
-const Lr=o=>o&&typeof o==="object"?(o[S.lang]||o.en||o.ko||o.zh||o.ja||""):"";
+// 베트남어 칸이 빈 승인 숙소 글은 영어판을 AI 로 옮겨 보여 준다(받기 전에는 영어). LR_AI = 이 화면에 AI 번역이 섞였는지
+let LR_AI=false;
+const Lr=o=>{if(!o||typeof o!=="object")return "";
+  if(S.lang==="vi"&&!o.vi&&o.en){const t=trText("stay",o.en);if(t){LR_AI=true;return t;}return o.en;}
+  return o[S.lang]||o.en||o.ko||o.zh||o.ja||"";};
 function roomLine(s){const w=T15[S.lang],m=s.room||{},b=m.beds||{},n=(k,x)=>(x>1&&w[k+"s"]?w[k+"s"]:w[k]).replace("{n}",x);
   return [s.kind?w.kinds[s.kind]:"",m.type?w.rooms[m.type]:"",m.guests?n("guest",m.guests):"",
     ...["double","single","floor"].map(k=>b[k]?n(k,b[k]):""),
     m.bathPrivate?(m.baths>1?n("bathP",m.baths):w.bathP.replace("{n}","")):m.baths?n("bathS",m.baths):""].filter(Boolean).join(" · ");}
 function galHtmlR(ph){return ph.length?`<div class="gal" id="gal">`+ph.map((p,i)=>`<figure><img src="${esc(p.url)}" alt="${esc(Lr(p.cap))}" loading="${i?"lazy":"eager"}" onerror="galFail(this,'')"><figcaption>${esc(Lr(p.cap))}</figcaption></figure>`).join("")+`</div>`:"";}
-function stayHtmlR(){
+function stayHtmlR(){LR_AI=false;
   const st=STAYS[S.stay],s=st.reg,u=T4[S.lang],v=T7[S.lang],w=T15[S.lang],i=st.info,stn=i.stn?STN[i.stn]:null,mins=stn?Math.max(1,walkMin(km(st,stn))):0;
   const addr=S.lang==="ko"?i.addrKo:(i.addrEn||i.addrKo);
   const dir="https://map.kakao.com/link/to/"+encodeURIComponent(st.name.ko)+","+st.lat+","+st.lng;
@@ -1750,6 +1755,7 @@ function stayHtmlR(){
       <div class="hbtns">${tel?`<a class="act-sub" href="tel:${esc(tel)}">${esc(v.call)}</a>`:""}${mail?`<a class="act-sub" href="mailto:${esc(mail)}">${esc(w.email)}</a>`:""}</div></div>`:""}
     ${rules?`<h3 class="sx">${esc(v.rules)}</h3><ul class="hl">${rules}</ul>`:""}
     ${safe.length?`<h3 class="sx">${esc(v.safety)}</h3><ul class="hl">${safe.map(x=>row(x.icon,esc(Lr(x.text)),"")).join("")}</ul>`:""}
+    ${LR_AI?`<p class="demo-note">${esc(w.aiStay)}</p>`:""}
     ${s.sample?`<p class="demo-note">${esc(u.demo)}</p>`:""}
     <div class="stay-act stick"><button type="button" class="act-main" onclick="openTaxi()">${esc(u.taxi)}</button><a class="act-sub" href="${dir}" target="_blank" rel="noopener">${esc(u.dir)}</a></div>`;
 }
@@ -1822,7 +1828,7 @@ const OPENW={en:{"상시":"Always open","24시간":"24 hours","정시":"Set hour
   ja:{"상시":"常時開放","24시간":"24時間","정시":"定時","영업시작~종료":"営業時間内","평일만":"平日のみ","평일":"平日","주말":"週末","토요일":"土曜","일요일":"日曜","기타":"その他","월":"月","~":"–"}};
 function trOpen(o){if(showKo()||!o)return o;const w=OPENW[S.lang];let x=String(o).replace(/\|/g," ").replace(/\s+/g," ").trim();
   ["영업시작~종료","24시간","평일만","상시","정시","평일","주말","토요일","일요일","기타"].forEach(k=>{x=x.split(k).join(w[k]);});
-  x=x.replace(/(\d+)월/g,S.lang==="en"?(m,a)=>["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+a]||a:"$1"+w["월"]);
+  x=x.replace(/(\d+)월/g,S.lang==="en"?(m,a)=>["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+a]||a:S.lang==="vi"?"tháng $1":"$1"+w["월"]);
   return x.replace(/~/g,"–").replace(/([A-Za-z\u4e00-\u9fff\u3040-\u30ff])(\d)/g,"$1 $2").replace(/([a-z])\(/g,"$1 (").replace(/,(?=\S)/g,", ").replace(/^,|,$/g,"").trim();}
 // 화장실 · 와이파이 이름: 원래 이름 + 로마자 (작게)
 const withRoman=n=>showKo()||!/[가-힣]/.test(n)?esc(n):`${esc(n)} <span class="orig">${esc(roman(n))}</span>`;
@@ -2133,6 +2139,7 @@ const REG_CODE=!STAY0&&/^[A-Za-z0-9]{6}$/.test(RAW_STAY)?RAW_STAY.toUpperCase():
 // 숙소가 정해지지 않으면(주소만 · 구청 QR · 없는 코드) 홈. 홈은 속으로 구청 기준(G) 상태
 // ?preview=1: register.html · admin.html 의 미리보기. 같은 출처 postMessage 로 받은 숙소 하나만 그린다 (저장 · 신청 없음)
 const PREVIEW=qs.has("preview");
+viFill(T);   // 베트남어: T.vi 가 있어야 vi 를 고를 수 있다 (나머지는 아래 showHomeView 앞에서)
 const S={stay:STAY0||"G",home:!STAY0&&!PREVIEW,fromHome:false,
   lang:(navigator.language||"en").slice(0,2), w:"good", wx:null, tab:0};
 if(!T[S.lang])S.lang="en";
@@ -2145,7 +2152,7 @@ function addRegistered(code,s){
   const has=+s.lat&&+s.lng,pos=has?{lat:+s.lat,lng:+s.lng}:{lat:STAYS.G.lat,lng:STAYS.G.lng};
   const stn=has?Object.keys(STN).find(k=>km(pos,STN[k])<=1.5)||null:null;
   STAYS[code]={...pos,zone:"A",reg:s,
-    name:{en:nm.en||any,zh:nm.zh||any,ja:nm.ja||any,ko:nm.ko||any},
+    name:{en:nm.en||any,zh:nm.zh||any,ja:nm.ja||any,ko:nm.ko||any,vi:nm.vi||nm.en||any},
     info:{addrKo:s.addrKo||"",addrEn:s.addrEn||"",stn,checkIn:s.checkIn||"",checkOut:s.checkOut||"",tel:s.tel||"",wifi:s.wifi||"",wifiPw:s.wifiPw||""}};
   DONG[code]=DONG.G;
 }
@@ -2154,7 +2161,7 @@ if(qs.get("lang")&&T[qs.get("lang")])S.lang=qs.get("lang");
 // 챗봇(chat.js)에 넘길 {lang, stay} — stay 는 docs/팀작업지시/A_챗봇.md 4절 모양. 구청 기준(G)이면 null
 window.SP_CHAT_CONTEXT=()=>{const st=STAYS[S.stay],i=st.info;if(S.home||!i)return{lang:S.lang,stay:null};
   if(st.reg)return{lang:S.lang,stay:st.reg};   // 승인 숙소는 이미 같은 모양
-  const x=STAYX[S.stay],L=["en","zh","ja","ko"],by=f=>Object.fromEntries(L.map(l=>[l,f(l)]));
+  const x=STAYX[S.stay],L=["en","zh","ja","ko","vi"],by=f=>Object.fromEntries(L.map(l=>[l,f(l)]));
   const rules=x?[by(l=>T7[l].quiet+" "+x.quiet),by(l=>T7[l].noSmoke),...x.rules.map(r=>r[1])]:[];
   const notes=by(l=>x?[...x.high.map(([,a,b])=>(a?a[l]+": ":"")+b[l]),...x.safe.map(s=>s[1][l])].join(" / "):"");
   return{lang:S.lang,stay:{kind:S.stay==="B"?"hanok":"guesthouse",name:st.name,dong:(DONG[S.stay]||{}).ko||"",addrKo:i.addrKo,addrEn:i.addrEn,
@@ -2495,7 +2502,7 @@ function menuSearch(){
   box.innerHTML=list.length?list.map(m=>{const main=S.lang==="ko"?m.ko:(m[S.lang]||m.en);
     const alt=[m.ko,m.rom,S.lang!=="en"?m.en:"",S.lang!=="ja"?m.ja:"",S.lang!=="zh"?m.zh:""].filter(x=>x&&x!==main);
     const g=menuTags(m),tags=[g.spice?`${IC(ICP.pepper)}×${g.spice} ${esc(v.tSpicy)}`:"",g.pork?esc(v.tPork):"",g.sea?esc(v.tSea):"",g.nut?esc(v.tNut):""].filter(Boolean);   // 글자만 esc (아이콘 HTML 은 그대로)
-    return `<div class="menu"><b>${esc(main)}</b> <span class="chip">${esc(m.cat)}</span>${sayBtn(m.ko,"ko",v.sayKo)}<div class="alt">${alt.map(esc).join(" · ")}</div>${tags.length?`<div>${tags.map(x=>`<span class="mtag">${x}</span>`).join("")}</div>`:""}${S.lang==="en"&&m.enDesc?`<p>${esc(m.enDesc)}</p>`:""}<div class="hrs" style="margin-top:4px">${skBtn({menu:m.ko,menuT:main})}</div></div>`;}).join("")
+    return `<div class="menu"><b>${esc(main)}</b> <span class="chip">${esc(m.cat)}</span>${sayBtn(m.ko,"ko",v.sayKo)}<div class="alt">${alt.map(esc).join(" · ")}</div>${tags.length?`<div>${tags.map(x=>`<span class="mtag">${x}</span>`).join("")}</div>`:""}${(S.lang==="en"||S.lang==="vi")&&m.enDesc?`<p>${esc(m.enDesc)}</p>`:""}<div class="hrs" style="margin-top:4px">${skBtn({menu:m.ko,menuT:main})}</div></div>`;}).join("")
     :`<p class="note">${esc(u3.menuNone)}</p>`;
 }
 // 서울문화포털 성북 행사 (오늘 이후 끝나는 것)
@@ -2503,7 +2510,7 @@ const EVCAT={"전시":["Exhibition","展览","展示"],"전시/미술":["Exhibit
   "클래식":["Classical music","古典音乐","クラシック"],"연극":["Theater","话剧","演劇"],"콘서트":["Concert","演唱会","コンサート"],"뮤지컬/오페라":["Musical / opera","音乐剧/歌剧","ミュージカル・オペラ"],
   "무용":["Dance","舞蹈","ダンス"],"영화":["Film","电影","映画"],"축제-문화/예술":["Festival","节庆","フェスティバル"],"축제-전통/역사":["Festival (traditional)","传统节庆","伝統祭り"],
   "축제-시민화합":["Community festival","市民节庆","地域の祭り"],"축제-기타":["Festival","节庆","フェスティバル"],"독주/독창회":["Recital","独奏/独唱会","リサイタル"],"기타":["Other","其他","その他"]};
-const evCat=c=>{const v=EVCAT[c];return showKo()||!v?c:v[{en:0,zh:1,ja:2}[S.lang]];};
+const evCat=c=>{const v=EVCAT[c];return showKo()||!v?c:S.lang==="vi"?viTr(v[0]):v[{en:0,zh:1,ja:2}[S.lang]];};
 function evHtml(){
   if(!D||!D.events.length)return "";
   const u3=T3[S.lang],st=STAYS[S.stay],td=new Date().toISOString().slice(0,10);
@@ -3022,7 +3029,7 @@ function fmtD(d){return d==null?"":`${d<1?Math.round(d*1000)+" m":d.toFixed(1)+"
 let LAYERS=new Set(lsGet("sp_layers",[])),layerObjs=[],LITEMS=[];
 const LCOLOR={sight:"#2F6B5C",toilet:"#2B6CB0",wifi:"#6B4FA0",safe:"#B8402F",food:"#9A6200"};
 const LICON={sight:"관",toilet:"WC",wifi:"W",safe:"!",food:"食"};
-const licon=k=>k==="sight"?({en:"S",zh:"景",ja:"観",ko:"관"})[S.lang]:LICON[k];   // 관광 표시는 화면 언어 글자
+const licon=k=>k==="sight"?({en:"S",zh:"景",ja:"観",ko:"관",vi:"Đ"})[S.lang]:LICON[k];   // 관광 표시는 화면 언어 글자
 function renderChips(){const el=document.getElementById("mapchips");if(!el)return;const v=V();
   el.innerHTML=["sight","toilet","wifi","safe","food"].map((k,i)=>`<button type="button" aria-pressed="${LAYERS.has(k)}" style="--c:${LCOLOR[k]}" onclick="toggleLayer('${k}')"><i>${licon(k)}</i>${esc(v.layers[i])}</button>`).join("");}
 function toggleLayer(k){LAYERS.has(k)?LAYERS.delete(k):LAYERS.add(k);lsSet("sp_layers",[...LAYERS]);renderChips();drawLayers();}
@@ -3205,7 +3212,7 @@ const wrongBtn=name=>`<button type="button" class="wrong" onclick="event.stopPro
 let A11Y=lsGet("sp_a11y",{size:0,hc:false});
 const SIZEPCT=[100,112,125],sizeTxt=()=>`${V().textSize} · ${SIZEPCT[A11Y.size]||100}%`;
 function applyA11y(){document.documentElement.dataset.size=A11Y.size;document.documentElement.classList.toggle("hicon",!!A11Y.hc);
-  const b1=document.getElementById("aSize"),b2=document.getElementById("aHc");if(b1){b1.setAttribute("aria-label",sizeTxt());b1.title=sizeTxt();b1.textContent={en:"A",zh:"字",ja:"あ",ko:"가"}[S.lang];}
+  const b1=document.getElementById("aSize"),b2=document.getElementById("aHc");if(b1){b1.setAttribute("aria-label",sizeTxt());b1.title=sizeTxt();b1.textContent={en:"A",zh:"字",ja:"あ",ko:"가",vi:"A"}[S.lang];}
   if(b2){b2.setAttribute("aria-label",V().contrast);b2.title=V().contrast;b2.setAttribute("aria-pressed",!!A11Y.hc);}
   const m1=document.getElementById("menuSize"),m2=document.getElementById("menuHc");
   if(m1)m1.textContent=sizeTxt();if(m2){m2.textContent=V().contrast;m2.setAttribute("aria-pressed",!!A11Y.hc);}}
@@ -3265,7 +3272,7 @@ const PCAT={FD6:["Restaurant","餐厅","飲食店","음식점"],CE7:["Café","�
  PM9:["Pharmacy","药店","薬局","약국"],HP8:["Hospital · clinic","医院","病院","병원"],BK9:["Bank","银行","銀行","은행"],AC5:["Academy","补习班","塾・教室","학원"],SC4:["School","学校","学校","학교"],
  PO3:["Public office","公共机关","公共機関","공공기관"],CT1:["Culture","文化设施","文化施設","문화시설"],AT4:["Attraction","景点","観光スポット","관광명소"],AD5:["Lodging","住宿","宿泊","숙박"],
  SW8:["Subway station","地铁站","地下鉄駅","지하철역"],PK6:["Parking","停车场","駐車場","주차장"],OL7:["Gas station","加油站","ガソリンスタンド","주유소"],AG2:["Real estate agent","房地产中介","不動産","중개업소"],PS3:["Daycare","幼儿园","保育園","어린이집"]};
-const pcat=c=>{const a=PCAT[c];return a?a[{en:0,zh:1,ja:2,ko:3}[S.lang]]:"";};
+const pcat=c=>{const a=PCAT[c];return a?(S.lang==="vi"?viTr(a[0]):a[{en:0,zh:1,ja:2,ko:3}[S.lang]]):"";};   // vi: 영어 이름을 vi.js 로
 let pcOv=null,pcDot=null,pcSeq=0,PC=null,geocoder=null;
 function mppAt(ll){   // 화면 1픽셀 = 몇 m
   const pr=map.getProjection(),p=pr.containerPointFromCoords(ll),q=pr.coordsFromContainerPoint(new kakao.maps.Point(p.x+1,p.y));
@@ -3760,7 +3767,7 @@ function saveMyDates(){const i=$id("myIn").value,o=$id("myOut").value,v=T14[S.la
   saveMy(codeOf(S.stay),{in:i,out:o});S.editDates=false;renderList();}
 // 숙소 주인 안내: 글자로만(HTML 은 들어가지 않음), 줄바꿈 유지(CSS pre-wrap), http(s) 주소만 링크. 내용이 없으면 제목만
 function hostNotes(){const st=STAYS[S.stay],n=st.reg?st.reg.notes:DEMO_NOTES[S.stay];if(!n||typeof n!=="object")return "";
-  return n[S.lang]||n.en||n.ko||n.zh||n.ja||"";}
+  return Lr(n);}
 function linkify(t){return esc(t).replace(/https?:\/\/[^\s<]+/g,m=>{const tail=(m.match(/[).,;:!?]+$/)||[""])[0],url=tail?m.slice(0,-tail.length):m;
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>${tail}`;});}
 function notesHtml(){return `<h3 class="sx">${esc(T14[S.lang].notes)}</h3><p class="host-notes">${linkify(hostNotes())}</p>`;}
@@ -3837,7 +3844,7 @@ function evT(s){if(!s||showKo()||!/[가-힣]/.test(s))return s||"";return trText
 // 행사 날짜: 언어마다 한 가지 형식, 올해가 아니거나 해를 넘기면 연도까지
 // 연도는 끝 날짜에 한 번, 해를 넘기면 양쪽에
 function evRange(a,b){if(!a)return "";b=b||a;const y=todayStr().slice(0,4),cross=a.slice(0,4)!==b.slice(0,4);
-  const f=(s,yr)=>{try{return new Intl.DateTimeFormat({en:"en-US",zh:"zh-CN",ja:"ja-JP",ko:"ko-KR"}[S.lang],{month:S.lang==="en"?"short":"long",day:"numeric",timeZone:"UTC",...(yr?{year:"numeric"}:{})}).format(new Date(s));}catch(e){return md(s);}};
+  const f=(s,yr)=>{try{return new Intl.DateTimeFormat({en:"en-US",zh:"zh-CN",ja:"ja-JP",ko:"ko-KR",vi:"vi-VN"}[S.lang],{month:S.lang==="en"?"short":"long",day:"numeric",timeZone:"UTC",...(yr?{year:"numeric"}:{})}).format(new Date(s));}catch(e){return md(s);}};
   const yb=cross||b.slice(0,4)!==y;if(a===b)return f(a,yb);
   return f(a,cross)+({ja:"～",ko:" ~ "}[S.lang]||" – ")+f(b,yb);}
 // 주소에 성북구가 없으면 「성북구 밖」
@@ -4003,6 +4010,9 @@ if(PREVIEW){addEventListener("message",e=>{const d=e.data;
 // 기간이 지난 QR(체크아웃 다음 날부터): 숙소 화면 대신 홈 + 안내. 날짜 없는 QR 은 끝나지 않는다
 const QR_OLD=!!(STAY0||REG_CODE)&&isD(qs.get("out"))&&todayStr()>qs.get("out");
 if(QR_OLD){S.home=true;S.stay="G";S.tab=0;S.qrBan="qrOld";S.codeForm=true;}
+// 베트남어(vi.js): 공공누리 4유형 두 곳은 따로 쓴 문장, 나머지 언어 묶음은 영어 → 베트남어 (없는 문장은 영어 그대로)
+T8.vi=VI_SET.T8;ERA.vi=VI_SET.ERA;
+[STAYS,SBEN,SPOTS,FEST,DONG,T2,T3,STN,KOHINT,T4,T6,RIDE,TGROUP,TRSH,TSORT,T18,LKSTN,T17,ICON,T7,LANGN,T15,STAYX,AMEN,KIND,OPENW,TRFIX,T5,GOOD,TGOOD,GOODF,FOOD,WXT,T8,ERA,HOLI,HOLIT,T10,EVCAT,T9,T12,SK,VLANG,SAFE,SOSM,T16,HGROUP,OFFX,LAYERS,COURSE,TGUIDE,TSBL,A11Y,ONB,T11,PCAT,MAPTYPE,T13,HOME,HOME_NOTE,T14,DEMO_NOTES,WRONG].forEach(o=>viFill(o));
 showHomeView(S.home);
 // ?stay= 가 승인 코드 모양이면 그 숙소 하나만 받아 온다. 없으면(잘못된 · 지워진 QR) 홈 위에 안내 + 코드 입력
 if(REG_CODE&&!QR_OLD){$id("hCode").value=REG_CODE;S.hMsg="finding";
@@ -4016,7 +4026,7 @@ apiGet("/api/dust").then(j=>{DUST=j;if(LIVE)render();});
 apiGet("/api/config").then(j=>{KAKAO_JS_KEY=(j&&j.kakaoJsKey)||"";loadKakao();});
 if(S.tab===0)loadTour();
 // 공공데이터 정리본 · 기상청 실제 예보 불러오기 (없으면 v1처럼 시연 값으로 동작)
-fetch("sp_data.json").then(r=>r.json()).then(j=>{D=j;renderStats();render();geocodePolice();splashOff();
+fetch("sp_data.json").then(r=>r.json()).then(j=>{D=viFill(j);renderStats();render();geocodePolice();splashOff();
   if((qs.has("stay")||qs.has("from"))&&!lsGet("sp_onb",0)&&!qs.has("noguide"))onbOpen();   // QR로 처음 들어온 사람만
   // 공공와이파이: 서울 열린데이터광장 실시간 (성북구 + 종로구) → 실패하면 저장본 그대로
   apiGet("/api/wifi").then(w=>{if(w&&w.ok&&w.rows&&w.rows.length){D.wifi=w.rows;D.sources.wifi=w.src;render();}});

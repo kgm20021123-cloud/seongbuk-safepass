@@ -204,7 +204,7 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
 // 키는 이 변수(KEY)에만 둔다 — 주소 · 브라우저 저장소에 남기지 않는다(새로고침하면 다시 입력)
 // 숙박업자가 쓴 글은 화면에 넣을 때 모두 esc()
 const $=id=>document.getElementById(id);
-const LANGS=["ko","en","zh","ja"],LN={ko:"한국어",en:"English",zh:"中文",ja:"日本語"};
+const LANGS=["ko","en","zh","ja","vi"],LN={ko:"한국어",en:"English",zh:"中文",ja:"日本語",vi:"Tiếng Việt"};
 const AMEN=[["wifi","와이파이","Wi-Fi"],["ac","에어컨","Air conditioning"],["heat","온돌 난방","Floor heating"],["wash","세탁기","Washing machine"],["kitchen","주방","Kitchen"],["fridge","냉장고","Fridge"],["dryer","헤어드라이어","Hair dryer"],["towel","수건 · 세면도구","Towels & toiletries"],["bag","짐 보관","Luggage storage"],["bed","깨끗한 침구","Fresh bedding"],["tea","다기 세트","Tea set"],["yard","마당","Courtyard"],["bath","욕조","Bathtub"]];
 const HIGH_IC=[["key","열쇠 · 셀프 체크인","Key"],["bag","짐","Luggage"],["train","역","Station"],["clock","시간","Time"],["wifi","와이파이","Wi-Fi"],["bed","침대","Bed"],["bath","욕실","Bath"],["kitchen","주방","Kitchen"],["yard","마당","Courtyard"],["tea","차","Tea"],["head","집","House"],["stairs","계단","Stairs"]];
 const SAFE_IC=[["alarm","화재 감지기","Smoke alarm"],["fire","소화기","Fire extinguisher"],["exit","비상구","Emergency exit"],["aid","구급상자","First-aid kit"]];
@@ -217,7 +217,7 @@ async function api(body){
 }
 function say(el,t,k){el.textContent=t;el.className="msg"+(k?" "+k:"");}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-const empty4=()=>({en:"",zh:"",ja:"",ko:""});
+const empty4=()=>({en:"",zh:"",ja:"",ko:"",vi:""});
 function blank(){return {kind:"",name:empty4(),addrKo:"",addrEn:"",checkIn:"",checkOut:"",tel:"",email:"",wifi:"",wifiPw:"",amen:[],rules:[],notes:empty4(),
   photos:[],room:{type:"",guests:0,beds:{double:0,single:0,floor:0},baths:0,bathPrivate:false},high:[],quiet:"",noSmoke:false,safe:[],intro:empty4()};}
 function getP(o,p){return p.split(".").reduce((a,k)=>a==null?a:a[k],o);}
@@ -395,7 +395,8 @@ function renderAll(){
 function fours(){const o=[ST.name,ST.intro,ST.notes,...ST.rules,...ST.high.flatMap(h=>[h.title,h.desc]),...ST.safe.map(x=>x.text),...ST.photos.map(p=>p.cap||{})];return o.filter(x=>x&&LANGS.some(l=>(x[l]||"").trim()));}
 function renderLangbar(){const fs=fours();
   $("langbar").innerHTML=`<span class="small">쓰는 언어 · 미리보기 <span class="en">Language</span></span>`+LANGS.map(l=>{const n=fs.filter(x=>!(x[l]||"").trim()).length;
-    return `<button type="button" data-lang="${l}" aria-pressed="${l===LANG}">${LN[l]}${n?` <small>빈칸 ${n}</small>`:""}</button>`;}).join("");}
+    return `<button type="button" data-lang="${l}" aria-pressed="${l===LANG}">${LN[l]}${n?` <small>빈칸 ${n}</small>`:""}</button>`;}).join("")
+    +(LANG==="vi"?`<span class="small">베트남어는 선택이에요. 비워 두면 손님 화면에서 영어판을 AI 가 옮겨 「AI 번역」으로 보여 줘요 <span class="en">Optional — if empty, guests see an AI translation of the English text</span></span>`:"");}
 $("langbar").onclick=e=>{const b=e.target.closest("button[data-lang]");if(!b)return;LANG=b.dataset.lang;renderAll();postPv();};
 
 /* ---------- 입력 → ST ---------- */

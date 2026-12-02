@@ -24,6 +24,7 @@ a{color:var(--celadon)}
 .back svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .bar h1{margin:0;font:400 21px/1.3 "Gowun Dodum",sans-serif;overflow-wrap:anywhere}
 .bar h1 small{display:block;font:400 13.5px/1.3 "IBM Plex Sans KR",sans-serif;color:var(--giwa-2)}
+.lsel{margin-left:auto;flex:none;min-height:44px;max-width:120px;padding:0 10px;border:1px solid var(--stone);border-radius:999px;background:var(--paper);color:var(--giwa);font:inherit;font-size:15px;cursor:pointer}
 .tabs{display:flex;gap:6px;max-width:920px;margin:0 auto;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--stone);border-radius:999px;color:var(--giwa);text-decoration:none;font-size:14.5px;white-space:nowrap}
@@ -64,6 +65,7 @@ html[data-size="2"] main{zoom:1.25}
   <div class="bar">
     <button type="button" class="back" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="backT">돌아가기</span></button>
     <h1><span id="ttl">이용 매뉴얼</span><small>성북 세이프패스</small></h1>
+    <select class="lsel" id="lsel" aria-label="언어"><option value="ko">한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="vi">Tiếng Việt</option></select>
   </div>
   <nav class="tabs" id="tabs" aria-label="장">
     <a href="#s0" data-k="t0">읽는 법</a>
@@ -78,7 +80,7 @@ html[data-size="2"] main{zoom:1.25}
 
 <section id="s0">
 <h2>이 매뉴얼 읽는 법</h2>
-<p>성북 세이프패스는 성북구 숙소에 묵는 외국인 관광객이 숙소 QR 하나로 여는 생활 · 안전 안내 웹앱이에요. 앱을 깔지 않고 휴대전화 브라우저로 열며, 한국어 · English · 中文 · 日本語 4개 언어를 지원해요.</p>
+<p>성북 세이프패스는 성북구 숙소에 묵는 외국인 관광객이 숙소 QR 하나로 여는 생활 · 안전 안내 웹앱이에요. 앱을 깔지 않고 휴대전화 브라우저로 열며, 한국어 · English · 中文 · 日本語 · Tiếng Việt 5개 언어를 지원해요.</p>
 <p>서비스를 쓰는 사람은 셋이고, 장마다 한 사람을 다뤄요. 자기 장만 읽어도 돼요.</p>
 <table class="nw">
 <tr><th>장</th><th>읽는 사람</th><th>하는 일</th></tr>
@@ -175,7 +177,7 @@ html[data-size="2"] main{zoom:1.25}
 <figure><img src="manual/sos.jpg" width="1600" height="764" loading="lazy" alt="SOS 화면, PC와 휴대전화"><figcaption>그림 1-8 SOS 화면(왼쪽 PC · 오른쪽 휴대전화, 일본어로 본 모습) — 응급 번호 · 숙소 주소(한국어) · 가장 가까운 도움</figcaption></figure>
 
 <h3>1-9 챗봇 「성북 길잡이」</h3>
-<p>오른쪽 아래 말풍선을 누르면 챗봇이 열려요. 영어 · 중국어 · 일본어 · 한국어로 물어보면 같은 언어로 답해요. 처음 열면 예시 질문 3개가 나와요.</p>
+<p>오른쪽 아래 말풍선을 누르면 챗봇이 열려요. 영어 · 중국어 · 일본어 · 한국어 · 베트남어로 물어보면 같은 언어로 답해요. 처음 열면 예시 질문 3개가 나와요.</p>
 <ul>
 <li>숙소 화면에서는 내 숙소 정보까지 답해요.</li>
 <li>답 아래에 근거 문서 이름이 붙어요. 문서에 없는 내용은 모른다고 하고 문의처를 알려 줘요.</li>
@@ -187,7 +189,7 @@ html[data-size="2"] main{zoom:1.25}
 <p>오른쪽 위 ☰ 를 누르면:</p>
 <ul>
 <li><b>홈으로</b>(홈 화면에서는 숨김)</li>
-<li><b>언어</b>: English · 中文 · 日本語 · 한국어</li>
+<li><b>언어</b>: English · 中文 · 日本語 · Tiếng Việt · 한국어</li>
 <li><b>글자 크기</b> · <b>고대비</b>(글자와 배경을 또렷하게)</li>
 <li><b>사용법 다시 보기</b>: 처음 들어왔을 때 나온 화면 안내를 다시 봐요</li>
 <li><b>이용 매뉴얼</b>: 지금 보고 있는 이 화면이에요</li>
@@ -232,7 +234,7 @@ html[data-size="2"] main{zoom:1.25}
 <ul>
 <li><b>소개글로 자동 채우기</b>: 숙박앱에 올려 둔 소개글을 붙여 넣고 「자동으로 칸 채우기」를 누르면 AI 가 칸을 채워 줘요. 글에 없는 칸은 비워 두고, 뜻이 애매한 칸에는 「확인해 주세요」가 붙어요. 채워진 내용은 꼭 한 번 읽어 보고 고쳐 주세요.</li>
 <li><b>사진</b>: 서버가 사진 크기를 줄이고, 찍은 장소 같은 사진 속 정보(EXIF)를 지워서 저장해요. ↑ ↓ 로 순서를 바꿀 수 있어요.</li>
-<li><b>손님 화면 미리보기</b>: 쓰는 언어를 골라, 손님이 보게 될 화면을 4개 언어로 미리 봐요.</li>
+<li><b>손님 화면 미리보기</b>: 쓰는 언어를 골라, 손님이 보게 될 화면을 5개 언어로 미리 봐요. 베트남어 칸은 선택이라, 비워 두면 손님 화면이 영어판을 AI 로 옮겨 보여 줘요.</li>
 <li><b>자동 임시저장</b>: 쓰던 내용은 이 기기에 7일간 남아서, 다시 열면 「이어서 쓰기」 · 「버리기」를 고를 수 있어요. 신청하면 지워져요.</li>
 <li>쓰레기 배출일은 주소에 맞춰 저절로 들어가요.</li>
 </ul>
@@ -355,17 +357,21 @@ html[data-size="2"] main{zoom:1.25}
 </section>
 </main>
 <script>
-/* 화면 글자(돌아가기 · 제목 · 장 탭 · 안내 한 줄)는 여기 4개 언어. 본문: 한국어는 이 파일, 영어 · 중국어 · 일본어는 manual/en.html · zh.html · ja.html (2026-12-02 AI 번역, 아래에서 불러와 바꿔 끼움).
+/* 화면 글자(돌아가기 · 제목 · 장 탭 · 안내 한 줄)는 여기 5개 언어. 본문: 한국어는 이 파일, 영어 · 중국어 · 일본어 · 베트남어는 manual/en.html · zh.html · ja.html · vi.html (2026-12-02 AI 번역, 아래에서 불러와 바꿔 끼움).
    note = 번역본을 못 불러왔을 때(한국어 본문), tr = 번역본을 보여 줄 때 */
 const L={
- en:{back:"Back",ttl:"User guide",t0:"How to read",t1:"Guests",t2:"Hosts",t3:"District office",t4:"FAQ",note:"This guide is available in Korean only for now.",tr:"This guide was translated from Korean by AI. If anything differs, the Korean version is correct. Most screenshots show the Korean screens."},
- zh:{back:"返回",ttl:"使用手册",t0:"阅读说明",t1:"游客",t2:"住宿业者",t3:"区厅管理员",t4:"常见问题",note:"本手册目前只有韩语版。",tr:"本手册由 AI 从韩语翻译而来。如有不同之处，以韩语版为准。截图大多为韩语画面。"},
- ja:{back:"戻る",ttl:"利用マニュアル",t0:"読み方",t1:"旅行者",t2:"宿泊事業者",t3:"区役所管理者",t4:"よくある質問",note:"このマニュアルは現在、韓国語のみです。",tr:"このマニュアルは韓国語版から AI が翻訳したものです。内容が異なる場合は韓国語版が正しいです。画像の多くは韓国語の画面です。"},
- ko:{back:"돌아가기",ttl:"이용 매뉴얼",t0:"읽는 법",t1:"관광객",t2:"숙박업자",t3:"구청 관리자",t4:"자주 묻는 것",note:""}};
+ en:{back:"Back",ttl:"User guide",t0:"How to read",t1:"Guests",t2:"Hosts",t3:"District office",t4:"FAQ",lang:"Language",note:"This guide is available in Korean only for now.",tr:"This guide was translated from Korean by AI. If anything differs, the Korean version is correct. Most screenshots show the Korean screens."},
+ zh:{back:"返回",ttl:"使用手册",t0:"阅读说明",t1:"游客",t2:"住宿业者",t3:"区厅管理员",t4:"常见问题",lang:"语言",note:"本手册目前只有韩语版。",tr:"本手册由 AI 从韩语翻译而来。如有不同之处，以韩语版为准。截图大多为韩语画面。"},
+ ja:{back:"戻る",ttl:"利用マニュアル",t0:"読み方",t1:"旅行者",t2:"宿泊事業者",t3:"区役所管理者",t4:"よくある質問",lang:"言語",note:"このマニュアルは現在、韓国語のみです。",tr:"このマニュアルは韓国語版から AI が翻訳したものです。内容が異なる場合は韓国語版が正しいです。画像の多くは韓国語の画面です。"},
+ vi:{back:"Quay lại",ttl:"Hướng dẫn sử dụng",t0:"Cách đọc",t1:"Du khách",t2:"Chủ nhà",t3:"Văn phòng quận",t4:"Hỏi đáp",lang:"Ngôn ngữ",note:"Hiện hướng dẫn này chỉ có bằng tiếng Hàn.",tr:"Hướng dẫn này do AI dịch từ bản tiếng Hàn. Nếu có chỗ khác nhau, bản tiếng Hàn là đúng. Phần lớn ảnh chụp là màn hình tiếng Hàn."},
+ ko:{back:"돌아가기",ttl:"이용 매뉴얼",t0:"읽는 법",t1:"관광객",t2:"숙박업자",t3:"구청 관리자",t4:"자주 묻는 것",lang:"언어",note:""}};
 const lang=(new URLSearchParams(location.search).get("lang")||"ko").slice(0,2);
 const u=L[lang]||L.ko;
 document.getElementById("backT").textContent=u.back;
 document.getElementById("ttl").textContent=u.ttl;
+/* 언어 고르기(2026-12-02): 고르면 ?lang= 만 바꿔 다시 연다 — 아래의 번역 본문 불러오기를 그대로 씀 */
+const lsel=document.getElementById("lsel");lsel.value=L[lang]?lang:"ko";lsel.setAttribute("aria-label",u.lang);
+lsel.onchange=()=>{const p=new URLSearchParams(location.search);p.set("lang",lsel.value);location.search=p.toString();};
 document.title=u.ttl+" — 성북 세이프패스";
 document.querySelectorAll("#tabs a").forEach(a=>{a.textContent=u[a.dataset.k];});
 const note=document.getElementById("note");if(u.note){note.textContent=u.note;note.lang=lang==="zh"?"zh":lang;note.hidden=false;}
@@ -383,7 +389,7 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)markTa
 function watch(){document.querySelectorAll("main section").forEach(s=>io.observe(s));}
 watch();
 /* 번역 본문 불러오기: 받는 동안 본문을 가려 한국어가 잠깐 비치지 않게. 못 받으면 한국어 본문 + note 그대로 */
-if(lang==="en"||lang==="zh"||lang==="ja"){const main=document.querySelector("main");main.style.visibility="hidden";
+if(lang==="en"||lang==="zh"||lang==="ja"||lang==="vi"){const main=document.querySelector("main");main.style.visibility="hidden";
  fetch("manual/"+lang+".html").then(r=>r.ok?r.text():Promise.reject(r.status)).then(h=>{
   io.disconnect();main.querySelectorAll("section").forEach(s=>s.remove());main.insertAdjacentHTML("beforeend",h);
   document.documentElement.lang=lang==="zh"?"zh-Hans":lang;note.textContent=u.tr;note.removeAttribute("lang");cur="";watch();

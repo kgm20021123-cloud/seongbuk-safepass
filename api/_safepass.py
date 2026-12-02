@@ -304,11 +304,12 @@ def tour(q):
     return cached(f"tour:{lang}:{lat:.4f}:{lng:.4f}", 12 * 3600, go)
 
 
-# ---------- AI 짧은 번역 (행사 이름 · 가게 이름 → 영 · 중 · 일) ----------
+# ---------- AI 짧은 번역 (행사 이름 · 가게 이름 → 영 · 중 · 일 · 베트남어) ----------
+# kind=stay: 승인 숙소 글의 베트남어 칸이 비었을 때 영어판 → 베트남어 (글 하나 500자까지)
 # 기획서 원칙: 이름 · 주소 · 날짜는 원래 데이터 그대로 두고, AI 번역은 옆에 「AI translation」으로만 붙인다.
 _tr = {}   # (언어, 종류, 원문) → (저장 시각, 번역)
 TR_TTL = 86400
-LANG_NAME = {"en": "English", "zh": "Simplified Chinese", "ja": "Japanese"}
+LANG_NAME = {"en": "English", "zh": "Simplified Chinese", "ja": "Japanese", "vi": "Vietnamese"}
 
 
 def _post_json(url, payload, headers, timeout=20):
@@ -463,9 +464,9 @@ def ai_models(q):
 def translate(q):
     lang = (q.get("lang") or ["en"])[0]
     kind = (q.get("kind") or ["event"])[0]
-    texts = [t[:150] for t in (q.get("t") or [])][:30]
+    texts = [t[:500 if kind == "stay" else 150] for t in (q.get("t") or [])][:30]
     if lang not in LANG_NAME or not texts:
-        return {"ok": False, "reason": "lang(en/zh/ja) 와 t 가 필요합니다"}
+        return {"ok": False, "reason": "lang(en/zh/ja/vi) 와 t 가 필요합니다"}
     now = time.time()   # 번역은 24시간 기억한다 (같은 글 · 같은 언어는 AI 를 다시 부르지 않음)
     for key in [x for x, (at, _) in list(_tr.items()) if now - at >= TR_TTL]:
         _tr.pop(key, None)
@@ -483,12 +484,17 @@ def translate(q):
                 "titles, places, times and fees of cultural events in Seoul (₩ amounts stay as they are). Translate every part, including organizer names in square "
                 "brackets (e.g. [서울문화재단] = Seoul Foundation for Arts and Culture); a name with no common translation "
                 "is written by sound in the target language's usual script (katakana for Japanese, Chinese characters "
-                "for Chinese, Latin letters for English). Weekdays must be exact and written in the target language "
+                "for Chinese, Latin letters for English and Vietnamese). Weekdays must be exact and written in the target language "
                 "(월 Monday, 화 Tuesday, 수 Wednesday, 목 Thursday, 금 Friday, 토 Saturday, 일 Sunday; so 수요 공연 is a "
                 "Wednesday performance: 水曜公演 in Japanese, 周三演出 in Chinese); write the whole result in the target "
                 "language only; keep numbers, dates and times unchanged; never invent facts")
-        prompt = (f"Translate the Korean texts below into {LANG_NAME[lang]} for foreign tourists. They are {what}. "
-                  f"Keep each under 18 words. Return JSON: {{\"items\": [ ...same order, same count... ]}}.\n"
+        head = (f"Translate the English texts below into {LANG_NAME[lang]} for foreign guests. They are a guest house's own "
+                "descriptions, house rules and notices for its guests. Translate faithfully and completely; keep line breaks, "
+                "URLs, numbers, times, prices and phone numbers exactly; keep names as they are; never add or drop facts. "
+                if kind == "stay" else
+                f"Translate the Korean texts below into {LANG_NAME[lang]} for foreign tourists. They are {what}. "
+                "Keep each under 18 words. ")
+        prompt = (head + "Return JSON: {\"items\": [ ...same order, same count... ]}.\n"
                   + json.dumps(todo, ensure_ascii=False))
         try:
             items = json.loads(_ask_ai(prompt)).get("items", [])
@@ -497,7 +503,7 @@ def translate(q):
         if len(items) != len(todo):
             return {"ok": False, "reason": "AI 번역 개수가 맞지 않습니다"}
         for t, v in zip(todo, items):
-            _tr[(lang, kind, t)] = (now, str(v)[:200])
+            _tr[(lang, kind, t)] = (now, str(v)[:800 if kind == "stay" else 200])
     return {"ok": True, "lang": lang, "items": {t: _tr.get((lang, kind, t), (0, ""))[1] for t in texts}, "note": "AI translation"}
 
 
