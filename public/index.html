@@ -140,6 +140,7 @@ select.lang{height:32px;border:1px solid var(--stone);border-radius:6px;padding:
 .item h3{margin:0;font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.35}
 .item .orig{font-family:var(--sans);font-weight:400;color:var(--giwa-2);font-size:13.5px;margin-left:6px}
 .item .d{font-size:14.5px;color:var(--giwa);font-weight:600;font-variant-numeric:tabular-nums;align-self:start;padding-top:3px}
+.item .d .wfrom{display:block;font-weight:400;color:var(--giwa-2);text-align:right}   /* 따로 한 줄: 거리 칸이 넓어져 이름이 밀리지 않게 */
 .item .meta{grid-column:2/4;font-size:15px;color:var(--giwa);max-width:62ch}
 .item .meta .chip{margin-right:6px}
 .chip{display:inline;font-size:13.5px;font-weight:600;color:var(--giwa-2);padding:0;border:0;margin-right:8px}
@@ -2660,7 +2661,7 @@ const T12={
        ["Earthquake · fire · disaster","Fire: leave the building, then call 119. Earthquake: protect your head, then move to an open space.","Follow the alerts in the Emergency Ready App."]],
   eraT:"Emergency Ready App (Ministry of the Interior and Safety)",eraD:"Free disaster alerts and shelter maps in 22 languages.",android:"Android",ios:"iPhone",
   route:"Directions",routeT:"Open transit directions in",kakaoM:"Kakao Map",naverM:"Naver Map",googleM:"Google Maps",
-  wk:"≈{m} min walk",walkMe:"From your location",walkStay:"From your stay",
+  wk:"≈{m} min walk",wfrom:"From your stay",walkMe:"From your location",walkStay:"From your stay",
   layers:["Sights","Toilets","Wi-Fi","Safety","Food"],
   skT:"Show this to a Korean",skNote:"The main sentence is always in Korean.",skPick:"Choose a sentence",skSym:"Symptom",skIng:"Ingredient",
   listen:"Listen",stop:"Stop",sayKo:"Hear it in Korean",noVoice:"This device has no voice for this language.",
@@ -2695,7 +2696,7 @@ const T12={
        ["地震 · 火灾 · 灾害","火灾：先离开建筑再拨打119。地震：先保护头部，再到空旷的地方。","按照 Emergency Ready App 的提示行动。"]],
   eraT:"Emergency Ready App（行政安全部）",eraD:"22种语言的免费灾害警报和避难所地图。",android:"安卓",ios:"iPhone",
   route:"路线",routeT:"用以下地图查看公共交通路线",kakaoM:"Kakao Map",naverM:"Naver 地图",googleM:"Google 地图",
-  wk:"步行约{m}分",walkMe:"从当前位置出发",walkStay:"从住处出发",
+  wk:"步行约{m}分",wfrom:"距住宿",walkMe:"从当前位置出发",walkStay:"从住处出发",
   layers:["景点","洗手间","Wi-Fi","安全","美食"],
   skT:"给韩国人看",skNote:"主句始终用韩文显示。",skPick:"选择句子",skSym:"症状",skIng:"食材",
   listen:"朗读",stop:"停止",sayKo:"听韩语发音",noVoice:"此设备没有该语言的语音。",
@@ -2730,7 +2731,7 @@ const T12={
        ["地震・火事・災害","火事：建物の外に出てから119へ。地震：頭を守り、揺れが収まったら広い場所へ。","Emergency Ready App の案内に従います。"]],
   eraT:"Emergency Ready App（行政安全部）",eraD:"22言語で災害アラートと避難所マップを無料で。",android:"Android",ios:"iPhone",
   route:"道案内",routeT:"公共交通ルートを開くアプリ",kakaoM:"Kakao Map",naverM:"NAVER マップ",googleM:"Google マップ",
-  wk:"徒歩約{m}分",walkMe:"現在地から",walkStay:"宿から",
+  wk:"徒歩約{m}分",wfrom:"宿から",walkMe:"現在地から",walkStay:"宿から",
   layers:["観光","トイレ","Wi-Fi","安全","グルメ"],
   skT:"韓国の人に見せる",skNote:"メインの文はいつも韓国語です。",skPick:"文を選ぶ",skSym:"症状",skIng:"食材",
   listen:"読み上げ",stop:"停止",sayKo:"韓国語の発音を聞く",noVoice:"この端末にはこの言語の音声がありません。",
@@ -2765,7 +2766,7 @@ const T12={
        ["지진 · 화재 등 재난","불: 건물 밖으로 나간 뒤 119. 지진: 머리를 보호하고, 흔들림이 멈추면 넓은 곳으로.","안전디딤돌 앱 안내를 따라요."]],
   eraT:"안전디딤돌 (Emergency Ready App · 행정안전부)",eraD:"22개 언어 재난 알림 · 대피소 지도, 무료.",android:"안드로이드",ios:"아이폰",
   route:"길찾기",routeT:"대중교통 길찾기를 열 지도",kakaoM:"카카오맵",naverM:"네이버 지도",googleM:"구글 지도",
-  wk:"걸어서 약 {m}분",walkMe:"내 위치에서",walkStay:"숙소에서",
+  wk:"걸어서 약 {m}분",wfrom:"숙소에서",walkMe:"내 위치에서",walkStay:"숙소에서",
   layers:["관광","화장실","와이파이","안전","음식"],
   skT:"한국인에게 보여 주기",skNote:"큰 문장은 항상 한국어로 보여 줘요.",skPick:"문장 고르기",skSym:"증상",skIng:"재료",
   listen:"읽어 주기",stop:"멈추기",sayKo:"한국어 발음 듣기",noVoice:"이 기기에는 이 언어 음성이 없어요.",
@@ -3513,8 +3514,9 @@ function walkApi(from,tos){
 const WD={};let WDBUSY=false;
 const wdKey=(stay,p)=>stay+"|"+ll6(p);
 const wdPlace=ko=>[...SPOTS,...FOOD].find(x=>x.ko===ko);
-function fmtW(p){const w=WD[wdKey(S.stay,p)];if(!w)return fmt(p.dist);
-  return (w.dist<1000?w.dist+" m":(w.dist/1000).toFixed(1)+" km")+(w.dist<=3000?`<small class="wk">${esc(V().wk.replace("{m}",w.min))}</small>`:"");}
+// 관광지 · 먹거리 카드 거리: 숙소에서 걷는 길 기준이라 앞에 「숙소에서」 (홈의 구청 기준 화면 G 는 숙소가 아니라 뺌)
+function fmtW(p){const w=WD[wdKey(S.stay,p)],from=S.stay==="G"?"":`<small class="wfrom">${esc(V().wfrom)}</small> `;if(!w)return from+fmt(p.dist);
+  return from+(w.dist<1000?w.dist+" m":(w.dist/1000).toFixed(1)+" km")+(w.dist<=3000?`<small class="wk">${esc(V().wk.replace("{m}",w.min))}</small>`:"");}
 function updWD(){const st=STAYS[S.stay];document.querySelectorAll("#list [data-wd]").forEach(e=>{const p=wdPlace(e.dataset.wd);if(p)e.innerHTML=fmtW({...p,dist:km(st,p)});});}
 function fillWalkD(){if(WDBUSY)return;const stay=S.stay,need=[];
   document.querySelectorAll("#list [data-wd]").forEach(e=>{const p=wdPlace(e.dataset.wd);if(p&&!(wdKey(stay,p) in WD)&&!need.includes(p))need.push(p);});
