@@ -355,11 +355,12 @@ html[data-size="2"] main{zoom:1.25}
 </section>
 </main>
 <script>
-/* 화면 글자(돌아가기 · 제목 · 장 탭 · 한국어 안내)만 4개 언어. 본문은 한국어(다른 언어 번역은 나중에) */
+/* 화면 글자(돌아가기 · 제목 · 장 탭 · 안내 한 줄)는 여기 4개 언어. 본문: 한국어는 이 파일, 영어 · 중국어 · 일본어는 manual/en.html · zh.html · ja.html (2026-12-02 AI 번역, 아래에서 불러와 바꿔 끼움).
+   note = 번역본을 못 불러왔을 때(한국어 본문), tr = 번역본을 보여 줄 때 */
 const L={
- en:{back:"Back",ttl:"User guide",t0:"How to read",t1:"Guests",t2:"Hosts",t3:"District office",t4:"FAQ",note:"This guide is available in Korean only for now."},
- zh:{back:"返回",ttl:"使用手册",t0:"阅读说明",t1:"游客",t2:"住宿业者",t3:"区厅管理员",t4:"常见问题",note:"本手册目前只有韩语版。"},
- ja:{back:"戻る",ttl:"利用マニュアル",t0:"読み方",t1:"旅行者",t2:"宿泊事業者",t3:"区役所管理者",t4:"よくある質問",note:"このマニュアルは現在、韓国語のみです。"},
+ en:{back:"Back",ttl:"User guide",t0:"How to read",t1:"Guests",t2:"Hosts",t3:"District office",t4:"FAQ",note:"This guide is available in Korean only for now.",tr:"This guide was translated from Korean by AI. If anything differs, the Korean version is correct. Most screenshots show the Korean screens."},
+ zh:{back:"返回",ttl:"使用手册",t0:"阅读说明",t1:"游客",t2:"住宿业者",t3:"区厅管理员",t4:"常见问题",note:"本手册目前只有韩语版。",tr:"本手册由 AI 从韩语翻译而来。如有不同之处，以韩语版为准。截图大多为韩语画面。"},
+ ja:{back:"戻る",ttl:"利用マニュアル",t0:"読み方",t1:"旅行者",t2:"宿泊事業者",t3:"区役所管理者",t4:"よくある質問",note:"このマニュアルは現在、韓国語のみです。",tr:"このマニュアルは韓国語版から AI が翻訳したものです。内容が異なる場合は韓国語版が正しいです。画像の多くは韓国語の画面です。"},
  ko:{back:"돌아가기",ttl:"이용 매뉴얼",t0:"읽는 법",t1:"관광객",t2:"숙박업자",t3:"구청 관리자",t4:"자주 묻는 것",note:""}};
 const lang=(new URLSearchParams(location.search).get("lang")||"ko").slice(0,2);
 const u=L[lang]||L.ko;
@@ -371,10 +372,23 @@ const note=document.getElementById("note");if(u.note){note.textContent=u.note;no
 /* 돌아가기: 세이프패스에서 왔으면 그 화면으로, 아니면 홈으로 */
 document.getElementById("back").onclick=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
  if(same&&history.length>1)history.back();else location.href="./"+(lang!=="ko"?"?lang="+lang:"");};
-/* 지금 읽는 장을 탭에 표시 */
-const tabs=[...document.querySelectorAll("#tabs a")];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tabs.forEach(a=>{const on=a.getAttribute("href")==="#"+e.target.id;a.setAttribute("aria-current",on?"true":"false");if(on)a.scrollIntoView({block:"nearest",inline:"nearest"});});}});},{rootMargin:"-120px 0px -70% 0px"});
-document.querySelectorAll("main section").forEach(s=>io.observe(s));
+/* 지금 읽는 장을 탭에 표시.
+   scrollIntoView 는 쓰지 않는다 — 페이지 스크롤까지 건드려 진행 중인 스크롤을 멈춰 세웠다(2026-12-02 「버벅임」 원인).
+   장 탭 줄(nav)만 옆으로 옮기고, 탭이 바뀔 때만 움직인다 */
+const nav=document.getElementById("tabs"),tabs=[...nav.querySelectorAll("a")];let cur="";
+function markTab(id){if(id===cur)return;cur=id;
+ tabs.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.setAttribute("aria-current",on?"true":"false");
+  if(on&&(a.offsetLeft<nav.scrollLeft||a.offsetLeft+a.offsetWidth>nav.scrollLeft+nav.clientWidth))nav.scrollLeft=a.offsetLeft-16;});}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)markTab(e.target.id);});},{rootMargin:"-120px 0px -70% 0px"});
+function watch(){document.querySelectorAll("main section").forEach(s=>io.observe(s));}
+watch();
+/* 번역 본문 불러오기: 받는 동안 본문을 가려 한국어가 잠깐 비치지 않게. 못 받으면 한국어 본문 + note 그대로 */
+if(lang==="en"||lang==="zh"||lang==="ja"){const main=document.querySelector("main");main.style.visibility="hidden";
+ fetch("manual/"+lang+".html").then(r=>r.ok?r.text():Promise.reject(r.status)).then(h=>{
+  io.disconnect();main.querySelectorAll("section").forEach(s=>s.remove());main.insertAdjacentHTML("beforeend",h);
+  document.documentElement.lang=lang==="zh"?"zh-Hans":lang;note.textContent=u.tr;note.removeAttribute("lang");cur="";watch();
+  if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({behavior:"instant"});}   // 처음 열 때 한 번만 (스크롤 중에는 부르지 않음)
+ }).catch(()=>{}).finally(()=>{main.style.visibility="";});}
 </script>
 </body>
 </html>

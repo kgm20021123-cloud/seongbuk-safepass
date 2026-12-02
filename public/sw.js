@@ -2,7 +2,7 @@
 // 화면 파일은 「먼저 네트워크, 안 되면 저장본」, /api/* 와 카카오 지도는 저장하지 않음 (실시간 · 키 보호)
 const CACHE = "safepass-v1";
 const SHELL = ["./", "index.html", "sp_data.json", "qrcode.js", "sp-manifest.json", "sp-icon-180.png", "sp-icon-192.png", "sp-icon-512.png",
-  "stay/a1.jpg", "stay/a2.jpg", "stay/a3.jpg", "stay/a4.jpg", "stay/a5.jpg", "chat.js", "chat.css", "manual.html"];
+  "stay/a1.jpg", "stay/a2.jpg", "stay/a3.jpg", "stay/a4.jpg", "stay/a5.jpg", "chat.js", "chat.css", "manual.html", "manual/en.html", "manual/zh.html", "manual/ja.html"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
