@@ -67,7 +67,8 @@ def get_json(url, timeout=12):
 
 # ---------- 화면 설정 ----------
 def config(q):
-    return {"ok": True, "kakaoJsKey": env("javascriptKey"), "hasDataKey": bool(data_key()),
+    return {"ok": True, "kakaoJsKey": env("javascriptKey"), "naverMapKeyId": env("NAVER_MAP_KEY_ID"),
+            "hasDataKey": bool(data_key()),
             "hasSeoulKey": bool(env("seoulOpenDataKey"))}
 
 
