@@ -156,6 +156,8 @@ select.lang{height:32px;border:1px solid var(--stone);border-radius:6px;padding:
 .say{position:relative;z-index:1}   /* 바로 위 줄의 「듣기」 버튼이 넓힌 범위보다 먼저 눌리게 */
 .addr{grid-column:2/4;font-size:13.5px;color:var(--giwa-2)}
 .blk{padding:16px 0;border-bottom:1px solid var(--stone-2)}
+/* 다른 묶음이 시작되는 곳 — 묶음 안 칸 선(--stone-2)보다 진한 선 */
+.list>.grp{border-top:1.5px solid var(--stone);margin-top:28px;padding-top:16px}
 .blk h3{margin:0 0 6px;font-family:var(--serif);font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .blk p{margin:4px 0;font-size:15px;line-height:1.6;max-width:62ch}
 details.fold{padding:4px 0}details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:48px;gap:8px}
@@ -1999,7 +2001,7 @@ function goodHtml(){const t=TGOOD[S.lang],st=STAYS[S.stay],
     rows=GOOD.filter(g=>GOODF==="all"||g.g===GOODF).map(g=>({...g,d:km(st,g)})).sort((a,b)=>a.d-b.d),show=SHOWGOOD?rows:rows.slice(0,8);
   API.goodSorted=rows;
   const b=(v,x)=>`<button type="button" aria-pressed="${GOODF===v}" onclick="GOODF='${v}';SHOWGOOD=false;renderList()">${esc(x)}</button>`;
-  return `<p class="sec">${esc(t.h)}</p><p class="note">${esc(t.d)}</p><div class="mfil">${b("all",t.all)}${b("price",t.price)}${b("cert",t.cert)}</div>`
+  return `<p class="sec grp">${esc(t.h)}</p><p class="note">${esc(t.d)}</p><div class="mfil">${b("all",t.all)}${b("price",t.price)}${b("cert",t.cert)}</div>`
     +show.map((g,k)=>`<div class="item" onclick="goodGo(${k})"><span class="no" style="background:var(--food)">${k+1}</span>
       <h3>${esc(g.ko)}${showKo()?"":`<span class="orig">${esc(roman(g.ko))}</span>`}</h3><span class="d">${fmt(g.d)}</span>
       ${aiLine("shop",g.ko)}<div class="meta"><span class="chip">${esc(t.kind[g.k])}</span><span class="chip">${esc(g.g==="price"?t.price:t.cert)}</span></div>
@@ -2327,14 +2329,14 @@ function renderList0(){
       <span class="no" style="background:var(--food)">${i+1}</span>
       <h3>${esc(nm(f))}${S.lang==="ko"?"":`<span class="orig">${esc(f.ko)}</span>`}</h3><span class="d" data-wd="${esc(f.ko)}">${fmtW(f)}</span>
       <div class="meta"><span class="chip">${esc(t.orae)}</span>${esc(f.k[S.lang])}</div><div class="hrs">${walkLink(f.ko,f.lat,f.lng)}${skBtn({place:f.ko,placeT:nm(f)})}${wrongBtn(f.ko)}</div></div>`).join("")+goodHtml()+centHtml()
-      +`<p class="sec">${esc(T3[S.lang].menuT)}</p><input class="srch" id="mq" type="search" placeholder="${esc(T3[S.lang].menuPh)}" value="${esc(S.mq||"")}" oninput="S.mq=this.value;menuSearch()"><div class="mfil" id="mfil"></div><div id="mres"></div>`
+      +`<p class="sec grp">${esc(T3[S.lang].menuT)}</p><input class="srch" id="mq" type="search" placeholder="${esc(T3[S.lang].menuPh)}" value="${esc(S.mq||"")}" oninput="S.mq=this.value;menuSearch()"><div class="mfil" id="mfil"></div><div id="mres"></div>`
       +(D?`<p class="srcl">${esc(D.sources.menu)}</p>`:"");
     menuSearch();loadCent();
   }else if(S.tab===2){
     const m=new Date().getMonth()+1,dist=f=>f.m.length?Math.min(...f.m.map(x=>(x-m+12)%12)):99;
     const card=f=>`<div class="blk"><h3>${esc(f.n[S.lang])}</h3><p class="note">${esc(f.p[S.lang])}${sayBtn(f.n[S.lang]+". "+f.p[S.lang],S.lang)}</p>${f.hold?`<p class="note" style="color:var(--warn)">${esc(u.onHold)}</p>`:""}<div class="hrs" style="margin:0">${f.tel?`<span>${IC(ICP.phone)} ${f.tel}</span>`:""}${srcLink(f.key)}</div></div>`;
     const now=FEST.filter(f=>f.m.includes(m)),soon=FEST.filter(f=>!f.m.includes(m)&&dist(f)<=3).sort((a,b)=>dist(a)-dist(b)),rest=FEST.filter(f=>!now.includes(f)&&!soon.includes(f)).sort((a,b)=>dist(a)-dist(b));
-    L.innerHTML=holiHtml()+evHtml()+seoulHtml()+`<p class="sec">${esc(u.tabs2[1])}</p>`+(now.length?`<p class="sec">${esc(u.thisMonth)}</p>`+now.map(card).join(""):"")+(soon.length?`<p class="sec">${esc(u.next)}</p>`+soon.map(card).join(""):"")+`<p class="sec">${esc(u.later)}</p>`+rest.map(card).join("")+`<p class="note">${esc(u.exact)}</p>`+srcLine;
+    L.innerHTML=holiHtml()+evHtml()+seoulHtml()+`<p class="sec grp">${esc(u.tabs2[1])}</p>`+(now.length?`<p class="sec">${esc(u.thisMonth)}</p>`+now.map(card).join(""):"")+(soon.length?`<p class="sec">${esc(u.next)}</p>`+soon.map(card).join(""):"")+`<p class="sec">${esc(u.later)}</p>`+rest.map(card).join("")+`<p class="note">${esc(u.exact)}</p>`+srcLine;
   }else if(S.tab===6){
     // 대중교통 탭: 가까운 역 → 타는 방법 → 기후동행카드 단기권
     L.innerHTML=holiHtml()+`
@@ -2530,7 +2532,7 @@ const T9={en:{all:"All",seoulT:"Big festivals across Seoul",seoulN:"From Seoul's
  ko:{all:"전체",seoulT:"서울 곳곳의 큰 축제",seoulN:"서울시 문화행사 데이터 · 누르면 길 안내",more:"서울시 공식 행사 페이지도 보기"}};
 function seoulHtml(){
   const v=T9[S.lang],u3=T3[S.lang],st=STAYS[S.stay],td=todayStr(),list=(D&&D.seoul)||[];
-  return `<details class="fold"${FOLDOPEN.seoul?" open":""} ontoggle="FOLDOPEN.seoul=this.open"><summary><p class="sec" style="margin:0;flex:1">${esc(v.seoulT)}${list.length>1?` <span class="fold-n">${list.length}</span>`:""}</p></summary>`+(list.length?`<p class="note" style="margin:0 0 6px">${esc(v.seoulN)}</p>`+list.map((e,i)=>`<div class="ev"${e.lat?` onclick="focusSeoul(${i})" style="cursor:pointer"`:""}><span class="when">${esc(evRange(e.start,e.end))}</span>${e.start<=td?` <span class="chip in">${esc(u3.ongoing)}</span>`:""}
+  return `<details class="fold grp"${FOLDOPEN.seoul?" open":""} ontoggle="FOLDOPEN.seoul=this.open"><summary><p class="sec" style="margin:0;flex:1">${esc(v.seoulT)}${list.length>1?` <span class="fold-n">${list.length}</span>`:""}</p></summary>`+(list.length?`<p class="note" style="margin:0 0 6px">${esc(v.seoulN)}</p>`+list.map((e,i)=>`<div class="ev"${e.lat?` onclick="focusSeoul(${i})" style="cursor:pointer"`:""}><span class="when">${esc(evRange(e.start,e.end))}</span>${e.start<=td?` <span class="chip in">${esc(u3.ongoing)}</span>`:""}
       <h3>${esc(e.title)}</h3>${aiLine("event",e.title)}<p class="note" style="margin:0">${esc(e.gu)} · ${esc(evT(e.place))}${e.time?" · "+esc(evT(e.time)):""}</p>
       <div class="hrs"><span class="chip">${esc(T5[S.lang].outGu)}</span><span class="chip ${e.free==="무료"?"in":""}">${esc(e.free==="무료"?u3.free:u3.paid)}</span>${e.lat?`<span class="d" style="color:var(--navy);font-weight:700">${fmt(km(st,e))}</span>`+routeBtn(e.place,e.lat,e.lng):""}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(u3.more)}</a>`:""}</div></div>`).join(""):"")
     +`<p class="srcl"><a href="https://world.seoul.go.kr/category/news/events-announcements/" target="_blank" rel="noopener">${esc(v.more)} ↗</a></p></details>`;
@@ -3235,7 +3237,7 @@ const TGUIDE={en:{h:"Free guided walking tours (Seongbuk-gu)",d:"A free 2-hour w
     on:"이번 달에 운영해요.",off:"지금은 운영하지 않아요. 2026년 운영 기간은 4~11월(7~8월 제외)이에요.",more:"자세히 · 예약 안내",src:"출처: 성북구청 문화관광 누리집 「성북도보탐방」",
     c:[["성북동A 인문산책 코스","길상사에서 모임","수 14시 · 일 10시"],["성북동B 한양도성 코스","만해 산책공원에서 모임","일 14시"],["석관동 코스","돌곶이유래비에서 모임","수 · 토 10시"],["정릉 코스","흥천사에서 모임","토 14시"]]}};
 function guideTourHtml(){const g=TGUIDE[S.lang],[y,m]=todayStr().split("-").map(Number),on=y===2026&&m>=4&&m<=11&&m!==7&&m!==8;
-  return `<div class="blk gtour"><h3>${IC(ICP.walk)} ${esc(g.h)}</h3><p>${esc(g.d)}</p><p class="note">${esc(on?g.on:g.off)}</p>
+  return `<div class="blk gtour grp"><h3>${IC(ICP.walk)} ${esc(g.h)}</h3><p>${esc(g.d)}</p><p class="note">${esc(on?g.on:g.off)}</p>
     <table class="kvt">${g.c.map(([n,meet,t])=>`<tr><th>${esc(n)}</th><td>${esc(t)}<br><small>${esc(meet)}</small></td></tr>`).join("")}</table>
     <p class="note">${esc(g.when)}<br>${esc(g.how)}</p>
     <p><a href="https://www.sb.go.kr/tour/contents.do?key=76" target="_blank" rel="noopener">${esc(g.more)}</a></p><p class="srcl">${esc(g.src)}</p></div>`;}
