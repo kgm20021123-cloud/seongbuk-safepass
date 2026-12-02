@@ -500,7 +500,7 @@ body.night .sosbtn{animation:sospulse 1.6s ease-in-out infinite}
 /* 반나절 코스 */
 .course{background:var(--paper);border:1px solid var(--stone);border-radius:10px;padding:12px 14px;margin:10px 0}
 .course h3{margin:0 0 6px;font-family:var(--serif);font-size:16.5px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.course ol{margin:0;padding-left:20px}.course li{margin:3px 0;font-size:15px}.course .cm{display:inline-block;min-width:38px;color:var(--giwa-2);font-size:13.5px}
+.course ol{margin:0;padding-left:20px}.course li{margin:3px 0;font-size:15px}.course .cm{display:inline-block;min-width:38px;color:var(--giwa-2);font-size:13.5px}.course .cm.bus{min-width:0;margin-right:8px}
 .cr{margin:8px 0 10px;border-top:1px solid var(--stone);padding-top:4px}
 .cr summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--celadon);min-height:36px;display:flex;align-items:center}
 .cr p,.cr li{font-size:15px;line-height:1.6;margin:6px 0;overflow-wrap:anywhere}.cr ol{padding-left:20px;margin:6px 0}
@@ -2672,7 +2672,7 @@ const T12={
   onb:["Language & menu","Your stay","Taxi & directions","Today's weather","Tabs","SOS","Ask the guide"],
   onbB:["Change the language here. ☰ has text size, high contrast, Home and this guide again.","Your stay's name. Its address, your dates and Wi-Fi are listed below.","“Show to taxi driver” shows your stay's address large, in Korean.","Sky and temperature now. Tap “Details ▾” for the hourly forecast.","Sights, transport, daily life and public offices are split into these tabs. On a phone you can also swipe sideways.","Tap it if you are sick or in danger: call 112 · 119 · 1330 and see the nearest ER and pharmacy.","Ask anything here. “Seongbuk Guide” answers only from official documents."],
   onbTap:"Tap the screen or swipe to go on.",onbAgain:"Show the guide again",onbMan:"User guide",onbNext:"Next",onbSkip:"Skip",onbDone:"Start",
-  courseT:"Today's half-day course",courseRain:"Show indoor only",courseSun:"Include outdoor places",courseMap:"Show on map",courseHide:"Remove from map",courseCalc:"Finding walking routes…",courseTotal:"Total ≈{m} min walking",courseFood:"Snack stop",crT:"Why this course?",cwInRain:"Rain is forecast today (up to {p}%), so we picked mostly indoor places.",cwInDust:"Fine dust is '{lv}', so we picked mostly indoor places. Wear a mask between stops.",cwInPick:"This is the indoor course: only places you can see inside, whatever the weather.",cwOutRain:"This course mixes indoor and outdoor places. Rain is forecast (up to {p}%), so take an umbrella.",cwOutDust:"This course mixes indoor and outdoor places. Fine dust is '{lv}', so wear a mask.",cwGood:["No rain today and fine dust is '{lv}', so we included outdoor places too.", "No rain this {day} and fine dust is '{lv}'. We linked places you walk outside as well."],cwGoodN:["No rain today, so we included outdoor places too.", "No rain this {day}. We linked places you walk outside as well."],cwCold:"It drops to {t}°C, so dress warmly.",cwHot:"It reaches {t}°C, so bring water.",cwStart:["We change the starting point every day. Today you start at {name}, {m} min on foot from {from}.", "Today's start is {name}, a {m}-min walk from {from}."],cwFromS:"your stay",cwFromG:"Seongbuk-gu Office",cwLeg:["Every leg is within {max} min on foot. Longest: {a} → {b}.", "Even the longest walk takes just {max} min ({a} → {b})."],cwShut:"Places closed today ({day}) are left out: {names}.",cwHrs:"Open today {o}–{c}",cwSoon:"Closed from next month (months {m}), so now is the time to see it this year.",cwInDry:"Indoors, so the weather won't matter.",cwFood:"End with a break at {name} ({kind}), {m} min on foot from the last stop.",cwEv:"An event, “{t}”, is on today nearby, {m} min on foot from {stop}.",cwNote:"Hours and events can change. Please check before you go.",cwTheme:{"wall": "Today's course follows the Seoul City Wall, built in 1396. You meet it at {n} places.", "tomb": "This course visits two Joseon royal tombs.", "house": "This course links old homes of Seongbuk-dong: {n} hanok where writers and artists lived in the 1930s.", "museum": "Two indoor exhibitions in a row, so the weather won't matter."},
+  courseT:"Today's half-day course",courseRain:"Show indoor only",courseSun:"Include outdoor places",courseMap:"Show on map",courseHide:"Remove from map",courseCalc:"Finding walking routes…",courseTotal:"Total ≈{m} min walking",courseFood:"Snack stop",courseFar:"Go farther by bus · subway",courseNear:"Stay within walking distance",courseBus:"Bus · subway",courseTotalT:"≈{m} min walking + one bus/subway ride",courseEv:"Today's event",cwStartT:"Today you start by taking a bus or subway to {name}, {km} km from {from}. Check the way in a map app.",crT:"Why this course?",cwInRain:"Rain is forecast today (up to {p}%), so we picked mostly indoor places.",cwInDust:"Fine dust is '{lv}', so we picked mostly indoor places. Wear a mask between stops.",cwInPick:"This is the indoor course: only places you can see inside, whatever the weather.",cwOutRain:"This course mixes indoor and outdoor places. Rain is forecast (up to {p}%), so take an umbrella.",cwOutDust:"This course mixes indoor and outdoor places. Fine dust is '{lv}', so wear a mask.",cwGood:["No rain today and fine dust is '{lv}', so we included outdoor places too.", "No rain this {day} and fine dust is '{lv}'. We linked places you walk outside as well."],cwGoodN:["No rain today, so we included outdoor places too.", "No rain this {day}. We linked places you walk outside as well."],cwCold:"It drops to {t}°C, so dress warmly.",cwHot:"It reaches {t}°C, so bring water.",cwStart:["We change the starting point every day. Today you start at {name}, {m} min on foot from {from}.", "Today's start is {name}, a {m}-min walk from {from}."],cwFromS:"your stay",cwFromG:"Seongbuk-gu Office",cwLeg:["Every leg is within {max} min on foot. Longest: {a} → {b}.", "Even the longest walk takes just {max} min ({a} → {b})."],cwShut:"Places closed today ({day}) are left out: {names}.",cwHrs:"Open today {o}–{c}",cwSoon:"Closed from next month (months {m}), so now is the time to see it this year.",cwInDry:"Indoors, so the weather won't matter.",cwFood:"End with a break at {name} ({kind}), {m} min on foot from the last stop.",cwEv:"An event, “{t}”, is on today nearby, {m} min on foot from {stop}.",cwNote:"Hours and events can change. Please check before you go.",cwTheme:{"wall": "Today's course follows the Seoul City Wall, built in 1396. You meet it at {n} places.", "tomb": "This course visits two Joseon royal tombs.", "house": "This course links old homes of Seongbuk-dong: {n} hanok where writers and artists lived in the 1930s.", "museum": "Two indoor exhibitions in a row, so the weather won't matter."},
   fTitle:"Filter (estimated from the dish name — please ask staff to be sure)",fSpice:"Max spice",fPork:"No pork",fSea:"No seafood",fNut:"No nuts",
   tSpicy:"spicy",tPork:"pork",tSea:"seafood",tNut:"nuts",
   wrong:"Wrong info?",wrongT:"What's wrong?",wrongR:["Closed / moved","Wrong hours","Wrong location","Other"],wrongSend:"Send",thanks:"Thank you! (saved on this device only)",
@@ -2707,7 +2707,7 @@ const T12={
   onb:["语言和菜单","您的住宿","出租车和路线","今天的天气","标签页","SOS","问问向导"],
   onbB:["在这里切换语言。☰ 里有字体大小、高对比度、首页和再次查看本指南。","这是您住宿的名称。下面有地址、入住日期和Wi-Fi。","点“给出租车司机看”，会用韩语大字显示住宿地址。","现在的天空和气温。点“详情 ▾”可看逐时预报。","景点、交通、生活和政府机关的信息分在这些标签页里。手机上也可以左右滑动切换。","生病或遇到危险时请按它：可拨打112 · 119 · 1330，并显示最近的急诊室和药店。","有问题就在这里问。“城北向导”只根据官方资料回答。"],
   onbTap:"点屏幕或左右滑动进入下一步。",onbAgain:"再次查看使用指南",onbMan:"使用手册",onbNext:"下一步",onbSkip:"跳过",onbDone:"开始",
-  courseT:"今日半日路线",courseRain:"只看室内",courseSun:"也加入户外景点",courseMap:"在地图上查看",courseHide:"从地图上移除",courseCalc:"正在计算步行路线…",courseTotal:"步行共约{m}分钟",courseFood:"小吃站",crT:"为什么是这条路线？",cwInRain:"今天有雨（最高{p}%），所以主要选了室内景点。",cwInDust:"细颗粒物为“{lv}”，所以主要选了室内景点。途中请戴口罩。",cwInPick:"这是室内路线：只连起了不受天气影响、可在室内参观的地方。",cwOutRain:"这条路线包括室内和户外景点。今天有雨（最高{p}%），请带伞。",cwOutDust:"这条路线包括室内和户外景点。细颗粒物为“{lv}”，请戴口罩。",cwGood:["今天无雨，细颗粒物也是“{lv}”，所以也选了户外景点。", "{day}无雨，细颗粒物为“{lv}”，也连起了户外步行的地方。"],cwGoodN:["今天无雨，所以也选了户外景点。", "{day}无雨，也连起了户外步行的地方。"],cwCold:"气温低至{t}°C，请穿暖和些。",cwHot:"白天最高{t}°C，请带水。",cwStart:["每天更换起点。今天从{name}出发，距{from}步行{m}分钟。", "今天的起点是{name}，从{from}步行{m}分钟。"],cwFromS:"住处",cwFromG:"城北区厅",cwLeg:["每段步行都在{max}分钟以内。最长一段：{a} → {b}。", "最长的一段也只需步行{max}分钟（{a} → {b}）。"],cwShut:"今天（{day}）闭馆的地方已去掉：{names}。",cwHrs:"今天开放 {o}–{c}",cwSoon:"下个月起闭馆（{m}月），想今年去请趁现在。",cwInDry:"在室内，不受天气影响。",cwFood:"最后在{name}（{kind}）歇歇脚，离上一站步行{m}分钟。",cwEv:"今天附近有活动“{t}”，从{stop}步行{m}分钟。",cwNote:"开放时间和活动可能变动，出发前请再确认。",cwTheme:{"wall": "今天的路线沿着汉阳都城走，在{n}处与1396年修建的朝鲜都城相遇。", "tomb": "这条路线一并参观两座朝鲜王陵。", "house": "这条路线串起城北洞的老宅：{n}座20世纪30年代文人、艺术家住过的韩屋。", "museum": "连着两处室内展览，不受天气影响。"},
+  courseT:"今日半日路线",courseRain:"只看室内",courseSun:"也加入户外景点",courseMap:"在地图上查看",courseHide:"从地图上移除",courseCalc:"正在计算步行路线…",courseTotal:"步行共约{m}分钟",courseFood:"小吃站",courseFar:"乘公交·地铁去更远",courseNear:"只看步行范围",courseBus:"公交·地铁",courseTotalT:"步行约{m}分 + 乘一次公交/地铁",courseEv:"今日活动",cwStartT:"今天先乘公交或地铁到{name}，距{from}{km}公里。路线请在地图应用中查看。",crT:"为什么是这条路线？",cwInRain:"今天有雨（最高{p}%），所以主要选了室内景点。",cwInDust:"细颗粒物为“{lv}”，所以主要选了室内景点。途中请戴口罩。",cwInPick:"这是室内路线：只连起了不受天气影响、可在室内参观的地方。",cwOutRain:"这条路线包括室内和户外景点。今天有雨（最高{p}%），请带伞。",cwOutDust:"这条路线包括室内和户外景点。细颗粒物为“{lv}”，请戴口罩。",cwGood:["今天无雨，细颗粒物也是“{lv}”，所以也选了户外景点。", "{day}无雨，细颗粒物为“{lv}”，也连起了户外步行的地方。"],cwGoodN:["今天无雨，所以也选了户外景点。", "{day}无雨，也连起了户外步行的地方。"],cwCold:"气温低至{t}°C，请穿暖和些。",cwHot:"白天最高{t}°C，请带水。",cwStart:["每天更换起点。今天从{name}出发，距{from}步行{m}分钟。", "今天的起点是{name}，从{from}步行{m}分钟。"],cwFromS:"住处",cwFromG:"城北区厅",cwLeg:["每段步行都在{max}分钟以内。最长一段：{a} → {b}。", "最长的一段也只需步行{max}分钟（{a} → {b}）。"],cwShut:"今天（{day}）闭馆的地方已去掉：{names}。",cwHrs:"今天开放 {o}–{c}",cwSoon:"下个月起闭馆（{m}月），想今年去请趁现在。",cwInDry:"在室内，不受天气影响。",cwFood:"最后在{name}（{kind}）歇歇脚，离上一站步行{m}分钟。",cwEv:"今天附近有活动“{t}”，从{stop}步行{m}分钟。",cwNote:"开放时间和活动可能变动，出发前请再确认。",cwTheme:{"wall": "今天的路线沿着汉阳都城走，在{n}处与1396年修建的朝鲜都城相遇。", "tomb": "这条路线一并参观两座朝鲜王陵。", "house": "这条路线串起城北洞的老宅：{n}座20世纪30年代文人、艺术家住过的韩屋。", "museum": "连着两处室内展览，不受天气影响。"},
   fTitle:"筛选（根据菜名推测，请向店员确认）",fSpice:"最高辣度",fPork:"不含猪肉",fSea:"不含海鲜",fNut:"不含坚果",
   tSpicy:"辣",tPork:"猪肉",tSea:"海鲜",tNut:"坚果",
   wrong:"信息有误？",wrongT:"哪里有误？",wrongR:["已关闭 / 已搬迁","时间不对","位置不对","其他"],wrongSend:"提交",thanks:"谢谢！（仅保存在本设备）",
@@ -2742,7 +2742,7 @@ const T12={
   onb:["言語とメニュー","宿泊先","タクシーと道案内","今日の天気","タブ","SOS","ガイドに聞く"],
   onbB:["ここで言語を変えられます。☰ には文字サイズ・高コントラスト・ホーム・この案内をもう一度があります。","宿泊先の名前です。その下に住所・滞在日・Wi-Fiがあります。","「タクシーの運転手に見せる」を押すと、宿泊先の住所を韓国語で大きく表示します。","今の空模様と気温です。「▾」を押すと時間ごとの予報が見られます。","観光地・交通・生活・役所の情報をこのタブに分けています。スマホでは横にスワイプしても移動できます。","具合が悪いときや危ないときに押してください。112・119・1330への電話と、近くの救急室・薬局が出ます。","気になることはここで聞いてください。「城北ガイド」は公式資料だけをもとに答えます。"],
   onbTap:"画面を押すか横にスワイプすると次へ進みます。",onbAgain:"使い方をもう一度",onbMan:"利用マニュアル",onbNext:"次へ",onbSkip:"スキップ",onbDone:"はじめる",
-  courseT:"今日の半日コース",courseRain:"屋内だけ見る",courseSun:"屋外も入れて見る",courseMap:"地図で見る",courseHide:"地図から消す",courseCalc:"徒歩ルートを計算中…",courseTotal:"徒歩合計 約{m}分",courseFood:"ひと休み",crT:"なぜこのコース？",cwInRain:"今日は雨の予報（最大{p}%）なので、屋内で見られる場所を中心に選びました。",cwInDust:"PMが「{lv}」なので屋内中心に選びました。移動中はマスクを。",cwInPick:"屋内コースです。天気に関係なく中で見られる場所だけをつなぎました。",cwOutRain:"屋内と屋外の両方を入れたコースです。雨の予報（最大{p}%）があるので傘を。",cwOutDust:"屋内と屋外の両方を入れたコースです。PMが「{lv}」なのでマスクを。",cwGood:["今日は雨の予報がなく、PMも「{lv}」なので屋外の場所も選びました。", "{day}曜日は雨の予報がなく、PMも「{lv}」。外を歩く場所もつなぎました。"],cwGoodN:["今日は雨の予報がないので、屋外の場所も選びました。", "{day}曜日は雨の予報がありません。外を歩く場所もつなぎました。"],cwCold:"気温が{t}°Cまで下がるので暖かい服装で。",cwHot:"日中は{t}°Cまで上がるので水を。",cwStart:["出発点は毎日変わります。今日は{from}から歩いて{m}分の{name}から。", "今日の出発点は{name}。{from}から歩いて{m}分です。"],cwFromS:"宿",cwFromG:"城北区庁",cwLeg:["区間はどれも徒歩{max}分以内。いちばん長いのは {a} → {b}。", "いちばん長い区間でも徒歩{max}分（{a} → {b}）。"],cwShut:"今日（{day}）休みの場所は外しました：{names}。",cwHrs:"今日 {o}–{c} 開館",cwSoon:"来月から休館（{m}月）。今年見るなら今のうちに。",cwInDry:"屋内なので天気を気にせず見られます。",cwFood:"最後は{name}（{kind}）でひと休み。前の場所から歩いて{m}分。",cwEv:"今日近くで「{t}」が開かれています。{stop}から歩いて{m}分。",cwNote:"開館時間・行事は変わることがあります。行く前にもう一度確認を。",cwTheme:{"wall": "今日は漢陽都城に沿うコース。1396年築の朝鮮の都城に{n}か所で出会います。", "tomb": "朝鮮王陵2か所をあわせて巡るコースです。", "house": "城北洞の旧宅をつなぐコース。1930年代の文人・芸術家が暮らした韓屋{n}軒を歩いて巡ります。", "museum": "屋内展示2か所をつなぎ、天気を気にせず回れるコースです。"},
+  courseT:"今日の半日コース",courseRain:"屋内だけ見る",courseSun:"屋外も入れて見る",courseMap:"地図で見る",courseHide:"地図から消す",courseCalc:"徒歩ルートを計算中…",courseTotal:"徒歩合計 約{m}分",courseFood:"ひと休み",courseFar:"バス・地下鉄で遠くへ",courseNear:"歩ける範囲だけ",courseBus:"バス・地下鉄",courseTotalT:"徒歩約{m}分 + バス・地下鉄1回",courseEv:"今日のイベント",cwStartT:"今日はバスか地下鉄で{name}まで行ってスタート。{from}から{km} kmです。行き方は地図アプリで確認してください。",crT:"なぜこのコース？",cwInRain:"今日は雨の予報（最大{p}%）なので、屋内で見られる場所を中心に選びました。",cwInDust:"PMが「{lv}」なので屋内中心に選びました。移動中はマスクを。",cwInPick:"屋内コースです。天気に関係なく中で見られる場所だけをつなぎました。",cwOutRain:"屋内と屋外の両方を入れたコースです。雨の予報（最大{p}%）があるので傘を。",cwOutDust:"屋内と屋外の両方を入れたコースです。PMが「{lv}」なのでマスクを。",cwGood:["今日は雨の予報がなく、PMも「{lv}」なので屋外の場所も選びました。", "{day}曜日は雨の予報がなく、PMも「{lv}」。外を歩く場所もつなぎました。"],cwGoodN:["今日は雨の予報がないので、屋外の場所も選びました。", "{day}曜日は雨の予報がありません。外を歩く場所もつなぎました。"],cwCold:"気温が{t}°Cまで下がるので暖かい服装で。",cwHot:"日中は{t}°Cまで上がるので水を。",cwStart:["出発点は毎日変わります。今日は{from}から歩いて{m}分の{name}から。", "今日の出発点は{name}。{from}から歩いて{m}分です。"],cwFromS:"宿",cwFromG:"城北区庁",cwLeg:["区間はどれも徒歩{max}分以内。いちばん長いのは {a} → {b}。", "いちばん長い区間でも徒歩{max}分（{a} → {b}）。"],cwShut:"今日（{day}）休みの場所は外しました：{names}。",cwHrs:"今日 {o}–{c} 開館",cwSoon:"来月から休館（{m}月）。今年見るなら今のうちに。",cwInDry:"屋内なので天気を気にせず見られます。",cwFood:"最後は{name}（{kind}）でひと休み。前の場所から歩いて{m}分。",cwEv:"今日近くで「{t}」が開かれています。{stop}から歩いて{m}分。",cwNote:"開館時間・行事は変わることがあります。行く前にもう一度確認を。",cwTheme:{"wall": "今日は漢陽都城に沿うコース。1396年築の朝鮮の都城に{n}か所で出会います。", "tomb": "朝鮮王陵2か所をあわせて巡るコースです。", "house": "城北洞の旧宅をつなぐコース。1930年代の文人・芸術家が暮らした韓屋{n}軒を歩いて巡ります。", "museum": "屋内展示2か所をつなぎ、天気を気にせず回れるコースです。"},
   fTitle:"絞り込み（料理名からの推定です。お店の人に確認してください）",fSpice:"辛さの上限",fPork:"豚肉なし",fSea:"魚介なし",fNut:"ナッツなし",
   tSpicy:"辛い",tPork:"豚肉",tSea:"魚介",tNut:"ナッツ",
   wrong:"情報がちがう？",wrongT:"どこがちがいますか？",wrongR:["閉店・移転","時間がちがう","場所がちがう","その他"],wrongSend:"送る",thanks:"ありがとうございます！（この端末にだけ保存）",
@@ -2777,7 +2777,7 @@ const T12={
   onb:["언어와 메뉴","내 숙소","택시 · 길찾기","오늘 날씨","탭","SOS","길잡이에게 묻기"],
   onbB:["언어는 여기서 바꿔요. ☰ 에는 글자 크기 · 고대비 · 홈으로 · 사용법 다시 보기가 있어요.","숙소 이름이에요. 아래에 주소 · 머무는 기간 · 와이파이가 있어요.","「택시 기사에게 보여 주기」를 누르면 숙소 주소를 한국어로 크게 보여 줘요.","지금 하늘과 기온이에요. 「자세히 ▾」를 누르면 시간별 날씨가 나와요.","관광지 · 교통 · 생활 · 관공서 정보가 이 탭에 나뉘어 있어요. 휴대전화에서는 화면을 옆으로 밀어도 넘어가요.","아프거나 위험할 때 누르세요. 112 · 119 · 1330 전화와 가까운 응급실 · 약국이 나와요.","궁금한 것은 여기서 물어보세요. 「성북 길잡이」가 공식 자료로만 답해요."],
   onbTap:"화면을 누르거나 옆으로 밀면 다음 장으로 넘어가요.",onbAgain:"사용법 다시 보기",onbMan:"이용 매뉴얼",onbNext:"다음",onbSkip:"건너뛰기",onbDone:"시작하기",
-  courseT:"오늘의 반나절 코스",courseRain:"실내만 보기",courseSun:"야외까지 넓혀 보기",courseMap:"지도에서 보기",courseHide:"지도에서 지우기",courseCalc:"길을 계산하는 중…",courseTotal:"총 걸어서 약 {m}분",courseFood:"쉬어 가기",crT:"왜 이 코스?",cwInRain:"오늘 비 소식(최대 {p}%)이 있어 실내에서 볼 수 있는 곳 위주로 골랐어요.",cwInDust:"미세먼지가 '{lv}'이라 실내 위주로 골랐어요. 옮겨 다닐 때는 마스크를 쓰세요.",cwInPick:"실내 코스예요. 날씨와 상관없이 안에서 둘러볼 수 있는 곳만 이었어요.",cwOutRain:"실내 · 야외를 모두 넣은 코스예요. 오늘 비 소식(최대 {p}%)이 있으니 우산을 챙기세요.",cwOutDust:"실내 · 야외를 모두 넣은 코스예요. 미세먼지가 '{lv}'이니 마스크를 쓰세요.",cwGood:["오늘은 비 소식이 없고 미세먼지도 '{lv}'이라 야외까지 넓게 골랐어요.", "{day}요일은 비 소식이 없고 미세먼지도 '{lv}'이에요. 바깥을 걷는 곳까지 함께 이었어요."],cwGoodN:["오늘은 비 소식이 없어 야외까지 넓게 골랐어요.", "{day}요일은 비 소식이 없어요. 바깥을 걷는 곳까지 함께 이었어요."],cwCold:"기온이 {t}°C까지 내려가니 따뜻하게 입으세요.",cwHot:"한낮에는 {t}°C까지 오르니 물을 챙기세요.",cwStart:["매일 출발점을 바꿔요. 오늘은 {from}에서 걸어서 {m}분 걸리는 {name}부터예요.", "오늘은 {name}에서 출발해요. {from}에서 걸어서 {m}분 거리예요."],cwFromS:"숙소",cwFromG:"성북구청",cwLeg:["곳과 곳 사이는 모두 걸어서 {max}분 안이에요. 가장 긴 구간: {a} → {b}.", "가장 오래 걷는 구간도 {max}분이면 돼요 ({a} → {b})."],cwShut:"오늘({day}) 쉬는 곳은 뺐어요: {names}.",cwHrs:"오늘 {o}–{c} 운영",cwSoon:"다음 달부터 쉬어요({m}월 휴관). 올해 보려면 지금이 좋아요.",cwInDry:"실내라 날씨 걱정 없이 볼 수 있어요.",cwFood:"마지막엔 {name}({kind})에서 쉬어 가요. 앞 장소에서 걸어서 {m}분이에요.",cwEv:"근처에서 오늘 「{t}」 행사가 열려요. {stop}에서 걸어서 {m}분이에요.",cwNote:"운영 시간 · 행사는 바뀔 수 있어요. 가기 전에 한 번 더 확인해 주세요.",cwTheme:{"wall": "오늘은 한양도성을 따라가는 코스예요. 1396년에 쌓은 조선의 도성을 {n}곳에서 만나요.", "tomb": "조선 왕릉 두 곳을 함께 둘러보는 코스예요.", "house": "성북동 옛집을 잇는 코스예요. 1930년대 문인 · 예술가가 살던 한옥 {n}곳을 걸어서 봐요.", "museum": "실내 전시 두 곳을 이어, 날씨 걱정 없이 둘러보는 코스예요."},
+  courseT:"오늘의 반나절 코스",courseRain:"실내만 보기",courseSun:"야외까지 넓혀 보기",courseMap:"지도에서 보기",courseHide:"지도에서 지우기",courseCalc:"길을 계산하는 중…",courseTotal:"총 걸어서 약 {m}분",courseFood:"쉬어 가기",courseFar:"대중교통으로 더 멀리",courseNear:"걸어서 갈 곳만",courseBus:"대중교통",courseTotalT:"걸어서 약 {m}분 + 대중교통 한 번",courseEv:"오늘 행사",cwStartT:"오늘은 버스나 지하철로 {name}까지 가서 시작해요. {from}에서 {km} km 떨어져 있어요. 가는 길은 지도 앱으로 확인해 주세요.",crT:"왜 이 코스?",cwInRain:"오늘 비 소식(최대 {p}%)이 있어 실내에서 볼 수 있는 곳 위주로 골랐어요.",cwInDust:"미세먼지가 '{lv}'이라 실내 위주로 골랐어요. 옮겨 다닐 때는 마스크를 쓰세요.",cwInPick:"실내 코스예요. 날씨와 상관없이 안에서 둘러볼 수 있는 곳만 이었어요.",cwOutRain:"실내 · 야외를 모두 넣은 코스예요. 오늘 비 소식(최대 {p}%)이 있으니 우산을 챙기세요.",cwOutDust:"실내 · 야외를 모두 넣은 코스예요. 미세먼지가 '{lv}'이니 마스크를 쓰세요.",cwGood:["오늘은 비 소식이 없고 미세먼지도 '{lv}'이라 야외까지 넓게 골랐어요.", "{day}요일은 비 소식이 없고 미세먼지도 '{lv}'이에요. 바깥을 걷는 곳까지 함께 이었어요."],cwGoodN:["오늘은 비 소식이 없어 야외까지 넓게 골랐어요.", "{day}요일은 비 소식이 없어요. 바깥을 걷는 곳까지 함께 이었어요."],cwCold:"기온이 {t}°C까지 내려가니 따뜻하게 입으세요.",cwHot:"한낮에는 {t}°C까지 오르니 물을 챙기세요.",cwStart:["매일 출발점을 바꿔요. 오늘은 {from}에서 걸어서 {m}분 걸리는 {name}부터예요.", "오늘은 {name}에서 출발해요. {from}에서 걸어서 {m}분 거리예요."],cwFromS:"숙소",cwFromG:"성북구청",cwLeg:["곳과 곳 사이는 모두 걸어서 {max}분 안이에요. 가장 긴 구간: {a} → {b}.", "가장 오래 걷는 구간도 {max}분이면 돼요 ({a} → {b})."],cwShut:"오늘({day}) 쉬는 곳은 뺐어요: {names}.",cwHrs:"오늘 {o}–{c} 운영",cwSoon:"다음 달부터 쉬어요({m}월 휴관). 올해 보려면 지금이 좋아요.",cwInDry:"실내라 날씨 걱정 없이 볼 수 있어요.",cwFood:"마지막엔 {name}({kind})에서 쉬어 가요. 앞 장소에서 걸어서 {m}분이에요.",cwEv:"근처에서 오늘 「{t}」 행사가 열려요. {stop}에서 걸어서 {m}분이에요.",cwNote:"운영 시간 · 행사는 바뀔 수 있어요. 가기 전에 한 번 더 확인해 주세요.",cwTheme:{"wall": "오늘은 한양도성을 따라가는 코스예요. 1396년에 쌓은 조선의 도성을 {n}곳에서 만나요.", "tomb": "조선 왕릉 두 곳을 함께 둘러보는 코스예요.", "house": "성북동 옛집을 잇는 코스예요. 1930년대 문인 · 예술가가 살던 한옥 {n}곳을 걸어서 봐요.", "museum": "실내 전시 두 곳을 이어, 날씨 걱정 없이 둘러보는 코스예요."},
   fTitle:"거르기 (메뉴 이름으로 추정 — 꼭 가게에 확인하세요)",fSpice:"맵기 최대",fPork:"돼지고기 없음",fSea:"해산물 없음",fNut:"견과류 없음",
   tSpicy:"매움",tPork:"돼지고기",tSea:"해산물",tNut:"견과류",
   wrong:"정보가 틀렸어요",wrongT:"무엇이 틀렸나요?",wrongR:["문을 닫음 / 옮김","시간이 다름","위치가 다름","기타"],wrongSend:"보내기",thanks:"고마워요! (이 기기에만 저장돼요)",
@@ -3131,31 +3131,56 @@ function hideBanner(id){const s=lsGet("sp_banner_off",{});s[id]=nowK().date;lsSe
 
 // ---------- 오늘의 반나절 코스 ----------
 // 규칙은 여기만 고치면 됨
-const COURSE={stops:3,maxLegMin:25,food:true,startPick:4,evMin:10};
+// nextPick: 다음 장소는 가까운 몇 곳 가운데 하나 · foodMin/foodPick: 간식집은 마지막 장소에서 걸어서 몇 분 안의 가까운 몇 곳 가운데 하나
+// evStopMin: 오늘 행사가 코스 장소에서 걸어서 이 분 안이면 한 곳으로 넣음 · evMin: 「왜 이 코스?」에 근처 행사로 적는 거리
+const COURSE={stops:3,maxLegMin:25,food:true,nextPick:3,foodMin:15,foodPick:5,evStopMin:15,evMin:10,light:["cafe","bake","snack"]};
 // 날짜 · 숙소로 정하는 수: 같은 날 같은 숙소면 누가 몇 번 열어도 같은 코스 · 같은 문장
 function courseSeed(){let h=7;for(const ch of todayStr()+S.stay)h=(h*31+ch.charCodeAt(0))>>>0;return h;}
-function courseDay(){return new Date(todayStr()+"T12:00:00+09:00");}
+// 코스 고르기용: 날짜가 하루만 달라도 크게 달라지게 섞음(FNV + 뒤섞기). k 로 고르는 자리마다 다른 수
+function cSeed(ds,k){let h=2166136261;for(const ch of ds+"|"+S.stay+"|"+k){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}
+  h^=h>>>15;h=Math.imul(h,0x2c1b3c6d)>>>0;h^=h>>>12;return h>>>0;}
+function courseDay(ds){return new Date((ds||todayStr())+"T12:00:00+09:00");}
 // 오늘 쉬는 곳: 계절 휴관 달이거나, 쉬는 요일이 분명한 곳(closedExplicit)의 그 요일. 운영 시간 미기재는 쉬는 것으로 보지 않는다
 function spotShut(s,d){return !!(s.closedMonths&&s.closedMonths.includes(d.getMonth()+1))||!!(s.closedExplicit&&s.hrs&&typeof s.hrs==="object"&&!s.hrs[d.getDay()]);}
-function makeCourse(indoor){
-  const st=STAYS[S.stay],day=courseDay(),all=SPOTS.filter(s=>s.lat&&!s.nc&&(indoor?s.indoor:true));
+// 간식집 후보: 먹거리(FOOD) + 구청이 고른 가게 중 카페 · 빵 · 분식(GOOD, 이름은 한국어 원문 → 다른 언어는 로마자 덧붙임)
+function courseFoods(){const t=TGOOD[S.lang]||TGOOD.en,have=new Set(FOOD.map(f=>f.ko));
+  return [...FOOD.map(f=>({name:nm(f),ko:f.ko,lat:f.lat,lng:f.lng,f})),
+    ...GOOD.filter(g=>COURSE.light.includes(g.k)&&!have.has(g.ko)).map(g=>({name:showKo()?g.ko:`${g.ko} (${roman(g.ko)})`,ko:g.ko,lat:g.lat,lng:g.lng,f:{k:{ko:TGOOD.ko.kind[g.k],[S.lang]:t.kind[g.k]}}}))];}
+// far: 「대중교통으로 더 멀리」 — 첫 장소를 걸어서 못 가는 성북구 안 관광지에서 고르고(그 구간만 버스 · 지하철, 분은 지어내지 않음), 나머지는 그 근처를 걸어서
+// ds: 날짜(기본 오늘). 출발점은 숙소마다 정한 순서로 날마다 하나씩 돌아가며(이웃한 두 날은 늘 다름), 나머지는 날짜로 섞어 고름
+function makeCourse(indoor,far,ds){
+  ds=ds||todayStr();const st=STAYS[S.stay],day=courseDay(ds),dayN=Math.floor(Date.parse(ds)/864e5),all=SPOTS.filter(s=>s.lat&&!s.nc&&(indoor?s.indoor:true));
   const shut=all.filter(s=>spotShut(s,day)),pool=all.filter(s=>!shut.includes(s));
   const near=(cur,used)=>pool.filter(s=>!used.includes(s)).map(s=>({s,d:km(cur,s)})).sort((a,b)=>a.d-b.d);
-  const route=[];let cur=st;
-  // 출발점: 걸어갈 만한 가까운 곳 몇 개 가운데 날짜로 하나
-  const first=near(st,[]),ok=first.filter(x=>walkMin(x.d)<=COURSE.maxLegMin),cand=(ok.length?ok:first).slice(0,COURSE.startPick);
-  if(cand.length){route.push(cand[courseSeed()%cand.length].s);cur=route[0];}
-  while(route.length<COURSE.stops){const l=near(cur,route),c=l.find(x=>walkMin(x.d)<=COURSE.maxLegMin)||l[0];if(!c)break;route.push(c.s);cur=c.s;}
-  const stops=route.map(s=>({name:nm(s),ko:s.ko,lat:s.lat,lng:s.lng,spot:s}));
-  if(COURSE.food&&FOOD.length){const f=FOOD.map(f=>({f,d:km(cur,f)})).sort((a,b)=>a.d-b.d)[0];if(f)stops.push({name:nm(f.f),ko:f.f.ko,lat:f.f.lat,lng:f.f.lng,food:true,f:f.f});}
-  let prev=st,total=0;stops.forEach(s=>{s.min=walkMin(km(prev,s));total+=s.min;prev=s;});
-  return {stops,total,day,shut:shut.filter(s=>walkMin(km(st,s))<=COURSE.maxLegMin*2)};
+  const pickOf=(arr,k)=>arr.length?arr[cSeed(ds,k)%arr.length].s:null;
+  const rot=(arr,k)=>{if(!arr.length)return null;const o=arr.slice().sort((x,y)=>cSeed("",k+x.s.ko)-cSeed("",k+y.s.ko));return o[dayN%o.length].s;};
+  const walkOk=d=>walkMin(d)<=COURSE.maxLegMin,route=[];let cur=st,transit=false;
+  // 출발점: 걷기 = 걸어서 25분 안 전부 · 대중교통 = 그보다 먼 곳 중 근처에 걸어서 갈 다음 장소가 있는 곳
+  const first=near(st,[]),walkable=first.filter(x=>walkOk(x.d)),farAll=first.filter(x=>!walkOk(x.d)),
+    farOnes=farAll.filter(x=>pool.some(o=>o!==x.s&&walkOk(km(x.s,o))));
+  const fc=farOnes.length?farOnes:farAll,cand=far&&fc.length?fc:(walkable.length?walkable:first.slice(0,4));transit=far&&fc.length>0;
+  const s0=rot(cand,far?"t":"w");if(s0){route.push(s0);cur=s0;}
+  // 다음 장소: 걸어서 25분 안의 가까운 3곳 가운데 하나. 25분 안에 없으면 장소를 덜 넣음(먼 길을 걷게 하지 않음)
+  while(route.length&&route.length<COURSE.stops){const ok=near(cur,route).filter(x=>walkOk(x.d)).slice(0,COURSE.nextPick);
+    const c=pickOf(ok,"b"+route.length);if(!c)break;route.push(c);cur=c;}
+  const stops=route.map((s,i)=>({name:nm(s),ko:s.ko,lat:s.lat,lng:s.lng,spot:s,transit:i===0&&transit}));
+  // 오늘 행사: 3일 이하로 짧게 열리는 행사만(몇 달짜리는 실제로는 특정 요일 · 시간에만 열려 하루 코스에 넣기 어려움 → 「왜 이 코스?」에만 적음)
+  const evs=(D&&D.evLive&&D.events||[]).filter(e=>e.lat&&e.lng&&e.start<=ds&&e.end>=ds&&(Date.parse(e.end)-Date.parse(e.start))/864e5<=2);let eb=null;
+  evs.forEach(e=>stops.forEach((s,i)=>{const m=walkMin(km(s,e));if(m<=COURSE.evStopMin&&(!eb||m<eb.m))eb={e,i,m};}));
+  if(eb)stops.splice(eb.i+1,0,{name:evName(eb.e.title).t,ko:eb.e.title,lat:eb.e.lat,lng:eb.e.lng,ev:eb.e});
+  // 간식집: 마지막 곳에서 걸어서 15분 안의 가까운 5곳 가운데 날마다 돌아가며. 코스 장소와 같은 자리(50 m 안)는 뺌(예: 이태준 가옥 = 수연산방)
+  if(COURSE.food&&stops.length){const last=stops[stops.length-1],fs=courseFoods().filter(f=>!stops.some(s=>km(s,f)<.05)).map(f=>({s:f,d:km(last,f)})).sort((a,b)=>a.d-b.d);
+    const ok=fs.filter(x=>walkMin(x.d)<=COURSE.foodMin).slice(0,COURSE.foodPick),f=rot(ok.length?ok:fs.slice(0,1),"f");
+    if(f)stops.push({...f,food:true});}
+  let prev=st,total=0;stops.forEach(s=>{s.min=s.transit?null:walkMin(km(prev,s));if(s.transit)s.km=km(prev,s);else total+=s.min;prev=s;});
+  return {stops,total,day,far:transit,first:route[0]&&route[0].ko,food:(stops.find(s=>s.food)||{}).ko,
+    shut:shut.filter(s=>walkMin(km(st,s))<=COURSE.maxLegMin*2)};
 }
 // 「왜 이 코스?」: 미리 써 둔 문장에 오늘 자료(날씨 · 요일 · 운영 시간 · 거리 · 행사)를 채운다. 지어내는 말 없음
 function courseWhy(c){
   const v=V(),seed=courseSeed(),pick=(a,k)=>a[(seed+k)%a.length],day=c.day,dn=T2[S.lang].dayN[day.getDay()];
   const f=(t,o)=>t.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m),E=o=>Object.fromEntries(Object.entries(o).map(([k,x])=>[k,esc(String(x))]));
-  const P=[],spots=c.stops.filter(s=>!s.food);
+  const P=[],spots=c.stops.filter(s=>s.spot);   // 관광지만 (오늘 행사 · 간식집 빼고)
   // ① 날씨
   try{if(S.w!=="live"||LIVE){const x=wxCalc(),rain=x.rainH.length>0,dust=x.dg>=3,lv=x.dg?x.w.lv[x.dg]:"";
     let t=S.courseIndoor?(rain?f(v.cwInRain,{p:x.pmax}):dust?f(v.cwInDust,{lv}):v.cwInPick)
@@ -3163,7 +3188,9 @@ function courseWhy(c){
     if(x.tmin<=0)t+=" "+f(v.cwCold,{t:String(x.tmin).replace("-","−")});else if(x.tmax>=30)t+=" "+f(v.cwHot,{t:x.tmax});
     P.push(`<p>${esc(t)}</p>`);}}catch(e){}
   // ② 출발점 · 주제
-  if(spots.length)P.push(`<p>${f(esc(pick(v.cwStart,1)),E({name:spots[0].name,m:spots[0].min,from:S.stay==="G"?v.cwFromG:v.cwFromS}))}</p>`);
+  const from=S.stay==="G"?v.cwFromG:v.cwFromS;
+  if(spots.length)P.push(`<p>${spots[0].transit?f(esc(v.cwStartT),E({name:spots[0].name,km:spots[0].km.toFixed(1),from}))
+    :f(esc(pick(v.cwStart,1)),E({name:spots[0].name,m:spots[0].min,from}))}</p>`);
   const cnt={};spots.forEach(s=>{const g=s.spot.tag;if(g)cnt[g]=(cnt[g]||0)+1;});
   const th=Object.keys(cnt).find(g=>cnt[g]>=2);if(th)P.push(`<p><b>${esc(f(v.cwTheme[th],{n:cnt[th]}))}</b></p>`);
   // ③ 장소마다 볼거리 + 오늘 운영 시간 · 계절 휴관 · 실내
@@ -3175,7 +3202,8 @@ function courseWhy(c){
     if(sp.indoor&&bad)add.push(v.cwInDry);
     return `<li><b>${esc(s.name)}</b> ${esc((sp.why&&sp.why[S.lang])||"")}${add.length?`<small>${esc(add.join(" · "))}</small>`:""}</li>`;}).join("")}</ol>`);
   // ④ 걷는 길 · 오늘 쉬는 곳
-  if(spots.length>=2){let mx=0,a="",b="";for(let i=1;i<spots.length;i++)if(spots[i].min>mx){mx=spots[i].min;a=spots[i-1].name;b=spots[i].name;}
+  const legs=c.stops.filter(s=>!s.food);   // 걸어서 가는 구간 중 가장 긴 곳 (대중교통 구간 · 간식집 구간은 뺌)
+  if(legs.length>=2){let mx=0,a="",b="";for(let i=1;i<legs.length;i++)if(legs[i].min>mx){mx=legs[i].min;a=legs[i-1].name;b=legs[i].name;}
     P.push(`<p>${f(esc(pick(v.cwLeg,2)),E({max:mx,a,b}))}</p>`);}
   if(c.shut.length)P.push(`<p>${f(esc(v.cwShut),E({day:dn,names:c.shut.map(nm).join(", ")}))}</p>`);
   // ⑤ 쉬어 가기 · 근처 오늘 행사 (좌표가 있는 성북구 행사만)
@@ -3188,7 +3216,7 @@ function courseWhy(c){
 }
 const CW={};   // 구간(출발>도착) → 틈길 도보 분. 「지도에서 보기」로 받으면 목록 숫자도 이 값으로
 const legK=(a,b)=>ll6(a)+">"+ll6(b);
-function courseReal(c){let prev=STAYS[S.stay],t=0;c.stops.forEach(s=>{const w=CW[legK(prev,s)];if(w)s.min=w;t+=s.min;prev=s;});c.total=t;return c;}
+function courseReal(c){let prev=STAYS[S.stay],t=0;c.stops.forEach(s=>{if(!s.transit){const w=CW[legK(prev,s)];if(w)s.min=w;t+=s.min;}prev=s;});c.total=t;return c;}
 // 성북구 무료 해설 도보탐방 — 성북구청 문화관광 누리집 「성북도보탐방」에 적힌 2026년 일정만 (해설은 한국어만)
 const TGUIDE={en:{h:"Free guided walking tours (Seongbuk-gu)",d:"A free 2-hour walk with a guide, run by Seongbuk-gu. Guiding is in Korean only.",
     when:"Apr–Nov 2026 (not Jul–Aug) · Wed, Sat, Sun · 10:00 and 14:00",how:"3–10 people · book at least 3 days ahead on the Seoul public reservation site · Questions 02-2241-2657",
@@ -3218,10 +3246,13 @@ const TSBL={en:{h:"More from Seongbuk-gu Office (Korean)",map:"Tourist maps (PDF
 function sbLinksHtml(){const t=TSBL[S.lang],a=(u,x)=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(x)}</a></li>`;
   return `<div class="blk"><h3>${esc(t.h)}</h3><ul>${a("https://www.sb.go.kr/tour/contents.do?key=79",t.map)}${a("https://www.sb.go.kr/site/tour/sb_vr/index.html",t.vr)}</ul></div>`;}
 function courseHtml(){
-  const v=V(),bad=eff()!=="good";if(S.courseIndoor==null)S.courseIndoor=bad;const c=courseReal(makeCourse(S.courseIndoor));if(!c.stops.length)return "";
-  return `<div class="course"><h3>${IC(ICP.walk)} ${esc(v.courseT)} <button type="button" class="seg-mini" onclick="S.courseIndoor=!S.courseIndoor;renderList()">${esc(S.courseIndoor?v.courseSun:v.courseRain)}</button></h3>
-    <ol>${c.stops.map(s=>`<li><span class="cm">+${s.min}′</span>${esc(s.name)}${s.food?` <span class="chip">${esc(v.courseFood)}</span>`:""}</li>`).join("")}</ol>
-    <p class="note">${esc(v.courseTotal.replace("{m}",c.total))}</p>${courseWhy(c)}<button type="button" class="act-sub course-go wgo" aria-expanded="false" onclick="drawCourse(this)">${esc(courseObjs.length?v.courseHide:v.courseMap)}</button></div>`;
+  const v=V(),bad=eff()!=="good";if(S.courseIndoor==null)S.courseIndoor=bad;const c=courseReal(makeCourse(S.courseIndoor,S.courseFar));if(!c.stops.length)return "";
+  // 버튼 두 개: 실내 ↔ 야외까지, 걸어서 ↔ 대중교통까지 (글자는 누르면 바뀔 쪽). 바꾸면 지도에 그려 둔 코스는 지움
+  const tg=(k,t)=>`<button type="button" class="seg-mini" onclick="S.${k}=!S.${k};if(courseObjs.length)clearCourse();renderList()">${esc(t)}</button>`;
+  return `<div class="course"><h3>${IC(ICP.walk)} ${esc(v.courseT)} ${tg("courseIndoor",S.courseIndoor?v.courseSun:v.courseRain)} ${tg("courseFar",S.courseFar?v.courseNear:v.courseFar)}</h3>
+    <ol>${c.stops.map(s=>`<li>${s.transit?`<span class="cm bus">${esc(v.courseBus)}</span>${esc(s.name)} <small>${s.km.toFixed(1)} km</small> ${routeBtn(s.ko,s.lat,s.lng)}`
+      :`<span class="cm">+${s.min}′</span>${esc(s.name)}`}${s.food?` <span class="chip">${esc(v.courseFood)}</span>`:""}${s.ev?` <span class="chip">${esc(v.courseEv)}</span>`:""}</li>`).join("")}</ol>
+    <p class="note">${esc((c.far?v.courseTotalT:v.courseTotal).replace("{m}",c.total))}</p>${courseWhy(c)}<button type="button" class="act-sub course-go wgo" aria-expanded="false" onclick="drawCourse(this)">${esc(courseObjs.length?v.courseHide:v.courseMap)}</button></div>`;
 }
 // 「지도에서 보기」 ↔ 「지도에서 지우기」: 지도에 코스가 실제로 있는지(courseObjs)로 글자를 맞춤
 function courseBtnSync(){const b=document.querySelector("#list .course-go");if(b)b.textContent=courseObjs.length?V().courseHide:V().courseMap;}
@@ -3230,21 +3261,22 @@ function clearCourse(){courseSeq++;courseObjs.forEach(o=>o.setMap(null));courseO
   if(DOCKKEY==="course")dockMap(null);courseBtnSync();}
 let courseObjs=[];
 let courseSeq=0;
-const cpin=(i,s,m)=>`<div class="cpin"><b>${i+1}</b>${esc(s.name)}<small>+${m}′</small></div>`;
+const cpin=(i,s,m)=>`<div class="cpin"><b>${i+1}</b>${esc(s.name)}<small>${m==null?esc(V().courseBus):`+${m}′`}</small></div>`;   // m 없음 = 대중교통 구간
 // 숙소 → 1 → 2 … 구간마다 /api/walk(틈길)로 실제 길을 받아 도로를 따라 그림. 받기 전에는 번호 핀 + 「길을 계산하는 중…」만
 // (직선 임시선은 길을 가로질러 헷갈려서 없앰), 끝내 못 받은 구간만 점선 직선. 버튼을 다시 누르면 지도에서 지움
 function drawCourse(btn){if(!map)return;
   if(btn&&courseObjs.length){clearCourse();return;}
   if(btn&&matchMedia("(max-width:950px)").matches){const host=btn.closest(".course");dockMap(host,"course");btn.setAttribute("aria-expanded","true");}
   routeObjs.forEach(o=>o.setMap(null));routeObjs=[];
-  courseObjs.forEach(o=>o.setMap(null));courseObjs=[];const c=courseReal(makeCourse(S.courseIndoor)),st=STAYS[S.stay],seq=++courseSeq,v=V();
+  courseObjs.forEach(o=>o.setMap(null));courseObjs=[];const c=courseReal(makeCourse(S.courseIndoor,S.courseFar)),st=STAYS[S.stay],seq=++courseSeq,v=V();
   const pts=[st,...c.stops],LL=p=>new naver.maps.LatLng(p.lat,p.lng),path=pts.map(LL);
   const line=(pp,dash)=>{const a=new naver.maps.Polyline({map,path:pp,strokeWeight:7,strokeColor:"#fff",strokeOpacity:.9,zIndex:5}),
     b=new naver.maps.Polyline({map,path:pp,strokeWeight:4,strokeColor:"#2F6B5C",strokeOpacity:.95,strokeStyle:dash?"shortdash":"solid",zIndex:6});courseObjs.push(a,b);return [a,b];};
   const pins=c.stops.map((s,i)=>{const o=new NM.Ov({map,position:path[i+1],yAnchor:1,zIndex:21,content:cpin(i,s,s.min)});courseObjs.push(o);return o;});
   const fit=pp=>{const b=new NM.Bounds();pp.forEach(p=>b.extend(p));map.setBounds(b,60,60,60,60);};
   fit(path);mapIntoView();courseBtnSync();mapToast(v.courseCalc);
-  Promise.all(c.stops.map((s,i)=>walkApi(pts[i],[s]).catch(()=>null))).then(rs=>{
+  // 대중교통 구간은 걷는 길을 구하지 않음 → 아래에서 점선 직선(지도 앱 길찾기로 안내)
+  Promise.all(c.stops.map((s,i)=>s.transit?null:walkApi(pts[i],[s]).catch(()=>null))).then(rs=>{
     if(seq!==courseSeq)return;
     const t=document.getElementById("maptoast");if(t.textContent===v.courseCalc)t.hidden=true;
     const all=[];
