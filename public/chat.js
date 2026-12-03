@@ -35,7 +35,7 @@
   var ICON_SEND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg>';
 
   // 버튼 왼쪽 현판 이름표의 둘째 줄 (첫 줄은 챗봇 이름 — 페르소나)
-  var TAG = { en: "Questions? Ask here", zh: "有疑问请在这里问", ja: "ここで質問できます", ko: "궁금한 건 물어보세요", vi: "Có thắc mắc? Hỏi ở đây" };
+  var TAG = { en: "Ask the AI here", zh: "向 AI 提问", ja: "AI に質問できます", ko: "AI에게 물어보세요", vi: "Hỏi trợ lý AI" };
 
   var history = [];   // 최근 대화 (서버에는 6개까지만 보낸다)
   var busy = false;
