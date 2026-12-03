@@ -10,7 +10,7 @@
 <tr><td>3</td><td>District office admins</td><td>Issue stay keys and check and approve registration applications</td></tr>
 </table>
 <p>The three roles form one chain: the district office gives a stay key → the host applies to register the stay → the district office approves it → the host makes a guest code for each guest → the visitor opens SafePass with that QR code.</p>
-<p>The screenshots show the version deployed on 28 November 2026, mostly in Korean. Where two screens sit side by side, the left one is a PC and the right one is a phone. All stays in the screenshots are demo stays marked “Sample”; their addresses, Wi-Fi and phone numbers are made up.</p>
+<p>The screenshots show the version deployed on 28 November 2026, mostly in Korean. Where two screens sit side by side, the left one is a PC and the right one is a phone. All stays in the screenshots are demo stays marked “Sample”; their addresses, Wi-Fi and phone numbers are made up. Features added on 3 December (the map buttons on the home screen, “Today at a glance”, the admin “숙소 참여 현황” and others) have no screenshots yet.</p>
 </section>
 
 <section id="s1">
@@ -21,6 +21,8 @@
 <li><b>Scan your stay's QR code</b>: scan the QR code you got from your stay with your phone camera, and your stay's page opens right away. Your stay dates are already set by your host, so you don't need to choose them.</li>
 <li><b>Enter a stay code</b>: type the 6-character code from your stay into “Find my stay” at the top of the home screen. Lowercase letters turn into capitals automatically.</li>
 <li><b>Try it out</b>: tap “No code? See the demo codes” on the home screen to see the demo stay codes <code>SBDEMA</code> and <code>SBDEMB</code>. Demo stays are marked “Sample”.</li>
+<li><b>Browse the home screen</b>: even without a stay code, you can swipe through the rows “Today in Seongbuk”, “Places to visit”, “Events and festivals this week”, “Flavors of Seongbuk”, “Getting around” and “Living and safety”. Tap a card to open a details panel from the bottom; for places and food, “More details ▾” opens the place in Kakao Map, Naver Map or Google Maps.</li>
+<li>At the bottom of the home screen are links to “About SafePass”, “Privacy” and “Terms of use”.</li>
 <li>This device remembers a stay you have opened, so your stay card is shown on the home screen next time too (until the day after check-out).</li>
 <li>If the QR code's check-out date has passed, you see “This QR code was for a stay that has ended.” and the home screen opens. If the code is wrong, you see “We couldn't find the stay for this QR code.”</li>
 </ul>
@@ -38,17 +40,18 @@
 </table>
 <ul>
 <li>On a phone, you can also swipe the screen sideways to move to the next tab.</li>
-<li>The “Good to know today” strip shows notices for the day, such as garbage collection and weather.</li>
-<li>The weather is shown in one line on every tab; tap it to open the hourly forecast.</li>
+<li>The “Good to know today” strip shows notices for the day, such as garbage collection and weather. On the My stay tab, these notices are gathered in the “Today at a glance” box (1-3).</li>
+<li>The weather is shown in one line on every tab; tap it to open the hourly forecast. While the forecast is loading you see “Loading the weather…”, and if it can't be fetched, “Couldn't get the weather right now (KMA).”</li>
 <li>The red <b>SOS</b> button at the bottom right is on every screen.</li>
 </ul>
 <figure><img src="manual/tour.jpg" width="1600" height="764" loading="lazy" alt="Explore tab on a PC and a phone"><figcaption>Figure 1-2 Explore tab (left: PC · right: phone) — weather line at the top, small tabs inside the group (Places · Food · Festivals), the “Good to know today” strip, and the five tabs at the bottom</figcaption></figure>
 
 <h3>1-3 My stay</h3>
 <ul>
+<li><b>Today at a glance</b>: the top box gathers today's garbage collection (or the next collection day), rain or the current weather, the number of events today and tomorrow, and SOS. Tap a line to open the Living, Places or Festivals tab, or the SOS screen.</li>
 <li>The address, your stay dates (“Day M of N nights”) and the Wi-Fi name and password come before the photos. Tap the Wi-Fi password to copy it.</li>
 <li><b>Show to taxi driver</b>: shows your stay's address in large Korean letters. A sound button plays the Korean pronunciation, and the screen stays on while it is shown.</li>
-<li>The “From your host” box shows notes written by your host.</li>
+<li>The “From your host” box shows notes written by your host. If your host did not write a note in your screen language, AI translates it and the line “Some of this stay's text is an AI translation.” appears below.</li>
 </ul>
 <figure><img src="manual/stay.jpg" width="1600" height="764" loading="lazy" alt="My stay screen on a PC and a phone"><figcaption>Figure 1-3 My stay (left: PC · right: phone) — address · stay dates · Wi-Fi, and “Show to taxi driver”. (Demo stay, sample)</figcaption></figure>
 
@@ -100,7 +103,8 @@
 <h3>1-9 Chatbot “Seongbuk Guide”</h3>
 <p>Tap the speech bubble at the bottom right to open the chatbot. Ask in English, Chinese, Japanese, Korean or Vietnamese, and it answers in the same language. When you first open it, 3 example questions are shown.</p>
 <ul>
-<li>On your stay's page, it can also answer about your stay.</li>
+<li>You can also open it with “Ask” on the “Ask Seongbuk Guide” strip at the top of the home screen. On the home screen it answers only about Seoul, weather and travel; on your stay's page it can also answer about your stay.</li>
+<li>The top of the chat window always shows “AI answers only from official documents and shows the sources. In an emergency, call 119 or 112 right away.”</li>
 <li>The name of the source document is attached under each answer. If something is not in the documents, it says it doesn't know and tells you whom to contact.</li>
 <li>For emergency questions, it gives the 119 · 112 · 1330 numbers first.</li>
 </ul>
@@ -114,6 +118,7 @@
 <li><b>Text size</b> · <b>High contrast</b> (sharper text and background)</li>
 <li><b>Show the guide again</b>: replays the on-screen guide you saw on your first visit</li>
 <li><b>User guide</b>: the page you are reading now</li>
+<li><b>About &amp; privacy</b>: about SafePass, how personal information is handled (location, chatbot, what is saved on this device), terms of use and data sources</li>
 </ul>
 <p>Once you have opened SafePass, you can still see the saved screens when you lose the internet connection (except information that must be fetched fresh, such as weather and events).</p>
 <figure class="narrow"><img src="manual/menu.jpg" width="1099" height="806" loading="lazy" alt="Weather line and menu on a phone"><figcaption>Figure 1-10-1 Phone — the weather line, the weather opened after tapping it, and the ☰ menu (“Home” at the top)</figcaption></figure>
@@ -131,6 +136,7 @@
 <li>A district office admin checks and <b>approves</b> it (only the first time)</li>
 <li>For each guest, enter the dates to make a <b>guest code and QR code</b> (right away, without an admin)</li>
 </ol>
+<p>The same four steps are also drawn at the top of the registration page.</p>
 
 <h3>2-2 Getting a stay key</h3>
 <ul>
@@ -153,9 +159,9 @@
 <tr><td>Photos</td><td>Up to 10 per stay, 20 MB or less each</td></tr>
 </table>
 <ul>
-<li><b>Fill in from your listing text</b>: paste the introduction you wrote on a booking app and tap “자동으로 칸 채우기” (fill in the fields automatically), and AI fills in the fields. Fields not covered by your text are left empty, and fields whose meaning is unclear are marked “확인해 주세요” (please check). Always read what was filled in and correct it.</li>
+<li><b>Fill in from your listing text</b>: paste the introduction you wrote on a booking app and tap “자동으로 칸 채우기” (fill in the fields automatically), and AI fills in the fields. Fields not covered by your text are left empty, and fields whose meaning is unclear are marked “확인해 주세요” (please check). Always read what was filled in and correct it. If AI filled in any field, a notice appears above the apply button: “AI가 채운 칸이 있어요. 내용을 확인한 뒤 신청해 주세요” (some fields were filled in by AI — please check them before you submit).</li>
 <li><b>Photos</b>: the server makes photos smaller and removes hidden information such as where they were taken (EXIF) before saving them. Use ↑ ↓ to change their order.</li>
-<li><b>Guest screen preview</b>: choose a language to preview, in 5 languages, the screen your guests will see. The Vietnamese fields are optional; if left empty, guests see an AI translation of the English text.</li>
+<li><b>Guest screen preview</b>: choose a language to preview, in 5 languages, the screen your guests will see. You don't have to fill in every language. For a language left empty, the guest screen shows an AI translation of the English text (or of the Korean text if there is no English) and marks it as an AI translation. Fields you wrote yourself are shown as they are.</li>
 <li><b>Automatic draft saving</b>: what you were writing stays on this device for 7 days; when you open the page again you can choose “이어서 쓰기” (continue) or “버리기” (discard). It is deleted when you apply.</li>
 <li>Garbage days are filled in automatically from the address.</li>
 </ul>
@@ -201,6 +207,7 @@
 <li>Enter the admin key and tap “Enter”; the server checks the key.</li>
 </ol>
 <ul>
+<li>The admin screens are hidden until you enter with the admin key. After that, the admin panel carries the label “시연 · 관리자용 화면이에요” (demo and admin screen) so it is not mistaken for the guest screen.</li>
 <li>The key is not kept in the address or the browser. After a reload you have to enter it again.</li>
 <li>For demos you can use “Use the view-only demo key”. With the view-only key, the approve, issue and delete buttons are hidden.</li>
 </ul>
@@ -211,8 +218,15 @@
 <tr><th>Where</th><th>What you see</th></tr>
 <tr><td>Left</td><td>The <b>list of approved stays</b>. Tap one to see that stay's guest screen (My stay); go back with “← 승인 숙소 목록” (approved stays) at the top</td></tr>
 <tr><td>Map in the middle</td><td>The locations of Seongbuk-gu Office and the approved stays</td></tr>
-<tr><td>Right</td><td>“0. 관리자” (admin) — stay application management (issuing keys · checking applications · approval). Demo tools are folded inside “시연 도구” (demo tools)</td></tr>
+<tr><td>Right</td><td>From the top: “0. 관리자” (admin: approved stays list · open stay applications) → “숙소 참여 현황” (stay participation) → “시연 도구” (demo tools, folded)</td></tr>
 </table>
+<p><b>“숙소 참여 현황” (stay participation)</b>: matches Seongbuk-gu's licensed lodgings (saved public data) with the stays approved on SafePass by address (road name + building number).</p>
+<ul>
+<li>Three numbers: licensed lodgings · approved on SafePass · participation rate</li>
+<li>Bars: by type (foreign tourist home stay · hanok experience · lodging business · tourist hotel) and for the 5 neighborhoods (dong) with the most licensed lodgings (approved / all)</li>
+<li>Tick “지도에 성북구 인허가 숙소 모두 표시” (show all licensed lodgings on the map) to pin every licensed lodging on the map.</li>
+<li>A lodging that has not joined yet is not necessarily unlicensed. Unlicensed lodgings are not counted because there is no official data. Approved stays whose address is written differently cannot be matched; their number is shown separately.</li>
+</ul>
 <figure><img src="manual/alist.jpg" width="1440" height="900" loading="lazy" alt="Admin mode screen"><figcaption>Figure 3-2 Admin mode (PC) — approved stays on the left, the map in the middle (district office · stay locations), “0. 관리자” on the right</figcaption></figure>
 
 <h3>3-3 Issuing a stay key</h3>
@@ -253,7 +267,7 @@
 <dl class="faq">
 <dt>I scanned the QR code and it says “This QR code was for a stay that has ended.”</dt><dd>Guest codes end at midnight on the check-out day. If you are still staying, ask your stay for a new code.</dd>
 <dt>Directions start from my location, not from my stay.</dt><dd>That's right. “Directions ▾” guides you by public transport from where you are now. For the walking route from your stay, use “Walking route”.</dd>
-<dt>The labels on the map are in Korean.</dt><dd>The Kakao map we use cannot change the language of its map labels. Place names and descriptions are shown in the language you chose.</dd>
+<dt>What language are the map labels in?</dt><dd>They follow your screen language: English, Chinese, Japanese or Korean. On the Vietnamese screen, the map is in English. Place names and descriptions are shown in the language you chose.</dd>
 <dt>Is my location saved?</dt><dd>No. Your location is used only on the screen; it is sent to the server only to calculate walking routes and is not kept. Even if you don't allow location access, you can use everything based on your stay.</dd>
 <dt>The chatbot says it doesn't know.</dt><dd>The chatbot answers only from the public information SafePass has collected. It does not make up anything that isn't there, and tells you whom to contact instead. Questions that need a judgment, such as about laws, permits or penalties, are not answered — it points you to the right agency.</dd>
 </dl>
@@ -263,6 +277,7 @@
 <dt>My guest left early.</dt><dd>Tap “지금 끝내기” (end now) in “만든 손님 코드” (guest codes made), and the code ends on the spot.</dd>
 <dt>I edited my stay information, but the guest screen hasn't changed.</dt><dd>Edits appear after the district office approves them. Until then, the previously approved version is shown.</dd>
 <dt>Can it import my listing automatically if I enter the booking app's address?</dt><dd>No. Booking apps' terms forbid automatic collection, so the only way is to paste your introduction text yourself.</dd>
+<dt>Do I have to write in all five languages?</dt><dd>No. For a language left empty, the guest screen shows an AI translation and marks it as one. “자동으로 칸 채우기” (fill in the fields automatically) fills in 4 languages at once.</dd>
 </dl>
 <h3>Contacts</h3>
 <table>

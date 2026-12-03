@@ -893,6 +893,14 @@ body{background-image:var(--hanji-tex);font-variant-numeric:lining-nums tabular-
   .home-side .home-rh h2{font-size:19px;flex:1 0 auto;max-width:100%}
   .home-side .home-track{flex-direction:column;overflow:visible;scroll-snap-type:none}
   .home-side .home-card,.home-side .home-row.icons .home-card{flex:none;width:auto}
+  /* 오른쪽 칸이 스크롤 없이 들어가게(2026-12-03): 아이콘은 글자 왼쪽, 여백 · 달력 칸 높이를 줄임 */
+  .home-side .home-row.icons .home-card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:start;padding:10px 14px}
+  .home-side .home-row.icons .home-ph{grid-row:1/span 3;margin:2px 0 0}
+  .home-side .home-track{gap:8px}
+  .home-side .home-row+.home-row{margin-top:14px}
+  .home-side .home-row+.home-row::before{margin-bottom:14px}
+  .home-side .cal-c{min-height:40px;padding:2px 2px 9px}
+  .home-side .cal-h span{padding:2px 0}
   .home-rows .home-side+.home-main>.home-row:first-child{margin-top:30px}
   .home-rows .home-side+.home-main>.home-row:first-child::before{display:none}
 }/* 휴대전화: 큰 문구 한 줄만(설명 숨김). 화면 너비에 맞춰 글자 크기 */
@@ -3773,7 +3781,7 @@ const T13={
   finding:"Looking it up…",notFound:"No stay found for this code. Check the code and try again.",oldCode:"This stay code has ended. If you're staying again, ask your host for a new code.",qrBad:"We couldn't find the stay for this QR code. Enter your stay code below, or ask your host.",qrOld:"This QR code was for a stay that has ended. If you're staying again, ask your host for a new one.",short:"Enter all 6 characters.",
   rows:{today:"Today in Seongbuk",spots:"Places to visit",events:"Events and festivals this week",food:"Flavors of Seongbuk",move:"Getting around",life:"Living and safety"},
   all:"See all",prev:"Previous",next:"Next",close:"Close",loading:"Loading…",none:"Nothing to show right now.",
-  kto:"Korea Tourism Organization",kMap:"View on KakaoMap",nMap:"Search on Naver Map",skip:"Skip to content",seoul:"Seoul Metropolitan Government",web:"Website",seoulFest:"Seoul festival",
+  kto:"Korea Tourism Organization",mapT:"Open place details in",skip:"Skip to content",seoul:"Seoul Metropolitan Government",web:"Website",seoulFest:"Seoul festival",
   wxT:"Weather",dustT:"Fine dust",todayT:"Today's notices",
   pharmT:"Pharmacies",pharmS:"Pharmacies open now near you are on the SOS screen.",erT:"Emergency rooms",erS:"The nearest emergency rooms are on the SOS screen.",
   callT:"Emergency numbers",e119:"Fire and ambulance",e112:"Police",openSos:"Open the SOS screen",
@@ -3787,7 +3795,7 @@ const T13={
   finding:"正在查找…",notFound:"找不到此代码对应的住宿。请确认代码后重试。",oldCode:"此住宿代码已过期。如再次入住，请向房东索取新的代码。",qrBad:"找不到此二维码对应的住宿。请在下方输入住宿代码，或询问房东。",qrOld:"此二维码对应的住宿期间已结束。如再次入住，请向房东索取新的二维码。",short:"请输入全部6位。",
   rows:{today:"今日城北",spots:"值得一去的地方",events:"本周活动与庆典",food:"城北风味",move:"轻松出行",life:"生活与安全"},
   all:"查看全部",prev:"上一页",next:"下一页",close:"关闭",loading:"正在加载…",none:"目前没有可显示的内容。",
-  kto:"韩国观光公社",kMap:"在 KakaoMap 查看",nMap:"在 Naver 地图搜索",skip:"跳到正文",seoul:"首尔市",web:"网站",seoulFest:"首尔庆典",
+  kto:"韩国观光公社",mapT:"用以下地图查看详情",skip:"跳到正文",seoul:"首尔市",web:"网站",seoulFest:"首尔庆典",
   wxT:"天气",dustT:"细颗粒物",todayT:"今日提醒",
   pharmT:"药店",pharmS:"附近正在营业的药店可在SOS页面查看。",erT:"急诊室",erS:"最近的急诊室可在SOS页面查看。",
   callT:"紧急电话",e119:"火灾·急救",e112:"警察",openSos:"打开SOS页面",
@@ -3801,7 +3809,7 @@ const T13={
   finding:"確認しています…",notFound:"このコードの宿泊先が見つかりません。コードを確認してもう一度お試しください。",oldCode:"この宿泊コードの期間は終わりました。また泊まる場合は、宿泊先から新しいコードを受け取ってください。",qrBad:"このQRコードの宿泊先が見つかりません。下に宿泊コードを入力するか、宿泊先にお問い合わせください。",qrOld:"このQRコードの滞在期間は終わりました。また泊まる場合は、宿泊先から新しいQRコードを受け取ってください。",short:"6桁すべて入力してください。",
   rows:{today:"今日の城北",spots:"行ってみたい場所",events:"今週のイベント・祭り",food:"城北の味",move:"かんたん移動",life:"生活・安全"},
   all:"すべて見る",prev:"前へ",next:"次へ",close:"閉じる",loading:"読み込み中…",none:"今は表示できる情報がありません。",
-  kto:"韓国観光公社",kMap:"KakaoMap で見る",nMap:"NAVER 地図で検索",skip:"本文へ移動",seoul:"ソウル市",web:"ウェブサイト",seoulFest:"ソウルの祭り",
+  kto:"韓国観光公社",mapT:"詳しく見る地図",skip:"本文へ移動",seoul:"ソウル市",web:"ウェブサイト",seoulFest:"ソウルの祭り",
   wxT:"天気",dustT:"PM",todayT:"今日のお知らせ",
   pharmT:"薬局",pharmS:"今開いている近くの薬局はSOS画面で確認できます。",erT:"救急室",erS:"近くの救急室はSOS画面で確認できます。",
   callT:"緊急連絡先",e119:"火事・救急",e112:"警察",openSos:"SOS画面を開く",
@@ -3815,7 +3823,7 @@ const T13={
   finding:"찾는 중…",notFound:"이 코드로 찾은 숙소가 없어요. 코드를 다시 확인해 주세요.",oldCode:"기간이 끝난 숙소 코드예요. 다시 묵는다면 숙소에서 새 코드를 받아 주세요.",qrBad:"이 QR 의 숙소를 찾지 못했어요. 아래에 숙소 코드를 넣거나 숙소에 물어봐 주세요.",qrOld:"머무는 기간이 끝난 QR 이에요. 다시 묵는다면 숙소에서 새 QR 을 받아 주세요.",short:"6자리를 모두 넣어 주세요.",
   rows:{today:"오늘의 성북",spots:"가 볼 만한 곳",events:"이번 주 행사·축제",food:"성북의 맛",move:"쉽게 다니기",life:"생활·안전"},
   all:"전체 보기",prev:"이전",next:"다음",close:"닫기",loading:"불러오는 중…",none:"지금 보여 줄 것이 없어요.",
-  kto:"한국관광공사",kMap:"카카오맵에서 보기",nMap:"네이버 지도에서 찾기",skip:"본문 바로가기",seoul:"서울시",web:"누리집",seoulFest:"서울 축제",
+  kto:"한국관광공사",mapT:"자세히 볼 지도",skip:"본문 바로가기",seoul:"서울시",web:"누리집",seoulFest:"서울 축제",
   wxT:"날씨",dustT:"미세먼지",todayT:"오늘 알림",
   pharmT:"약국",pharmS:"지금 문을 연 가까운 약국은 SOS 화면에서 볼 수 있어요.",erT:"응급실",erS:"가까운 응급실은 SOS 화면에서 볼 수 있어요.",
   callT:"비상 연락처",e119:"화재·구급",e112:"경찰",openSos:"SOS 화면 열기",
@@ -3849,7 +3857,7 @@ function homeData(){
   // 2 · 4 관광공사 (구청 좌표 2km, 화면 언어)
   const tj=API.tour[S.lang+":G"],titems=tj&&tj.ok?tj.items:[];
   const kto=(x,ic)=>({img:x.img,ph:hPh(x.img,ic),title:x.title,sub:inGu(x.addr)?"":outGuTag(),line:x.addr,src:u.kto,
-    sheet:`<p>${esc(x.addr)}</p><div class="hrs">${walkLink(x.title,x.lat,x.lng)}</div>${mapLinks(x.title,x.lat,x.lng,S.lang==="ko"?x.title+" 성북구":x.addr)}<p class="note">${esc(T5[S.lang].ktoSrc)}</p>`});
+    sheet:`<p>${esc(x.addr)}</p><div class="hrs">${walkLink(x.title,x.lat,x.lng)}${mapLinks(x.title,x.lat,x.lng,S.lang==="ko"?x.title+" 성북구":x.addr)}</div><p class="note">${esc(T5[S.lang].ktoSrc)}</p>`});
   R.spots=titems.filter(x=>x.kind==="spot"||x.kind==="culture").slice(0,12).map(x=>kto(x,"giwa"));
   R.food=titems.filter(x=>x.kind==="food").slice(0,12).map(x=>kto(x,"bowl"));
   R.tourLoading=!tj||tj.loading;
@@ -3857,7 +3865,7 @@ function homeData(){
   if(!R.tourLoading&&R.spots.length<6){const v=T14[S.lang],have=new Set(R.spots.map(c=>c.title));
     SPOTS.filter(s=>s.src==="gu").forEach(s=>{const nm=S.lang==="ko"?s.ko:(s.n[S.lang]||s.n.en);if(R.spots.length>=12||have.has(nm))return;
       R.spots.push({ph:hPh("","giwa"),title:nm,line:s.addr||"",src:v.repSrc,
-        sheet:`<p>${esc(s.d[S.lang]||s.d.en)}</p>${s.addr?`<p>${esc(s.addr)}</p>`:""}<div class="hrs">${walkLink(s.q||s.ko,s.lat,s.lng)}</div>${mapLinks(nm,s.lat,s.lng,s.ko+" 성북구")}<p class="note">${esc(v.repNote)}</p>`});});}
+        sheet:`<p>${esc(s.d[S.lang]||s.d.en)}</p>${s.addr?`<p>${esc(s.addr)}</p>`:""}<div class="hrs">${walkLink(s.q||s.ko,s.lat,s.lng)}${mapLinks(nm,s.lat,s.lng,s.ko+" 성북구")}</div><p class="note">${esc(v.repNote)}</p>`});});}
   // 3 이번 주 행사(성북) + 서울 축제
   const td=todayStr(),wk=new Date(Date.parse(td)+7*864e5).toISOString().slice(0,10),inWk=e=>e.start<=wk&&e.end>=td;
   // 행사 이름 번역은 실시간 행사 자료가 온 뒤(실패 포함) 보이는 카드 것만 한 번에 묻는다 — 저장본 카드는 곧 바뀌어서 묻지 않는다
@@ -3892,11 +3900,20 @@ let NOTE_FROM=null;
 function noteOpen(){NOTE_FROM=document.activeElement;$id("noteDlg").hidden=false;document.body.classList.add("noscroll");$id("hNote").querySelector(".hs-x").focus();}
 function noteClose(){const s=$id("noteDlg");if(s.hidden)return;s.hidden=true;document.body.classList.remove("noscroll");
   const f=NOTE_FROM&&NOTE_FROM!==document.body&&NOTE_FROM.offsetParent?NOTE_FROM:[...document.querySelectorAll(".home-note-link")].find(b=>b.offsetParent);if(f)f.focus({preventScroll:true});NOTE_FROM=null;}
-// 홈 시트의 지도 링크: 카카오맵은 좌표로 그 자리에 핀(이름은 화면 언어), 네이버 지도는 검색 결과(좌표로 여는 웹 주소는 확인 안 됨)
-function mapLinks(name,lat,lng,q){if(lat==null||lng==null)return "";const u=T13[S.lang];
-  return `<div class="hs-acts"><a class="hs-btn" href="https://map.kakao.com/link/map/${encodeURIComponent(String(name).replace(/,/g," "))},${lat},${lng}" target="_blank" rel="noopener">${esc(u.kMap)}</a>${q?`<a class="hs-btn" href="https://map.naver.com/p/search/${encodeURIComponent(q)}" target="_blank" rel="noopener">${esc(u.nMap)}</a>`:""}</div>`;}
+// 홈 시트 「자세히 보기 ▾」: 길찾기 ▾ 와 같은 창에서 지도 셋 중 하나로 그 장소를 연다(길 안내 아님).
+// 카카오맵은 좌표로 그 자리에 핀(이름은 화면 언어), 네이버 · 구글은 검색(네이버 좌표 웹 주소는 확인 안 됨 · 구글은 공식 Maps URLs search)
+let MP={};
+function mapLinks(name,lat,lng,q){if(lat==null||lng==null)return "";const k="m"+Object.keys(MP).length;MP[k]={name,lat,lng,q:q||name};
+  return `<button type="button" class="walk rbtn" onclick="mapChooser('${k}')">${esc(T11[S.lang].kakao)} ▾</button>`;}
+function mapChooser(k){const m=MP[k];if(!m)return;const e=encodeURIComponent,v=V(),t=T13[S.lang].mapT,el=document.getElementById("rsheet");
+  el.innerHTML=`<div class="rs-box" role="dialog" aria-label="${esc(t)}"><p class="rs-t">${esc(t)}<small>${esc(m.name)}</small></p>
+    <a class="rs-b" href="https://map.kakao.com/link/map/${e(String(m.name).replace(/,/g," "))},${m.lat},${m.lng}" target="_blank" rel="noopener">${esc(v.kakaoM)}</a>
+    <a class="rs-b" href="https://map.naver.com/p/search/${e(m.q)}" target="_blank" rel="noopener">${esc(v.naverM)}</a>
+    <a class="rs-b" href="https://www.google.com/maps/search/?api=1&query=${e(m.q)}" target="_blank" rel="noopener">${esc(v.googleM)}</a>
+    <button type="button" class="rs-x" onclick="document.getElementById('rsheet').hidden=true">${esc(v.close)}</button></div>`;
+  el.hidden=false;}
 function skipGo(){const t=document.body.classList.contains("is-home")?$id("home"):$id("list");if(t){t.setAttribute("tabindex","-1");t.focus();}return false;}
-function renderHome(){
+function renderHome(){MP={};
   const u=T13[S.lang];
   heroGate(u);$id("hHeroS").textContent=u.heroS;$id("hT").textContent=u.findT;$id("hS").textContent=u.findS;$id("hGo").textContent=u.find;
   $id("hCode").setAttribute("aria-label",u.code);$id("hCode").setAttribute("aria-describedby","hS");
