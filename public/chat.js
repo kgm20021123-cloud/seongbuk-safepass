@@ -34,9 +34,12 @@
   var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var ICON_SEND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg>';
 
+  // 버튼 왼쪽 현판 이름표의 둘째 줄 (첫 줄은 챗봇 이름 — 페르소나)
+  var TAG = { en: "Questions? Ask here", zh: "有疑问请在这里问", ja: "ここで質問できます", ko: "궁금한 건 물어보세요", vi: "Có thắc mắc? Hỏi ở đây" };
+
   var history = [];   // 최근 대화 (서버에는 6개까지만 보낸다)
   var busy = false;
-  var fab, box, log, form, input, sendBtn, titleEl, noteEl, closeBtn, lang = "en";
+  var fab, box, log, form, input, sendBtn, titleEl, noteEl, closeBtn, tag, tagName, tagSub, lang = "en";
 
   function context() {
     var c = null;
@@ -98,6 +101,8 @@
     var t = { open: T[lang].open, title: pt("title"), close: T[lang].close, ph: T[lang].ph, send: T[lang].send };
     fab.setAttribute("aria-label", t.open);
     fab.title = t.open;
+    tagName.textContent = t.title;
+    tagSub.textContent = TAG[lang];
     box.setAttribute("aria-label", t.title);
     titleEl.textContent = t.title;
     noteEl.textContent = T[lang].note;
@@ -113,6 +118,8 @@
     if (!log.childNodes.length) { addBot({ answer: pt("hello") }); addExamples(); }
     box.hidden = false;
     fab.hidden = true;
+    tag.hidden = true;
+    foldTag();
     fab.setAttribute("aria-expanded", "true");
     input.focus();
   }
@@ -120,6 +127,7 @@
   function close() {
     box.hidden = true;
     fab.hidden = false;
+    tag.hidden = false;
     fab.setAttribute("aria-expanded", "false");
     fab.focus();
   }
@@ -163,10 +171,17 @@
     function sync() {
       var on = !sos.hidden;
       fab.classList.toggle("chat-hide", on);
+      tag.classList.toggle("chat-hide", on);
       box.classList.toggle("chat-hide", on);
     }
     new MutationObserver(sync).observe(sos, { attributes: true, attributeFilter: ["hidden"] });
     sync();
+  }
+
+  // 휴대전화는 이름표가 목록을 가리지 않게, 처음 스크롤하거나 챗봇을 한 번 열면 접는다(이 탭을 닫기 전까지 기억). PC 는 늘 보인다 — chat.css
+  function foldTag() {
+    tag.classList.add("chat-fold");
+    try { sessionStorage.setItem("sp_chat_tag", "1"); } catch (e) {}
   }
 
   function build() {
@@ -210,11 +225,20 @@
     box.appendChild(noteEl);
     box.appendChild(log);
     box.appendChild(form);
+    tag = el("div", "chat-tag");   // 현판 이름표: 누르면 챗봇이 열린다. 읽기 프로그램에는 버튼 이름으로 충분해서 숨김
+    tag.setAttribute("aria-hidden", "true");
+    tagName = el("b");
+    tagSub = el("small");
+    tag.appendChild(tagName);
+    tag.appendChild(tagSub);
+    try { if (sessionStorage.getItem("sp_chat_tag")) tag.classList.add("chat-fold"); } catch (e) {}
+    document.body.appendChild(tag);
     document.body.appendChild(fab);
     document.body.appendChild(box);
 
     fab.addEventListener("click", open);
-    window.SP_CHAT_OPEN = function () { if (box.hidden) open(); else input.focus(); };   // 홈의 「성북 길잡이에게 묻기」 버튼이 부른다
+    tag.addEventListener("click", open);
+    document.addEventListener("scroll", function once() { foldTag(); document.removeEventListener("scroll", once, true); }, { capture: true, passive: true });
     closeBtn.addEventListener("click", close);
     box.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(); } });
     form.addEventListener("submit", function (e) {
@@ -228,6 +252,8 @@
     lang = context().lang;
     applyLang();
     watchSOS();
+    // 화면 언어를 바꾸면(<html lang> 이 바뀜) 이름표 · 버튼 이름도 바로 그 언어로
+    new MutationObserver(function () { lang = context().lang; applyLang(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     loadPersona();
   }
 

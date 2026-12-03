@@ -732,18 +732,9 @@ a.logo:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
 .home-rows{max-width:1180px;margin:0 auto}
 .home-row{margin-top:30px}
 /* AI 안내 줄: 홈 첫 줄 위, 줄 하나(카드 쌓기 없이 왼쪽 뇌록 선) · 맨 아래 시제품 고지 */
-.home-ai{display:flex;align-items:center;gap:12px;margin:24px 16px 0;padding:12px 14px;border:1px solid var(--stone);border-left:4px solid var(--celadon);border-radius:6px;background:var(--paper)}
-.home-ai-i{flex:none;color:var(--celadon);display:grid}
-.home-ai-i svg{width:26px;height:26px}
-.home-ai-t{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;gap:2px}
-.home-ai-t b{font-size:16px;font-weight:600}
-.home-ai-t small{font-size:13.5px;line-height:1.5;color:var(--giwa-2)}
-.home-ai-go{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--celadon);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-.home-ai-go:hover{background:var(--celadon-d)}
 .home-foot{margin:40px 16px 8px;padding-top:12px;border-top:1px solid var(--stone-2);font-size:13.5px;line-height:1.6;color:var(--giwa-2)}
 .home-foot span{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}
 .home-foot a{color:var(--celadon-d);text-underline-offset:3px}
-@media(max-width:420px){.home-ai{flex-wrap:wrap}.home-ai-go{margin-left:38px}}
 .home-rh{display:flex;align-items:center;gap:12px;padding:0 16px;margin-bottom:12px}
 .home-rh h2{margin:0;flex:1;min-width:0;font-family:var(--serif);font-weight:400;font-synthesis:none;font-size:21px;line-height:1.3}
 .home-all{border:0;background:none;padding:8px 2px;color:var(--celadon-d);font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
@@ -883,9 +874,9 @@ body{background-image:var(--hanji-tex);font-variant-numeric:lining-nums tabular-
 /* 대문과 옆 문장 사이: 기둥 바깥 빈칸(38칸)+gap 의 절반만 남긴다 */
 .home-gate+.home-gate-r,.home-gate-r+.home-gate{margin-left:-.504em}
 /* 홈 PC(1024px 이상) 두 칸: 왼쪽 사진 줄, 오른쪽 340px 칸(오늘의 성북 세로 쌓기 + 행사 달력)은 sticky.
-   오른쪽 끝은 SOS · 챗봇 버튼(화면 오른쪽에서 약 91px)과 겹치지 않게 비운다 */
+   오른쪽 끝은 SOS · 챗봇 버튼과 그 위 현판 이름표(화면 오른쪽에서 약 180px)에 겹치지 않게 비운다 */
 @media(min-width:1024px){
-  .home-rows{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 28px;align-items:start;padding-right:max(0px,calc(104px - max(0px,(100vw - 1180px) / 2)))}
+  .home-rows{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 28px;align-items:start;padding-right:max(0px,calc(200px - max(0px,(100vw - 1180px) / 2)))}
   .home-main{grid-column:1;grid-row:1;min-width:0}
   .home-side{grid-column:2;grid-row:1;position:sticky;top:72px;max-height:calc(100vh - 88px);overflow:auto;overscroll-behavior:contain;padding-bottom:12px}
   .home-side .home-nav{display:none}
@@ -3774,7 +3765,7 @@ if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)document.getE
 // 홈은 속으로 구청 기준(G) 상태라 날씨 · 관광공사 · 행사 · 대중교통 자료를 그대로 다시 쓰고, 모양(카드 · 시트)만 새로 그린다
 const T13={
  en:{menu:"Menu",lang:"Language",reg:"Register your stay",admin:"Admin mode",adminOff:"Leave admin mode",home:"Home",
-  privT:"About & privacy",aiT:"Ask Seongbuk Guide",aiS:"AI guide · answers only from official documents and shows the source of each answer",aiGo:"Ask",footP:"A university capstone prototype. Not an official service of the Seongbuk-gu Office.",fa1:"About SafePass",fa2:"Privacy",fa3:"Terms of use",
+  privT:"About & privacy",footP:"A university capstone prototype. Not an official service of the Seongbuk-gu Office.",fa1:"About SafePass",fa2:"Privacy",fa3:"Terms of use",
   helpT:"Contact",h1330:"Korea Travel Hotline (24 h, English · 中文 · 日本語)",h120:"Dasan Call Center (Seoul city info)",hTeam:"About this service",
   heroT:["A safe day in ","Seongbuk",""],heroS:"Weather, events, getting around and emergency help near your stay, all in one place.",
   findT:"Find my stay",findS:"Enter the 6-character stay code from your booking message.",code:"6-character stay code",find:"Find",
@@ -3788,7 +3779,7 @@ const T13={
   noteT:"Demo codes to try SafePass",noteS:"Sample",noteA:"Stay A code",noteB:"Stay B code",noteAH:"Enter it in “Find my stay” above.",noteR:"Stay registration key",noteV:"View-only admin key",noteVH:"Can only view applications — cannot approve or delete.",noteAsk:"No code? See the demo codes",noteFill:"Use the view-only demo key",
   adminT:"Admin mode",adminL:"Admin key",adminGo:"Enter",adminBad:"The admin key is not correct.",adminNet:"Could not reach the server. Try again."},
  zh:{menu:"菜单",lang:"语言",reg:"住宿登记申请",admin:"管理员模式",adminOff:"退出管理员模式",home:"首页",
-  privT:"服务说明 · 个人信息",aiT:"问问城北向导",aiS:"AI 向导 · 只根据官方资料回答，每个回答都附上出处",aiGo:"提问",footP:"大学毕业设计课程的试用版，不是城北区厅的官方服务。",fa1:"关于 SafePass",fa2:"个人信息处理说明",fa3:"使用说明",
+  privT:"服务说明 · 个人信息",footP:"大学毕业设计课程的试用版，不是城北区厅的官方服务。",fa1:"关于 SafePass",fa2:"个人信息处理说明",fa3:"使用说明",
   helpT:"联系方式",h1330:"韩国旅游热线（24小时，中文 · English · 日本語）",h120:"茶山呼叫中心（首尔市政咨询）",hTeam:"服务咨询",
   heroT:["在","城北","安心度过每一天"],heroS:"住处附近的天气、活动、交通和紧急求助，一处就能查看。",
   findT:"查找我的住宿",findS:"请输入预订消息中的6位住宿代码。",code:"6位住宿代码",find:"查找",
@@ -3802,7 +3793,7 @@ const T13={
   noteT:"体验 SafePass 的演示代码",noteS:"示例",noteA:"住宿A代码",noteB:"住宿B代码",noteAH:"请输入到上方的“查找我的住宿”。",noteR:"住宿登记密钥",noteV:"仅查看的管理员密钥",noteVH:"只能查看申请，不能批准或删除。",noteAsk:"没有代码？查看演示代码",noteFill:"填入仅查看的演示密钥",
   adminT:"管理员模式",adminL:"管理员密钥",adminGo:"进入",adminBad:"管理员密钥不正确。",adminNet:"无法连接服务器，请重试。"},
  ja:{menu:"メニュー",lang:"言語",reg:"宿泊施設の登録申請",admin:"管理者モード",adminOff:"管理者モードを終了",home:"ホーム",
-  privT:"サービス案内 · 個人情報",aiT:"城北ガイドに聞く",aiS:"AI ガイド · 公式資料だけをもとに答え、答えごとに出典を示します",aiGo:"質問する",footP:"大学のキャップストーン課題で作った試作品です。城北区庁の公式サービスではありません。",fa1:"SafePass について",fa2:"個人情報の取り扱い",fa3:"利用案内",
+  privT:"サービス案内 · 個人情報",footP:"大学のキャップストーン課題で作った試作品です。城北区庁の公式サービスではありません。",fa1:"SafePass について",fa2:"個人情報の取り扱い",fa3:"利用案内",
   helpT:"お問い合わせ",h1330:"観光案内電話（24時間、日本語 · English · 中文）",h120:"タサン・コールセンター（ソウル市の案内）",hTeam:"サービスについて",
   heroT:["","城北","で安心な一日を"],heroS:"宿の近くの天気、イベント、交通、緊急時の連絡先をひとつの画面で。",
   findT:"宿泊先を探す",findS:"予約案内にある6桁の宿泊コードを入力してください。",code:"6桁の宿泊コード",find:"探す",
@@ -3816,7 +3807,7 @@ const T13={
   noteT:"SafePass お試し用デモコード",noteS:"サンプル",noteA:"宿泊先Aのコード",noteB:"宿泊先Bのコード",noteAH:"上の「宿泊先を探す」に入力してください。",noteR:"宿泊先登録キー",noteV:"閲覧専用の管理者キー",noteVH:"申請を見るだけで、承認・削除はできません。",noteAsk:"コードがない方はデモコードを見る",noteFill:"閲覧専用のデモキーを入れる",
   adminT:"管理者モード",adminL:"管理者キー",adminGo:"入る",adminBad:"管理者キーが正しくありません。",adminNet:"サーバーに接続できませんでした。もう一度お試しください。"},
  ko:{menu:"메뉴",lang:"언어",reg:"숙소 등록 신청",admin:"관리자 모드",adminOff:"관리자 모드 끝내기",home:"홈으로",
-  privT:"서비스 안내 · 개인정보",aiT:"성북 길잡이에게 묻기",aiS:"AI 안내 · 공식 문서만 근거로 답하고, 답마다 출처를 붙여요",aiGo:"물어보기",footP:"대학 캡스톤디자인 과제로 만든 시제품이에요. 성북구청의 공식 서비스가 아니에요.",fa1:"세이프패스 소개",fa2:"개인정보 처리 안내",fa3:"이용 안내",
+  privT:"서비스 안내 · 개인정보",footP:"대학 캡스톤디자인 과제로 만든 시제품이에요. 성북구청의 공식 서비스가 아니에요.",fa1:"세이프패스 소개",fa2:"개인정보 처리 안내",fa3:"이용 안내",
   helpT:"문의처",h1330:"관광통역안내 (24시간, 외국어)",h120:"다산콜센터 (서울시 안내)",hTeam:"서비스 문의",
   heroT:["","성북","에서 안전한 하루"],heroS:"숙소 근처 날씨, 행사, 교통, 응급 연락처를 한곳에서 봐요.",
   findT:"나의 숙소 찾기",findS:"예약 안내 메시지에 있는 숙소 코드 6자리를 넣어 주세요.",code:"숙소 코드 6자리",find:"찾기",
@@ -3934,10 +3925,9 @@ function renderHome(){MP={};
   renderMy();
   // 1024px 이상: 오른쪽 좁은 칸(오늘의 성북 · 행사 달력, sticky) + 왼쪽 사진 줄. 그보다 좁으면 이 순서대로 한 줄로 쌓인다
   // AI 안내 줄(외부 검토: 첫 화면에서 AI 기능이 보이게) · 맨 아래 시제품 고지와 서비스 안내 링크
-  const ai=`<div class="home-ai"><span class="home-ai-i">${IC('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>')}</span><p class="home-ai-t"><b>${esc(u.aiT)}</b><small>${esc(u.aiS)}</small></p><button type="button" class="home-ai-go" onclick="if(window.SP_CHAT_OPEN)SP_CHAT_OPEN()">${esc(u.aiGo)}</button></div>`;
   const ab=h=>`about.html?lang=${S.lang}#${h}`;
   const foot=`<p class="home-foot">${esc(u.footP)}<span><a href="${ab("about")}">${esc(u.fa1)}</a><a href="${ab("privacy")}">${esc(u.fa2)}</a><a href="${ab("terms")}">${esc(u.fa3)}</a></span></p>`;
-  box.innerHTML=`<div class="home-side">${R.today.length?row("today",R.today,null,true):""}${calHtml()}</div><div class="home-main">${ai+row("spots",R.spots,0,false,R.tourLoading)+row("events",R.events,2,false,!D)
+  box.innerHTML=`<div class="home-side">${R.today.length?row("today",R.today,null,true):""}${calHtml()}</div><div class="home-main">${row("spots",R.spots,0,false,R.tourLoading)+row("events",R.events,2,false,!D)
     +row("food",R.food,1,false,R.tourLoading)+row("move",R.move,6,true)+row("life",R.life,3,true)+foot}</div>`;
   Object.entries(pos).forEach(([id,x])=>{const el=$id(id);if(el)el.scrollLeft=x;});
   if(fk){const el=box.querySelector(`[data-k="${fk}"]`);if(el)el.focus({preventScroll:true});}
