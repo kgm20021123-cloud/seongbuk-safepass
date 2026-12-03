@@ -390,6 +390,7 @@ details.off small{color:var(--giwa-2)}
 .ai{grid-column:2/4;display:block;font-size:14.5px;color:var(--giwa);margin-top:2px}
 .ai i{font-style:normal;font-size:12.5px;color:var(--giwa-2);border:1px solid var(--stone);border-radius:3px;padding:0 4px;margin-left:4px;white-space:nowrap}
 .ev .ai{margin:0 0 2px}
+.wx-wait{margin:0;color:var(--giwa-2);font-size:15px}
 .wx-mini{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:2px 0;text-align:left}
 .wx-mini .ic{font-size:22px}
 .wx-mini b{font-family:var(--serif);font-size:17px;color:var(--wxc);flex:1;min-width:6em}
@@ -410,7 +411,12 @@ select.zone{display:block;width:100%;min-width:0}
   .hd-r{gap:6px}
   #installTxt{display:none}
   .hbtn.install{padding:0 9px}
-  .logo b{font-size:17px}
+  .logo b{font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis}   /* 자리가 모자라면 버튼 밑으로 겹치지 않고 … 로 줄임 */
+  /* 언어는 지구 아이콘 단추만 (아이폰은 「앱 설치」 버튼까지 떠서 로고와 겹쳤음). 이름은 aria-label 로 읽힘 */
+  header .hd-lang select.lang{width:40px;max-width:40px;padding:0;color:transparent}
+  header .hd-lang select.lang option{color:var(--giwa)}
+  .hd-lang.lgw svg.i{left:50%;margin-left:-8px;font-size:16px}
+  .hd-lang.lgw::after{display:none}
 }
 
 /* 휴대전화: 패스 → 목록 → 지도, 탭은 아래 고정 */
@@ -1694,13 +1700,13 @@ const LANGN={ko:{en:"Korean",zh:"韩语",ja:"韓国語",ko:"한국어",vi:"Tiế
 const T15={
  en:{kinds:{guesthouse:"Guesthouse",hanok:"Hanok stay",minbak:"Minbak homestay",hotel:"Hotel"},rooms:{private:"Private room",entire:"Entire place",shared:"Shared room"},
   guest:"{n} guest",guests:"{n} guests",double:"{n} double bed",doubles:"{n} double beds",single:"{n} single bed",singles:"{n} single beds",floor:"{n} floor bedding (yo)",floors:"{n} sets of floor bedding (yo)",
-  bathP:"Private bathroom",bathPs:"{n} private bathrooms",bathS:"{n} shared bathroom",bathSs:"{n} shared bathrooms",contact:"Contact the property",aiStay:"Some of this stay's text is an AI translation of its English version.",email:"Email",about:"About this place"},
+  bathP:"Private bathroom",bathPs:"{n} private bathrooms",bathS:"{n} shared bathroom",bathSs:"{n} shared bathrooms",contact:"Contact the property",aiStay:"Some of this stay's text is an AI translation.",email:"Email",about:"About this place"},
  zh:{kinds:{guesthouse:"民宿",hanok:"韩屋",minbak:"家庭民宿",hotel:"酒店"},rooms:{private:"独立房间",entire:"整套房源",shared:"合住房间"},
-  guest:"{n}位",double:"{n}张双人床",single:"{n}张单人床",floor:"{n}套地铺",bathP:"独立卫生间",bathPs:"{n}间独立卫生间",bathS:"{n}间共用卫生间",contact:"住宿联系方式",aiStay:"部分住宿介绍由AI从英文版翻译。",email:"邮件",about:"住宿介绍"},
+  guest:"{n}位",double:"{n}张双人床",single:"{n}张单人床",floor:"{n}套地铺",bathP:"独立卫生间",bathPs:"{n}间独立卫生间",bathS:"{n}间共用卫生间",contact:"住宿联系方式",aiStay:"部分住宿介绍由AI翻译。",email:"邮件",about:"住宿介绍"},
  ja:{kinds:{guesthouse:"ゲストハウス",hanok:"韓屋",minbak:"民泊",hotel:"ホテル"},rooms:{private:"個室",entire:"一棟貸し",shared:"相部屋"},
-  guest:"{n}名",double:"ダブルベッド{n}台",single:"シングルベッド{n}台",floor:"布団{n}組",bathP:"専用バスルーム",bathPs:"専用バスルーム{n}室",bathS:"共用バスルーム{n}室",contact:"宿の連絡先",aiStay:"宿の案内の一部は英語版からのAI翻訳です。",email:"メール",about:"宿の紹介"},
+  guest:"{n}名",double:"ダブルベッド{n}台",single:"シングルベッド{n}台",floor:"布団{n}組",bathP:"専用バスルーム",bathPs:"専用バスルーム{n}室",bathS:"共用バスルーム{n}室",contact:"宿の連絡先",aiStay:"宿の案内の一部はAI翻訳です。",email:"メール",about:"宿の紹介"},
  ko:{kinds:{guesthouse:"게스트하우스",hanok:"한옥",minbak:"민박",hotel:"호텔"},rooms:{private:"개인실",entire:"집 전체",shared:"다인실"},
-  guest:"{n}인",double:"더블 침대 {n}개",single:"싱글 침대 {n}개",floor:"요 {n}채",bathP:"전용 욕실",bathPs:"전용 욕실 {n}개",bathS:"공용 욕실 {n}개",contact:"숙소 대표 연락처",aiStay:"숙소 글 일부는 영어판을 AI 가 옮긴 것이에요.",email:"이메일",about:"숙소 소개"}
+  guest:"{n}인",double:"더블 침대 {n}개",single:"싱글 침대 {n}개",floor:"요 {n}채",bathP:"전용 욕실",bathPs:"전용 욕실 {n}개",bathS:"공용 욕실 {n}개",contact:"숙소 대표 연락처",aiStay:"숙소 글 일부는 AI 가 옮긴 것이에요.",email:"이메일",about:"숙소 소개"}
 };
 const STAYX={
  A:{photos:[["a1",{en:"Building entrance on a quiet side street",zh:"安静小巷里的建筑入口",ja:"静かな路地の建物入口",ko:"조용한 골목의 건물 입구"}],
@@ -1800,11 +1806,12 @@ function stayHtmlX(){
 }
 // 승인 숙소(st.reg): 숙소 A 와 같은 상세 화면. 숙박업자가 쓴 글이라 모두 esc, 따옴표 안 JS 문자열에는 넣지 않는다
 // 사진은 서버(_register.py)가 우리 Blob 저장소 주소인지 확인한 것만 들어온다. 개인 이름 대신 숙소 대표 연락처 카드
-// 베트남어 칸이 빈 승인 숙소 글은 영어판을 AI 로 옮겨 보여 준다(받기 전에는 영어). LR_AI = 이 화면에 AI 번역이 섞였는지
+// 승인 숙소 글: 화면 언어 칸이 비면 영어판을(없으면 한국어판을) AI 로 옮겨 보여 준다(받기 전에는 원문). LR_AI = 이 화면에 AI 번역이 섞였는지
 let LR_AI=false;
-const Lr=o=>{if(!o||typeof o!=="object")return "";
-  if(S.lang==="vi"&&!o.vi&&o.en){const t=trText("stay",o.en);if(t){LR_AI=true;return t;}return o.en;}
-  return o[S.lang]||o.en||o.ko||o.zh||o.ja||"";};
+const Lr=o=>{if(!o||typeof o!=="object")return "";if(o[S.lang])return o[S.lang];
+  if(S.lang!=="ko"){const src=S.lang!=="en"&&o.en?["stay",o.en]:o.ko?["stayko",o.ko]:null;
+    if(src){const t=trText(src[0],src[1]);if(t){LR_AI=true;return t;}return src[1];}}
+  return o.en||o.ko||o.zh||o.ja||"";};
 function roomLine(s){const w=T15[S.lang],m=s.room||{},b=m.beds||{},n=(k,x)=>(x>1&&w[k+"s"]?w[k+"s"]:w[k]).replace("{n}",x);
   return [s.kind?w.kinds[s.kind]:"",m.type?w.rooms[m.type]:"",m.guests?n("guest",m.guests):"",
     ...["double","single","floor"].map(k=>b[k]?n(k,b[k]):""),
@@ -2285,19 +2292,19 @@ let DUST=null;   // /api/dust : 에어코리아 실시간 측정 (성북구 측�
 const dustG=()=>DUST&&DUST.ok?g10(DUST.latest.pm10):0;
 const eff=()=>S.w==="live"?(LIVE&&LIVE.hours.some(x=>x.pop>=60)?"rain":dustG()>=3?"dust":"good"):S.w;
 const WXT={
- en:{title:"Today in Seongbuk",skyW:{sun:"Clear",cloud:"Partly cloudy",overcast:"Cloudy",rain:"Rain",snow:"Snow",haze:"Haze"},todayW:"Today",rainNoW:"No rain expected",rainAtW:"Rain {a}–{b}",fold:"Close",dustNow:["Fine dust is bad now","PM10 {v} µg/m³, measured at {t}. Wear a mask. Indoor places are listed first."],more:"Details",liveSrc2:"KMA short-term forecast (issued {b}) · Air Korea, Seongbuk-gu station (measured {t})",dustLive:"Measured values for the last hours (Air Korea, Seongbuk-gu station).",liveSrc:"KMA short-term forecast (live, issued {b}) · fine dust unavailable right now",dustNA:"unavailable",dustNANote:"We could not get Air Korea readings right now. Use the demo buttons to see how fine dust alerts look.",src:"KMA short-term forecast · Air Korea (demo values)",temp:"Temperature",rain:"Rain",dust:"Fine dust",
+ en:{wxWait:"Loading the weather…",wxFail:"Couldn't get the weather right now (KMA).",title:"Today in Seongbuk",skyW:{sun:"Clear",cloud:"Partly cloudy",overcast:"Cloudy",rain:"Rain",snow:"Snow",haze:"Haze"},todayW:"Today",rainNoW:"No rain expected",rainAtW:"Rain {a}–{b}",fold:"Close",dustNow:["Fine dust is bad now","PM10 {v} µg/m³, measured at {t}. Wear a mask. Indoor places are listed first."],more:"Details",liveSrc2:"KMA short-term forecast (issued {b}) · Air Korea, Seongbuk-gu station (measured {t})",dustLive:"Measured values for the last hours (Air Korea, Seongbuk-gu station).",liveSrc:"KMA short-term forecast (live, issued {b}) · fine dust unavailable right now",dustNA:"unavailable",dustNANote:"We could not get Air Korea readings right now. Use the demo buttons to see how fine dust alerts look.",src:"KMA short-term forecast · Air Korea (demo values)",temp:"Temperature",rain:"Rain",dust:"Fine dust",
    lv:["","Good","Moderate","Bad","Very bad"],now:"Now",hourlyT:"Hourly temperature",hourlyR:"Hourly chance of rain (mm)",hourlyD:"Hourly PM10 / PM2.5 (µg/m³)",
    noRain:"No rain",tap:"tap for hourly",dustNote:"Past hours are measured values; later hours follow today's forecast grade.",
    sum:{liveOk:["No rain expected","Good for outdoor places."],good:["A clear day","No rain. Good for outdoor places."],rain:["Rain from {a} to {b}","Up to {p}%. Take an umbrella. Indoor places first."],dust:["Fine dust is bad today","Worst around {a}. Wear a mask. Indoor places first."]}},
- zh:{title:"今日城北",skyW:{sun:"晴",cloud:"多云",overcast:"阴",rain:"雨",snow:"雪",haze:"霾"},todayW:"今天",rainNoW:"预计无雨",rainAtW:"有雨 {a}–{b}",fold:"收起",dustNow:["现在细颗粒物较差","PM10 {v} µg/m³（{t}实测）。请戴口罩，优先显示室内景点。"],more:"详情",liveSrc2:"韩国气象厅短期预报（{b}发布）· Air Korea 城北区测站（{t}实测）",dustLive:"最近几小时的实测值（Air Korea 城北区测站）。",liveSrc:"韩国气象厅短期预报（实时，{b}发布）· 暂时无法获取细颗粒物",dustNA:"暂时无法获取",dustNANote:"暂时无法获取 Air Korea 的测量值。可用演示按钮查看细颗粒物提醒效果。",src:"韩国气象厅短期预报 · Air Korea（演示数值）",temp:"气温",rain:"降雨",dust:"细颗粒物",
+ zh:{wxWait:"正在获取天气…",wxFail:"暂时无法获取天气（气象厅）。",title:"今日城北",skyW:{sun:"晴",cloud:"多云",overcast:"阴",rain:"雨",snow:"雪",haze:"霾"},todayW:"今天",rainNoW:"预计无雨",rainAtW:"有雨 {a}–{b}",fold:"收起",dustNow:["现在细颗粒物较差","PM10 {v} µg/m³（{t}实测）。请戴口罩，优先显示室内景点。"],more:"详情",liveSrc2:"韩国气象厅短期预报（{b}发布）· Air Korea 城北区测站（{t}实测）",dustLive:"最近几小时的实测值（Air Korea 城北区测站）。",liveSrc:"韩国气象厅短期预报（实时，{b}发布）· 暂时无法获取细颗粒物",dustNA:"暂时无法获取",dustNANote:"暂时无法获取 Air Korea 的测量值。可用演示按钮查看细颗粒物提醒效果。",src:"韩国气象厅短期预报 · Air Korea（演示数值）",temp:"气温",rain:"降雨",dust:"细颗粒物",
    lv:["","良好","一般","差","很差"],now:"现在",hourlyT:"逐时气温",hourlyR:"逐时降雨概率（毫米）",hourlyD:"逐时 PM10 / PM2.5（µg/m³）",
    noRain:"无雨",tap:"点开看逐时",dustNote:"已过时段为实测值，之后按今日预报等级显示。",
    sum:{liveOk:["预计无雨","适合户外景点。"],good:["今天晴朗","无雨，适合户外景点。"],rain:["{a}至{b}有雨","最高{p}%。请带伞，优先室内景点。"],dust:["今天细颗粒物较差","{a}前后最严重。请戴口罩，优先室内景点。"]}},
- ja:{title:"今日の城北",skyW:{sun:"晴れ",cloud:"くもりがち",overcast:"くもり",rain:"雨",snow:"雪",haze:"もや"},todayW:"今日",rainNoW:"雨の予報なし",rainAtW:"雨 {a}–{b}",fold:"閉じる",dustNow:["今、PMが悪い","PM10 {v} µg/m³（{t}測定）。マスクを。屋内の観光地を先に表示。"],more:"詳しく",liveSrc2:"気象庁短期予報（{b}発表）· エアコリア 城北区測定所（{t}測定）",dustLive:"直近数時間の測定値（エアコリア 城北区測定所）。",liveSrc:"気象庁短期予報（リアルタイム、{b}発表）· PMは現在取得できません",dustNA:"取得できません",dustNANote:"エアコリアの測定値を現在取得できません。デモボタンでPM警報の表示を確認できます。",src:"気象庁短期予報 · エアコリア（デモ値）",temp:"気温",rain:"雨",dust:"PM",
+ ja:{wxWait:"天気を読み込み中…",wxFail:"今は天気を取得できません（気象庁）。",title:"今日の城北",skyW:{sun:"晴れ",cloud:"くもりがち",overcast:"くもり",rain:"雨",snow:"雪",haze:"もや"},todayW:"今日",rainNoW:"雨の予報なし",rainAtW:"雨 {a}–{b}",fold:"閉じる",dustNow:["今、PMが悪い","PM10 {v} µg/m³（{t}測定）。マスクを。屋内の観光地を先に表示。"],more:"詳しく",liveSrc2:"気象庁短期予報（{b}発表）· エアコリア 城北区測定所（{t}測定）",dustLive:"直近数時間の測定値（エアコリア 城北区測定所）。",liveSrc:"気象庁短期予報（リアルタイム、{b}発表）· PMは現在取得できません",dustNA:"取得できません",dustNANote:"エアコリアの測定値を現在取得できません。デモボタンでPM警報の表示を確認できます。",src:"気象庁短期予報 · エアコリア（デモ値）",temp:"気温",rain:"雨",dust:"PM",
    lv:["","良い","普通","悪い","非常に悪い"],now:"今",hourlyT:"時間ごとの気温",hourlyR:"時間ごとの降水確率（mm）",hourlyD:"時間ごとの PM10 / PM2.5（µg/m³）",
    noRain:"雨なし",tap:"タップで時間ごと",dustNote:"過ぎた時間は測定値、この先は今日の予報等級です。",
    sum:{liveOk:["雨の予報なし","屋外観光にどうぞ。"],good:["晴れの一日","雨はありません。屋外観光にどうぞ。"],rain:["{a}〜{b} 雨","最大{p}%。傘をお持ちください。屋内を先に表示。"],dust:["今日はPMが悪い","{a}ごろが最も悪い。マスクを。屋内を先に表示。"]}},
- ko:{title:"오늘의 성북",skyW:{sun:"맑음",cloud:"구름 많음",overcast:"흐림",rain:"비",snow:"눈",haze:"연무"},todayW:"오늘",rainNoW:"비 소식 없음",rainAtW:"비 {a}–{b}",fold:"접기",dustNow:["지금 미세먼지 나쁨","PM10 {v}µg/m³ ({t} 측정). 마스크를 쓰세요. 실내 관광지를 먼저 보여 줘요."],more:"자세히",liveSrc2:"기상청 단기예보 ({b} 발표) · 에어코리아 성북구 측정소 ({t} 측정)",dustLive:"최근 몇 시간 동안의 측정값이에요 (에어코리아 성북구 측정소).",liveSrc:"기상청 단기예보 (실시간 · {b} 발표) · 미세먼지는 지금 받지 못함",dustNA:"받지 못함",dustNANote:"에어코리아 측정값을 지금 받지 못했어요. 미세먼지 알림은 시연 버튼으로 볼 수 있어요.",src:"기상청 단기예보 · 에어코리아 (시연 값)",temp:"기온",rain:"비",dust:"미세먼지",
+ ko:{wxWait:"날씨 불러오는 중…",wxFail:"지금 날씨를 받지 못했어요 (기상청).",title:"오늘의 성북",skyW:{sun:"맑음",cloud:"구름 많음",overcast:"흐림",rain:"비",snow:"눈",haze:"연무"},todayW:"오늘",rainNoW:"비 소식 없음",rainAtW:"비 {a}–{b}",fold:"접기",dustNow:["지금 미세먼지 나쁨","PM10 {v}µg/m³ ({t} 측정). 마스크를 쓰세요. 실내 관광지를 먼저 보여 줘요."],more:"자세히",liveSrc2:"기상청 단기예보 ({b} 발표) · 에어코리아 성북구 측정소 ({t} 측정)",dustLive:"최근 몇 시간 동안의 측정값이에요 (에어코리아 성북구 측정소).",liveSrc:"기상청 단기예보 (실시간 · {b} 발표) · 미세먼지는 지금 받지 못함",dustNA:"받지 못함",dustNANote:"에어코리아 측정값을 지금 받지 못했어요. 미세먼지 알림은 시연 버튼으로 볼 수 있어요.",src:"기상청 단기예보 · 에어코리아 (시연 값)",temp:"기온",rain:"비",dust:"미세먼지",
    lv:["","좋음","보통","나쁨","매우나쁨"],now:"지금",hourlyT:"시간대별 기온",hourlyR:"시간대별 강수확률 (강수량 mm)",hourlyD:"시간대별 미세먼지 PM10 / 초미세먼지 PM2.5 (µg/m³)",
    noRain:"비 없음",tap:"눌러서 시간대별",dustNote:"지난 시간은 측정값, 이후 시간은 오늘 예보 등급을 따릅니다.",
    sum:{liveOk:["비 소식 없음","실외 관광을 즐기세요."],good:["맑은 하루","비 소식이 없어요. 실외 관광을 즐기세요."],rain:["{a} ~ {b} 비","최대 {p}%. 우산을 챙기세요. 실내 관광지를 먼저 보여 줘요."],dust:["오늘 미세먼지 나쁨","{a} 무렵 가장 나빠요. 마스크를 쓰세요. 실내 관광지를 먼저 보여 줘요."]}}
@@ -2323,7 +2330,12 @@ function wxCalc(){
 }
 // 기온 범위: 「−3 ~ 3°C」 (빼기표는 하이픈 대신 −, 물결표로 범위가 헷갈리지 않게)
 const tRange=(a,b)=>`${String(a).replace("-","−")} ~ ${String(b).replace("-","−")}°C`;
+// 날씨는 진짜 예보(live)가 왔거나, 관리자가 시연판에서 고른 값(S.wDemo)일 때만 보여 준다. 그 전에는 「불러오는 중」, 실패하면 「받지 못함」
+let WX_FAIL=false;
+const wxShown=()=>(S.w==="live"&&!!LIVE)||!!S.wDemo;
 function renderWeather(){
+  if(!wxShown()){const w=WXT[S.lang],box=document.getElementById("wx");box.className="wx";
+    box.innerHTML=`<p class="wx-mini wx-wait"><span class="ic" aria-hidden="true">${IC(ICP.cloud)}</span><span>${esc(WX_FAIL?w.wxFail:w.wxWait)}</span></p>`;return;}
   const {w,d,live,nowH,tmin,tmax,rainH,pmax,dOk,worst,dg,sum,ic,srcTxt,cur,nowT,rainT}=wxCalc();
   const box=document.getElementById("wx");box.className="wx "+eff();
   const btn=(k,label,val,sub)=>`<button aria-expanded="${S.wx===k}" onclick="openWx('${k}')"><small>${esc(label)}</small><b>${val}</b><i>${esc(sub)}</i></button>`;
@@ -3281,7 +3293,7 @@ function courseWhy(c){
   const f=(t,o)=>t.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m),E=o=>Object.fromEntries(Object.entries(o).map(([k,x])=>[k,esc(String(x))]));
   const P=[],spots=c.stops.filter(s=>s.spot);   // 관광지만 (오늘 행사 · 간식집 빼고)
   // ① 날씨
-  try{if(S.w!=="live"||LIVE){const x=wxCalc(),rain=x.rainH.length>0,dust=x.dg>=3,lv=x.dg?x.w.lv[x.dg]:"";
+  try{if(wxShown()){const x=wxCalc(),rain=x.rainH.length>0,dust=x.dg>=3,lv=x.dg?x.w.lv[x.dg]:"";
     let t=S.courseIndoor?(rain?f(v.cwInRain,{p:x.pmax}):dust?f(v.cwInDust,{lv}):v.cwInPick)
                         :(rain?f(v.cwOutRain,{p:x.pmax}):dust?f(v.cwOutDust,{lv}):f(pick(lv?v.cwGood:v.cwGoodN,0),{lv,day:dn}));
     if(x.tmin<=0)t+=" "+f(v.cwCold,{t:String(x.tmin).replace("-","−")});else if(x.tmax>=30)t+=" "+f(v.cwHot,{t:x.tmax});
@@ -4229,7 +4241,7 @@ document.getElementById("taxiX").onclick=closeTaxi;
 document.getElementById("lang").onchange=e=>{S.lang=e.target.value;try{localStorage.setItem("sp_lang",S.lang);}catch(_){}LANG_CHIPS=false;render();if(S.tab===0)loadTour();};
 document.getElementById("stayLayer").onchange=e=>{S.showStays=e.target.checked;drawMarkers();};
 document.querySelectorAll("#staySeg button").forEach(b=>b.onclick=()=>{S.stay=b.dataset.stay;S.zone=null;setTimeout(()=>{if(S.tab===0)loadTour();},0);if(!STAYS[S.stay].info&&S.tab===5)S.tab=0;NEAR={cs:undefined,pm:undefined,gov:undefined};render();if(S.tab===3)loadNear();});
-document.querySelectorAll("#wSeg button").forEach(b=>b.onclick=()=>{S.w=b.dataset.w;S.wx=({live:null,good:"temp",rain:"rain",dust:"dust"})[S.w];render();});   // 시나리오를 누르면 해당 항목의 시간대별 보기를 함께 연다
+document.querySelectorAll("#wSeg button").forEach(b=>b.onclick=()=>{S.w=b.dataset.w;S.wDemo=S.w!=="live";S.wx=({live:null,good:"temp",rain:"rain",dust:"dust"})[S.w];render();});   // 시나리오를 누르면 해당 항목의 시간대별 보기를 함께 연다
 // 미리보기: 부모 화면(같은 출처)이 보낸 숙소 · 언어만 받는다. 언어는 이 기기에 저장하지 않는다
 if(PREVIEW){addEventListener("message",e=>{const d=e.data;
   if(e.origin!==location.origin||e.source!==window.parent||!d||d.type!=="sp-preview"||!d.stay||typeof d.stay!=="object")return;
@@ -4265,8 +4277,8 @@ fetch("sp_data.json").then(r=>r.json()).then(j=>{D=viFill(j);renderStats();rende
   apiGet("/api/events").then(e=>{D.evDone=true;if(!e.ok)render();if(e.ok&&e.events.length){D.events=e.events;D.sources.events=e.src+" · 실시간";D.evLive=true;}if(e.ok&&e.seoul){D.seoul=e.seoul;}if(e.ok)render();});}).catch(()=>{splashOff();document.getElementById("stats").innerHTML='<span class="note">sp_data.json 을 찾지 못했어요</span>';});
 fetch("/api/weather").then(r=>r.json()).then(j=>{
   if(j.ok&&j.hours&&j.hours.length){LIVE=j;document.querySelector('#wSeg [data-w="live"]').hidden=false;S.w="live";S.wx=null;render();}
-  else document.getElementById("wNote").textContent="실제 예보 미연결 · 시연 값 ("+(j.reason||"")+")";
-}).catch(()=>{document.getElementById("wNote").textContent="실제 예보 미연결 · 시연 값";});
+  else{WX_FAIL=true;render();document.getElementById("wNote").textContent="실제 예보 미연결 · 시연 값 ("+(j.reason||"")+")";}
+}).catch(()=>{WX_FAIL=true;render();document.getElementById("wNote").textContent="실제 예보 미연결 · 시연 값";});
 
 // 시연판 「시간대 시나리오」
 document.querySelectorAll("#tSeg button").forEach(b=>b.onclick=()=>{const t=b.dataset.t;

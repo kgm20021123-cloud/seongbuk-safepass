@@ -76,6 +76,9 @@ html[data-size="2"] main{zoom:1.25}
 @media(max-width:620px){.two{grid-template-columns:1fr}.nums{grid-template-columns:1fr}.nums div{border-left:0;padding-left:0;border-top:1px solid var(--stone-2)}.nums div:first-child{border-top:0}}
 @media(max-width:520px){.bar h1{font-size:19px}h2{font-size:22px}html{scroll-padding-top:108px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* 휴대전화: 돌아가기 · 언어는 아이콘만 (이름은 aria-label 로 읽힘) */
+@media(max-width:520px){.back{width:44px;padding:0;justify-content:center}.back span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.back svg{width:20px;height:20px}
+ .lsel{width:44px;padding:0;color:transparent}.lsel option{color:var(--giwa)}.lwrap svg{left:50%;margin-left:-9px;width:18px;height:18px}.lwrap::after{display:none}}
 </style>
 </head>
 <body>
@@ -281,7 +284,7 @@ const L={
 const lang=(new URLSearchParams(location.search).get("lang")||"ko").slice(0,2);
 const u=L[lang]||L.ko;
 const $=id=>document.getElementById(id);
-$("backT").textContent=u.back;$("ttl").textContent=u.ttl;$("skip").textContent=u.skip;
+$("backT").textContent=u.back;$("back").setAttribute("aria-label",u.back);$("ttl").textContent=u.ttl;$("skip").textContent=u.skip;
 document.title=u.ttl+" — 성북 세이프패스";
 const lsel=$("lsel");lsel.value=L[lang]?lang:"ko";lsel.setAttribute("aria-label",u.lang);
 lsel.onchange=()=>{const p=new URLSearchParams(location.search);p.set("lang",lsel.value);location.search=p.toString()+location.hash;};

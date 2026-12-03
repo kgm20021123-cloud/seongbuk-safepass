@@ -465,7 +465,8 @@ def ai_models(q):
 def translate(q):
     lang = (q.get("lang") or ["en"])[0]
     kind = (q.get("kind") or ["event"])[0]
-    texts = [t[:500 if kind == "stay" else 150] for t in (q.get("t") or [])][:30]
+    long = kind in ("stay", "stayko")   # stay = 영어 원문, stayko = 한국어 원문 (숙박업자가 한국어로만 쓴 글)
+    texts = [t[:500 if long else 150] for t in (q.get("t") or [])][:30]
     if lang not in LANG_NAME or not texts:
         return {"ok": False, "reason": "lang(en/zh/ja/vi) 와 t 가 필요합니다"}
     now = time.time()   # 번역은 24시간 기억한다 (같은 글 · 같은 언어는 AI 를 다시 부르지 않음)
@@ -489,10 +490,10 @@ def translate(q):
                 "(월 Monday, 화 Tuesday, 수 Wednesday, 목 Thursday, 금 Friday, 토 Saturday, 일 Sunday; so 수요 공연 is a "
                 "Wednesday performance: 水曜公演 in Japanese, 周三演出 in Chinese); write the whole result in the target "
                 "language only; keep numbers, dates and times unchanged; never invent facts")
-        head = (f"Translate the English texts below into {LANG_NAME[lang]} for foreign guests. They are a guest house's own "
+        head = (f"Translate the {'Korean' if kind == 'stayko' else 'English'} texts below into {LANG_NAME[lang]} for foreign guests. They are a guest house's own "
                 "descriptions, house rules and notices for its guests. Translate faithfully and completely; keep line breaks, "
                 "URLs, numbers, times, prices and phone numbers exactly; keep names as they are; never add or drop facts. "
-                if kind == "stay" else
+                if long else
                 f"Translate the Korean texts below into {LANG_NAME[lang]} for foreign tourists. They are {what}. "
                 "Keep each under 18 words. ")
         prompt = (head + "Return JSON: {\"items\": [ ...same order, same count... ]}.\n"
@@ -504,7 +505,7 @@ def translate(q):
         if len(items) != len(todo):
             return {"ok": False, "reason": "AI 번역 개수가 맞지 않습니다"}
         for t, v in zip(todo, items):
-            _tr[(lang, kind, t)] = (now, str(v)[:800 if kind == "stay" else 200])
+            _tr[(lang, kind, t)] = (now, str(v)[:800 if long else 200])
     return {"ok": True, "lang": lang, "items": {t: _tr.get((lang, kind, t), (0, ""))[1] for t in texts}, "note": "AI translation"}
 
 
