@@ -3879,7 +3879,7 @@ function urlDates(){if(SRV_DATES)return SRV_DATES;const i=qs.get("in"),o=qs.get(
 function stayDates(){const c=codeOf(S.stay);if(!c)return null;
   if(MY&&MY.code===c&&isD(MY.in)&&isD(MY.out))return {in:MY.in,out:MY.out};
   const u=urlDates();if(u)return u;
-  if(c==="SBDEMA"){const td=todayStr();return {in:td,out:addD(td,3)};}   // 시연: 오늘부터 3박
+  if(c==="SBDEMA"||c==="SBDEMB"){const td=todayStr();return {in:td,out:addD(td,c==="SBDEMA"?3:2)};}   // 시연: A 오늘부터 3박 · B 오늘부터 2박
   return null;}
 // 숙소 화면에 들어오면(QR · 코드) 코드만, 날짜가 있으면 날짜도 이 기기에 기억한다
 function rememberStay(){const c=codeOf(S.stay);if(!c||S.home)return;const u=urlDates();
