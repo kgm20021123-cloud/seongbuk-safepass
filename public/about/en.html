@@ -1,0 +1,172 @@
+<section id="about">
+<p class="proto"><b>This is a prototype made for a university course.</b> Seongbuk SafePass is a non-profit prototype by Team 3 of the capstone design course “AI-based Public Administration Project”. It is not an official service of Seongbuk-gu Office. The demo stays (A · B) and values marked “Sample” are fictional.</p>
+
+<h2>About SafePass</h2>
+<p>A daily-life and safety guide for short-stay foreign visitors in Seongbuk-gu, opened with <b>one QR code from your stay</b>. No app to install — it opens in your phone’s browser in 5 languages: 한국어 · English · 中文 · 日本語 · Tiếng Việt.</p>
+
+<h3>Why we made it</h3>
+<div class="nums">
+  <div><b data-n="visitors">18,936,562</b><span>foreign visitors to Korea in 2025</span></div>
+  <div><b data-n="stays">248</b><span>licensed lodgings operating in Seongbuk-gu</span></div>
+  <div><b data-n="minbak">162</b><span>of them are foreign-tourist urban homestays</span></div>
+</div>
+<p class="cap" id="numSrc">Sources: Ministry of Culture, Sports and Tourism (visitors); Seoul Open Data Plaza, four lodging licence datasets (number of stays)</p>
+<p>Foreign guests staying a few days mostly ask the same things: when and where to put out the rubbish, where the nearest pharmacy and emergency room are, and whom to call in an emergency. This information is scattered across the district website, Visit Seoul, 1330 and map apps — often only in Korean, and not tied to where the guest is staying. So hosts repeat the same guidance to every guest, and guests can’t find it when they really need it.</p>
+<p>SafePass gathers existing public information <b>around the location of your stay</b> and hands it over <b>in your language</b>. Rather than creating new information, we focused on connecting what is already there.</p>
+
+<div class="two">
+<div>
+<h3>What it does</h3>
+<ul>
+<li>Shows sights, pharmacies, hospitals and public offices in order of distance from your stay</li>
+<li>Tells you the rubbish collection days and times for your stay’s neighbourhood (dong)</li>
+<li>SOS on every screen shows 119 · 112 · 1330 and the nearest emergency rooms, AEDs and shelters</li>
+<li>Changing information such as weather, fine dust and events comes live from public agencies</li>
+<li>The chatbot answers only from the public documents we collected and names the source of every answer</li>
+</ul>
+</div>
+<div class="no">
+<h3>What it does not do</h3>
+<ul>
+<li>It does not report emergencies for you. In an emergency, call 119 or 112 directly</li>
+<li>It does not judge laws, permits or penalties. For such questions it points you to the right agency</li>
+<li>The AI does not make up anything that is not in the documents. If it doesn’t know, it says so and gives a contact</li>
+<li>It does not handle bookings or payments</li>
+<li>It does not store guests’ names, contact details or location</li>
+</ul>
+</div>
+</div>
+
+<h3>Where AI is used</h3>
+<table>
+<tr><th>Where</th><th>What the AI does</th><th>What people do</th></tr>
+<tr><td>Chatbot “Seongbuk Guide”</td><td>Finds the public documents that fit the question, answers in the guest’s language and names the source documents</td><td>Emergency numbers, weather and legal-question notices are fixed sentences set by the server, not by the AI, and come first</td></tr>
+<tr><td>“Fill in from description” in stay registration</td><td>Fills the registration fields from the description the host pastes. Unclear fields are left empty and marked “Please check”</td><td>The host checks, corrects and applies; guests see it only after a district officer has reviewed it</td></tr>
+<tr><td>Translation</td><td>Translates event names and venues, and stay texts whose Vietnamese field is empty</td><td>Text translated by AI is marked “AI translation”. Materials under KOGL Type 4 are not translated</td></tr>
+</table>
+<p><b>When the AI does not respond:</b> it asks the next AI in the order Claude (Anthropic) → Groq → Gemini (Google). If all fail, it tells you “Please ask again in a moment”. Emergency numbers and weather notices are made by the server without AI, so they still appear. Other features (map · lists · SOS) do not use AI and are not affected.</p>
+
+<h3>How is it different from existing ways?</h3>
+<table>
+<tr><th></th><th>Host’s own guidance (paper · messages)</th><th>Existing channels (district website · 1330 · Visit Seoul)</th><th>SafePass (stay QR)</th></tr>
+<tr><th>Information for your stay</th><td>As much as the host knows</td><td>None; guests must search</td><td>Rubbish zone and nearby places calculated from the stay’s location</td></tr>
+<tr><th>Languages</th><td>Depends on the host</td><td>Translation · phone interpreting, must be looked up</td><td>5 languages</td></tr>
+<tr><th>Up-to-date</th><td>As first written</td><td>Updated by the agency</td><td>Pulls public data as it is</td></tr>
+<tr><th>In an emergency</th><td>Relies on reaching the host</td><td>You need to know the number</td><td>SOS on every screen</td></tr>
+</table>
+<p class="cap">This comparison is the team’s judgement, not a measurement.</p>
+
+<h3>What does Seongbuk-gu Office gain?</h3>
+<p>Without building a new website, it can hand existing public data and guidance to foreign guests through a single stay QR. Only stays checked and approved by the district office can make guest QR codes, so it also encourages stays to register properly.</p>
+
+<h3>How will we measure results?</h3>
+<table>
+<tr><th>What we want to know</th><th>How we measure it</th></tr>
+<tr><td>Do guests actually use it?</td><td>Number of opens from stay QR codes, share of use by language</td></tr>
+<tr><td>Does it help in emergencies?</td><td>Number of times the SOS screen was opened and call buttons were pressed</td></tr>
+<tr><td>Is the chatbot useful?</td><td>Number of questions and share of “I don’t know” answers</td></tr>
+<tr><td>Do stays take part?</td><td>Share of licensed stays that are approved</td></tr>
+</table>
+<p class="cap">All of these can be counted without personal information. As a prototype, we have not measured them yet.</p>
+</section>
+
+<section id="privacy">
+<h2>Privacy</h2>
+<p>SafePass has no sign-up and does not collect guests’ names, phone numbers, email addresses or passport numbers. Below is what information stays where while you use the service.</p>
+
+<h3>Stored only on this device (browser)</h3>
+<table class="nw">
+<tr><th>What</th><th>Why</th><th>How long</th></tr>
+<tr><td>Stay code · check-in · check-out dates</td><td>To show your stay card the next time you open the home screen</td><td>Until the day after check-out (7 days if no dates)</td></tr>
+<tr><td>Language · text size · high contrast · map settings</td><td>To reuse the display settings you chose</td><td>Until you delete them</td></tr>
+<tr><td>Whether you saw the guide · dismissed notice bars</td><td>So the same notices do not pop up again</td><td>Until you delete them</td></tr>
+<tr><td>What you chose in “Wrong info?”</td><td>It is a demo feature, so it stays on this device and is not sent to the server</td><td>Until you delete them</td></tr>
+<tr><td>Draft on the stay registration screen (hosts)</td><td>So hosts don’t lose what they were writing. The stay key is not saved</td><td>7 days; deleted as soon as the application is sent</td></tr>
+</table>
+<p>This information is not sent to the server. You can delete all of it at any time with “Clear site data” in your browser settings.</p>
+
+<h3>Your location</h3>
+<ul>
+<li>Used only if you allow location access. Without it, every feature still works based on your stay.</li>
+<li>Distances to nearby places are calculated on your phone, and your location is not stored.</li>
+<li>Your location is sent to the server only when “Walking route” is calculated <b>from your location</b>. It is sent only in the request body, is not kept in addresses, server logs or caches, and is not passed to other companies.</li>
+<li>If you open KakaoMap, Naver Map or Google Maps with “Directions ▾”, that app uses your location under its own company’s policy.</li>
+</ul>
+
+<h3>What you ask the chatbot</h3>
+<ul>
+<li>Your question, a few recent messages and — on a stay screen — the stay information shown to guests (address · rules · Wi-Fi, etc.) go through our server to an AI company. The AI companies are Anthropic (Claude), Groq and Google (Gemini), which are based outside Korea.</li>
+<li>Our server logs record only which AI answered, not the question text. Processing at the AI companies follows each company’s policy.</li>
+<li>The conversation exists only on the current screen and disappears when you close or reload it.</li>
+<li><b>Please do not type personal information such as your name, contact details or passport number into the chatbot.</b></li>
+</ul>
+
+<h3>Information registered by hosts</h3>
+<ul>
+<li>We receive the stay’s name, address, description, rules, Wi-Fi, main contact and photos. Since this is information meant for guests, personal names are not collected.</li>
+<li>The server resizes photos and <b>removes shooting data (EXIF, including where it was taken)</b> before saving them.</li>
+<li>Text pasted into “Fill in from description” is used only to fill the fields and is not saved. It goes to an AI company to fill the fields.</li>
+<li>Guest codes store only check-in and check-out dates. No personal information about guests is collected. Codes expire at midnight on the check-out date.</li>
+<li>When a district officer “deletes” a stay, its information, photos, applications, guest codes and key are all erased. Only the code number is kept so the same code is never reused.</li>
+</ul>
+
+<h3>External services we use</h3>
+<table class="nw">
+<tr><th>Service</th><th>Used for</th></tr>
+<tr><td>Vercel</td><td>Hosting the screens and server, storing stay photos</td></tr>
+<tr><td>Upstash</td><td>Storing approved stay information · guest codes</td></tr>
+<tr><td>Kakao Map · Naver Map</td><td>Map images, place search · address lookup</td></tr>
+<tr><td>Anthropic · Groq · Google</td><td>Chatbot answers, filling registration fields, translation</td></tr>
+<tr><td>Google Fonts</td><td>Screen fonts</td></tr>
+</table>
+
+<h3>Contact</h3>
+<p>As a prototype, we have not appointed a separate privacy officer. A contact will be added here once decided. This notice was prepared by the team and has not been reviewed by a legal professional.</p>
+</section>
+
+<section id="terms">
+<h2>Terms of use</h2>
+<dl class="qa">
+<dt>Who runs this service?</dt>
+<dd>It is a non-profit prototype made as coursework by Team 3 of the capstone design course “AI-based Public Administration Project”. It is not an official service of Seongbuk-gu Office or any other agency, and has no partnership with them. Screens and features may change or stop without notice.</dd>
+<dt>What if the information is wrong?</dt>
+<dd>We show public agencies’ data as it is, but their data may be updated late or be wrong. For important things such as clinic hours, events and opening hours, please check with the place before you go. Chatbot answers are made by AI and may be wrong, so please check the source document names under each answer.</dd>
+<dt>What about emergencies?</dt>
+<dd>SafePass does not report emergencies for you. Call <a class="tel" href="tel:119">119</a> for fire or ambulance and <a class="tel" href="tel:112">112</a> for crime or accidents directly. If you need interpreting, call <a class="tel" href="tel:1330">1330</a> (tourist information · interpreting, 24 hours).</dd>
+<dt>How are stays registered?</dt>
+<dd>① The district office issues a stay key → ② the host applies on the registration screen → ③ a district officer checks the details and location and approves → ④ the host makes a guest code · QR for each guest and sends it. When a host changes the stay information, guests see it only after the district office approves it again.</dd>
+<dt>What must hosts follow?</dt>
+<dd>Please upload only text you wrote and photos you took yourself. Do not copy text from booking apps or other people’s photos. Do not write guests’ personal information anywhere, and do not give the stay key to others.</dd>
+<dt>Can I freely use the materials shown?</dt>
+<dd>Each material follows its original agency’s terms of use. Materials under KOGL Type 4, such as the Seoul Museum of History’s English guide to the Seoul City Wall, are shown in the original wording with their source, without changes or translation. We do not use the Seongbuk-gu logo or characters.</dd>
+</dl>
+<p class="cap">These terms apply from 3 December 2026.</p>
+</section>
+
+<section id="sources">
+<h2>Data sources</h2>
+<p>The information on the screens comes from the agencies below. “Live” means the data is fetched fresh from the agency when you open the screen; the interval in brackets is how long until it is fetched again. “Saved copy” means data the team downloaded and organised (saved copy as of <b id="built">2026-11-03</b>).</p>
+<table>
+<tr><th>Information</th><th>Source</th><th>How it is received</th></tr>
+<tr><td>Weather</td><td>Korea Meteorological Administration short-term forecast</td><td>Live (30 min)</td></tr>
+<tr><td>Fine dust</td><td>AirKorea, Seongbuk-gu station</td><td>Live (30 min)</td></tr>
+<tr><td>Sights · restaurants</td><td>Korea Tourism Organization, Seongbuk-gu culture &amp; tourism website</td><td>Live (12 hours) · copied from the website</td></tr>
+<tr><td>Cultural events · festivals</td><td>Seoul Open Data Plaza, Seoul cultural events</td><td>Live (6 hours)</td></tr>
+<tr><td>Pharmacies · emergency rooms · AEDs</td><td>National Medical Center</td><td>Live (3 hours)</td></tr>
+<tr><td>Civil defence shelters · earthquake outdoor evacuation sites</td><td>Ministry of the Interior and Safety</td><td>Live (3 hours)</td></tr>
+<tr><td>Hospitals · clinics</td><td>National Medical Center hospital finder</td><td>Live (6 hours)</td></tr>
+<tr><td>119 safety centres · post offices · embassies</td><td>National Fire Agency · Korea Post · Ministry of Foreign Affairs</td><td>Live (6 hours)</td></tr>
+<tr><td>Subway lockers</td><td>Seoul Open Data Plaza, Seoul Metro data</td><td>Live (12 hours)</td></tr>
+<tr><td>Public Wi-Fi · public toilets</td><td>Seoul Open Data Plaza</td><td>Live (12 hours), saved copy if unavailable</td></tr>
+<tr><td>Rubbish collection days · times</td><td>Ministry of the Interior and Safety household waste information, Seongbuk-gu schedule by dong</td><td>Saved copy</td></tr>
+<tr><td>Police boxes · substations</td><td>Korean National Police Agency</td><td>Saved copy</td></tr>
+<tr><td>Number of licensed lodgings</td><td>Seoul Open Data Plaza, four lodging licence datasets</td><td>Saved copy</td></tr>
+<tr><td>Seoul City Wall English guide</td><td>Seoul Museum of History (KOGL Type 4, original wording)</td><td>Saved copy</td></tr>
+<tr><td>Korean menu names in foreign languages</td><td>Korean Food Promotion Institute, guide to Korean menu names in foreign languages</td><td>Saved copy</td></tr>
+<tr><td>District office · immigration · foreign residents’ centre · tourist information centre</td><td>Copied from each agency’s official website</td><td>Saved copy</td></tr>
+<tr><td>Walking route</td><td>Pedestrian routing engine built by the team (road graph)</td><td>Calculated on request</td></tr>
+<tr><td>Chatbot source documents</td><td>Public documents from the agencies above, Seoul and Seongbuk-gu Office, organised by the team</td><td>Saved copy</td></tr>
+</table>
+<p>The small source lines across the screens show the agency the data came from and its reference time.</p>
+<p class="foot"><a href="manual.html" id="manLink">User guide</a> · Seongbuk SafePass prototype</p>
+</section>

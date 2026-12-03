@@ -4,27 +4,27 @@
   "use strict";
   var LANGS = ["en", "zh", "ja", "ko", "vi"];
   var T = {
-    en: { open: "Ask the guide", title: "SafePass guide", ph: "Type your question", send: "Send", close: "Close",
+    en: { note: "AI answers only from official documents and shows the sources. In an emergency, call 119 or 112 right away.", open: "Ask the guide", title: "SafePass guide", ph: "Type your question", send: "Send", close: "Close",
       hello: "Hello! Ask me about your stay, daily life in Seongbuk, or travel tips.",
       wait: "Looking it up…", retry: "Please ask again in a moment.", src: "Sources", exT: "Try asking",
       exStay: ["What time is check-out?", "What's the Wi-Fi password?", "When do I put out the trash?"],
       exNone: ["What's the weather today?", "How do I separate my trash?", "Who do I call if I'm sick or in danger?"] },
-    zh: { open: "向向导提问", title: "SafePass 向导", ph: "请输入您的问题", send: "发送", close: "关闭",
+    zh: { note: "AI 只根据官方资料回答，并附上出处。紧急情况请直接拨打 119 或 112。", open: "向向导提问", title: "SafePass 向导", ph: "请输入您的问题", send: "发送", close: "关闭",
       hello: "您好！可以问我住宿、城北区生活或旅行信息。",
       wait: "正在查找…", retry: "请稍后再问一次。", src: "出处", exT: "可以这样问",
       exStay: ["几点退房？", "Wi-Fi密码是什么？", "什么时候扔垃圾？"],
       exNone: ["今天天气怎么样？", "垃圾要怎么分类扔？", "生病或遇到危险时打哪里的电话？"] },
-    ja: { open: "ガイドに質問", title: "SafePass ガイド", ph: "質問を入力してください", send: "送信", close: "閉じる",
+    ja: { note: "AI が公式資料だけをもとに答え、出典を示します。緊急時はすぐ 119 か 112 に電話してください。", open: "ガイドに質問", title: "SafePass ガイド", ph: "質問を入力してください", send: "送信", close: "閉じる",
       hello: "こんにちは！宿泊先、城北区での生活、旅行についてお聞きください。",
       wait: "調べています…", retry: "しばらくしてからもう一度お聞きください。", src: "出典", exT: "たとえば",
       exStay: ["チェックアウトは何時ですか？", "Wi-Fiのパスワードは？", "ごみはいつ出せばいいですか？"],
       exNone: ["今日の天気は？", "ごみはどうやって分別しますか？", "具合が悪いときや危ないときはどこに電話しますか？"] },
-    ko: { open: "안내에게 묻기", title: "세이프패스 안내", ph: "궁금한 것을 적어 주세요", send: "보내기", close: "닫기",
+    ko: { note: "AI가 공식 문서만 근거로 답하고 출처를 붙여요. 급할 때는 바로 119 · 112에 전화하세요.", open: "안내에게 묻기", title: "세이프패스 안내", ph: "궁금한 것을 적어 주세요", send: "보내기", close: "닫기",
       hello: "안녕하세요! 숙소, 성북 생활, 여행 정보를 물어보세요.",
       wait: "찾아보는 중…", retry: "잠시 뒤 다시 물어봐 주세요.", src: "출처", exT: "이렇게 물어보세요",
       exStay: ["체크아웃은 몇 시예요?", "와이파이 비밀번호가 뭐예요?", "쓰레기는 언제 내놓아요?"],
       exNone: ["오늘 날씨 어때요?", "쓰레기는 어떻게 분리해서 버려요?", "아프거나 위험할 때 어디로 전화해요?"] },
-    vi: { open: "Hỏi hướng dẫn viên", title: "Hướng dẫn SafePass", ph: "Nhập câu hỏi của bạn", send: "Gửi", close: "Đóng",
+    vi: { note: "AI chỉ trả lời dựa trên tài liệu chính thức và ghi nguồn. Khi khẩn cấp, hãy gọi ngay 119 hoặc 112.", open: "Hỏi hướng dẫn viên", title: "Hướng dẫn SafePass", ph: "Nhập câu hỏi của bạn", send: "Gửi", close: "Đóng",
       hello: "Xin chào! Hãy hỏi tôi về chỗ ở, đời sống ở Seongbuk hoặc thông tin du lịch.",
       wait: "Đang tìm…", retry: "Hãy hỏi lại sau giây lát.", src: "Nguồn", exT: "Bạn có thể hỏi",
       exStay: ["Mấy giờ trả phòng?", "Mật khẩu Wi-Fi là gì?", "Khi nào mang rác ra?"],
@@ -36,7 +36,7 @@
 
   var history = [];   // 최근 대화 (서버에는 6개까지만 보낸다)
   var busy = false;
-  var fab, box, log, form, input, sendBtn, titleEl, closeBtn, lang = "en";
+  var fab, box, log, form, input, sendBtn, titleEl, noteEl, closeBtn, lang = "en";
 
   function context() {
     var c = null;
@@ -100,6 +100,7 @@
     fab.title = t.open;
     box.setAttribute("aria-label", t.title);
     titleEl.textContent = t.title;
+    noteEl.textContent = T[lang].note;
     closeBtn.setAttribute("aria-label", t.close);
     input.placeholder = t.ph;
     input.setAttribute("aria-label", t.ph);
@@ -189,6 +190,8 @@
     head.appendChild(titleEl);
     head.appendChild(closeBtn);
 
+    noteEl = el("p", "chat-note");   // AI 역할 한 줄 (외부 검토: AI 가 무엇을 근거로 답하는지 보이게)
+
     log = el("div", "chat-log");
     log.setAttribute("aria-live", "polite");
 
@@ -204,12 +207,14 @@
     form.appendChild(sendBtn);
 
     box.appendChild(head);
+    box.appendChild(noteEl);
     box.appendChild(log);
     box.appendChild(form);
     document.body.appendChild(fab);
     document.body.appendChild(box);
 
     fab.addEventListener("click", open);
+    window.SP_CHAT_OPEN = function () { if (box.hidden) open(); else input.focus(); };   // 홈의 「성북 길잡이에게 묻기」 버튼이 부른다
     closeBtn.addEventListener("click", close);
     box.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(); } });
     form.addEventListener("submit", function (e) {

@@ -44,6 +44,14 @@ button:disabled{opacity:.55;cursor:wait}
 .msg.good{color:var(--celadon);font-weight:600}
 .note{border-left:3px solid var(--amber);background:var(--amber-s);padding:8px 12px;border-radius:6px;font-size:.92rem;margin:10px 0}
 .note.calm{border-left-color:var(--celadon);background:var(--celadon-s)}
+.flow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-6px 0 18px;padding:10px 12px;list-style:none;counter-reset:f;border:1px solid var(--stone);border-radius:8px;background:var(--paper,#fff);font-size:.88rem}
+.flow li{counter-increment:f;position:relative;padding-left:1.9em;flex:1 1 200px}
+.flow li::before{content:counter(f);position:absolute;left:0;top:.15em;width:1.45em;height:1.45em;border-radius:50%;background:var(--celadon);color:#fff;font-size:.78rem;display:grid;place-items:center}
+.flow .en{display:block}
+.ai-chk{flex:1 1 100%;margin:0;padding:6px 10px;border-left:3px solid var(--amber);background:var(--amber-s);border-radius:6px;font-size:.88rem}
+.ai-chk[hidden]{display:none}
+.foot-l{margin:28px 0 0;padding-top:10px;border-top:1px solid var(--stone);font-size:.85rem;color:var(--giwa-2)}
+.foot-l a{margin-right:12px;white-space:nowrap}
 .chk{display:inline-block;margin-left:6px;background:var(--amber-s);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:0 8px;font-size:.76rem;font-weight:600;vertical-align:1px}
 .badge{display:inline-block;background:var(--amber-s);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:600}
 .lt{font-size:.76rem;color:var(--celadon);border:1px solid var(--celadon);border-radius:999px;padding:0 7px;margin-left:4px;font-weight:500}
@@ -129,6 +137,13 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
   <div><h1>숙소 등록 <span class="en">Register your stay</span></h1><p>성북 세이프패스 — 외국인 손님용 안내에 숙소를 올립니다</p></div>
   <a class="home-link" href="./">세이프패스 홈 <span class="en">Home</span></a>
 </header>
+<!-- 승인 절차 한 줄 (외부 검토: 사람이 확인한다는 것이 보이게) -->
+<ol class="flow" aria-label="등록 절차 · How it works">
+  <li><b>구청</b>이 숙소 키 발급 <span class="en">Key from the district office</span></li>
+  <li><b>숙박업자</b>가 등록 신청 <span class="en">You apply here</span></li>
+  <li><b>구청 담당자</b>가 내용 · 위치 확인 후 승인 <span class="en">Office staff check and approve</span></li>
+  <li><b>숙박업자</b>가 손님마다 손님 코드 · QR 발급 <span class="en">You make a code and QR for each guest</span></li>
+</ol>
 
 <section id="gate" class="panel" aria-labelledby="gateH">
   <h2 id="gateH" style="font-size:1.2rem">숙소 키 <span class="en">Stay key</span></h2>
@@ -190,10 +205,12 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
     </aside>
   </div>
 </div>
+<p class="foot-l">대학 캡스톤디자인 과제로 만든 시제품이에요. 성북구청의 공식 서비스가 아니에요. <a href="about.html#privacy">개인정보 처리 안내</a> <a href="about.html#terms">이용 안내</a></p>
 </div>
 
 <div class="bar" id="bar" hidden>
   <div class="bar-in">
+    <p class="ai-chk" id="aiChk" hidden>AI가 채운 칸이 있어요. 내용을 확인한 뒤 신청해 주세요 <span class="en">Some fields were filled in by AI — please check them before you submit</span></p>
     <button type="button" class="ghost" id="pvBtn">미리보기 <span class="en">Preview</span></button>
     <button type="button" id="send">숙소 등록 신청 <span class="en">Submit</span></button>
     <p class="msg" id="sendMsg" role="status" aria-live="polite"></p>
@@ -425,7 +442,8 @@ async function extract(){const t=$("text").value.trim();
   if(!j.ok){say($("exMsg"),j.busy?"AI가 잠시 바빠요. 1분 뒤 다시 눌러 주세요 · AI is busy. Please try again in a minute":j.reason||"오류","bad");return;}
   const photos=ST.photos;ST=Object.assign(blank(),j.draft,{photos});UNSURE=new Set(j.unsure||[]);DIRTY=true;
   renderAll();postPv();
-  say($("exMsg"),UNSURE.size?`채웠습니다. 뜻이 분명하지 않은 ${UNSURE.size}칸은 비워 두고 「확인해 주세요」로 표시했습니다 · ${UNSURE.size} unclear field(s) left empty`:"채웠습니다. 아래 칸과 미리보기를 확인해 주세요 · Done — please review","good");}
+  $("aiChk").hidden=false;   // 신청 버튼 위에도 「AI가 채운 칸」 안내
+  say($("exMsg"),(UNSURE.size?`AI가 칸을 채웠어요. 뜻이 분명하지 않은 ${UNSURE.size}칸은 비워 두고 「확인해 주세요」로 표시했어요. 내용을 확인한 뒤 신청해 주세요 · AI filled in the fields; ${UNSURE.size} unclear field(s) left empty`:"AI가 칸을 채웠어요. 아래 칸과 미리보기를 확인한 뒤 신청해 주세요 · AI filled in the fields — please check them before you submit"),"good");}
 
 /* ---------- 사진: 휴대전화에서 먼저 줄이고(긴 변 2,000px) 한 장씩 올린다. 서버가 다시 줄이고 EXIF 를 지운다 ---------- */
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),img=new Image();
@@ -467,6 +485,7 @@ $("send").onclick=async()=>{const m=$("sendMsg");
   const j=await api({action:"submit",key:KEY,stay:ST});$("send").disabled=false;
   if(!j.ok){say(m,j.reason||"오류","bad");return;}
   DIRTY=false;draftDel();showState({state:"pending",memo:$("state").querySelector("b").textContent,code:j.kind==="edit"?($("state").querySelector("strong")||{}).textContent:"",demo:!!document.querySelector("#state .badge")});
+  $("aiChk").hidden=true;
   say(m,j.kind==="edit"?"수정 신청을 보냈습니다. 승인 전까지는 지금 손님 화면이 그대로 보입니다 · Update submitted":"등록 신청을 보냈습니다. 처음 한 번만 관리자가 확인 · 승인하고, 그다음부터는 이 화면에서 손님마다 손님 코드 · QR 을 직접 만듭니다 · Submitted. After a one-time approval, you make guest codes here yourself","good");};
 addEventListener("beforeunload",e=>{if(DIRTY){e.preventDefault();e.returnValue="";}});
 /* ---------- 임시저장: 적던 칸을 이 기기 브라우저에만 (7일). 키는 남기지 않고, 키를 거른 값(해시 앞 16자)으로 어느 숙소 것인지만 가린다 ---------- */

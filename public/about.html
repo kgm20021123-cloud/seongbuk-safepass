@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서비스 안내 — 성북 세이프패스</title>
+<meta name="description" content="성북 세이프패스 소개, 개인정보 처리 안내, 이용 안내, 자료 출처. 대학 캡스톤디자인 과제로 만든 시제품이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* 고대비 · 글자 크기는 앱과 같은 설정(sp_a11y)을 따른다. 그리기 전에 걸어 깜박임을 막는다 */
+(function(){try{var a=JSON.parse(localStorage.getItem("sp_a11y")||"null");if(a){if(a.hc)document.documentElement.classList.add("hicon");if(a.size)document.documentElement.setAttribute("data-size",String(a.size));}}catch(e){}})();
+</script>
+<style>
+:root{--hanji:#F1F2EC;--paper:#FCF9F1;--giwa:#1F2B36;--giwa-2:#56677A;--stone:#D6D4CA;--stone-2:#E6E4DC;--celadon:#2F6B5C;--celadon-s:#E1ECE7;--juhong:#A64A32;--juhong-s:#F3E2DA;--amber:#8A5A00}
+html.hicon{--giwa:#000;--giwa-2:#1f1f1f;--stone:#5a5a5a;--stone-2:#8a8a8a;--celadon:#00563F;--celadon-s:#E3EFEA;--juhong:#7A2E1C;--hanji:#fff;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-padding-top:116px}
+body{margin:0;background:var(--hanji);color:var(--giwa);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums}
+a{color:var(--celadon)}
+:focus-visible{outline:2px solid var(--celadon);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:9;padding:8px 14px;background:var(--paper);border:2px solid var(--celadon);border-radius:6px}
+.skip:focus{left:8px}
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--stone)}
+.bar{display:flex;align-items:center;gap:12px;max-width:920px;margin:0 auto;padding:10px 16px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--stone);border-radius:999px;background:var(--paper);color:var(--giwa);font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+.back svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.bar h1{margin:0;font:400 21px/1.3 "Gowun Dodum",sans-serif;overflow-wrap:anywhere}
+.bar h1 small{display:block;font:400 13.5px/1.3 "IBM Plex Sans KR",sans-serif;color:var(--giwa-2)}
+.lwrap{margin-left:auto;flex:none;position:relative;display:inline-flex;align-items:center}
+.lwrap svg{position:absolute;left:11px;width:16px;height:16px;fill:none;stroke:var(--giwa-2);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.lwrap::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:2px solid var(--giwa-2);border-bottom:2px solid var(--giwa-2);transform:rotate(45deg);pointer-events:none}
+.lsel{min-height:44px;max-width:140px;padding:0 32px 0 33px;border:1px solid var(--stone);border-radius:999px;background:var(--paper);color:var(--giwa);font:inherit;font-size:15px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.tabs{display:flex;gap:6px;max-width:920px;margin:0 auto;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--stone);border-radius:999px;color:var(--giwa);text-decoration:none;font-size:14.5px;white-space:nowrap}
+.tabs a[aria-current="true"]{background:var(--celadon);border-color:var(--celadon);color:#fff}
+main{max-width:920px;margin:0 auto;padding:8px 16px 72px}
+.note{margin:16px 0 0;padding:10px 14px;border-left:3px solid var(--juhong);background:var(--paper);font-size:15px}
+.note[hidden]{display:none}
+/* 맨 위 고지: 이 페이지에서 가장 먼저 읽혀야 하는 한 줄 */
+.proto{margin:16px 0 0;padding:12px 14px;border:1px dashed var(--celadon);border-radius:10px;background:var(--celadon-s);font-size:15px}
+.proto b{font-weight:600}
+section{padding-top:8px}
+h2{display:flex;align-items:center;gap:10px;margin:40px 0 8px;font:400 25px/1.35 "Gowun Dodum",sans-serif}
+h2::before{content:"";flex:none;width:36px;height:12px;border-radius:2px;background:linear-gradient(90deg,var(--juhong) 0 6px,var(--celadon) 6px 30px,var(--juhong) 30px)}
+h3{margin:30px 0 6px;font-size:18px;font-weight:600}
+p,li{font-size:15.5px;line-height:1.7}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:1.4em}
+li{margin:4px 0}
+code{font-family:inherit;font-weight:600;background:var(--celadon-s);padding:0 4px;border-radius:3px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--paper)}
+th,td{border:1px solid var(--stone-2);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--celadon-s);font-weight:600}
+@media(min-width:621px){table.nw td:first-child,table.nw th:first-child{white-space:nowrap}}
+.cap{margin:-4px 0 0;font-size:14px;color:var(--giwa-2)}
+/* 숫자 세 개: 큰 숫자 + 작은 설명. 카드 대신 위아래 선으로만 나눈다 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 4px;border-top:1px solid var(--stone);border-bottom:1px solid var(--stone)}
+.nums div{padding:12px 12px 10px;border-left:1px solid var(--stone-2)}
+.nums div:first-child{border-left:0;padding-left:0}
+.nums b{display:block;font:400 26px/1.2 "Gowun Dodum",sans-serif;color:var(--celadon)}
+.nums span{font-size:14px;color:var(--giwa-2)}
+/* 하는 일 · 하지 않는 일: 두 줄 나란히 (휴대전화는 위아래) */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.two h3{margin-top:18px}
+.two .no h3{color:var(--juhong)}
+blockquote{margin:12px 0;padding:8px 14px;border-left:3px solid var(--celadon);background:var(--paper)}
+blockquote p{margin:0}
+dl.qa dt{margin-top:18px;font-weight:600}
+dl.qa dd{margin:4px 0 0}
+.tel{white-space:nowrap}
+.foot{margin-top:48px;padding-top:14px;border-top:1px solid var(--stone);font-size:14px;color:var(--giwa-2)}
+html[data-size="1"] main{zoom:1.12}
+html[data-size="2"] main{zoom:1.25}
+@media(max-width:620px){.two{grid-template-columns:1fr}.nums{grid-template-columns:1fr}.nums div{border-left:0;padding-left:0;border-top:1px solid var(--stone-2)}.nums div:first-child{border-top:0}}
+@media(max-width:520px){.bar h1{font-size:19px}h2{font-size:22px}html{scroll-padding-top:108px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">본문 바로가기</a>
+<div class="top">
+  <div class="bar">
+    <button type="button" class="back" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="backT">돌아가기</span></button>
+    <h1><span id="ttl">서비스 안내</span><small>성북 세이프패스</small></h1>
+    <span class="lwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select class="lsel" id="lsel" aria-label="언어"><option value="ko">한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="vi">Tiếng Việt</option></select></span>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="차례">
+    <a href="#about" data-k="t1">세이프패스 소개</a>
+    <a href="#privacy" data-k="t2">개인정보 처리 안내</a>
+    <a href="#terms" data-k="t3">이용 안내</a>
+    <a href="#sources" data-k="t4">자료 출처</a>
+  </nav>
+</div>
+<main id="main">
+<p class="note" id="note" hidden></p>
+
+<section id="about">
+<p class="proto"><b>대학 과제로 만든 시제품이에요.</b> 성북 세이프패스는 캡스톤디자인 「AI기반 공공행정프로젝트」 3조가 만든 비영리 시제품이고, 성북구청의 공식 서비스가 아니에요. 시연 숙소(A · B)와 「샘플」 표시가 붙은 값은 가상이에요.</p>
+
+<h2>세이프패스 소개</h2>
+<p>성북구 숙소에 묵는 외국인 단기 관광객이 <b>숙소에서 받은 QR 하나</b>로 여는 생활 · 안전 안내예요. 앱을 깔지 않고 휴대전화 브라우저로 열고, 한국어 · English · 中文 · 日本語 · Tiếng Việt 5개 언어로 볼 수 있어요.</p>
+
+<h3>왜 만들었나요</h3>
+<div class="nums">
+  <div><b data-n="visitors">약 1,894만 명</b><span>2025년 방한 외래관광객</span></div>
+  <div><b data-n="stays">248곳</b><span>성북구에서 영업 중인 숙박 인허가 숙소</span></div>
+  <div><b data-n="minbak">162곳</b><span>그중 외국인관광 도시민박</span></div>
+</div>
+<p class="cap" id="numSrc">출처: 문화체육관광부 발표(방한 관광객), 서울 열린데이터광장 숙박 인허가 4종(숙소 수)</p>
+<p>외국인 손님이 며칠 머물며 묻는 것은 대부분 비슷해요. 쓰레기는 언제 어디에 내놓는지, 가까운 약국과 응급실은 어디인지, 급할 때 어디로 전화하는지예요. 이런 정보는 구청 누리집 · 비짓서울 · 1330 · 지도 앱에 흩어져 있고, 한국어로만 있거나 숙소 위치와 상관없이 나와요. 그래서 숙박업자가 같은 안내를 손님마다 되풀이하고, 손님은 정작 급할 때 찾지 못해요.</p>
+<p>세이프패스는 이미 있는 공공 정보를 <b>숙소 위치 기준</b>으로 모아 <b>손님의 언어</b>로 건네요. 새 정보를 만들기보다 흩어진 정보를 잇는 데 집중했어요.</p>
+
+<div class="two">
+<div>
+<h3>하는 일</h3>
+<ul>
+<li>숙소에서 가까운 순서로 관광지 · 약국 · 병원 · 관공서를 보여 줘요</li>
+<li>숙소가 있는 동의 쓰레기 배출 요일 · 시간을 알려 줘요</li>
+<li>모든 화면의 SOS로 119 · 112 · 1330과 가까운 응급실 · AED · 대피소를 보여 줘요</li>
+<li>날씨 · 미세먼지 · 행사처럼 바뀌는 정보는 공공기관 자료를 실시간으로 받아요</li>
+<li>챗봇이 모아 둔 공공 문서 안에서만 답하고, 답마다 근거 문서 이름을 붙여요</li>
+</ul>
+</div>
+<div class="no">
+<h3>하지 않는 일</h3>
+<ul>
+<li>신고를 대신하지 않아요. 급할 때는 119 · 112에 직접 전화해 주세요</li>
+<li>법 · 허가 · 처벌을 판단하지 않아요. 그런 질문에는 담당 기관을 안내해요</li>
+<li>문서에 없는 내용을 AI가 지어내지 않아요. 모르면 모른다고 하고 문의처를 알려요</li>
+<li>숙소 예약 · 결제를 하지 않아요</li>
+<li>손님의 이름 · 연락처 · 위치를 저장하지 않아요</li>
+</ul>
+</div>
+</div>
+
+<h3>AI를 쓰는 곳</h3>
+<table>
+<tr><th>어디에</th><th>AI가 하는 일</th><th>사람이 하는 일</th></tr>
+<tr><td>챗봇 「성북 길잡이」</td><td>질문에 맞는 공공 문서를 찾아 손님 언어로 답하고 근거 문서 이름을 붙여요</td><td>응급 번호 · 날씨 · 법 질문 안내는 AI가 아니라 서버가 정해 둔 고정 문장이 먼저 나가요</td></tr>
+<tr><td>숙소 등록의 「소개글로 자동 채우기」</td><td>숙박업자가 붙여 넣은 소개글로 등록 칸을 채워요. 뜻이 애매한 칸은 비우고 「확인해 주세요」를 붙여요</td><td>숙박업자가 확인 · 고쳐서 신청하고, 구청 관리자가 확인한 뒤에야 손님에게 보여요</td></tr>
+<tr><td>번역</td><td>행사 이름 · 장소, 베트남어 칸이 빈 숙소 글을 옮겨요</td><td>AI가 옮긴 글에는 「AI 번역」을 표시해요. 공공누리 4유형 자료는 옮기지 않아요</td></tr>
+</table>
+<p><b>AI가 응답하지 않을 때:</b> Claude(Anthropic) → Groq → Gemini(Google) 순서로 다음 AI에 물어요. 모두 실패하면 「잠시 뒤 다시 물어봐 주세요」라고 알려요. 응급 번호와 날씨 안내는 AI 없이 서버가 만들기 때문에 이때도 그대로 나와요. 화면의 다른 기능(지도 · 목록 · SOS)은 AI를 쓰지 않아서 영향을 받지 않아요.</p>
+
+<h3>기존 방법과 무엇이 다른가요</h3>
+<table>
+<tr><th></th><th>숙소가 직접 안내 (종이 · 메시지)</th><th>기존 창구 (구청 누리집 · 1330 · 비짓서울)</th><th>세이프패스 (숙소 QR)</th></tr>
+<tr><th>숙소 기준 정보</th><td>숙박업자가 아는 만큼</td><td>없음, 손님이 찾아야 함</td><td>숙소 위치로 쓰레기 구역 · 가까운 곳 계산</td></tr>
+<tr><th>언어</th><td>숙박업자에 따라 다름</td><td>번역 · 전화 통역, 찾아와야 함</td><td>5개 언어</td></tr>
+<tr><th>최신 정보</th><td>처음 쓴 그대로</td><td>기관이 고침</td><td>공공 자료를 그대로 불러옴</td></tr>
+<tr><th>급할 때</th><td>숙박업자 연락에 의존</td><td>번호를 알아야 함</td><td>모든 화면에 SOS</td></tr>
+</table>
+<p class="cap">팀이 판단한 비교예요. 수치로 잰 것이 아니에요.</p>
+
+<h3>성북구청에는 무엇이 좋은가요</h3>
+<p>새 누리집을 만들지 않고도 이미 있는 공공데이터와 안내를 숙소 QR 하나로 외국인 손님에게 건넬 수 있어요. 구청이 확인 · 승인한 숙소만 손님 QR을 만들 수 있어서, 숙소의 정식 등록을 권하는 수단도 돼요.</p>
+
+<h3>무엇으로 성과를 재나요</h3>
+<table>
+<tr><th>보고 싶은 것</th><th>재는 방법</th></tr>
+<tr><td>손님이 실제로 쓰는가</td><td>숙소 QR로 연 수, 언어별 이용 비율</td></tr>
+<tr><td>급할 때 도움이 되는가</td><td>SOS 화면을 연 수, 전화 버튼을 누른 수</td></tr>
+<tr><td>챗봇이 쓸모 있는가</td><td>질문 수와 「모른다」로 답한 비율</td></tr>
+<tr><td>숙소가 참여하는가</td><td>인허가 숙소 가운데 승인된 숙소의 비율</td></tr>
+</table>
+<p class="cap">모두 개인정보 없이 셀 수 있는 숫자예요. 시제품이라 아직 재지 않았어요.</p>
+</section>
+
+<section id="privacy">
+<h2>개인정보 처리 안내</h2>
+<p>세이프패스는 회원가입이 없고, 손님의 이름 · 전화번호 · 이메일 · 여권 번호를 받지 않아요. 아래는 서비스를 쓰는 동안 어떤 정보가 어디에 남는지예요.</p>
+
+<h3>이 기기(브라우저)에만 저장하는 것</h3>
+<table class="nw">
+<tr><th>무엇을</th><th>왜</th><th>언제까지</th></tr>
+<tr><td>숙소 코드 · 체크인 · 체크아웃 날짜</td><td>다음에 홈을 열어도 내 숙소 카드를 보여 주려고</td><td>체크아웃 다음 날(날짜가 없으면 7일)</td></tr>
+<tr><td>언어 · 글자 크기 · 고대비 · 지도 설정</td><td>고른 화면 설정을 다시 쓰려고</td><td>직접 지울 때까지</td></tr>
+<tr><td>사용법을 봤는지 · 닫은 알림 띠</td><td>같은 안내를 다시 띄우지 않으려고</td><td>직접 지울 때까지</td></tr>
+<tr><td>「정보가 틀렸어요」로 고른 내용</td><td>시연용 기능이라 서버로 보내지 않고 이 기기에만 둬요</td><td>직접 지울 때까지</td></tr>
+<tr><td>숙소 등록 화면의 임시 저장(숙박업자)</td><td>쓰던 내용을 잃지 않으려고. 숙소 키는 저장하지 않아요</td><td>7일, 신청하면 바로 지움</td></tr>
+</table>
+<p>이 정보는 서버로 보내지 않아요. 브라우저 설정의 「사이트 데이터 지우기」로 언제든 모두 지울 수 있어요.</p>
+
+<h3>내 위치</h3>
+<ul>
+<li>위치 사용을 허락했을 때만 써요. 허락하지 않아도 모든 기능을 숙소 기준으로 쓸 수 있어요.</li>
+<li>가까운 곳까지의 거리는 휴대전화 안에서 계산하고, 위치를 저장하지 않아요.</li>
+<li>「걸어가는 길」을 <b>내 위치에서</b> 계산할 때만 위치를 서버로 보내요. 요청 본문으로만 보내고, 주소 · 서버 기록 · 캐시에 남기지 않으며 다른 회사로 넘기지 않아요.</li>
+<li>「길찾기 ▾」로 카카오맵 · 네이버 지도 · 구글 지도를 열면, 그 앱이 각 회사의 방침에 따라 위치를 써요.</li>
+</ul>
+
+<h3>챗봇에 묻는 글</h3>
+<ul>
+<li>질문 글과 최근 대화 몇 개, 숙소 화면이라면 손님에게 보여 주는 그 숙소 정보(주소 · 규칙 · 와이파이 등)가 우리 서버를 거쳐 AI 회사로 가요. AI 회사는 Anthropic(Claude) · Groq · Google(Gemini)이고, 해외에 있는 회사예요.</li>
+<li>우리 서버 기록에는 어느 AI가 답했는지만 남기고, 질문 글은 남기지 않아요. AI 회사에서의 처리는 각 회사의 방침을 따라요.</li>
+<li>대화는 지금 화면에만 있고, 창을 닫거나 새로 고치면 사라져요.</li>
+<li><b>챗봇에 이름 · 연락처 · 여권 번호 같은 개인정보를 쓰지 말아 주세요.</b></li>
+</ul>
+
+<h3>숙박업자가 등록하는 정보</h3>
+<ul>
+<li>숙소 이름 · 주소 · 소개 · 규칙 · 와이파이 · 대표 연락처 · 사진을 받아요. 손님에게 보여 주려는 정보라 개인 이름은 받지 않아요.</li>
+<li>사진은 서버가 크기를 줄이고 <b>촬영 정보(EXIF, 찍은 위치 포함)를 지운 뒤</b> 저장해요.</li>
+<li>「소개글로 자동 채우기」에 붙여 넣은 글은 칸을 채우는 데만 쓰고 저장하지 않아요. 이 글은 칸을 채우려고 AI 회사로 가요.</li>
+<li>손님 코드에는 체크인 · 체크아웃 날짜만 저장해요. 손님의 개인정보는 받지 않아요. 코드는 체크아웃 날 밤 12시에 끝나요.</li>
+<li>구청 관리자가 숙소를 「삭제」하면 숙소 정보 · 사진 · 신청서 · 손님 코드 · 키를 모두 지워요. 같은 코드가 다시 쓰이지 않도록 코드 번호만 남겨요.</li>
+</ul>
+
+<h3>함께 쓰는 외부 서비스</h3>
+<table class="nw">
+<tr><th>서비스</th><th>쓰는 곳</th></tr>
+<tr><td>Vercel</td><td>화면과 서버를 올려 두는 곳, 숙소 사진 저장</td></tr>
+<tr><td>Upstash</td><td>승인된 숙소 정보 · 손님 코드 저장</td></tr>
+<tr><td>카카오 지도 · 네이버 지도</td><td>지도 그림, 장소 검색 · 주소 찾기</td></tr>
+<tr><td>Anthropic · Groq · Google</td><td>챗봇 답, 등록 칸 채우기, 번역</td></tr>
+<tr><td>Google Fonts</td><td>화면 글꼴</td></tr>
+</table>
+
+<h3>문의</h3>
+<p>시제품이라 개인정보 보호 책임자를 따로 두지 않았어요. 문의처는 정해지면 여기에 적어요. 이 안내는 팀이 정리한 것으로, 법률 전문가의 검토를 받지 않았어요.</p>
+</section>
+
+<section id="terms">
+<h2>이용 안내</h2>
+<dl class="qa">
+<dt>이 서비스는 누가 운영하나요?</dt>
+<dd>캡스톤디자인 「AI기반 공공행정프로젝트」 3조가 수업 과제로 만든 비영리 시제품이에요. 성북구청이나 다른 기관의 공식 서비스가 아니고, 제휴 관계도 없어요. 화면과 기능은 예고 없이 바뀌거나 멈출 수 있어요.</dd>
+<dt>안내가 틀리면 어떻게 하나요?</dt>
+<dd>공공기관 자료를 그대로 보여 주지만, 기관 자료가 늦게 바뀌거나 틀릴 수 있어요. 병원 진료 시간 · 행사 · 운영 시간처럼 중요한 것은 가기 전에 그곳에 확인해 주세요. 챗봇 답은 AI가 만든 것이라 틀릴 수 있으니, 답 아래의 근거 문서 이름을 보고 확인해 주세요.</dd>
+<dt>급할 때는요?</dt>
+<dd>세이프패스는 신고를 대신하지 않아요. 불 · 구급은 <a class="tel" href="tel:119">119</a>, 범죄 · 사고는 <a class="tel" href="tel:112">112</a>에 직접 전화해 주세요. 통역이 필요하면 <a class="tel" href="tel:1330">1330</a>(관광 안내 · 통역, 24시간)에 전화하세요.</dd>
+<dt>숙소는 어떻게 등록하나요?</dt>
+<dd>① 구청이 숙소 키를 발급해요 → ② 숙박업자가 등록 화면에서 신청해요 → ③ 구청 담당자가 내용과 위치를 확인하고 승인해요 → ④ 숙박업자가 손님마다 손님 코드 · QR을 만들어 보내요. 숙소 정보를 고치면 구청이 다시 승인한 뒤에 손님에게 보여요.</dd>
+<dt>숙박업자가 지킬 것은요?</dt>
+<dd>본인이 쓴 글과 직접 찍은 사진만 올려 주세요. 숙박앱의 글이나 다른 사람의 사진을 그대로 옮기면 안 돼요. 손님의 개인정보는 어디에도 적지 말고, 숙소 키는 다른 사람에게 주지 마세요.</dd>
+<dt>화면에 나오는 자료는 마음대로 써도 되나요?</dt>
+<dd>자료마다 원래 기관의 이용 조건을 따라요. 서울역사박물관의 한양도성 영문 안내 등 공공누리 제4유형 자료는 바꾸거나 옮기지 않고 원문 그대로 출처와 함께 보여 줘요. 성북구 로고 · 캐릭터는 쓰지 않아요.</dd>
+</dl>
+<p class="cap">이 안내는 2026년 12월 3일부터 적용해요.</p>
+</section>
+
+<section id="sources">
+<h2>자료 출처</h2>
+<p>화면의 정보는 아래 기관의 자료예요. 「실시간」은 화면을 열 때 기관에서 새로 받아 오는 자료이고, 괄호 안은 다시 받기까지의 간격이에요. 「저장본」은 팀이 받아 정리해 둔 자료예요(저장본 기준일 <b id="built">2026-11-03</b>).</p>
+<table>
+<tr><th>정보</th><th>출처</th><th>받는 방식</th></tr>
+<tr><td>날씨</td><td>기상청 단기예보</td><td>실시간 (30분)</td></tr>
+<tr><td>미세먼지</td><td>에어코리아 성북구 측정소</td><td>실시간 (30분)</td></tr>
+<tr><td>관광지 · 음식점</td><td>한국관광공사, 성북구청 문화관광 누리집</td><td>실시간 (12시간) · 누리집에서 옮겨 적음</td></tr>
+<tr><td>문화행사 · 축제</td><td>서울 열린데이터광장 서울시 문화행사 정보</td><td>실시간 (6시간)</td></tr>
+<tr><td>약국 · 응급실 · AED</td><td>국립중앙의료원</td><td>실시간 (3시간)</td></tr>
+<tr><td>민방위 대피시설 · 지진 옥외 대피장소</td><td>행정안전부</td><td>실시간 (3시간)</td></tr>
+<tr><td>병 · 의원</td><td>국립중앙의료원 병 · 의원 찾기</td><td>실시간 (6시간)</td></tr>
+<tr><td>119안전센터 · 우체국 · 대사관</td><td>소방청 · 우정사업본부 · 외교부</td><td>실시간 (6시간)</td></tr>
+<tr><td>지하철 물품보관함</td><td>서울 열린데이터광장 서울교통공사 자료</td><td>실시간 (12시간)</td></tr>
+<tr><td>공공 와이파이 · 공중화장실</td><td>서울 열린데이터광장</td><td>실시간 (12시간), 못 받으면 저장본</td></tr>
+<tr><td>쓰레기 배출 요일 · 시간</td><td>행정안전부 생활쓰레기배출정보, 성북구청 동별 일정표</td><td>저장본</td></tr>
+<tr><td>지구대 · 파출소</td><td>경찰청</td><td>저장본</td></tr>
+<tr><td>숙박 인허가 숙소 수</td><td>서울 열린데이터광장 숙박 인허가 4종</td><td>저장본</td></tr>
+<tr><td>한양도성 영문 안내</td><td>서울역사박물관 (공공누리 제4유형, 원문 그대로)</td><td>저장본</td></tr>
+<tr><td>한식 메뉴 외국어 표기</td><td>한식진흥원 한식메뉴 외국어표기 길라잡이</td><td>저장본</td></tr>
+<tr><td>구청 · 출입국 · 외국인주민센터 · 관광안내소</td><td>각 기관 공식 누리집에서 옮겨 적음</td><td>저장본</td></tr>
+<tr><td>걸어가는 길</td><td>팀이 만든 보행 길찾기 엔진(도로 그래프)</td><td>요청할 때 계산</td></tr>
+<tr><td>챗봇 근거 문서</td><td>위 기관과 서울시 · 성북구청의 공개 문서를 정리한 것</td><td>저장본</td></tr>
+</table>
+<p>화면 곳곳의 작은 출처 줄에는 그 자료를 받은 기관과 기준 시각이 함께 나와요.</p>
+<p class="foot"><a href="manual.html" id="manLink">이용 매뉴얼</a> · 성북 세이프패스 시제품</p>
+</section>
+</main>
+<script>
+/* 화면 글자(돌아가기 · 제목 · 탭 · 안내 한 줄)는 여기 5개 언어. 본문: 한국어는 이 파일, 다른 언어는 about/en.html · zh.html · ja.html · vi.html (AI 번역, 불러와 바꿔 끼움 — manual.html 과 같은 방식).
+   note = 번역본을 못 불러왔을 때(한국어 본문), tr = 번역본을 보여 줄 때 */
+const L={
+ en:{back:"Back",ttl:"About this service",t1:"About SafePass",t2:"Privacy",t3:"Terms of use",t4:"Data sources",lang:"Language",skip:"Skip to content",man:"User guide",note:"This page is available in Korean only for now.",tr:"This page was translated from Korean by AI. If anything differs, the Korean version is correct."},
+ zh:{back:"返回",ttl:"服务说明",t1:"关于 SafePass",t2:"个人信息处理说明",t3:"使用说明",t4:"资料来源",lang:"语言",skip:"跳到正文",man:"使用手册",note:"本页目前只有韩语版。",tr:"本页由 AI 从韩语翻译而来。如有不同之处，以韩语版为准。"},
+ ja:{back:"戻る",ttl:"サービス案内",t1:"SafePass について",t2:"個人情報の取り扱い",t3:"利用案内",t4:"データの出典",lang:"言語",skip:"本文へ移動",man:"利用マニュアル",note:"このページは現在、韓国語のみです。",tr:"このページは韓国語版から AI が翻訳したものです。内容が異なる場合は韓国語版が正しいです。"},
+ vi:{back:"Quay lại",ttl:"Thông tin dịch vụ",t1:"Giới thiệu SafePass",t2:"Thông tin cá nhân",t3:"Điều khoản sử dụng",t4:"Nguồn dữ liệu",lang:"Ngôn ngữ",skip:"Đến nội dung chính",man:"Hướng dẫn sử dụng",note:"Hiện trang này chỉ có bằng tiếng Hàn.",tr:"Trang này do AI dịch từ bản tiếng Hàn. Nếu có chỗ khác nhau, bản tiếng Hàn là đúng."},
+ ko:{back:"돌아가기",ttl:"서비스 안내",t1:"세이프패스 소개",t2:"개인정보 처리 안내",t3:"이용 안내",t4:"자료 출처",lang:"언어",skip:"본문 바로가기",man:"이용 매뉴얼",note:""}};
+const lang=(new URLSearchParams(location.search).get("lang")||"ko").slice(0,2);
+const u=L[lang]||L.ko;
+const $=id=>document.getElementById(id);
+$("backT").textContent=u.back;$("ttl").textContent=u.ttl;$("skip").textContent=u.skip;
+document.title=u.ttl+" — 성북 세이프패스";
+const lsel=$("lsel");lsel.value=L[lang]?lang:"ko";lsel.setAttribute("aria-label",u.lang);
+lsel.onchange=()=>{const p=new URLSearchParams(location.search);p.set("lang",lsel.value);location.search=p.toString()+location.hash;};
+document.querySelectorAll("#tabs a").forEach(a=>{a.textContent=u[a.dataset.k];});
+const note=$("note");if(u.note){note.textContent=u.note;note.lang=lang==="zh"?"zh":lang;note.hidden=false;}
+/* 돌아가기: 세이프패스에서 왔으면 그 화면으로, 아니면 홈으로 */
+$("back").onclick=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+ if(same&&history.length>1)history.back();else location.href="./"+(lang!=="ko"?"?lang="+lang:"");};
+/* 지금 읽는 장을 탭에 표시 (manual.html 과 같음: 장 탭 줄만 옆으로 옮기고 페이지 스크롤은 건드리지 않는다) */
+const nav=$("tabs"),tabs=[...nav.querySelectorAll("a")];let cur="";
+function markTab(id){if(id===cur)return;cur=id;
+ tabs.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.setAttribute("aria-current",on?"true":"false");
+  if(on&&(a.offsetLeft<nav.scrollLeft||a.offsetLeft+a.offsetWidth>nav.scrollLeft+nav.clientWidth))nav.scrollLeft=a.offsetLeft-16;});}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)markTab(e.target.id);});},{rootMargin:"-120px 0px -70% 0px"});
+function watch(){document.querySelectorAll("main section").forEach(s=>io.observe(s));}
+/* 숫자 · 저장본 기준일은 sp_data.json 에서 채운다(자료를 새로 받으면 이 화면도 맞춰짐). 못 받으면 적어 둔 값 그대로 */
+function fill(){fetch("sp_data.json").then(r=>r.json()).then(d=>{const s=d.stats||{},st=s.stays||{},loc=lang==="ko"?"ko-KR":lang,
+  tot=Object.values(st).reduce((a,b)=>a+b,0),put=(k,v)=>document.querySelectorAll('[data-n="'+k+'"]').forEach(e=>{e.textContent=v;});
+  if(s.visitors2025)put("visitors",lang==="ko"?Math.round(s.visitors2025/1e4).toLocaleString("ko-KR")+"만 명":s.visitors2025.toLocaleString(loc));
+  if(tot)put("stays",lang==="ko"?tot+"곳":tot.toLocaleString(loc));
+  if(st.minbak)put("minbak",lang==="ko"?st.minbak+"곳":String(st.minbak));
+  if(d.built){const b=$("built");if(b)b.textContent=d.built;}}).catch(()=>{});}
+function boot(){watch();fill();$("manLink").href="manual.html?lang="+lang;}
+/* 번역 본문 불러오기: 받는 동안 본문을 가려 한국어가 잠깐 비치지 않게. 못 받으면 한국어 본문 + note 그대로 */
+if(lang==="en"||lang==="zh"||lang==="ja"||lang==="vi"){const main=document.querySelector("main");main.style.visibility="hidden";
+ fetch("about/"+lang+".html").then(r=>r.ok?r.text():Promise.reject(r.status)).then(h=>{
+  main.querySelectorAll("section").forEach(s=>s.remove());main.insertAdjacentHTML("beforeend",h);
+  document.documentElement.lang=lang==="zh"?"zh-Hans":lang;note.textContent=u.tr;note.removeAttribute("lang");
+  if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({behavior:"instant"});}
+ }).catch(()=>{}).finally(()=>{main.style.visibility="";boot();});}
+else boot();
+</script>
+</body>
+</html>

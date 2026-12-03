@@ -717,6 +717,19 @@ a.logo:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
 .home-note-h{flex-basis:100%;font-size:14px;color:var(--giwa-2)}
 .home-rows{max-width:1180px;margin:0 auto}
 .home-row{margin-top:30px}
+/* AI 안내 줄: 홈 첫 줄 위, 줄 하나(카드 쌓기 없이 왼쪽 뇌록 선) · 맨 아래 시제품 고지 */
+.home-ai{display:flex;align-items:center;gap:12px;margin:24px 16px 0;padding:12px 14px;border:1px solid var(--stone);border-left:4px solid var(--celadon);border-radius:6px;background:var(--paper)}
+.home-ai-i{flex:none;color:var(--celadon);display:grid}
+.home-ai-i svg{width:26px;height:26px}
+.home-ai-t{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;gap:2px}
+.home-ai-t b{font-size:16px;font-weight:600}
+.home-ai-t small{font-size:13.5px;line-height:1.5;color:var(--giwa-2)}
+.home-ai-go{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--celadon);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.home-ai-go:hover{background:var(--celadon-d)}
+.home-foot{margin:40px 16px 8px;padding-top:12px;border-top:1px solid var(--stone-2);font-size:13.5px;line-height:1.6;color:var(--giwa-2)}
+.home-foot span{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}
+.home-foot a{color:var(--celadon-d);text-underline-offset:3px}
+@media(max-width:420px){.home-ai{flex-wrap:wrap}.home-ai-go{margin-left:38px}}
 .home-rh{display:flex;align-items:center;gap:12px;padding:0 16px;margin-bottom:12px}
 .home-rh h2{margin:0;flex:1;min-width:0;font-family:var(--serif);font-weight:400;font-synthesis:none;font-size:21px;line-height:1.3}
 .home-all{border:0;background:none;padding:8px 2px;color:var(--celadon-d);font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
@@ -767,6 +780,26 @@ a.logo:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
 .adm-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .adm-frame{width:100%;height:70vh;border:1px solid var(--stone-2);border-radius:12px;background:#fff}
 .adm-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+/* 시연 · 관리자 영역: 손님 화면과 다른 바탕 + 점선 이름표 (2026-12-03 외부 검토 · 강사님 지시: 위치는 그대로) */
+.demo{background:var(--celadon-s)}
+.demo-tag{margin:0;padding:8px 10px;border:1px dashed var(--celadon);border-radius:6px;background:var(--paper);font-size:12.5px;line-height:1.5;color:var(--giwa)}
+.demo>div,.demo>details{background:var(--paper);border:1px solid var(--stone);border-radius:6px;padding:12px}
+.adm-dash>summary{list-style:none;display:flex;align-items:center;cursor:pointer}.adm-dash>summary::-webkit-details-marker{display:none}
+.adm-dash>summary h4{margin:0;flex:1}
+.adm-dash-f::after{content:"접기 ▴";font-size:12px;color:var(--giwa-2)}.adm-dash:not([open]) .adm-dash-f::after{content:"펼치기 ▾"}
+.adm-dash[open]>summary{margin-bottom:10px}
+.ad-nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--stone);border-bottom:1px solid var(--stone)}
+.ad-nums div{padding:8px 6px;border-left:1px solid var(--stone-2)}.ad-nums div:first-child{border-left:0;padding-left:0}
+.ad-nums b{display:block;font:400 22px/1.2 var(--serif);color:var(--celadon);font-variant-numeric:tabular-nums}
+.ad-nums span{font-size:12px;color:var(--giwa-2)}
+.ad-h{margin:12px 0 4px;font-size:12.5px;font-weight:600;color:var(--giwa)}
+.ad-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:6px 0;font-size:12.5px}
+.ad-row em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--giwa-2)}
+.ad-bar{grid-column:1/-1;position:relative;height:8px;border-radius:4px;background:var(--stone-2)}
+.ad-bar i,.ad-bar b{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.ad-bar i{background:var(--stone)}.ad-bar b{background:var(--celadon);min-width:0}
+.ad-key{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:12px;color:var(--giwa-2)}
+.ad-key i,.ad-key b{display:inline-block;width:14px;height:8px;border-radius:3px;background:var(--stone)}.ad-key b{background:var(--celadon);margin-left:8px}
 /* 숙소 코드: 틀림 = 흔들림 + 경고 호박색(--dan) 밑줄(빨강은 SOS 전용) / 맞음 = 절취선에서 찢어짐 → 화면 페이드 */
 @keyframes home-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 .home-pass.shake{animation:home-shake .4s ease-in-out}
@@ -950,7 +983,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
         <button type="button" class="menu-it menu-sm" id="menuHc" onclick="toggleHc(true)" aria-pressed="false"></button>
         <button type="button" class="menu-it" id="menuGuide" onclick="menuOpen(false);onbOpen()"></button>
         <a class="menu-it" id="menuMan" href="manual.html"></a>
-        <details class="menu-d"><summary class="menu-it" id="menuPriv"></summary><p id="menuPrivT"></p></details>
+        <a class="menu-it" id="menuPriv" href="about.html"></a>
         <details class="menu-d"><summary class="menu-it" id="menuHelp"></summary><div id="menuHelpT"></div></details>
         <!-- 운영용: 아래에 작게 -->
         <div class="menu-ops"><a class="menu-it" href="register.html" id="menuReg"></a>
@@ -1038,14 +1071,19 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
 
   <section id="map"><div class="mapmsg" id="mapmsg"></div><div id="kakaoMap"></div><div class="mapchips" id="mapchips"></div><div class="mapctl" id="mapctl" hidden><div class="mtype" id="mtype"></div><button type="button" class="myloc" id="myloc" onclick="myLocation()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></button><button type="button" class="myloc rvbtn" id="rvbtn" onclick="toggleRvMode()"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M9 21l3-7 3 7M8 11h8"/></svg></button></div><div class="maptoast" id="maptoast" hidden></div><div class="pcard" id="pcard" hidden role="dialog"></div><div class="rvbox" id="rvbox" hidden><div id="rvView"></div><div class="rv-top"><span id="rvTitle"></span><button type="button" class="rv-x" onclick="closeRv()" aria-label="close">×</button></div></div></section>
 
-  <aside class="demo" id="demoPanel" aria-label="관리자">
+  <aside class="demo" id="demoPanel" aria-label="시연 · 관리자용" hidden>
+    <p class="demo-tag">시연 · 관리자용 화면이에요. 관리자 키를 넣었을 때만 보이고, 손님 화면에는 나오지 않아요.</p>
     <div>
       <h4>0. 관리자</h4>
       <p class="note">왼쪽에 승인된 숙소 목록, 지도에 성북구청과 숙소 위치가 보입니다. 숙소를 누르면 그 숙소의 손님 화면(내 숙소)이 열립니다.</p>
       <div class="adm-row"><button type="button" class="demo-tog" onclick="admBack()">승인 숙소 목록</button><button type="button" class="demo-tog" onclick="admOpenList()">숙소 신청 현황 열기</button></div>
       <p class="note">홈 시연 코드: 숙소 A <b>SBDEMA</b> · 숙소 B <b>SBDEMB</b></p>
     </div>
-    <details class="demo-more"><summary class="demo-tog">시연 도구 (QR · 숙소 바꾸기 등) ▾</summary><div class="demo-more-in">
+    <details class="adm-dash" open><summary><h4>숙소 참여 현황</h4><span class="adm-dash-f" aria-hidden="true"></span></summary>
+      <div id="admDash"><p class="note">자료를 받는 중…</p></div>
+      <label class="note" style="display:block;margin-top:10px"><input type="checkbox" id="stayLayer"> 지도에 성북구 인허가 숙소 모두 표시</label>
+    </details>
+    <details class="demo-more"><summary class="demo-tog">시연 도구 (QR · 숙소 바꾸기 · 날씨 시나리오 등) ▾</summary><div class="demo-more-in">
     <div>
       <h4>1. QR 찍기 (같은 와이파이의 휴대전화)</h4>
       <div class="qrs">
@@ -1080,8 +1118,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
     </div>
     <div>
       <h4>4. 숫자로 본 성북 (공공데이터)</h4>
-      <div class="stat" id="stats"><span class="note">불러오는 중…</span></div>
-      <label class="note" style="display:block;margin-top:8px"><input type="checkbox" id="stayLayer"> 지도에 성북구 등록 숙소 표시</label>
+      <div class="stat" id="stats"><span class="note">sp_data.json 을 받으면 숫자가 나와요</span></div>
     </div>
     <div>
       <h4>시연 순서</h4>
@@ -1100,7 +1137,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
         <li>숙소 B로 바꾸고 SOS → 주소 · 가까운 시설이 성북동 기준으로</li>
       </ol>
     </div>
-    <p class="note">숙소 A · B는 가상입니다. 날씨(기상청) · 문화행사(서울 열린데이터광장) · 관광정보(한국관광공사) · 백년가게 · 주민센터 · 봉투 판매소(공공데이터포털)는 실시간으로 받아 오고, 쓰레기 요일 · 화장실 · 와이파이 · 지구대/파출소 · 한식 메뉴 · 한양도성 안내는 sp_data.json 저장본입니다. 미세먼지는 아직 시연 값입니다.</p>
+    <p class="note">숙소 A · B는 가상입니다. 날씨(기상청) · 미세먼지(에어코리아) · 문화행사(서울 열린데이터광장) · 관광정보(한국관광공사) · 백년가게 · 주민센터 · 봉투 판매소(공공데이터포털)는 실시간으로 받아 오고, 쓰레기 요일 · 화장실 · 와이파이 · 지구대/파출소 · 한식 메뉴 · 한양도성 안내는 sp_data.json 저장본입니다.</p>
     </div></details>
   </aside>
 </div>
@@ -2228,19 +2265,19 @@ let DUST=null;   // /api/dust : 에어코리아 실시간 측정 (성북구 측�
 const dustG=()=>DUST&&DUST.ok?g10(DUST.latest.pm10):0;
 const eff=()=>S.w==="live"?(LIVE&&LIVE.hours.some(x=>x.pop>=60)?"rain":dustG()>=3?"dust":"good"):S.w;
 const WXT={
- en:{title:"Today in Seongbuk",skyW:{sun:"Clear",cloud:"Partly cloudy",overcast:"Cloudy",rain:"Rain",snow:"Snow",haze:"Haze"},todayW:"Today",rainNoW:"No rain expected",rainAtW:"Rain {a}–{b}",fold:"Close",dustNow:["Fine dust is bad now","PM10 {v} µg/m³, measured at {t}. Wear a mask. Indoor places are listed first."],more:"Details",liveSrc2:"KMA short-term forecast (issued {b}) · Air Korea, Seongbuk-gu station (measured {t})",dustLive:"Measured values for the last hours (Air Korea, Seongbuk-gu station).",liveSrc:"KMA short-term forecast (live, issued {b}) · fine dust not connected yet",dustNA:"not connected",dustNANote:"Air Korea is not connected yet. Use the demo buttons to see how fine dust alerts look.",src:"KMA short-term forecast · Air Korea (demo values)",temp:"Temperature",rain:"Rain",dust:"Fine dust",
+ en:{title:"Today in Seongbuk",skyW:{sun:"Clear",cloud:"Partly cloudy",overcast:"Cloudy",rain:"Rain",snow:"Snow",haze:"Haze"},todayW:"Today",rainNoW:"No rain expected",rainAtW:"Rain {a}–{b}",fold:"Close",dustNow:["Fine dust is bad now","PM10 {v} µg/m³, measured at {t}. Wear a mask. Indoor places are listed first."],more:"Details",liveSrc2:"KMA short-term forecast (issued {b}) · Air Korea, Seongbuk-gu station (measured {t})",dustLive:"Measured values for the last hours (Air Korea, Seongbuk-gu station).",liveSrc:"KMA short-term forecast (live, issued {b}) · fine dust unavailable right now",dustNA:"unavailable",dustNANote:"We could not get Air Korea readings right now. Use the demo buttons to see how fine dust alerts look.",src:"KMA short-term forecast · Air Korea (demo values)",temp:"Temperature",rain:"Rain",dust:"Fine dust",
    lv:["","Good","Moderate","Bad","Very bad"],now:"Now",hourlyT:"Hourly temperature",hourlyR:"Hourly chance of rain (mm)",hourlyD:"Hourly PM10 / PM2.5 (µg/m³)",
    noRain:"No rain",tap:"tap for hourly",dustNote:"Past hours are measured values; later hours follow today's forecast grade.",
    sum:{liveOk:["No rain expected","Good for outdoor places."],good:["A clear day","No rain. Good for outdoor places."],rain:["Rain from {a} to {b}","Up to {p}%. Take an umbrella. Indoor places first."],dust:["Fine dust is bad today","Worst around {a}. Wear a mask. Indoor places first."]}},
- zh:{title:"今日城北",skyW:{sun:"晴",cloud:"多云",overcast:"阴",rain:"雨",snow:"雪",haze:"霾"},todayW:"今天",rainNoW:"预计无雨",rainAtW:"有雨 {a}–{b}",fold:"收起",dustNow:["现在细颗粒物较差","PM10 {v} µg/m³（{t}实测）。请戴口罩，优先显示室内景点。"],more:"详情",liveSrc2:"韩国气象厅短期预报（{b}发布）· Air Korea 城北区测站（{t}实测）",dustLive:"最近几小时的实测值（Air Korea 城北区测站）。",liveSrc:"韩国气象厅短期预报（实时，{b}发布）· 细颗粒物尚未连接",dustNA:"未连接",dustNANote:"尚未连接 Air Korea。可用演示按钮查看细颗粒物提醒效果。",src:"韩国气象厅短期预报 · Air Korea（演示数值）",temp:"气温",rain:"降雨",dust:"细颗粒物",
+ zh:{title:"今日城北",skyW:{sun:"晴",cloud:"多云",overcast:"阴",rain:"雨",snow:"雪",haze:"霾"},todayW:"今天",rainNoW:"预计无雨",rainAtW:"有雨 {a}–{b}",fold:"收起",dustNow:["现在细颗粒物较差","PM10 {v} µg/m³（{t}实测）。请戴口罩，优先显示室内景点。"],more:"详情",liveSrc2:"韩国气象厅短期预报（{b}发布）· Air Korea 城北区测站（{t}实测）",dustLive:"最近几小时的实测值（Air Korea 城北区测站）。",liveSrc:"韩国气象厅短期预报（实时，{b}发布）· 暂时无法获取细颗粒物",dustNA:"暂时无法获取",dustNANote:"暂时无法获取 Air Korea 的测量值。可用演示按钮查看细颗粒物提醒效果。",src:"韩国气象厅短期预报 · Air Korea（演示数值）",temp:"气温",rain:"降雨",dust:"细颗粒物",
    lv:["","良好","一般","差","很差"],now:"现在",hourlyT:"逐时气温",hourlyR:"逐时降雨概率（毫米）",hourlyD:"逐时 PM10 / PM2.5（µg/m³）",
    noRain:"无雨",tap:"点开看逐时",dustNote:"已过时段为实测值，之后按今日预报等级显示。",
    sum:{liveOk:["预计无雨","适合户外景点。"],good:["今天晴朗","无雨，适合户外景点。"],rain:["{a}至{b}有雨","最高{p}%。请带伞，优先室内景点。"],dust:["今天细颗粒物较差","{a}前后最严重。请戴口罩，优先室内景点。"]}},
- ja:{title:"今日の城北",skyW:{sun:"晴れ",cloud:"くもりがち",overcast:"くもり",rain:"雨",snow:"雪",haze:"もや"},todayW:"今日",rainNoW:"雨の予報なし",rainAtW:"雨 {a}–{b}",fold:"閉じる",dustNow:["今、PMが悪い","PM10 {v} µg/m³（{t}測定）。マスクを。屋内の観光地を先に表示。"],more:"詳しく",liveSrc2:"気象庁短期予報（{b}発表）· エアコリア 城北区測定所（{t}測定）",dustLive:"直近数時間の測定値（エアコリア 城北区測定所）。",liveSrc:"気象庁短期予報（リアルタイム、{b}発表）· PMは未接続",dustNA:"未接続",dustNANote:"エアコリアはまだ接続していません。デモボタンでPM警報の表示を確認できます。",src:"気象庁短期予報 · エアコリア（デモ値）",temp:"気温",rain:"雨",dust:"PM",
+ ja:{title:"今日の城北",skyW:{sun:"晴れ",cloud:"くもりがち",overcast:"くもり",rain:"雨",snow:"雪",haze:"もや"},todayW:"今日",rainNoW:"雨の予報なし",rainAtW:"雨 {a}–{b}",fold:"閉じる",dustNow:["今、PMが悪い","PM10 {v} µg/m³（{t}測定）。マスクを。屋内の観光地を先に表示。"],more:"詳しく",liveSrc2:"気象庁短期予報（{b}発表）· エアコリア 城北区測定所（{t}測定）",dustLive:"直近数時間の測定値（エアコリア 城北区測定所）。",liveSrc:"気象庁短期予報（リアルタイム、{b}発表）· PMは現在取得できません",dustNA:"取得できません",dustNANote:"エアコリアの測定値を現在取得できません。デモボタンでPM警報の表示を確認できます。",src:"気象庁短期予報 · エアコリア（デモ値）",temp:"気温",rain:"雨",dust:"PM",
    lv:["","良い","普通","悪い","非常に悪い"],now:"今",hourlyT:"時間ごとの気温",hourlyR:"時間ごとの降水確率（mm）",hourlyD:"時間ごとの PM10 / PM2.5（µg/m³）",
    noRain:"雨なし",tap:"タップで時間ごと",dustNote:"過ぎた時間は測定値、この先は今日の予報等級です。",
    sum:{liveOk:["雨の予報なし","屋外観光にどうぞ。"],good:["晴れの一日","雨はありません。屋外観光にどうぞ。"],rain:["{a}〜{b} 雨","最大{p}%。傘をお持ちください。屋内を先に表示。"],dust:["今日はPMが悪い","{a}ごろが最も悪い。マスクを。屋内を先に表示。"]}},
- ko:{title:"오늘의 성북",skyW:{sun:"맑음",cloud:"구름 많음",overcast:"흐림",rain:"비",snow:"눈",haze:"연무"},todayW:"오늘",rainNoW:"비 소식 없음",rainAtW:"비 {a}–{b}",fold:"접기",dustNow:["지금 미세먼지 나쁨","PM10 {v}µg/m³ ({t} 측정). 마스크를 쓰세요. 실내 관광지를 먼저 보여 줘요."],more:"자세히",liveSrc2:"기상청 단기예보 ({b} 발표) · 에어코리아 성북구 측정소 ({t} 측정)",dustLive:"최근 몇 시간 동안의 측정값이에요 (에어코리아 성북구 측정소).",liveSrc:"기상청 단기예보 (실시간 · {b} 발표) · 미세먼지는 아직 미연결",dustNA:"미연결",dustNANote:"에어코리아는 아직 연결하지 않았어요. 미세먼지 알림은 시연 버튼으로 볼 수 있어요.",src:"기상청 단기예보 · 에어코리아 (시연 값)",temp:"기온",rain:"비",dust:"미세먼지",
+ ko:{title:"오늘의 성북",skyW:{sun:"맑음",cloud:"구름 많음",overcast:"흐림",rain:"비",snow:"눈",haze:"연무"},todayW:"오늘",rainNoW:"비 소식 없음",rainAtW:"비 {a}–{b}",fold:"접기",dustNow:["지금 미세먼지 나쁨","PM10 {v}µg/m³ ({t} 측정). 마스크를 쓰세요. 실내 관광지를 먼저 보여 줘요."],more:"자세히",liveSrc2:"기상청 단기예보 ({b} 발표) · 에어코리아 성북구 측정소 ({t} 측정)",dustLive:"최근 몇 시간 동안의 측정값이에요 (에어코리아 성북구 측정소).",liveSrc:"기상청 단기예보 (실시간 · {b} 발표) · 미세먼지는 지금 받지 못함",dustNA:"받지 못함",dustNANote:"에어코리아 측정값을 지금 받지 못했어요. 미세먼지 알림은 시연 버튼으로 볼 수 있어요.",src:"기상청 단기예보 · 에어코리아 (시연 값)",temp:"기온",rain:"비",dust:"미세먼지",
    lv:["","좋음","보통","나쁨","매우나쁨"],now:"지금",hourlyT:"시간대별 기온",hourlyR:"시간대별 강수확률 (강수량 mm)",hourlyD:"시간대별 미세먼지 PM10 / 초미세먼지 PM2.5 (µg/m³)",
    noRain:"비 없음",tap:"눌러서 시간대별",dustNote:"지난 시간은 측정값, 이후 시간은 오늘 예보 등급을 따릅니다.",
    sum:{liveOk:["비 소식 없음","실외 관광을 즐기세요."],good:["맑은 하루","비 소식이 없어요. 실외 관광을 즐기세요."],rain:["{a} ~ {b} 비","최대 {p}%. 우산을 챙기세요. 실내 관광지를 먼저 보여 줘요."],dust:["오늘 미세먼지 나쁨","{a} 무렵 가장 나빠요. 마스크를 쓰세요. 실내 관광지를 먼저 보여 줘요."]}}
@@ -2567,7 +2604,7 @@ function focusSeoul(i){const e=D.seoul[i];if(e&&e.lat)showRoute(e.lat,e.lng,e.pl
 function focusEv(i){const e=D.events[i];showRoute(e.lat,e.lng,e.place);}
 // 시연판: 숫자로 본 성북
 function renderStats(){
-  if(!D)return;const s=D.stats,n=x=>x==null?"–":x.toLocaleString("ko-KR"),tot=Object.values(s.stays).reduce((a,b)=>a+b,0);
+  if(!D)return;admDashDraw();const s=D.stats,n=x=>x==null?"–":x.toLocaleString("ko-KR"),tot=Object.values(s.stays).reduce((a,b)=>a+b,0);
   const nat=s.foreignNat.filter(x=>x!=="기타").slice(0,5).join(" · ");
   const fd=s.foreignDay?s.foreignDay.slice(0,4)+"-"+s.foreignDay.slice(4,6)+"-"+s.foreignDay.slice(6):"";
   document.getElementById("stats").innerHTML=`<span>2025 방한 외래관광객</span><b>${n(s.visitors2025)}명</b>
@@ -3683,7 +3720,7 @@ if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)document.getE
 // 홈은 속으로 구청 기준(G) 상태라 날씨 · 관광공사 · 행사 · 대중교통 자료를 그대로 다시 쓰고, 모양(카드 · 시트)만 새로 그린다
 const T13={
  en:{menu:"Menu",lang:"Language",reg:"Register your stay",admin:"Admin mode",adminOff:"Leave admin mode",home:"Home",
-  privT:"Privacy",privD:"This device keeps only your stay code and dates (so you can come back later) and screen settings such as language and text size. No names or phone numbers. Your location is used only on this screen; it is never saved or sent to our server.",
+  privT:"About & privacy",aiT:"Ask Seongbuk Guide",aiS:"AI guide · answers only from official documents and shows the source of each answer",aiGo:"Ask",footP:"A university capstone prototype. Not an official service of the Seongbuk-gu Office.",fa1:"About SafePass",fa2:"Privacy",fa3:"Terms of use",
   helpT:"Contact",h1330:"Korea Travel Hotline (24 h, English · 中文 · 日本語)",h120:"Dasan Call Center (Seoul city info)",hTeam:"About this service",
   heroT:["A safe day in ","Seongbuk",""],heroS:"Weather, events, getting around and emergency help near your stay, all in one place.",
   findT:"Find my stay",findS:"Enter the 6-character stay code from your booking message.",code:"6-character stay code",find:"Find",
@@ -3697,7 +3734,7 @@ const T13={
   noteT:"Demo codes to try SafePass",noteS:"Sample",noteA:"Stay A code",noteB:"Stay B code",noteAH:"Enter it in “Find my stay” above.",noteR:"Stay registration key",noteV:"View-only admin key",noteVH:"Can only view applications — cannot approve or delete.",noteAsk:"No code? See the demo codes",noteFill:"Use the view-only demo key",
   adminT:"Admin mode",adminL:"Admin key",adminGo:"Enter",adminBad:"The admin key is not correct.",adminNet:"Could not reach the server. Try again."},
  zh:{menu:"菜单",lang:"语言",reg:"住宿登记申请",admin:"管理员模式",adminOff:"退出管理员模式",home:"首页",
-  privT:"隐私说明",privD:"本设备只保存住宿代码和日期（方便再次打开）以及语言、字号等画面设置，不保存姓名或电话。您的位置只在此画面中使用，不会保存，也不会发送到我们的服务器。",
+  privT:"服务说明 · 个人信息",aiT:"问问城北向导",aiS:"AI 向导 · 只根据官方资料回答，每个回答都附上出处",aiGo:"提问",footP:"大学毕业设计课程的试用版，不是城北区厅的官方服务。",fa1:"关于 SafePass",fa2:"个人信息处理说明",fa3:"使用说明",
   helpT:"联系方式",h1330:"韩国旅游热线（24小时，中文 · English · 日本語）",h120:"茶山呼叫中心（首尔市政咨询）",hTeam:"服务咨询",
   heroT:["在","城北","安心度过每一天"],heroS:"住处附近的天气、活动、交通和紧急求助，一处就能查看。",
   findT:"查找我的住宿",findS:"请输入预订消息中的6位住宿代码。",code:"6位住宿代码",find:"查找",
@@ -3711,7 +3748,7 @@ const T13={
   noteT:"体验 SafePass 的演示代码",noteS:"示例",noteA:"住宿A代码",noteB:"住宿B代码",noteAH:"请输入到上方的“查找我的住宿”。",noteR:"住宿登记密钥",noteV:"仅查看的管理员密钥",noteVH:"只能查看申请，不能批准或删除。",noteAsk:"没有代码？查看演示代码",noteFill:"填入仅查看的演示密钥",
   adminT:"管理员模式",adminL:"管理员密钥",adminGo:"进入",adminBad:"管理员密钥不正确。",adminNet:"无法连接服务器，请重试。"},
  ja:{menu:"メニュー",lang:"言語",reg:"宿泊施設の登録申請",admin:"管理者モード",adminOff:"管理者モードを終了",home:"ホーム",
-  privT:"プライバシー",privD:"この端末に保存するのは、宿泊コードと日付（あとで開き直すため）と、言語・文字サイズなどの画面設定だけです。名前や電話番号は保存しません。現在地はこの画面の中だけで使い、保存もサーバーへの送信もしません。",
+  privT:"サービス案内 · 個人情報",aiT:"城北ガイドに聞く",aiS:"AI ガイド · 公式資料だけをもとに答え、答えごとに出典を示します",aiGo:"質問する",footP:"大学のキャップストーン課題で作った試作品です。城北区庁の公式サービスではありません。",fa1:"SafePass について",fa2:"個人情報の取り扱い",fa3:"利用案内",
   helpT:"お問い合わせ",h1330:"観光案内電話（24時間、日本語 · English · 中文）",h120:"タサン・コールセンター（ソウル市の案内）",hTeam:"サービスについて",
   heroT:["","城北","で安心な一日を"],heroS:"宿の近くの天気、イベント、交通、緊急時の連絡先をひとつの画面で。",
   findT:"宿泊先を探す",findS:"予約案内にある6桁の宿泊コードを入力してください。",code:"6桁の宿泊コード",find:"探す",
@@ -3725,7 +3762,7 @@ const T13={
   noteT:"SafePass お試し用デモコード",noteS:"サンプル",noteA:"宿泊先Aのコード",noteB:"宿泊先Bのコード",noteAH:"上の「宿泊先を探す」に入力してください。",noteR:"宿泊先登録キー",noteV:"閲覧専用の管理者キー",noteVH:"申請を見るだけで、承認・削除はできません。",noteAsk:"コードがない方はデモコードを見る",noteFill:"閲覧専用のデモキーを入れる",
   adminT:"管理者モード",adminL:"管理者キー",adminGo:"入る",adminBad:"管理者キーが正しくありません。",adminNet:"サーバーに接続できませんでした。もう一度お試しください。"},
  ko:{menu:"메뉴",lang:"언어",reg:"숙소 등록 신청",admin:"관리자 모드",adminOff:"관리자 모드 끝내기",home:"홈으로",
-  privT:"개인정보 안내",privD:"이 기기에는 숙소 코드와 날짜(다시 열 수 있도록), 언어 · 글자 크기 같은 화면 설정만 저장해요. 이름이나 전화번호는 저장하지 않아요. 내 위치는 이 화면 안에서만 쓰고, 저장하거나 서버로 보내지 않아요.",
+  privT:"서비스 안내 · 개인정보",aiT:"성북 길잡이에게 묻기",aiS:"AI 안내 · 공식 문서만 근거로 답하고, 답마다 출처를 붙여요",aiGo:"물어보기",footP:"대학 캡스톤디자인 과제로 만든 시제품이에요. 성북구청의 공식 서비스가 아니에요.",fa1:"세이프패스 소개",fa2:"개인정보 처리 안내",fa3:"이용 안내",
   helpT:"문의처",h1330:"관광통역안내 (24시간, 외국어)",h120:"다산콜센터 (서울시 안내)",hTeam:"서비스 문의",
   heroT:["","성북","에서 안전한 하루"],heroS:"숙소 근처 날씨, 행사, 교통, 응급 연락처를 한곳에서 봐요.",
   findT:"나의 숙소 찾기",findS:"예약 안내 메시지에 있는 숙소 코드 6자리를 넣어 주세요.",code:"숙소 코드 6자리",find:"찾기",
@@ -3829,8 +3866,12 @@ function renderHome(){
       <div class="home-track" id="ht-${key}">${cards||`<p class="home-empty">${esc(loading?u.loading:u.none)}</p>`}</div></section>`;};
   renderMy();
   // 1024px 이상: 오른쪽 좁은 칸(오늘의 성북 · 행사 달력, sticky) + 왼쪽 사진 줄. 그보다 좁으면 이 순서대로 한 줄로 쌓인다
-  box.innerHTML=`<div class="home-side">${R.today.length?row("today",R.today,null,true):""}${calHtml()}</div><div class="home-main">${row("spots",R.spots,0,false,R.tourLoading)+row("events",R.events,2,false,!D)
-    +row("food",R.food,1,false,R.tourLoading)+row("move",R.move,6,true)+row("life",R.life,3,true)}</div>`;
+  // AI 안내 줄(외부 검토: 첫 화면에서 AI 기능이 보이게) · 맨 아래 시제품 고지와 서비스 안내 링크
+  const ai=`<div class="home-ai"><span class="home-ai-i">${IC('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>')}</span><p class="home-ai-t"><b>${esc(u.aiT)}</b><small>${esc(u.aiS)}</small></p><button type="button" class="home-ai-go" onclick="if(window.SP_CHAT_OPEN)SP_CHAT_OPEN()">${esc(u.aiGo)}</button></div>`;
+  const ab=h=>`about.html?lang=${S.lang}#${h}`;
+  const foot=`<p class="home-foot">${esc(u.footP)}<span><a href="${ab("about")}">${esc(u.fa1)}</a><a href="${ab("privacy")}">${esc(u.fa2)}</a><a href="${ab("terms")}">${esc(u.fa3)}</a></span></p>`;
+  box.innerHTML=`<div class="home-side">${R.today.length?row("today",R.today,null,true):""}${calHtml()}</div><div class="home-main">${ai+row("spots",R.spots,0,false,R.tourLoading)+row("events",R.events,2,false,!D)
+    +row("food",R.food,1,false,R.tourLoading)+row("move",R.move,6,true)+row("life",R.life,3,true)+foot}</div>`;
   Object.entries(pos).forEach(([id,x])=>{const el=$id(id);if(el)el.scrollLeft=x;});
   if(fk){const el=box.querySelector(`[data-k="${fk}"]`);if(el)el.focus({preventScroll:true});}
 }
@@ -4069,7 +4110,7 @@ $id("hLangs").addEventListener("click",e=>{const b=e.target.closest("button[data
   S.lang=b.dataset.l;try{localStorage.setItem("sp_lang",S.lang);}catch(_){}$id("lang").value=S.lang;LANG_CHIPS=false;render();$id("hCode").focus();});
 function renderMenu(){const u=T13[S.lang];$id("menuBtn").setAttribute("aria-label",u.menu);$id("menuBtn").title=u.menu;$id("lang").setAttribute("aria-label",u.lang);renderLangChips();
   $id("menuReg").textContent=u.reg;$id("menuAdmin").textContent=ADMIN_KEY?u.adminOff:u.admin;
-  $id("menuPriv").textContent=u.privT;$id("menuPrivT").textContent=u.privD;$id("menuHelp").textContent=u.helpT;
+  $id("menuPriv").textContent=u.privT;$id("menuPriv").href="about.html?lang="+S.lang;$id("menuHelp").textContent=u.helpT;
   $id("menuHelpT").innerHTML=[["1330",u.h1330],["120",u.h120]].map(([n,l])=>`<a href="tel:${n}"><b>${n}</b> ${esc(l)}</a>`).join("")
     +(TEAM_EMAIL?`<a href="mailto:${esc(TEAM_EMAIL)}">${esc(u.hTeam)} · ${esc(TEAM_EMAIL)}</a>`:"");
   $id("menuHome").hidden=!!S.home;$id("menuHome").textContent=u.home;$id("menuGuide").textContent=V().onbAgain;$id("menuMan").textContent=V().onbMan;$id("menuMan").href="manual.html?lang="+S.lang;}
@@ -4088,7 +4129,28 @@ var ADM={on:false,items:null,err:""};
 function admListOn(){return !!(ADMIN_KEY&&ADM&&ADM.on);}   // 함수 선언: render() 가 먼저 불려도 됨
 async function admLoad(){ADM.err="";const {j}=await regPost({action:"stays",adminKey:ADMIN_KEY});
   if(j&&j.ok){ADM.items=j.items.filter(x=>x.stay&&x.code);ADM.items.forEach(x=>addRegistered(x.code,x.stay));}else{ADM.items=[];ADM.err=(j&&j.reason)||"승인 숙소 목록을 받지 못했습니다";}
-  if(admListOn())render();}
+  admDashDraw();if(admListOn())render();}
+// 숙소 참여 현황(관리자 모드): 저장본의 성북구 숙박 인허가 숙소(D.stays) 가운데 세이프패스에 승인된 곳.
+// 승인 숙소에는 인허가 번호가 없어 주소(도로명 + 건물 번호)가 같으면 같은 숙소로 본다. 허가 없이 영업하는 숙소 수는 자료가 없어 그리지 않는다
+const ADM_KIND={minbak:"외국인관광 도시민박",hanok:"한옥체험업",lodging:"숙박업",hotel:"관광숙박업"};
+const addrKey=a=>{const m=String(a||"").replace(/\(.*?\)/g," ").match(/([가-힣0-9]+(?:로|길)(?:\s?[0-9]+(?:가|번)?길)?)\s*([0-9]+(?:-[0-9]+)?)/);return m?(m[1]+" "+m[2]).replace(/\s+/g,""):"";};
+function admDashDraw(){const el=$id("admDash");if(!el||!ADMIN_KEY)return;
+  if(!D||!D.stays){el.innerHTML='<p class="note">자료를 받는 중…</p>';return;}
+  const lic=D.stays,byKey={};lic.forEach((x,i)=>{const k=addrKey(x.addr);if(k)(byKey[k]=byKey[k]||[]).push(i);});
+  const hit=new Set();let miss=0;(ADM.items||[]).forEach(x=>{const k=addrKey(x.stay.addrKo);if(k&&byKey[k])byKey[k].forEach(i=>hit.add(i));else miss++;});
+  const n=lic.length,k=hit.size,pct=v=>n?Math.round(v*1000/n)/10:0,fmt=v=>v.toLocaleString("ko-KR");
+  const kinds=Object.keys(ADM_KIND).map(t=>{const all=lic.filter(x=>x.kind===t).length,on=lic.filter((x,i)=>x.kind===t&&hit.has(i)).length;return {t,all,on};}).filter(x=>x.all);
+  const dongOf=x=>{const m=String(x.addr||"").match(/\(([^,)]+)/);return m?m[1].trim():"동 미상";},dm={};
+  lic.forEach((x,i)=>{const d=dongOf(x);dm[d]=dm[d]||{all:0,on:0};dm[d].all++;if(hit.has(i))dm[d].on++;});
+  const top=Object.entries(dm).sort((a,b)=>b[1].all-a[1].all).slice(0,5),mx=top.length?top[0][1].all:1;
+  const bar=(on,all,max)=>`<span class="ad-bar" aria-hidden="true"><i style="width:${max?all/max*100:0}%"></i><b style="width:${max?on/max*100:0}%"></b></span>`;
+  el.innerHTML=`<div class="ad-nums"><div><b>${fmt(n)}</b><span>인허가 숙소</span></div><div><b>${fmt(k)}</b><span>세이프패스 승인</span></div><div><b>${pct(k)}%</b><span>참여율</span></div></div>
+    <p class="ad-h">종류별 (승인 / 전체)</p>${kinds.map(x=>`<div class="ad-row"><span>${ADM_KIND[x.t]}</span><em>${x.on} / ${x.all}</em>${bar(x.on,x.all,Math.max(...kinds.map(y=>y.all)))}</div>`).join("")}
+    <p class="ad-h">인허가 숙소가 많은 동 (승인 / 전체)</p>${top.map(([d,v])=>`<div class="ad-row"><span>${esc(d)}</span><em>${v.on} / ${v.all}</em>${bar(v.on,v.all,mx)}</div>`).join("")}
+    <p class="ad-key"><i></i>전체 <b></b>세이프패스 승인</p>
+    ${ADM.items===null?'<p class="note">승인 숙소 목록을 받는 중…</p>':miss?`<p class="note">인허가 목록에서 주소를 찾지 못한 승인 숙소 ${miss}곳은 세지 않았어요(주소 표기가 다르거나 시연 · 테스트 숙소).</p>`:""}
+    <p class="note">승인 숙소는 주소(도로명 + 건물 번호)로 인허가 목록과 맞춰 본 값이에요. 세이프패스에 아직 참여하지 않은 숙소는 허가가 없다는 뜻이 아니에요. 허가 없이 영업하는 숙소 수는 공식 자료가 없어 넣지 않았어요.</p>
+    <p class="note">출처: ${esc(D.sources&&D.sources.stays||"")} · 저장본 기준일 ${esc(D.built||"")}</p>`;}
 function admRows(){   // [번호 표시, 코드, 이름, 한 줄 설명, 샘플?, 좌표 있음?]
   const a=["A","B"].map(c=>({no:c,code:c,name:STAYS[c].name.ko,line:`${STAYS[c].info.addrKo} · ${(DONG[c]||{}).ko||""}`,smp:true,pos:true}));
   const r=(ADM.items||[]).map((x,i)=>{const s=x.stay,nm=s.name||{},d=s.dong?` · ${s.dong}`:"",up=s.updatedAt?` · 승인 ${String(s.updatedAt).slice(0,10)}`:"";
@@ -4118,7 +4180,7 @@ $id("admForm").onsubmit=async e=>{e.preventDefault();const k=$id("admKey").value
   if(!j||!j.ok){$id("admMsg").textContent=st===403?u.adminBad:u.adminNet;return;}
   ADMIN_KEY=k;ADMIN_VIEW=!!j.view;document.body.classList.toggle("admview",ADMIN_VIEW);$id("admKey").value="";$id("admDlg").hidden=true;document.body.classList.add("admin");
   if(S.home){S.fromHome=true;showHomeView(false);}
-  $id("app").classList.remove("nodemo");ADM.on=true;admLoad();render();if(map)setTimeout(()=>{if(map){map.relayout();drawMarkers();}},50);};
+  $id("app").classList.remove("nodemo");$id("demoPanel").hidden=false;ADM.on=true;admLoad();render();if(map)setTimeout(()=>{if(map){map.relayout();drawMarkers();}},50);};
 function admOpenList(){if(!ADMIN_KEY)return;const box=$id("admFrameBox");
   if(!box.firstChild){const f=document.createElement("iframe");f.className="adm-frame";f.title="숙소 신청 현황";f.src="admin.html";
     f.addEventListener("load",()=>{if(ADMIN_KEY)f.contentWindow.postMessage({type:"sp-admin-key",key:ADMIN_KEY},location.origin);});box.appendChild(f);}
