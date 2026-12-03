@@ -829,6 +829,7 @@ const VI={
 "Demo codes to try SafePass":"Mã mẫu để dùng thử SafePass",
 "Sample":"Mẫu",
 "Stay A code":"Mã chỗ ở A",
+"Stay B code":"Mã chỗ ở B",
 "Enter it in “Find my stay” above.":"Nhập vào “Tìm chỗ ở của tôi” ở trên.",
 "Stay registration key":"Khóa đăng ký chỗ ở",
 "View-only admin key":"Khóa quản trị chỉ xem",
