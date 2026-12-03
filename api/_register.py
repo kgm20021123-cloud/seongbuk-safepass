@@ -4,7 +4,7 @@
 # - 승인하면 승인본을 Upstash 에 바로 저장 → /api/stay?code= 가 거기서 읽는다 (파일 붙여 넣기 · push 없음)
 # - 사진은 서버가 받아 크기를 줄이고 위치 정보(EXIF)를 지운 뒤 Vercel Blob 에 저장한다
 # - action: 숙박업자 open · extract · photo · submit · guest_new · guest_list · guest_end
-#           관리자 list · keys · history · issue_key · demo_key · reissue_key · delete_stay · decide · dong_missing · set_dong · stays
+#           관리자 list · keys · history · issue_key · reissue_key · delete_stay · decide · dong_missing · set_dong · stays
 #   stays = 승인된 숙소 전체(관리자 모드 왼쪽 목록 · 지도 핀). 관리자 키(보기 전용 포함)로만 — 손님 화면은 여전히 코드로 하나씩
 #   dong = 승인본의 성북구 행정동 이름(챗봇이 「여기」 질문을 그 동 자료로 찾는다). 관리자 화면이 핀 좌표로 카카오에서 받아 보낸다
 #   delete_stay{kid} = 숙소 통째로 지움(승인본 · 사진 · 신청서 · 키 · 손님 코드). 코드 자리 sp:code 만 남겨 다시 쓰지 않는다
@@ -674,11 +674,19 @@ def list_apps(b):
     return 200, {"ok": True, "items": items, "view": bool(b.get("_view"))}   # view = 보기 전용 키로 들어옴
 
 
+def _final_name(code):
+    """승인본의 숙소 이름(한국어, 없으면 영어 · 중국어 · 일본어 · 베트남어). 승인 전이면 빈 값"""
+    s = store_stay_get(code) if code else None
+    n = s.get("name") if isinstance(s, dict) else None
+    return next((n.get(l) for l in ("ko", "en", "zh", "ja", "vi") if isinstance(n, dict) and n.get(l)), "")
+
+
 def list_keys(b):
+    """memo = 키를 발급할 때 관리자가 적은 숙소 임시 이름 · name = 승인된 최종 이름(승인 전이면 빈 값)"""
     recs = store_key_list()
     new = store_new_counts([r["kid"] for r in recs])
     return 200, {"ok": True, "items": [{**{k: r.get(k) for k in ("kid", "memo", "createdAt", "demo", "code", "pending")},
-                                        "new": new.get(r["kid"], 0)} for r in recs]}
+                                        "name": _final_name(r.get("code")), "new": new.get(r["kid"], 0)} for r in recs]}
 
 
 def history(b):
@@ -698,13 +706,8 @@ def history(b):
 def issue_key(b):
     memo = _s(b.get("memo"), 60)
     if not memo:
-        return _fail("숙소 이름 메모를 적어 주세요")
+        return _fail("숙소 임시 이름을 적어 주세요")
     key, rec = store_key_new(memo)
-    return 200, {"ok": True, "key": key, "kid": rec["kid"]}
-
-
-def demo_key(b):
-    key, rec = store_key_new("시연 숙소", demo=True)
     return 200, {"ok": True, "key": key, "kid": rec["kid"]}
 
 
@@ -822,7 +825,7 @@ def set_dong(b):
 
 PUBLIC = {"open": open_key, "extract": extract, "photo": photo, "submit": submit,
           "guest_new": guest_new, "guest_list": guest_list, "guest_end": guest_end}
-ADMIN = {"list": list_apps, "keys": list_keys, "history": history, "issue_key": issue_key, "demo_key": demo_key,
+ADMIN = {"list": list_apps, "keys": list_keys, "history": history, "issue_key": issue_key,
          "reissue_key": reissue_key, "delete_stay": delete_stay, "decide": decide,
          "dong_missing": dong_missing, "set_dong": set_dong, "stays": list_stays}
 # 보기 전용 관리자 키(ADMIN_VIEW_KEY, 2026-11-26 팀 요청 — 홈 화면에 공개): 아래 action 만. 승인 · 반려 · 삭제 · 키 발급 · 동 채우기는 못 함

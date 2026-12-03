@@ -1,5 +1,5 @@
 출처: # 성북구 관광지 운영 안내 · ## 정릉 (Jeongneung Royal Tomb)
-키워드: 정릉, Jeongneung, 신덕왕후, 태조, 숲길
+키워드: 정릉, Jeongneung, 신덕왕후, 태조, 숲길, 관광지, 가볼 만한 곳, 볼거리, 명소, tourist attraction, sightseeing, 왕릉, 무덤, royal tomb, tomb, forest walk
 
 ## 정릉 (Jeongneung Royal Tomb)
 - 주소: 서울 성북구 아리랑로19길 116

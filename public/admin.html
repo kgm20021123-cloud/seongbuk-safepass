@@ -102,10 +102,10 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
   <h2 id="kh">숙소 키</h2>
   <p class="small" style="margin:0">숙소마다 키 1개. 숙박업자는 이 키로 등록하고, 나중에 같은 키로 고쳐서 다시 신청합니다. 새 키는 <strong>지금 한 번만</strong> 보여 줍니다.</p>
   <form id="issueF" class="row nv" novalidate>
-    <div><label for="memo">숙소 이름 메모</label><input id="memo" maxlength="60" placeholder="예: 성북동 ○○ 게스트하우스"></div>
+    <div><label for="memo">숙소 임시 이름</label><input id="memo" maxlength="60" placeholder="예: 성북동 ○○ 게스트하우스" aria-describedby="memoH"></div>
     <button id="issueBtn">숙소 키 발급</button>
-    <button type="button" class="ghost" id="demoBtn">시연 키 받기</button>
   </form>
+  <p class="small" id="memoH" style="margin:4px 0 0">승인 전까지 키 목록에서 숙소를 알아보는 이름입니다. 승인되면 숙박업자가 적은 숙소 이름으로 바뀌고, 임시 이름은 옆에 작게 남습니다. 시연용 숙소는 이름 끝에 「시연」을 붙여 주세요.</p>
   <div class="msg" id="issueMsg" role="status" aria-live="polite"></div>
   <div id="newKey"></div>
   <h3 style="font-size:1.05rem;margin-top:16px">발급한 키</h3>
@@ -165,27 +165,25 @@ addEventListener("message",e=>{
   const d=e.data;if(!d||d.type!=="sp-admin-key"||typeof d.key!=="string")return;
   $("ak").value=d.key;$("akF").requestSubmit();});
 
-/* ----- 숙소 키: 발급 · 시연 키 · 다시 발급. 새 키는 이번 한 번만 보여 준다 ----- */
+/* ----- 숙소 키: 발급 · 다시 발급. 새 키는 이번 한 번만 보여 준다 ----- */
 function showKey(key,memo,note,kid){
   $("newKey").dataset.kid=kid||"";$("newKey").innerHTML=`<div class="newkey"><div class="small">${esc(memo)} — ${esc(note)}</div><b>${esc(key)}</b>
     <div class="row"><button type="button" class="ghost mini" id="ckBtn">복사</button><a href="register.html" target="_blank" rel="noopener">숙소 등록 화면</a></div>
     <div class="small">이 키는 다시 볼 수 없습니다. 지금 복사해 숙박업자에게 전해 주세요.</div></div>`;
   $("ckBtn").onclick=()=>copy(key,$("issueMsg"));}
 $("issueF").onsubmit=async e=>{e.preventDefault();const memo=$("memo").value.trim();
-  if(!memo){say($("issueMsg"),"숙소 이름 메모를 적어 주세요","bad");$("memo").focus();return;}
+  if(!memo){say($("issueMsg"),"숙소 임시 이름을 적어 주세요","bad");$("memo").focus();return;}
   $("issueBtn").disabled=true;const j=await api({action:"issue_key",memo});$("issueBtn").disabled=false;
   if(!j.ok){say($("issueMsg"),j.reason||"오류","bad");return;}
   say($("issueMsg"),"발급했습니다","good");$("memo").value="";showKey(j.key,memo,"새 숙소 키",j.kid);loadKeys();};
-$("demoBtn").onclick=async()=>{$("demoBtn").disabled=true;const j=await api({action:"demo_key"});$("demoBtn").disabled=false;
-  if(!j.ok){say($("issueMsg"),j.reason||"오류","bad");return;}
-  say($("issueMsg"),"시연 키를 발급했습니다 (이 키로 낸 숙소는 「샘플」로 표시)","good");showKey(j.key,"시연 숙소","시연 키",j.kid);loadKeys();};
 async function loadKeys(){const j=await api({action:"keys"});
   if(!j.ok){$("keys").innerHTML=`<li class="small">${esc(j.reason||"불러오지 못했습니다")}</li>`;return;}
-  $("keys").innerHTML=j.items.length?j.items.slice().reverse().map(k=>`<li><span><b>${esc(k.memo)}</b>${k.demo?'<span class="tag sample">샘플</span>':""}
+  // 승인된 키는 최종 이름(k.name)을 굵게, 키를 만들 때 적은 임시 이름(k.memo)은 옆에 작게
+  $("keys").innerHTML=j.items.length?j.items.slice().reverse().map(k=>`<li><span><b>${esc(k.name||k.memo)}</b>${k.name&&k.memo&&k.memo!==k.name?` <span class="small">임시 이름: ${esc(k.memo)}</span>`:""}${k.demo?'<span class="tag sample">샘플</span>':""}
       ${k.new?`<span class="tag fresh">새로 ${esc(k.new)}</span>`:""}
       <br><span class="small">발급 ${esc(k.createdAt)} · ${k.code?`숙소 번호 ${esc(k.code)} (숙소 관리용 번호 — 승인된 정보와 손님 코드를 잇는 데 씀, 손님에게 주지 않음)`:"아직 승인 전"}${k.pending?" · 대기 중인 신청 있음":""}</span></span>
-      <span class="row" style="margin-top:0"><button type="button" class="ghost mini" data-hist="${esc(k.kid)}" aria-expanded="false">발급 내역</button><button type="button" class="warn mini nv" data-kid="${esc(k.kid)}" data-memo="${esc(k.memo)}">키 다시 발급</button>
-      <button type="button" class="warn mini nv" data-del="${esc(k.kid)}" data-memo="${esc(k.memo)}" data-code="${esc(k.code||"")}" data-pend="${k.pending?1:""}">삭제</button></span><div class="hist" data-h="${esc(k.kid)}" hidden></div></li>`).join("")
+      <span class="row" style="margin-top:0"><button type="button" class="ghost mini" data-hist="${esc(k.kid)}" aria-expanded="false">발급 내역</button><button type="button" class="warn mini nv" data-kid="${esc(k.kid)}" data-memo="${esc(k.name||k.memo)}">키 다시 발급</button>
+      <button type="button" class="warn mini nv" data-del="${esc(k.kid)}" data-memo="${esc(k.name||k.memo)}" data-code="${esc(k.code||"")}" data-pend="${k.pending?1:""}">삭제</button></span><div class="hist" data-h="${esc(k.kid)}" hidden></div></li>`).join("")
     :'<li class="small">아직 발급한 키가 없습니다</li>';}
 /* ----- 삭제: 키 목록 · 신청 현황 둘 다 이 함수 하나 (서버 delete_stay 가 승인본 · 사진 · 신청서 · 키를 지움) ----- */
 async function delStay(kid,name,code,more,msgEl){
@@ -277,7 +275,7 @@ function card(a){
   const s=a.stay||{},n=s.name||{},r=s.room||{},d=document.createElement("div");d.className="item";
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
   d.innerHTML=`<h3>${esc(n.ko||n.en||n.zh||n.ja||"(이름 없음)")}<span class="tag ${a.kind==="edit"?"edit":"new"}">${a.kind==="edit"?"수정 신청":"새 신청"}</span><span class="tag ${esc(a.status)}" data-st>${esc(STN[a.status]||a.status)}</span>${s.sample?'<span class="tag sample">샘플</span>':""}</h3>
-   <dl>${row("키 메모",a.memo)}${row("숙소 코드",a.code)}${row("종류",KIND[s.kind])}${row("주소",s.addrKo)}${row("영문 주소",s.addrEn)}
+   <dl>${row("숙소 임시 이름",a.memo)}${row("숙소 코드",a.code)}${row("종류",KIND[s.kind])}${row("주소",s.addrKo)}${row("영문 주소",s.addrEn)}
    ${row("방",[{private:"개인실",entire:"집 전체",shared:"다인실"}[r.type],r.guests?r.guests+"인":"",(s.photos||[]).length?"사진 "+s.photos.length+"장":""].filter(Boolean).join(" · "))}
    ${row("체크인 · 아웃",[s.checkIn,s.checkOut].filter(Boolean).join(" / "))}${row("대표 전화",s.tel)}${row("대표 이메일",s.email)}
    ${row("신청 시각",a.submittedAt)}${row("결정 시각",a.decidedAt)}</dl>

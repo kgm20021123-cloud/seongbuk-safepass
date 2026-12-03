@@ -198,9 +198,17 @@ def chunks():
     return cached("chat_chunks", 10 ** 9, _load_chunks)["items"]
 
 
+# 한 글자 낱말은 검색에서 버리므로(「절대 · 절차」 같은 엉뚱한 맞춤 방지), 자주 묻는 것만 두 글자 이상 말로 바꿔 찾는다
+SYN1 = {"절": "사찰 temple", "산": "등산 hiking", "약": "약국 pharmacy", "돈": "환전 money",
+        "짐": "물품보관함 luggage", "빵": "빵집 bakery", "밥": "식당 맛집"}
+
+
 def _terms(text):
     out = set()
     for t in re.findall(r"[0-9A-Za-z가-힣぀-ヿ一-鿿]+", text.lower()):
+        base = t[:-1] if len(t) == 2 and t[-1] in "은는이가을를에의도로" else t   # 「절에 · 짐을」 → 절 · 짐
+        if base in SYN1:
+            out.update(SYN1[base].split())
         if len(t) >= 2 and not (t.isascii() and len(t) < 3):
             out.add(t)
             if RE_HANGUL.search(t) and len(t) >= 3 and t[-1] in "은는이가을를에의도로":

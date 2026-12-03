@@ -715,7 +715,6 @@ a.logo:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
 .home-note dd{margin:2px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .home-note-c{font:600 17px/1.3 "IBM Plex Sans KR",sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
 .home-note-h{flex-basis:100%;font-size:14px;color:var(--giwa-2)}
-body.admview .adm-nv{display:none}
 .home-rows{max-width:1180px;margin:0 auto}
 .home-row{margin-top:30px}
 .home-rh{display:flex;align-items:center;gap:12px;padding:0 16px;margin-bottom:12px}
@@ -1043,8 +1042,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
     <div>
       <h4>0. 관리자</h4>
       <p class="note">왼쪽에 승인된 숙소 목록, 지도에 성북구청과 숙소 위치가 보입니다. 숙소를 누르면 그 숙소의 손님 화면(내 숙소)이 열립니다.</p>
-      <div class="adm-row"><button type="button" class="demo-tog" onclick="admBack()">승인 숙소 목록</button><button type="button" class="demo-tog" onclick="admOpenList()">숙소 신청 현황 열기</button><button type="button" class="demo-tog adm-nv" onclick="admDemoKeys()">시연 숙소 키 받기</button></div>
-      <div id="admKeys" class="note"></div>
+      <div class="adm-row"><button type="button" class="demo-tog" onclick="admBack()">승인 숙소 목록</button><button type="button" class="demo-tog" onclick="admOpenList()">숙소 신청 현황 열기</button></div>
       <p class="note">홈 시연 코드: 숙소 A <b>SBDEMA</b> · 숙소 B <b>SBDEMB</b></p>
     </div>
     <details class="demo-more"><summary class="demo-tog">시연 도구 (QR · 숙소 바꾸기 등) ▾</summary><div class="demo-more-in">
@@ -1204,6 +1202,11 @@ const SPOTS = [
   {ko:"한양도성 (성북동 구간)",q:"한양도성 성북동",lat:37.5946,lng:126.9990,indoor:false,gu:"sb",src:"gu",key:479,hrs:null,
    n:{en:"Seoul City Wall (Seongbuk-dong section)",zh:"汉阳都城（城北洞段）",ja:"漢陽都城（城北洞区間）"},
    d:{en:"18.6 km Joseon city wall built in 1396. Walk the trail along the ridge above Seongbuk-dong.",zh:"1396年修建、全长18.6公里的朝鲜都城城墙，可沿城北洞上方山脊步行。",ja:"1396年築、全長18.6kmの朝鮮の都城。城北洞の上の尾根に沿って歩ける。",ko:"1396년 쌓은 18.6km의 도성. 성북동 위 능선을 따라 걸을 수 있다."},why:{"ko": "1396년에 쌓은 18.6km 도성 가운데, 성북동 위 능선 구간을 직접 걸어 볼 수 있어요.", "en": "Walk the ridge section above Seongbuk-dong of the 18.6 km city wall built in 1396.", "zh": "可以亲自走一走1396年修建、全长18.6公里的都城中城北洞上方的山脊段。", "ja": "1396年築、全長18.6kmの都城のうち、城北洞の上の尾根区間を実際に歩けます。"},tag:"wall"},
+  // 북한산 정릉 입구 — 출처 국립공원공단(탐방안내소 · 입산시간지정제), 산길이라 반나절 코스에서 뺌(noc)
+  {ko:"북한산국립공원(정릉 입구)",q:"북한산탐방안내소",lat:37.6182,lng:126.9975,indoor:false,gu:"sb",src:"np",srcUrl:"https://www.knps.or.kr/portal/idesk/html/visit_11.html",noc:true,addr:"서울 성북구 보국문로 215",tel:"02-918-9063",hrs:"bukhan",
+   n:{en:"Bukhansan National Park (Jeongneung entrance)",zh:"北汉山国立公园（贞陵入口）",ja:"北漢山国立公園（貞陵入口）"},
+   d:{en:"Jeongneung entrance to Bukhansan National Park. The visitor center at the entrance opens 10:00–17:00, closed Mondays.",zh:"北汉山国立公园的贞陵入口。入口处的探访咨询中心10:00–17:00开放，周一休息。",ja:"北漢山国立公園の貞陵側の入口。入口の探訪案内所は10:00〜17:00、月曜休館。",ko:"북한산 국립공원의 정릉 쪽 입구. 입구의 탐방안내소는 10~17시, 월요일 휴관."},
+   why:{ko:"북한산 국립공원으로 오르는 정릉 쪽 입구예요. 산길은 3~11월 17시, 12~2월 16시부터 들어갈 수 없어요. 입구의 탐방안내소(1910년대 옛 청수장 호텔 건물)는 10~17시에 열고 월요일에 쉬어요.",en:"The Jeongneung entrance to Bukhansan National Park. You cannot enter the trail after 17:00 (Mar–Nov) or 16:00 (Dec–Feb). The visitor center at the entrance (the former Cheongsujang Hotel, built in the 1910s) opens 10:00–17:00 and closes on Mondays.",zh:"登上北汉山国立公园的贞陵入口。山路3–11月17:00以后、12–2月16:00以后不能进入。入口处的探访咨询中心（1910年代的旧清水庄酒店建筑）10:00–17:00开放，周一休息。",ja:"北漢山国立公園へ登る貞陵側の入口です。山道は3〜11月は17時、12〜2月は16時以降は入れません。入口の探訪案内所（1910年代の旧清水荘ホテルの建物）は10〜17時に開き、月曜日は休みです。"}},
   {ko:"길상사",q:"길상사 성북동",lat:37.5995,lng:126.9946,indoor:false,gu:"sb",src:"gu",key:480,addr:"서울 성북구 선잠로5길 68",hrs:"gilsangsa",
    n:{en:"Gilsangsa Temple",zh:"吉祥寺",ja:"吉祥寺（キルサンサ）"},
    d:{en:"Buddhist temple opened in 1997 on the grounds of a former traditional house. Quiet woods and two old zelkova trees.",zh:"1997年在原传统宅院旧址上开设的寺庙，林木幽静，有两棵古榉树。",ja:"1997年、かつての伝統家屋の跡に開かれた寺。静かな林と2本の古いケヤキ。",ko:"1997년 옛 대원각 터에 문을 연 절. 조용한 숲과 오래된 느티나무 두 그루."},why:{"ko": "옛 대원각 터에 1997년 문을 연 절이에요. 조용한 숲과 오래된 느티나무 두 그루가 있어요.", "en": "A temple opened in 1997 on the site of the former Daewongak. Quiet woods and two old zelkova trees.", "zh": "1997年在原大苑阁旧址上开设的寺庙，有幽静的树林和两棵古榉树。", "ja": "旧大苑閣の跡に1997年に開かれた寺。静かな林と2本の古いケヤキがあります。"}},
@@ -1286,7 +1289,7 @@ const DONG = {
 
 const T2 = {
  en:{notListed:"not listed",dayN:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],openNow:"Open now",closedNow:"Closed now",closedSeason:"Closed this season",noHrs:"Hours not listed. Check before you go",
-   hrsSeason:"(hours may vary in summer and winter)",gilsang:"Apr–Sep 03:30–19:00 · Oct–Mar 03:30–20:00",closedOn:"Closed",source:"Seongbuk-gu Office",other:"other source",border:"Jongno-gu address · on the Seongbuk border",
+   hrsSeason:"(hours may vary in summer and winter)",gilsang:"Apr–Sep 03:30–19:00 · Oct–Mar 03:30–20:00",bukhan:"Trail entry Mar–Nov 04:00–17:00 · Dec–Feb 04:00–16:00",knps:"Korea National Park Service",closedOn:"Closed",source:"Seongbuk-gu Office",other:"other source",border:"Jongno-gu address · on the Seongbuk border",
    tabs2:["Festivals","Seongbuk-gu"],thisMonth:"This month",next:"Coming up",later:"Other festivals",onHold:"On hold during restoration (as of 2019) — check first",exact:"Exact dates are not on the Seongbuk-gu site. Check before you go.",
    trashT:"Garbage day for your area",trashDays:"{dong}: {days}, put out 18:00–20:00",
    bags:"Bag prices (Seongbuk-gu)",
@@ -1296,7 +1299,7 @@ const T2 = {
    e119:"Fire · ambulance (free, interpreters in EN/ZH/JA/MN/VI)",e112:"Police",e1588:"Interpretation in 17 languages",hosp:"Large hospital nearby",hospTxt:"Korea University Anam Hospital · 73 Goryeo-daero",
    medRef:"Seoul Global Center medical referral (English, 24h)",post:"Korea Post call center"},
  zh:{notListed:"未公布",dayN:["周日","周一","周二","周三","周四","周五","周六"],openNow:"营业中",closedNow:"已关闭",closedSeason:"本季闭馆",noHrs:"未公布时间，出发前请确认",
-   hrsSeason:"（夏冬季时间可能不同）",gilsang:"4–9月 03:30–19:00 · 10–3月 03:30–20:00",closedOn:"休息",source:"城北区厅",other:"其他来源",border:"地址属钟路区 · 城北区边界",
+   hrsSeason:"（夏冬季时间可能不同）",gilsang:"4–9月 03:30–19:00 · 10–3月 03:30–20:00",bukhan:"入山 3–11月 04:00–17:00 · 12–2月 04:00–16:00",knps:"韩国国立公园管理公团",closedOn:"休息",source:"城北区厅",other:"其他来源",border:"地址属钟路区 · 城北区边界",
    tabs2:["节庆","城北区"],thisMonth:"本月",next:"即将举行",later:"其他节庆",onHold:"因修复暂停（2019年信息）— 请先确认",exact:"城北区网站未公布具体日期，出发前请确认。",
    trashT:"您所在区域的垃圾投放日",trashDays:"{dong}：{days}，18:00–20:00 投放",
    bags:"垃圾袋价格（城北区）",
@@ -1306,7 +1309,7 @@ const T2 = {
    e119:"火警 · 急救（免费，提供英中日蒙越语口译）",e112:"报警",e1588:"17种语言口译",hosp:"附近大型医院",hospTxt:"高丽大学安岩医院 · 高丽大路73",
    medRef:"首尔全球中心医疗转介（英语，24小时）",post:"韩国邮政客服"},
  ja:{notListed:"記載なし",dayN:["日","月","火","水","木","金","土"],openNow:"営業中",closedNow:"営業時間外",closedSeason:"今の季節は休館",noHrs:"時間は掲載されていません。行く前にご確認ください",
-   hrsSeason:"（夏・冬は時間が変わる場合あり）",gilsang:"4〜9月 03:30–19:00 · 10〜3月 03:30–20:00",closedOn:"休み",source:"城北区庁",other:"その他の出典",border:"住所は鍾路区 · 城北区との境界",
+   hrsSeason:"（夏・冬は時間が変わる場合あり）",gilsang:"4〜9月 03:30–19:00 · 10〜3月 03:30–20:00",bukhan:"入山 3〜11月 04:00–17:00 · 12〜2月 04:00–16:00",knps:"韓国国立公園公団",closedOn:"休み",source:"城北区庁",other:"その他の出典",border:"住所は鍾路区 · 城北区との境界",
    tabs2:["お祭り","城北区"],thisMonth:"今月",next:"これから",later:"そのほかのお祭り",onHold:"復元工事のため休止中（2019年時点）— 事前に確認を",exact:"城北区のサイトに正確な日付はありません。行く前に確認してください。",
    trashT:"あなたの地域のごみの日",trashDays:"{dong}：{days}、18:00–20:00 に出す",
    bags:"ごみ袋の値段（城北区）",
@@ -1316,7 +1319,7 @@ const T2 = {
    e119:"火災・救急（無料、英中日・モンゴル語・ベトナム語の通訳）",e112:"警察",e1588:"17言語の通訳",hosp:"近くの大きな病院",hospTxt:"高麗大学校安岩病院 · 高麗大路73",
    medRef:"ソウルグローバルセンター 医療案内（英語・24時間）",post:"韓国郵便 コールセンター"},
  ko:{notListed:"미기재",dayN:["일","월","화","수","목","금","토"],openNow:"지금 운영 중",closedNow:"지금 운영 시간 아님",closedSeason:"휴관 기간",noHrs:"운영 시간이 적혀 있지 않아요 · 가기 전에 확인해 주세요",
-   hrsSeason:"(하절기·동절기에 달라질 수 있음)",gilsang:"4~9월 03:30–19:00 · 10~3월 03:30–20:00",closedOn:"휴무",source:"성북구청",other:"그 밖의 출처",border:"주소는 종로구 · 성북구 경계",
+   hrsSeason:"(하절기·동절기에 달라질 수 있음)",gilsang:"4~9월 03:30–19:00 · 10~3월 03:30–20:00",bukhan:"입산 3~11월 04:00–17:00 · 12~2월 04:00–16:00",knps:"국립공원공단",closedOn:"휴무",source:"성북구청",other:"그 밖의 출처",border:"주소는 종로구 · 성북구 경계",
    tabs2:["축제","성북구 공식"],thisMonth:"이번 달",next:"다가오는 축제",later:"그 밖의 축제",onHold:"선잠단지 복원으로 중단 (2019년 기준) — 먼저 확인 필요",exact:"성북구청 누리집에 정확한 날짜가 없어요. 가기 전에 확인하세요.",
    trashT:"내 숙소 지역 쓰레기 배출일",trashDays:"{dong}: {days}, 18:00–20:00에 내놓기",
    bags:"종량제 봉투 가격 (성북구)",
@@ -1587,7 +1590,7 @@ function rideHtml(){const r=RIDE[S.lang];
 function walkLink(name,lat,lng){return `<span class="hbr" aria-hidden="true"></span><button type="button" class="walk rbtn wgo" aria-expanded="false" onclick="event.stopPropagation();walkGo(${lat},${lng},'${esc(String(name)).replace(/'/g,"")}',this)">${esc(T4[S.lang].walkDir)}</button>${routeBtn(name,lat,lng)}`;}
 const walkMin=d=>Math.max(1,Math.round(d*WALK.detour*1000/WALK.mpm));   // 직선거리 × 1.5, 분속 80m (카카오맵 도보 결과와 비슷하게 맞춤)
 // ---------- 숙소 상세 (시연용 가상 데이터 · 에어비앤비식 구성) ----------
-// 지금은 숙소 A만 · 사진: public/stay/a1.jpg … a5.jpg (없으면 사진 칸만 안 보임, .png 도 됨)
+// 숙소 A · B · 사진: public/stay/a1.jpg … a5.jpg, b1.jpg … b5.jpg (없으면 사진 칸만 안 보임, .png 도 됨)
 const L4=o=>o[S.lang]||o.en;
 const ICON={
  wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
@@ -1660,7 +1663,28 @@ const STAYX={
   safe:[["alarm",{en:"Smoke alarm in your room",zh:"房间内有烟雾报警器",ja:"客室に煙感知器あり",ko:"객실에 화재 감지기"}],
         ["fire",{en:"Fire extinguisher next to the stairs on each floor",zh:"每层楼梯旁有灭火器",ja:"各階の階段横に消火器",ko:"층마다 계단 옆에 소화기"}],
         ["exit",{en:"Emergency exit: main stairs to the street door",zh:"紧急出口：主楼梯通往临街大门",ja:"非常口：正面の階段から通り側の玄関へ",ko:"비상 출구: 중앙 계단 → 골목 쪽 현관"}],
-        ["aid",{en:"First-aid kit in the shared lounge",zh:"急救箱在公共休息区",ja:"救急箱は共用ラウンジに",ko:"구급상자는 공용 라운지에"}]]}
+        ["aid",{en:"First-aid kit in the shared lounge",zh:"急救箱在公共休息区",ja:"救急箱は共用ラウンジに",ko:"구급상자는 공용 라운지에"}]]},
+ // 숙소 B (2026-12-02): 언덕 골목의 작은 한옥 한 채. 사진은 docs/이미지프롬프트_숙소B사진.md 로 만든 b1~b5 (없으면 사진 칸만 안 보임)
+ B:{photos:[["b1",{en:"Hanok gate on a hillside alley",zh:"山坡小巷里的韩屋大门",ja:"坂道の路地にある韓屋の門",ko:"언덕 골목의 한옥 대문"}],
+            ["b2",{en:"Ondol room — floor bedding and hanji window",zh:"温突房——地铺和韩纸窗",ja:"オンドル部屋 — 布団と韓紙の窓",ko:"온돌방 — 요와 한지 창"}],
+            ["b3",{en:"Courtyard and wooden porch hall",zh:"庭院和木地板大厅",ja:"中庭と板の間（テチョンマル）",ko:"마당과 대청마루"}],
+            ["b4",{en:"Private bathroom with bathtub",zh:"带浴缸的独立卫生间",ja:"浴槽付きの専用バスルーム",ko:"욕조가 있는 전용 욕실"}],
+            ["b5",{en:"Tea set on the porch hall",zh:"大厅里的茶具",ja:"板の間の茶器セット",ko:"대청마루의 다기 세트"}]],
+  kind:{en:"Entire hanok · 4 guests · 1 double bed · 2 floor mattresses · private bathroom",zh:"整栋韩屋 · 4位 · 1张双人床 · 2套地铺 · 独立卫生间",ja:"韓屋一棟貸し · 4名 · ダブルベッド1台 · 布団2組 · 専用バス",ko:"한옥 집 전체 · 4인 · 더블 침대 1개 · 요 2채 · 전용 욕실"},
+  high:[["train",null,{en:"Uphill walk through Seongbuk-dong alleys",zh:"沿城北洞小巷上坡步行",ja:"城北洞の路地を上り坂で歩きます",ko:"성북동 골목을 따라 오르막길이에요"}],
+        ["key",{en:"Host greets you",zh:"房东当面迎接",ja:"ホストがお出迎え",ko:"호스트가 직접 맞이"},{en:"Keys are handed over at the gate at 16:00",zh:"16:00在大门口交钥匙",ja:"16時に門の前で鍵をお渡しします",ko:"16시에 대문 앞에서 열쇠를 드려요"}],
+        ["yard",{en:"Your own courtyard",zh:"专用庭院",ja:"専用の中庭",ko:"손님만 쓰는 마당"},{en:"The courtyard and porch hall are for your group only",zh:"庭院和木地板大厅只供您一行使用",ja:"中庭と板の間はお客様のグループ専用です",ko:"마당과 대청마루를 우리 일행만 써요"}]],
+  amen:["wifi","heat","yard","tea","bath","ac","kitchen","fridge","towel","dryer","bed"],
+  host:{name:{en:"Seonhee",zh:"善熙",ja:"ソンヒ",ko:"선희"},langs:["ko","en","ja"],years:6},
+  quiet:"22:00–08:00",
+  rules:[["user",{en:"Max 4 guests · no parties",zh:"最多4人 · 禁止聚会",ja:"最大4名 · パーティー禁止",ko:"최대 4명 · 파티 금지"}],
+         ["shoe",{en:"Take off your shoes before stepping onto the wooden floor",zh:"踏上木地板前请脱鞋",ja:"板の間に上がる前に靴を脱いでください",ko:"마루에 오르기 전에 신발을 벗어 주세요"}],
+         ["smoke",{en:"No candles or incense — it's a wooden house",zh:"木结构房屋，禁止点蜡烛或焚香",ja:"木造のため、ろうそく・お香は禁止です",ko:"나무 집이라 촛불 · 향은 피우지 말아 주세요"}],
+         ["head",{en:"Low door frames and high thresholds — mind your head and step",zh:"门框低、门槛高，请注意头部和脚下",ja:"鴨居が低く敷居が高いので、頭と足元にご注意ください",ko:"문틀이 낮고 문턱이 높아요 — 머리와 발 조심"}]],
+  safe:[["alarm",{en:"Smoke alarm in every room",zh:"每个房间都有烟雾报警器",ja:"各部屋に煙感知器あり",ko:"방마다 화재 감지기"}],
+        ["fire",{en:"Fire extinguisher on the porch hall",zh:"灭火器在木地板大厅",ja:"消火器は板の間に",ko:"소화기는 대청마루에"}],
+        ["exit",{en:"Emergency exit: courtyard to the front gate",zh:"紧急出口：经庭院到大门",ja:"非常口：中庭から正面の門へ",ko:"비상 출구: 마당 → 대문"}],
+        ["aid",{en:"First-aid kit on the kitchen shelf",zh:"急救箱在厨房架子上",ja:"救急箱はキッチンの棚に",ko:"구급상자는 부엌 선반에"}]]}
 };
 const AMEN={wifi:{en:"Wi-Fi",zh:"Wi-Fi",ja:"Wi-Fi",ko:"와이파이"},ac:{en:"Air conditioning",zh:"空调",ja:"エアコン",ko:"에어컨"},heat:{en:"Ondol floor heating",zh:"地暖",ja:"床暖房（オンドル）",ko:"온돌 난방"},
  wash:{en:"Washing machine",zh:"洗衣机",ja:"洗濯機",ko:"세탁기"},kitchen:{en:"Kitchen",zh:"厨房",ja:"キッチン",ko:"주방"},fridge:{en:"Refrigerator",zh:"冰箱",ja:"冷蔵庫",ko:"냉장고"},
@@ -2045,6 +2069,8 @@ function openState(s,now=new Date()){
   const t=T2[S.lang],day=now.getDay(),mon=now.getMonth()+1,cur=now.getHours()*60+now.getMinutes(),mm=x=>{const[a,b]=x.split(":");return +a*60+ +b;};
   if(!s.hrs)return {cls:"",txt:t.noHrs,line:""};
   if(s.hrs==="gilsangsa"){const sum=mon>=4&&mon<=9,o=mm("03:30"),c=mm(sum?"19:00":"20:00");return {cls:cur>=o&&cur<c?"in":"ext",txt:cur>=o&&cur<c?t.openNow:t.closedNow,line:t.gilsang};}
+  // 북한산 입산시간지정제(국립공원공단): 입산 04:00, 통제 12~2월 16:00 · 3~11월 17:00
+  if(s.hrs==="bukhan"){const o=mm("04:00"),c=mm(mon===12||mon<=2?"16:00":"17:00");return {cls:cur>=o&&cur<c?"in":"ext",txt:cur>=o&&cur<c?t.openNow:t.closedNow,line:t.bukhan};}
   const line=hrsLine(s);
   if(s.closedMonths&&s.closedMonths.includes(mon))return {cls:"ext",txt:t.closedSeason,line};
   const h=s.hrs[day];
@@ -2318,7 +2344,7 @@ function renderList0(){
       <span class="no" style="background:${s.indoor?"var(--ok)":"var(--warn)"}">${i+1}</span>
       <h3>${esc(nm(s))}${S.lang==="ko"?"":`<span class="orig">${esc(s.ko)}</span>`}${sayBtn(s.ko,"ko",V().sayKo)}</h3><span class="d" data-wd="${esc(s.ko)}">${fmtW(s)}</span>
       <div class="meta"><span class="chip ${s.indoor?"in":"out"}">${s.indoor?t.indoor:t.outdoor}</span>${SLOPE.has(s.ko)?`<span class="chip slope">${esc(V().slope)}</span>`:""}${s.gu==="jn"?`<span class="chip ext">${t.outside}</span>`:""}${s.gu==="bd"?`<span class="chip bd">${esc(u.border)}</span>`:""}${esc(s.d[S.lang])}${sayBtn(s.d[S.lang],S.lang)}</div>
-      <div class="hrs"><span class="chip ${o.cls}">${esc(o.txt)}</span>${o.line?`<span>${esc(o.line)}</span>`:""}${s.tel?`<span>${IC(ICP.phone)} ${s.tel}</span>`:""}${s.src==="gu"||s.src==="gut"?srcLink(s.key,s.src==="gut"):`<span class="note">${esc(u.other)}</span>`}${walkLink(s.ko,s.lat,s.lng)}${skBtn({place:s.ko,placeT:nm(s),addr:s.addr||""})}${map?rvBtn(s.lat,s.lng,nm(s)):""}${wrongBtn(s.ko)}</div>
+      <div class="hrs"><span class="chip ${o.cls}">${esc(o.txt)}</span>${o.line?`<span>${esc(o.line)}</span>`:""}${s.tel?`<span>${IC(ICP.phone)} ${s.tel}</span>`:""}${s.src==="gu"||s.src==="gut"?srcLink(s.key,s.src==="gut"):s.src==="np"?`<a href="${s.srcUrl}" target="_blank" rel="noopener">${esc(u.knps)}</a>`:`<span class="note">${esc(u.other)}</span>`}${walkLink(s.ko,s.lat,s.lng)}${skBtn({place:s.ko,placeT:nm(s),addr:s.addr||""})}${map?rvBtn(s.lat,s.lng,nm(s)):""}${wrongBtn(s.ko)}</div>
       ${s.addr?`<div class="addr">${esc(s.addr)}</div>`:""}
       ${hyHtml(s.hy)}
       ${eff()!=="good"&&s.indoor&&i===0?`<div class="why">${esc(eff()==="rain"?t.whyRain:t.whyDust)}</div>`:""}</div>`}).join("")
@@ -3151,7 +3177,7 @@ function courseFoods(){const t=TGOOD[S.lang]||TGOOD.en,have=new Set(FOOD.map(f=>
 // far: 「대중교통으로 더 멀리」 — 첫 장소를 걸어서 못 가는 성북구 안 관광지에서 고르고(그 구간만 버스 · 지하철, 분은 지어내지 않음), 나머지는 그 근처를 걸어서
 // ds: 날짜(기본 오늘). 출발점은 숙소마다 정한 순서로 날마다 하나씩 돌아가며(이웃한 두 날은 늘 다름), 나머지는 날짜로 섞어 고름
 function makeCourse(indoor,far,ds){
-  ds=ds||todayStr();const st=STAYS[S.stay],day=courseDay(ds),dayN=Math.floor(Date.parse(ds)/864e5),all=SPOTS.filter(s=>s.lat&&!s.nc&&(indoor?s.indoor:true));
+  ds=ds||todayStr();const st=STAYS[S.stay],day=courseDay(ds),dayN=Math.floor(Date.parse(ds)/864e5),all=SPOTS.filter(s=>s.lat&&!s.nc&&!s.noc&&(indoor?s.indoor:true));
   const shut=all.filter(s=>spotShut(s,day)),pool=all.filter(s=>!shut.includes(s));
   const near=(cur,used)=>pool.filter(s=>!used.includes(s)).map(s=>({s,d:km(cur,s)})).sort((a,b)=>a.d-b.d);
   const pickOf=(arr,k)=>arr.length?arr[cSeed(ds,k)%arr.length].s:null;
@@ -4097,9 +4123,6 @@ function admOpenList(){if(!ADMIN_KEY)return;const box=$id("admFrameBox");
   if(!box.firstChild){const f=document.createElement("iframe");f.className="adm-frame";f.title="숙소 신청 현황";f.src="admin.html";
     f.addEventListener("load",()=>{if(ADMIN_KEY)f.contentWindow.postMessage({type:"sp-admin-key",key:ADMIN_KEY},location.origin);});box.appendChild(f);}
   $id("admSheet").hidden=false;}
-async function admDemoKeys(){if(!ADMIN_KEY||ADMIN_VIEW)return;const el=$id("admKeys");el.textContent="받는 중…";
-  const {j}=await regPost({action:"demo_key",adminKey:ADMIN_KEY});
-  el.innerHTML=j&&j.ok?`시연 숙소 키 1개 (이 숙소의 등록 · 수정에 계속 씀. 다시 보여 주지 않으니 지금 복사해 두세요) · <a href="register.html" target="_blank" rel="noopener">숙소 등록 화면</a><br><b>${esc(j.key)}</b> <button type="button" class="copy" onclick="copyText(this,'${esc(j.key)}')">${esc(T4[S.lang].copy)}</button>`:esc((j&&j.reason)||"받지 못했어요");}
 
 // ---------- 이벤트 ----------
 document.getElementById("taxiX").onclick=closeTaxi;
