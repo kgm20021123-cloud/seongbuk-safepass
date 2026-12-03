@@ -298,6 +298,7 @@ details.off small{color:var(--giwa-2)}
 .pin span{transform:rotate(45deg);color:#fff;font-size:11px;font-weight:700}
 .pin.hot{transform:rotate(-45deg) scale(1.35);filter:brightness(.85) saturate(1.2);box-shadow:0 2px 6px rgba(38,56,74,.6)}.pin.dim{transform:rotate(-45deg) scale(.85);opacity:.75}   /* 관공서: 펼친 칸 핀 · 나머지 */
 .kvt{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:15px}.kvt th{text-align:left;font-weight:600;padding:8px 10px 8px 0;white-space:nowrap;vertical-align:top;color:var(--giwa-2)}.kvt td{padding:8px 0}.kvt tr+tr{border-top:1px solid var(--stone)}
+.gt-s{list-style:none;cursor:pointer}.gt-s::-webkit-details-marker{display:none}
 .gtour .kvt th{white-space:normal;width:48%;word-break:keep-all}
 .sortt{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14.5px;line-height:1.45}.sortt th,.sortt td{text-align:left;vertical-align:top;padding:8px 6px}.sortt thead th{font-weight:600;color:var(--giwa-2);border-bottom:2px solid var(--stone)}.sortt tbody th{font-weight:700;width:7em;word-break:keep-all}.sortt th:first-child{padding-left:0}.sortt tbody tr+tr{border-top:1px solid var(--stone)}.sortt td+td{border-left:1px solid var(--stone)}
 .bagt{width:100%;border-collapse:collapse;margin:4px 0 10px;font-size:15px}.bagt th{text-align:left;font-weight:600;padding:8px 8px 8px 0;white-space:nowrap}.bagt td{text-align:center;padding:8px 4px;border-left:1px solid var(--stone)}.bagt td b{display:block;font-weight:700}.bagt tr+tr{border-top:1px solid var(--stone)}
@@ -479,6 +480,8 @@ body.night .sosbtn{animation:sospulse 1.6s ease-in-out infinite}
 .rs-x{min-height:44px;border:0;background:none;color:var(--giwa-2);font-size:14px;cursor:pointer}
 .wr{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
 .rbtn,.skbtn{border:0;background:none;padding:0;cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:var(--celadon);text-decoration:underline}
+.mact summary{list-style:none}.mact summary::-webkit-details-marker{display:none}
+.mact-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px}
 .wrong{border:0;background:none;padding:0;cursor:pointer;font-size:13px;color:var(--giwa-2);text-decoration:underline}
 .toast{position:fixed;z-index:120;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--giwa);color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;max-width:calc(100% - 32px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .toast[hidden]{display:none}
@@ -1686,13 +1689,13 @@ const ICON={
 const ico=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]||""}</svg>`;
 const T7={
  en:{yrs:"{n} years hosting",photos:"Photos",of:"of",amen:"What this place offers",host:"Your host",hostBy:"Hosted by {n}",speaks:"Speaks",reply:"Usually replies within an hour",msg:"Message",call:"Call",rules:"House rules",safety:"Safety & property",
-  quiet:"Quiet hours",noSmoke:"No smoking indoors",trashDay:"Garbage day",trashMore:"How to sort",inOut:"Check-in / Check-out",showAll:"Show all {n}",showLess:"Show less",demo:"Demo listing — names, photos, host and address are made up."},
+  quiet:"Quiet hours",noSmoke:"No smoking indoors",inOut:"Check-in / Check-out",showAll:"Show all {n}",showLess:"Show less",demo:"Demo listing — names, photos, host and address are made up."},
  zh:{yrs:"已接待{n}年",photos:"照片",of:"/",amen:"设施与服务",host:"房东",hostBy:"房东：{n}",speaks:"会说",reply:"通常1小时内回复",msg:"发消息",call:"打电话",rules:"入住须知",safety:"安全与设施",
-  quiet:"安静时间",noSmoke:"室内禁烟",trashDay:"垃圾投放日",trashMore:"分类方法",inOut:"入住 / 退房",showAll:"显示全部 {n} 项",showLess:"收起",demo:"演示用住宿——名称、照片、房东和地址均为虚构。"},
+  quiet:"安静时间",noSmoke:"室内禁烟",inOut:"入住 / 退房",showAll:"显示全部 {n} 项",showLess:"收起",demo:"演示用住宿——名称、照片、房东和地址均为虚构。"},
  ja:{yrs:"ホスト歴{n}年",photos:"写真",of:"/",amen:"設備・アメニティ",host:"ホスト",hostBy:"ホスト：{n}",speaks:"話せる言語",reply:"たいてい1時間以内に返信",msg:"メッセージ",call:"電話",rules:"ハウスルール",safety:"安全・設備",
-  quiet:"静かにする時間",noSmoke:"室内禁煙",trashDay:"ゴミの日",trashMore:"分け方",inOut:"チェックイン / チェックアウト",showAll:"{n}件すべて表示",showLess:"閉じる",demo:"デモ用の宿泊先です。名前・写真・ホスト・住所は架空です。"},
+  quiet:"静かにする時間",noSmoke:"室内禁煙",inOut:"チェックイン / チェックアウト",showAll:"{n}件すべて表示",showLess:"閉じる",demo:"デモ用の宿泊先です。名前・写真・ホスト・住所は架空です。"},
  ko:{yrs:"호스트 {n}년째",photos:"사진",of:"/",amen:"편의시설",host:"호스트",hostBy:"호스트 {n}",speaks:"가능한 언어",reply:"보통 1시간 안에 답장",msg:"메시지",call:"전화",rules:"숙소 이용 규칙",safety:"안전 · 숙소 정보",
-  quiet:"조용히 해야 하는 시간",noSmoke:"실내 금연",trashDay:"쓰레기 내놓는 날",trashMore:"분리 방법",inOut:"체크인 / 체크아웃",showAll:"{n}개 모두 보기",showLess:"접기",demo:"시연용 숙소예요. 이름 · 사진 · 호스트 · 주소는 지어낸 값이에요."}
+  quiet:"조용히 해야 하는 시간",noSmoke:"실내 금연",inOut:"체크인 / 체크아웃",showAll:"{n}개 모두 보기",showLess:"접기",demo:"시연용 숙소예요. 이름 · 사진 · 호스트 · 주소는 지어낸 값이에요."}
 };
 const LANGN={ko:{en:"Korean",zh:"韩语",ja:"韓国語",ko:"한국어",vi:"Tiếng Hàn"},en:{en:"English",zh:"英语",ja:"英語",ko:"영어",vi:"Tiếng Anh"},zh:{en:"Chinese",zh:"中文",ja:"中国語",ko:"중국어",vi:"Tiếng Trung"},ja:{en:"Japanese",zh:"日语",ja:"日本語",ko:"일본어",vi:"Tiếng Nhật"}};
 // 승인 숙소 상세 화면: 방 한 줄(정해진 낱말로 만들어 번역이 필요 없음) · 대표 연락처 · 소개. 끝에 s 가 붙은 이름은 2개 이상일 때 (영어만)
@@ -1760,19 +1763,12 @@ function galFail(img,f){
   if(f&&!img.dataset.png){img.dataset.png=1;img.src=`stay/${f}.png`;return;}
   const g=img.closest(".gal");img.closest("figure").remove();if(g&&!g.querySelector("figure"))g.remove();
 }
-function trashLine(){
-  if(!D||!D.trash)return "";
-  const z=D.trash[defaultZone()],dn=T2[S.lang].dayN,today=new Date().getDay();
-  const ds=z.general.split("+").map(x=>"일월화수목금토".indexOf(x.trim())).filter(i=>i>=0);
-  return ds.map(i=>i===today?`<b>${esc(dn[i])}</b>`:esc(dn[i])).join(" · ")+` · ${esc(z.start)}–${esc(z.end)}`;
-}
 function stayHtmlX(){
   const st=STAYS[S.stay],x=STAYX[S.stay],u=T4[S.lang],v=T7[S.lang],i=st.info,stn=STN[i.stn],mins=Math.max(1,walkMin(km(st,stn)));
   const addr=S.lang==="ko"?i.addrKo:i.addrEn;
   const dir="https://map.kakao.com/link/to/"+encodeURIComponent(st.name.ko)+","+st.lat+","+st.lng;
   const am=SHOWAMEN?x.amen:x.amen.slice(0,6);
   const row=(k,a,b)=>`<li>${ico(k)}<div><b>${a}</b>${b?`<small>${b}</small>`:""}</div></li>`;
-  const tl=trashLine();
   // 역까지 시간은 좌표로 계산한 값을 그대로 (위 · 아래 숫자가 어긋나지 않게)
   const hTitle=a=>a?esc(L4(a)):`${esc(stn.n[S.lang])} · ${esc(u.walk.replace("{m}",mins))}`;
   // 주소 · 기간 · 와이파이 · 전화를 사진보다 먼저
@@ -1796,7 +1792,6 @@ function stayHtmlX(){
       <div class="hbtns"><a class="act-sub" href="sms:${i.tel.replace(/-/g,"")}">${esc(v.msg)}</a><a class="act-sub" href="tel:${i.tel.replace(/-/g,"")}">${esc(v.call)}</a></div></div>
     <h3 class="sx">${esc(v.rules)}</h3>
     <ul class="hl">${row("quiet",esc(v.quiet),x.quiet)}${row("smoke",esc(v.noSmoke),"")}
-      ${tl?row("trash",esc(v.trashDay),tl+` · <a href="#" onclick="setTab(3);return false">${esc(v.trashMore)}</a>`):""}
       ${x.rules.map(([k,a])=>row(k,esc(L4(a)),"")).join("")}</ul>
     <h3 class="sx">${esc(v.safety)}</h3>
     <ul class="hl">${x.safe.map(([k,a])=>row(k,esc(L4(a)),"")).join("")}</ul>
@@ -1824,9 +1819,7 @@ function stayHtmlR(){LR_AI=false;
   const tel=(i.tel||"").replace(/[^0-9+]/g,""),mail=/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(s.email||"")?s.email:"";
   const row=(k,a,b)=>`<li>${ico(k)}<div><b>${a}</b>${b?`<small>${b}</small>`:""}</div></li>`;
   const high=[stn?row("train",`${esc(stn.n[S.lang])} · ${esc(u.walk.replace("{m}",mins))}`,""):"",...(s.high||[]).map(h=>row(h.icon,esc(Lr(h.title)),esc(Lr(h.desc))))].join("");
-  const tl=trashLine();
   const rules=(s.quiet?row("quiet",esc(v.quiet),esc(s.quiet)):"")+(s.noSmoke?row("smoke",esc(v.noSmoke),""):"")
-    +(tl?row("trash",esc(v.trashDay),tl+` · <a href="#" onclick="setTab(3);return false">${esc(v.trashMore)}</a>`):"")
     +(s.rules||[]).map(r=>row("",esc(Lr(r)),"")).join("");
   // 주소 · 기간 · 와이파이를 사진보다 먼저
   return `
@@ -2399,7 +2392,7 @@ function sortedSpots(){const st=STAYS[S.stay],bad=eff()!=="good";
   return SPOTS.map(s=>({...s,dist:km(st,s)})).sort((a,b)=>(!!a.nc-!!b.nc)||(bad?(b.indoor-a.indoor)||(a.dist-b.dist):a.dist-b.dist));}
 function sortedFood(){const st=STAYS[S.stay];return FOOD.map(f=>({...f,dist:km(st,f)})).sort((a,b)=>a.dist-b.dist);}
 
-function renderList(){if(admListOn()){document.getElementById("list").innerHTML=admListHtml();return;}const k=DOCKKEY;undockMap();renderList0();const L=document.getElementById("list");if(L){const tb=S.tab===5?todaySum():todayBanners();L.insertAdjacentHTML("afterbegin",subTabs()+tb+(tb&&TABLAB[S.tab]?`<p class="sec list-h">${esc(TABLAB[S.tab])}</p>`:""));}fillWalkD();if(k)redock(k);}
+function renderList(){if(admListOn()){document.getElementById("list").innerHTML=admListHtml();return;}const k=DOCKKEY;undockMap();renderList0();const L=document.getElementById("list");if(L){const tb=S.tab===5?todaySum():"";document.body.classList.toggle("night",(h=>h>=22||h<6)(nowK().h));L.insertAdjacentHTML("afterbegin",subTabs()+tb+(tb&&TABLAB[S.tab]?`<p class="sec list-h">${esc(TABLAB[S.tab])}</p>`:""));}fillWalkD();if(k)redock(k);}
 function renderList0(){
   const t=T[S.lang],u=T2[S.lang],L=document.getElementById("list"),st=STAYS[S.stay];
   const srcLink=(k,t)=>`<a href="${t?"https://www.sb.go.kr/tour/contents.do?key="+k:SBEN(k)}" target="_blank" rel="noopener">${esc(u.source)}</a>`;
@@ -2412,7 +2405,7 @@ function renderList0(){
       <span class="no" style="background:${s.indoor?"var(--ok)":"var(--warn)"}">${i+1}</span>
       <h3>${esc(nm(s))}${S.lang==="ko"?"":`<span class="orig">${esc(s.ko)}</span>`}${sayBtn(s.ko,"ko",V().sayKo)}</h3><span class="d" data-wd="${esc(s.ko)}">${fmtW(s)}</span>
       <div class="meta"><span class="chip ${s.indoor?"in":"out"}">${s.indoor?t.indoor:t.outdoor}</span>${SLOPE.has(s.ko)?`<span class="chip slope">${esc(V().slope)}</span>`:""}${s.gu==="jn"?`<span class="chip ext">${t.outside}</span>`:""}${s.gu==="bd"?`<span class="chip bd">${esc(u.border)}</span>`:""}${esc(s.d[S.lang])}${sayBtn(s.d[S.lang],S.lang)}</div>
-      <div class="hrs"><span class="chip ${o.cls}">${esc(o.txt)}</span>${o.line?`<span>${esc(o.line)}</span>`:""}${s.tel?`<span>${IC(ICP.phone)} ${s.tel}</span>`:""}${s.src==="gu"||s.src==="gut"?srcLink(s.key,s.src==="gut"):s.src==="np"?`<a href="${s.srcUrl}" target="_blank" rel="noopener">${esc(u.knps)}</a>`:`<span class="note">${esc(u.other)}</span>`}${walkLink(s.ko,s.lat,s.lng)}${skBtn({place:s.ko,placeT:nm(s),addr:s.addr||""})}${map?rvBtn(s.lat,s.lng,nm(s)):""}${wrongBtn(s.ko)}</div>
+      <div class="hrs"><span class="chip ${o.cls}">${esc(o.txt)}</span>${o.line?`<span>${esc(o.line)}</span>`:""}${s.tel?`<span>${IC(ICP.phone)} ${s.tel}</span>`:""}${s.src==="gu"||s.src==="gut"?srcLink(s.key,s.src==="gut"):s.src==="np"?`<a href="${s.srcUrl}" target="_blank" rel="noopener">${esc(u.knps)}</a>`:`<span class="note">${esc(u.other)}</span>`}${walkLink(s.ko,s.lat,s.lng)}<details class="mact" onclick="event.stopPropagation()"><summary class="rbtn">${esc(V().moreA)} ▾</summary><span class="mact-in">${skBtn({place:s.ko,placeT:nm(s),addr:s.addr||""})}${map?rvBtn(s.lat,s.lng,nm(s)):""}${wrongBtn(s.ko)}</span></details></div>
       ${s.addr?`<div class="addr">${esc(s.addr)}</div>`:""}
       ${hyHtml(s.hy)}
       ${eff()!=="good"&&s.indoor&&i===0?`<div class="why">${esc(eff()==="rain"?t.whyRain:t.whyDust)}</div>`:""}</div>`}).join("")
@@ -2761,8 +2754,8 @@ const T12={
   layers:["Sights","Toilets","Wi-Fi","Safety","Food"],
   skT:"Show this to a Korean",skNote:"The main sentence is always in Korean.",skPick:"Choose a sentence",skSym:"Symptom",skIng:"Ingredient",
   listen:"Listen",stop:"Stop",sayKo:"Hear it in Korean",noVoice:"This device has no voice for this language.",
-  todayT:"Good to know today",sumT:"Today at a glance",sTrashT:"Garbage day today · {s}–{e}",sTrashN:"Next garbage day: {d}",sRain:"Rain from about {h}:00 → indoor places",sEv:"{n} Seongbuk event(s) today or tomorrow",sSos:"In an emergency, press SOS",dismiss:"Hide for today",
-  bTrash:"Today is garbage day here: put it out {s}–{e}.",bTrashBag:"Bags: {shop}.",bRain:"Rain from about {h}:00 — take an umbrella.",bRainGo:"Indoor places",
+  todayT:"Good to know today",sumT:"Today at a glance",moreA:"More",sTrashT:"Garbage day today · {s}–{e}",sTrashN:"Next garbage day: {d}",sRain:"Rain from about {h}:00 → indoor places",sEv:"{n} Seongbuk event(s) today or tomorrow",sSos:"In an emergency, press SOS",dismiss:"Hide for today",
+  bRain:"Rain from about {h}:00 — take an umbrella.",bRainGo:"Indoor places",
   bDust:"Fine dust is bad — wear a mask; indoor places are listed first.",bEv:"{n} Seongbuk event(s) today or tomorrow.",bEvGo:"See events",
   bNight:"It's late. 24-hour convenience stores and the SOS button are here for you.",bNightGo:"Nearby stores",
   onb:["Language & menu","Your stay","Taxi & directions","Today's weather","Tabs","SOS","Ask the guide"],
@@ -2796,8 +2789,8 @@ const T12={
   layers:["景点","洗手间","Wi-Fi","安全","美食"],
   skT:"给韩国人看",skNote:"主句始终用韩文显示。",skPick:"选择句子",skSym:"症状",skIng:"食材",
   listen:"朗读",stop:"停止",sayKo:"听韩语发音",noVoice:"此设备没有该语言的语音。",
-  todayT:"今天须知",sumT:"今日一览",sTrashT:"今天是垃圾投放日 · {s}–{e}",sTrashN:"下次垃圾投放日：{d}",sRain:"约{h}点起有雨 → 室内景点",sEv:"今天或明天有{n}个城北活动",sSos:"紧急时请按 SOS",dismiss:"今天不再显示",
-  bTrash:"今天是本区垃圾投放日：{s}–{e} 放出。",bTrashBag:"垃圾袋：{shop}。",bRain:"约{h}点起有雨，请带伞。",bRainGo:"室内景点",
+  todayT:"今天须知",sumT:"今日一览",moreA:"更多",sTrashT:"今天是垃圾投放日 · {s}–{e}",sTrashN:"下次垃圾投放日：{d}",sRain:"约{h}点起有雨 → 室内景点",sEv:"今天或明天有{n}个城北活动",sSos:"紧急时请按 SOS",dismiss:"今天不再显示",
+  bRain:"约{h}点起有雨，请带伞。",bRainGo:"室内景点",
   bDust:"细颗粒物较差，请戴口罩；优先显示室内景点。",bEv:"今天或明天有{n}个城北活动。",bEvGo:"查看活动",
   bNight:"夜深了。附近有24小时便利店，SOS按钮随时可用。",bNightGo:"附近便利店",
   onb:["语言和菜单","您的住宿","出租车和路线","今天的天气","标签页","SOS","问问向导"],
@@ -2831,8 +2824,8 @@ const T12={
   layers:["観光","トイレ","Wi-Fi","安全","グルメ"],
   skT:"韓国の人に見せる",skNote:"メインの文はいつも韓国語です。",skPick:"文を選ぶ",skSym:"症状",skIng:"食材",
   listen:"読み上げ",stop:"停止",sayKo:"韓国語の発音を聞く",noVoice:"この端末にはこの言語の音声がありません。",
-  todayT:"今日知っておきたいこと",sumT:"今日のまとめ",sTrashT:"今日はゴミの日 · {s}–{e}",sTrashN:"次のゴミの日：{d}",sRain:"{h}時ごろから雨 → 屋内スポット",sEv:"今日・明日の城北イベント {n}件",sSos:"緊急時は SOS",dismiss:"今日は表示しない",
-  bTrash:"今日はこの地域のゴミの日：{s}–{e} に出します。",bTrashBag:"袋：{shop}。",bRain:"{h}時ごろから雨。傘を持っていきましょう。",bRainGo:"屋内スポット",
+  todayT:"今日知っておきたいこと",sumT:"今日のまとめ",moreA:"その他",sTrashT:"今日はゴミの日 · {s}–{e}",sTrashN:"次のゴミの日：{d}",sRain:"{h}時ごろから雨 → 屋内スポット",sEv:"今日・明日の城北イベント {n}件",sSos:"緊急時は SOS",dismiss:"今日は表示しない",
+  bRain:"{h}時ごろから雨。傘を持っていきましょう。",bRainGo:"屋内スポット",
   bDust:"PMが悪い日です。マスクを。屋内スポットを先に表示します。",bEv:"今日・明日の城北イベントが{n}件あります。",bEvGo:"イベントを見る",
   bNight:"夜遅い時間です。近くの24時間コンビニとSOSボタンを確認しておきましょう。",bNightGo:"近くのコンビニ",
   onb:["言語とメニュー","宿泊先","タクシーと道案内","今日の天気","タブ","SOS","ガイドに聞く"],
@@ -2866,8 +2859,8 @@ const T12={
   layers:["관광","화장실","와이파이","안전","음식"],
   skT:"한국인에게 보여 주기",skNote:"큰 문장은 항상 한국어로 보여 줘요.",skPick:"문장 고르기",skSym:"증상",skIng:"재료",
   listen:"읽어 주기",stop:"멈추기",sayKo:"한국어 발음 듣기",noVoice:"이 기기에는 이 언어 음성이 없어요.",
-  todayT:"오늘 꼭 알아야 할 것",sumT:"오늘 한눈에",sTrashT:"오늘 쓰레기 내놓는 날 · {s}~{e}",sTrashN:"다음 쓰레기 내놓는 날: {d}",sRain:"{h}시쯤부터 비 → 실내 관광지",sEv:"오늘 · 내일 성북 행사 {n}개",sSos:"급할 때는 SOS",dismiss:"오늘 그만 보기",
-  bTrash:"오늘은 이 동네 쓰레기 내놓는 날: {s}~{e}.",bTrashBag:"봉투: {shop}.",bRain:"{h}시쯤부터 비 소식, 우산 챙기세요.",bRainGo:"실내 관광지",
+  todayT:"오늘 꼭 알아야 할 것",sumT:"오늘 한눈에",moreA:"더 보기",sTrashT:"오늘 쓰레기 내놓는 날 · {s}~{e}",sTrashN:"다음 쓰레기 내놓는 날: {d}",sRain:"{h}시쯤부터 비 → 실내 관광지",sEv:"오늘 · 내일 성북 행사 {n}개",sSos:"급할 때는 SOS",dismiss:"오늘 그만 보기",
+  bRain:"{h}시쯤부터 비 소식, 우산 챙기세요.",bRainGo:"실내 관광지",
   bDust:"미세먼지 나쁨 — 마스크를 쓰세요. 실내 관광지를 먼저 보여 줘요.",bEv:"오늘 · 내일 성북 행사 {n}개.",bEvGo:"행사 보기",
   bNight:"늦은 시간이에요. 가까운 24시간 편의점과 SOS 버튼을 확인하세요.",bNightGo:"가까운 편의점",
   onb:["언어와 메뉴","내 숙소","택시 · 길찾기","오늘 날씨","탭","SOS","길잡이에게 묻기"],
@@ -3128,10 +3121,10 @@ function embSearch(v){S.embQ=v;const el=document.getElementById("embList");if(el
 function facName(n){if(showKo()||!/[가-힣]/.test(n))return `<b>${esc(n)}</b>`;const a=trText("place",n);
   return a?`<b>${esc(a)}</b><small lang="ko">${esc(n)} <span class="sos-ai">${esc(T5[S.lang].ai)}</span></small>`:`<b>${withRoman(n)}</b>`;}
 // 거리 기준 버튼 (SOS · 관공서 탭이 같이 씀. id 앞글자만 다름)
-function baseCtl(pfx,fn){const v=V();
+function baseCtl(pfx,fn){const v=V(),meOn=SOSM==="me"&&(!!ME||SOSLOC==="busy");   // 위치를 못 받아 숙소에서 재는 중이면 「숙소 기준」이 눌린 모양(2026-12-03 외부 검토)
   const tg=sosHasStay()?`<div class="sos-act" role="group" aria-label="${esc(v.baseT)}">
-      <button type="button" class="sos-mini" id="${pfx}TgMe" aria-pressed="${SOSM==="me"}" onclick="${fn}('me')">${esc(v.baseMe)}</button>
-      <button type="button" class="sos-mini" id="${pfx}TgStay" aria-pressed="${SOSM==="stay"}" onclick="${fn}('stay')">${esc(v.baseStay)}</button></div>`:"";
+      <button type="button" class="sos-mini" id="${pfx}TgMe" aria-pressed="${meOn}" onclick="${fn}('me')">${esc(v.baseMe)}</button>
+      <button type="button" class="sos-mini" id="${pfx}TgStay" aria-pressed="${!meOn}" onclick="${fn}('stay')">${esc(v.baseStay)}</button></div>`:"";
   const note=SOSM!=="me"||ME?"":SOSLOC==="busy"?`<p class="note">${esc(v.locBusy)}</p>`
     :`<p class="note">${esc(sosHasStay()?v.locFailStay:v.locFailNone)}</p><div class="sos-act"><button type="button" class="sos-mini" id="${pfx}Retry" onclick="${fn}('me')">${esc(v.locRetry)}</button></div>`;
   return tg+note;}
@@ -3207,6 +3200,7 @@ function layerInfo(i){const p=LITEMS[i];if(!p)return;if(pcDot){pcDot.setMap(null
   PC={custom:{...p,dm:km(ORIGIN(),p)*1000}};renderPlaceCard();}
 
 // ---------- 오늘 꼭 알아야 할 것 (앱 안 배너) ----------
+// 홈 「오늘의 성북」의 「오늘 알림」 카드만 쓴다(밤 · 비 · 행사). 쓰레기는 홈 「생활·안전」 쓰레기 카드가 알린다
 function todayBanners(){
   const v=V(),n=nowK(),out=[],seen=lsGet("sp_banner_off",{}),dkey=n.date;
   const add=(id,html)=>{if(seen[id]!==dkey)out.push(`<div class="tb" data-id="${id}">${html}<button type="button" class="tb-x" onclick="hideBanner('${id}')" aria-label="${esc(v.dismiss)}">×</button></div>`);};
@@ -3215,9 +3209,6 @@ function todayBanners(){
   const rainH=S.w==="rain"?(n.h+2)%24:(S.w==="live"&&LIVE?((LIVE.hours.find(x=>x.pop>=60)||{}).h):null);
   if(rainH!=null)add("rain",`${IC(ICP.umb)} ${esc(v.bRain.replace("{h}",rainH))} <a href="#" onclick="setTab(0);return false">${esc(v.bRainGo)}</a>`);
   // 미세먼지 띠는 위 날씨 한 줄과 겹쳐 뺌
-  if(D&&D.trash){const z=D.trash[S.zone!=null?S.zone:defaultZone()],ds=z.general.split("+").map(x=>"일월화수목금토".indexOf(x.trim()));
-    if(ds.includes(n.wd)&&n.h<+z.end.slice(0,2)){const bag=API.bag&&API.bag.rows&&API.bag.rows[0];
-      add("trash",`${IC(ICP.trash)} ${esc(v.bTrash.replace("{s}",z.start).replace("{e}",z.end))}${bag?" "+esc(v.bTrashBag.replace("{shop}",bag["판매소명"]||bag["업소명"]||"")):""} <a href="#" onclick="setTab(3);return false">${esc(T[S.lang].tabs[3][0])} ›</a>`);}}
   if(D&&D.events){const t=n.date,tm=new Date(Date.parse(t)+864e5).toISOString().slice(0,10),c=D.events.filter(e=>e.start<=tm&&e.end>=t).length;
     if(c)add("ev",`${IC(ICP.cal)} ${esc(v.bEv.replace("{n}",c))} <a href="#" onclick="setTab(2);return false">${esc(v.bEvGo)}</a>`);}
   document.body.classList.toggle("night",night);
@@ -3225,6 +3216,7 @@ function todayBanners(){
 }
 // 내 숙소 탭 맨 위 「오늘 한눈에」: 쓰레기 · 날씨 · 행사 · SOS 한 줄씩, 누르면 그 탭(SOS 는 창). 닫지 않고 늘 보임
 function todaySum(){const v=V(),n=nowK(),rows=[];
+  if(n.h>=22||n.h<6)rows.push([ICP.moon,v.bNight,"setTab(3)"]);
   const loc={ko:"ko-KR",zh:"zh-CN",ja:"ja-JP",vi:"vi-VN"}[S.lang]||"en-US";
   if(D&&D.trash){const z=D.trash[S.zone!=null?S.zone:defaultZone()],ds=z.general.split("+").map(x=>"일월화수목금토".indexOf(x.trim()));
     if(ds.includes(n.wd)&&n.h<+z.end.slice(0,2))rows.push([ICP.trash,v.sTrashT.replace("{s}",z.start).replace("{e}",z.end),"setTab(3)"]);
@@ -3345,10 +3337,12 @@ const TGUIDE={en:{h:"Free guided walking tours (Seongbuk-gu)",d:"A free 2-hour w
     on:"이번 달에 운영해요.",off:"지금은 운영하지 않아요. 2026년 운영 기간은 4~11월(7~8월 제외)이에요.",more:"자세히 · 예약 안내",src:"출처: 성북구청 문화관광 누리집 「성북도보탐방」",
     c:[["성북동A 인문산책 코스","길상사에서 모임","수 14시 · 일 10시"],["성북동B 한양도성 코스","만해 산책공원에서 모임","일 14시"],["석관동 코스","돌곶이유래비에서 모임","수 · 토 10시"],["정릉 코스","흥천사에서 모임","토 14시"]]}};
 function guideTourHtml(){const g=TGUIDE[S.lang],[y,m]=todayStr().split("-").map(Number),on=y===2026&&m>=4&&m<=11&&m!==7&&m!==8;
-  return `<div class="blk gtour grp"><h3>${IC(ICP.walk)} ${esc(g.h)}</h3><p>${esc(g.d)}</p><p class="note">${esc(on?g.on:g.off)}</p>
-    <table class="kvt">${g.c.map(([n,meet,t])=>`<tr><th>${esc(n)}</th><td>${esc(t)}<br><small>${esc(meet)}</small></td></tr>`).join("")}</table>
+  // 운영하지 않는 달은 제목 · 「지금은 운영하지 않아요」만 보이게 접는다(2026-12-03 외부 검토)
+  const body=`<table class="kvt">${g.c.map(([n,meet,t])=>`<tr><th>${esc(n)}</th><td>${esc(t)}<br><small>${esc(meet)}</small></td></tr>`).join("")}</table>
     <p class="note">${esc(g.when)}<br>${esc(g.how)}</p>
-    <p><a href="https://www.sb.go.kr/tour/contents.do?key=76" target="_blank" rel="noopener">${esc(g.more)}</a></p><p class="srcl">${esc(g.src)}</p></div>`;}
+    <p><a href="https://www.sb.go.kr/tour/contents.do?key=76" target="_blank" rel="noopener">${esc(g.more)}</a></p><p class="srcl">${esc(g.src)}</p>`;
+  return on?`<div class="blk gtour grp"><h3>${IC(ICP.walk)} ${esc(g.h)}</h3><p>${esc(g.d)}</p><p class="note">${esc(g.on)}</p>${body}</div>`
+    :`<details class="blk gtour grp"><summary class="gt-s"><h3>${IC(ICP.walk)} ${esc(g.h)} ▾</h3><p class="note">${esc(g.off)}</p></summary><p>${esc(g.d)}</p>${body}</details>`;}
 const TSBL={en:{h:"More from Seongbuk-gu Office (Korean)",map:"Tourist maps (PDF: Seongbuk 100 sights and more)",vr:"Seongbuk-dong 360° VR tour"},
   zh:{h:"城北区厅提供的更多资料（韩语）",map:"观光地图（PDF：城北100景等）",vr:"城北洞 360° VR 游览"},
   ja:{h:"城北区庁の資料（韓国語）",map:"観光マップ（PDF：城北100景など）",vr:"城北洞 360° VR ツアー"},
@@ -3864,7 +3858,9 @@ function homeData(){
     line:`${evRange(e.start,e.end)} ${fest?e.gu+" ":""}${pl}`,src:fest?`${u.seoulFest}, ${u.seoul}`:u.seoul,
     sheet:`${n.sub}<p>${esc(evRange(e.start,e.end))}${e.time?`, ${esc(evT(e.time))}`:""}</p><p>${esc(fest?e.gu+" ":"")}${esc(pl)}</p>${e.fee?`<p class="note">${esc(evT(evFee(e.fee)))}</p>`:""}
       ${e.url&&/^https?:\/\//i.test(e.url)?`<div class="hs-acts"><a class="hs-btn" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(u.web)}</a></div>`:""}<p class="note">${esc(evSrcLine())}</p>`};};
-  R.events=D?[...(D.events||[]).filter(inWk).map(e=>[e,false]),...(D.seoul||[]).filter(inWk).map(e=>[e,true])].slice(0,16).map(([e,f])=>ev(e,f)):[];   // 16장으로 자른 뒤 번역(보이는 카드만)
+  // 성북 행사만. 서울 다른 구 축제는 이번 주 성북 행사가 없을 때만(2026-12-03 외부 검토: 「성북구 밖」이 절반 넘게 섞임)
+  const sbEv=D?(D.events||[]).filter(inWk).map(e=>[e,false]):[];
+  R.events=D?(sbEv.length?sbEv:(D.seoul||[]).filter(inWk).map(e=>[e,true])).slice(0,16).map(([e,f])=>ev(e,f)):[];   // 16장으로 자른 뒤 번역(보이는 카드만)
   // 5 쉽게 다니기: 대중교통 탭의 안내 글 그대로 (안내 그림 폴더가 없어서 아이콘)
   const r=RIDE[S.lang],step=p=>Array.isArray(p)?p[1]:p.b||p.tip||"";
   R.move=r.g.map((g,gi)=>({ph:hPh("",gi?"train":"card"),title:g.h,line:step(g.p.find(Array.isArray)||{}),
@@ -3872,8 +3868,11 @@ function homeData(){
   R.move.push({ph:hPh("","card"),title:t.pass,line:t.passTxt,sheet:`<p>${esc(t.passTxt)}</p><p class="note">${esc(r.tr)}</p>`});
   // 6 생활 · 안전
   const sosBtn=`<div class="hs-acts"><button type="button" class="hs-btn main" onclick="hsClose();openSOS()">${esc(u.openSos)}</button></div>`;
+  // 쓰레기 카드: 배출일(배출 시간 끝나기 전)이면 오늘 시간을 먼저 — 「오늘 알림」에서는 쓰레기를 뺐다
+  const tz=D&&D.trash?D.trash[S.zone!=null?S.zone:defaultZone()]:null,nk=nowK();
+  const trT=tz&&tz.general.split("+").map(x=>"일월화수목금토".indexOf(x.trim())).includes(nk.wd)&&nk.h<+tz.end.slice(0,2)?V().sTrashT.replace("{s}",tz.start).replace("{e}",tz.end):"";
   R.life=[
-    {ph:hPh("","trash"),title:t.trash,line:t.trashHow,sheet:`<p>${esc(t.trashHow)}</p><p>${esc(t.trashWhere)}</p>`},
+    {ph:hPh("","trash"),title:t.trash,line:trT||t.trashHow,sheet:`${trT?`<p><b>${esc(trT)}</b></p>`:""}<p>${esc(t.trashHow)}</p><p>${esc(t.trashWhere)}</p>`},
     {ph:hPh("","cross"),title:u.pharmT,line:u.pharmS,sheet:`<p>${esc(u.pharmS)}</p>${sosBtn}`},
     {ph:hPh("","cross"),title:u.erT,line:u.erS,sheet:`<p>${esc(u.erS)}</p>${sosBtn}`},
     {ph:hPh("","phone"),title:u.callT,line:`119, 112, 1330, 120`,sheet:`<div class="hs-tel">${[["119",u.e119],["112",u.e112],["1330",t.h1.replace(/^1330\s*/,"")],["120",t.h2.replace(/^120\s*/,"")]].map(([n,l])=>`<a href="tel:${n}"><b>${n}</b><span>${esc(l)}</span></a>`).join("")}</div>`}];
