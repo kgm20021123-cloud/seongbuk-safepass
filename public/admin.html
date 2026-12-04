@@ -46,6 +46,9 @@ button:disabled{opacity:.55;cursor:wait}
 .tag.rejected{color:var(--giwa-2)}
 .tag.sample{background:var(--amber-s);color:var(--amber);border-color:var(--amber)}
 .tag.fresh{background:var(--amber);color:#fff;border-color:var(--amber)}
+/* 시연 코드가 꺼졌을 때 시연 숙소: SOS 빨강 테두리 + 문구 (사용자 결정 2026-12-04, 「빨간색은 SOS 에만」의 예외) */
+.item.off,.keys li.off{border:2px solid #D7263D;border-radius:6px}.keys li.off{padding:8px 10px;margin-top:6px}
+.tag.off{color:#D7263D;border-color:#D7263D}
 .hist{flex:1 1 100%;border:1px solid var(--stone-2);border-radius:6px;background:#fff;padding:10px 12px;font-size:.9rem}
 .hist h4{margin:6px 0 2px;font-size:.95rem;font-weight:600}
 .hist ul{list-style:none;margin:0;padding:0}
@@ -100,9 +103,6 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
 <p class="msg good" id="viewNote" hidden>보기 전용 관리자 키로 들어왔습니다. 신청 현황과 키 목록만 볼 수 있고, 승인 · 반려 · 삭제 · 키 발급은 할 수 없습니다. 손님 코드는 보이지 않습니다.</p>
 <section aria-labelledby="kh">
   <h2 id="kh">숙소 키</h2>
-  <div class="nv" style="margin:0 0 12px"><label style="display:flex;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="demoOn" style="width:20px;height:20px"> 시연 코드 켜기</label>
-    <p class="small" style="margin:2px 0 0">끄면 홈의 「시연 코드」 안내 창 · 숙소 등록 화면의 「시연용 숙소 등록 키 넣기」가 숨겨지고, 시연용 숙소 등록 키와 보기 전용 관리자 키를 쓸 수 없습니다. 시연 숙소(SBDEMA · SBDEMB)는 그대로 열립니다. 화면에는 5분 안에 반영됩니다.</p>
-    <div class="msg" id="demoMsg" role="status" aria-live="polite"></div></div>
   <p class="small" style="margin:0">숙소마다 키 1개. 숙박업자는 이 키로 등록하고, 나중에 같은 키로 고쳐서 다시 신청합니다. 새 키는 <strong>지금 한 번만</strong> 보여 줍니다.</p>
   <form id="issueF" class="row nv" novalidate>
     <div><label for="memo">숙소 임시 이름</label><input id="memo" maxlength="60" placeholder="예: 성북동 ○○ 게스트하우스" aria-describedby="memoH"></div>
@@ -160,17 +160,17 @@ $("akF").onsubmit=async e=>{e.preventDefault();
   $("akBtn").disabled=false;
   if(!j.ok){AK="";say($("akMsg"),j.reason||"오류","bad");return;}
   VIEW=!!j.view;document.body.classList.toggle("view",VIEW);$("viewNote").hidden=!VIEW;
-  $("ak").value="";$("login").hidden=true;$("main").hidden=false;$("out").hidden=false;draw(j.items);loadKeys();if(!VIEW)loadDemo();};
-// 시연 코드 켜기/끄기 — 관리자 키만 (보기 전용 키는 칸이 숨겨지고 서버도 막음)
-async function loadDemo(on){const j=await api(on==null?{action:"demo"}:{action:"demo",on});
-  if(!j.ok){say($("demoMsg"),j.reason||"오류","bad");return;}
-  $("demoOn").checked=j.on;if(on!=null)say($("demoMsg"),j.on?"시연 코드를 켰습니다":"시연 코드를 껐습니다","good");}
-$("demoOn").onchange=e=>loadDemo(e.target.checked);
+  $("ak").value="";$("login").hidden=true;$("main").hidden=false;$("out").hidden=false;
+  if(!VIEW){const d=await api({action:"demo"});DEMO_OFF=!!d.ok&&d.on===false;}
+  draw(j.items);loadKeys();};
+// 시연 코드 꺼짐(관리자 모드 「0. 관리자」에서 바꿈 → 부모가 sp-demo 로 알려 줌): 시연 숙소에 빨간 테두리 + 문구
+let DEMO_OFF=false,LAST=[];const OFF_TAG='<span class="tag off">시연 코드 꺼짐</span>';
 $("out").onclick=()=>{AK="";location.reload();};
 // 세이프패스 관리자 모드(index.html)가 이 화면을 품을 때: 키는 같은 출처 postMessage 로만 받는다 (주소에 넣지 않음)
 addEventListener("message",e=>{
   if(e.origin!==location.origin||e.source!==window.parent||window.parent===window)return;
-  const d=e.data;if(!d||d.type!=="sp-admin-key"||typeof d.key!=="string")return;
+  const d=e.data;if(d&&d.type==="sp-demo"&&typeof d.on==="boolean"){DEMO_OFF=!d.on;if(AK){draw(LAST);loadKeys();}return;}
+  if(!d||d.type!=="sp-admin-key"||typeof d.key!=="string")return;
   $("ak").value=d.key;$("akF").requestSubmit();});
 
 /* ----- 숙소 키: 발급 · 다시 발급. 새 키는 이번 한 번만 보여 준다 ----- */
@@ -187,7 +187,7 @@ $("issueF").onsubmit=async e=>{e.preventDefault();const memo=$("memo").value.tri
 async function loadKeys(){const j=await api({action:"keys"});
   if(!j.ok){$("keys").innerHTML=`<li class="small">${esc(j.reason||"불러오지 못했습니다")}</li>`;return;}
   // 승인된 키는 최종 이름(k.name)을 굵게, 키를 만들 때 적은 임시 이름(k.memo)은 옆에 작게
-  $("keys").innerHTML=j.items.length?j.items.slice().reverse().map(k=>`<li><span><b>${esc(k.name||k.memo)}</b>${k.name&&k.memo&&k.memo!==k.name?` <span class="small">임시 이름: ${esc(k.memo)}</span>`:""}${k.demo?'<span class="tag sample">샘플 · 숙소 등록 시연용 키</span>':""}
+  $("keys").innerHTML=j.items.length?j.items.slice().reverse().map(k=>`<li${k.demo&&DEMO_OFF?' class="off"':""}><span><b>${esc(k.name||k.memo)}</b>${k.name&&k.memo&&k.memo!==k.name?` <span class="small">임시 이름: ${esc(k.memo)}</span>`:""}${k.demo?'<span class="tag sample">시연 숙소</span>'+(DEMO_OFF?OFF_TAG:""):""}
       ${k.new?`<span class="tag fresh">새로 ${esc(k.new)}</span>`:""}
       <br><span class="small">발급 ${esc(k.createdAt)} · ${k.code?`숙소 번호 ${esc(k.code)} (숙소 관리용 번호 — 승인된 정보와 손님 코드를 잇는 데 씀, 손님에게 주지 않음)`:"아직 승인 전"}${k.pending?" · 대기 중인 신청 있음":""}</span></span>
       <span class="row" style="margin-top:0"><button type="button" class="ghost mini" data-hist="${esc(k.kid)}" aria-expanded="false">발급 내역</button><button type="button" class="warn mini nv" data-kid="${esc(k.kid)}" data-memo="${esc(k.name||k.memo)}">키 다시 발급</button>
@@ -278,11 +278,11 @@ async function load(){say($("listMsg"),"불러오는 중…");
   const j=await api({action:"list",status});
   if(!j.ok){$("list").innerHTML="";say($("listMsg"),j.reason||"오류","bad");return;}
   draw(j.items);}
-function draw(items){say($("listMsg"),items.length?`${items.length}건`:"신청이 없습니다");$("list").innerHTML="";items.forEach(a=>$("list").appendChild(card(a)));}
+function draw(items){LAST=items;say($("listMsg"),items.length?`${items.length}건`:"신청이 없습니다");$("list").innerHTML="";items.forEach(a=>$("list").appendChild(card(a)));}
 function card(a){
-  const s=a.stay||{},n=s.name||{},r=s.room||{},d=document.createElement("div");d.className="item";
+  const s=a.stay||{},n=s.name||{},r=s.room||{},d=document.createElement("div");d.className="item"+(s.sample&&DEMO_OFF?" off":"");
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
-  d.innerHTML=`<h3>${esc(n.ko||n.en||n.zh||n.ja||"(이름 없음)")}<span class="tag ${a.kind==="edit"?"edit":"new"}">${a.kind==="edit"?"수정 신청":"새 신청"}</span><span class="tag ${esc(a.status)}" data-st>${esc(STN[a.status]||a.status)}</span>${s.sample?'<span class="tag sample">샘플</span>':""}</h3>
+  d.innerHTML=`<h3>${esc(n.ko||n.en||n.zh||n.ja||"(이름 없음)")}<span class="tag ${a.kind==="edit"?"edit":"new"}">${a.kind==="edit"?"수정 신청":"새 신청"}</span><span class="tag ${esc(a.status)}" data-st>${esc(STN[a.status]||a.status)}</span>${s.sample?'<span class="tag sample">샘플</span>'+(DEMO_OFF?OFF_TAG:""):""}</h3>
    <dl>${row("숙소 임시 이름",a.memo)}${row("숙소 코드",a.code)}${row("종류",KIND[s.kind])}${row("주소",s.addrKo)}${row("영문 주소",s.addrEn)}
    ${row("방",[{private:"개인실",entire:"집 전체",shared:"다인실"}[r.type],r.guests?r.guests+"인":"",(s.photos||[]).length?"사진 "+s.photos.length+"장":""].filter(Boolean).join(" · "))}
    ${row("체크인 · 아웃",[s.checkIn,s.checkOut].filter(Boolean).join(" / "))}${row("대표 전화",s.tel)}${row("대표 이메일",s.email)}
