@@ -179,7 +179,7 @@ $("issueF").onsubmit=async e=>{e.preventDefault();const memo=$("memo").value.tri
 async function loadKeys(){const j=await api({action:"keys"});
   if(!j.ok){$("keys").innerHTML=`<li class="small">${esc(j.reason||"불러오지 못했습니다")}</li>`;return;}
   // 승인된 키는 최종 이름(k.name)을 굵게, 키를 만들 때 적은 임시 이름(k.memo)은 옆에 작게
-  $("keys").innerHTML=j.items.length?j.items.slice().reverse().map(k=>`<li><span><b>${esc(k.name||k.memo)}</b>${k.name&&k.memo&&k.memo!==k.name?` <span class="small">임시 이름: ${esc(k.memo)}</span>`:""}${k.demo?'<span class="tag sample">샘플</span>':""}
+  $("keys").innerHTML=j.items.length?j.items.slice().reverse().map(k=>`<li><span><b>${esc(k.name||k.memo)}</b>${k.name&&k.memo&&k.memo!==k.name?` <span class="small">임시 이름: ${esc(k.memo)}</span>`:""}${k.demo?'<span class="tag sample">샘플 · 숙소 등록 시연용 키</span>':""}
       ${k.new?`<span class="tag fresh">새로 ${esc(k.new)}</span>`:""}
       <br><span class="small">발급 ${esc(k.createdAt)} · ${k.code?`숙소 번호 ${esc(k.code)} (숙소 관리용 번호 — 승인된 정보와 손님 코드를 잇는 데 씀, 손님에게 주지 않음)`:"아직 승인 전"}${k.pending?" · 대기 중인 신청 있음":""}</span></span>
       <span class="row" style="margin-top:0"><button type="button" class="ghost mini" data-hist="${esc(k.kid)}" aria-expanded="false">발급 내역</button><button type="button" class="warn mini nv" data-kid="${esc(k.kid)}" data-memo="${esc(k.name||k.memo)}">키 다시 발급</button>
