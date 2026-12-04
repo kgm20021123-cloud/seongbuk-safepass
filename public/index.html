@@ -3879,7 +3879,7 @@ function homeData(){
   return R;
 }
 // 홈 공지: 체험용 시연 코드 (2026-11-26 팀 요청 — 홈에 공개). 손님 코드는 넣지 않는다. 진짜 관리자 키는 절대 넣지 않는다. reg 는 register.html 의 「시연용 숙소 등록 키 넣기」에도 적혀 있다
-const HOME_NOTE={stayA:"SBDEMA",stayB:"SBDEMB",reg:"DEMO-RUTV5I6K35YP",view:"VIEW-JFFSATQ2VNUY"};
+const HOME_NOTE={stayA:"SBDEMA",stayB:"SBDEMB",reg:"DEMO-GYUH2A72XQ0Y",view:"VIEW-JFFSATQ2VNUY"};
 function renderNote(u){const c=T4[S.lang].copy,row=(t,v,h)=>`<dt>${esc(t)}</dt><dd><span class="home-note-c">${esc(v)}</span><button type="button" class="copy" data-v="${esc(v)}" onclick="copyText(this,this.dataset.v)">${esc(c)}</button><span class="home-note-h">${esc(h)}</span></dd>`;
   const tag=`<span class="home-note-s">${esc(u.noteS)}</span>`;
   document.querySelectorAll(".home-note-link:not(#admDemo)").forEach(b=>b.innerHTML=`${esc(u.noteAsk)} ${tag}`);
