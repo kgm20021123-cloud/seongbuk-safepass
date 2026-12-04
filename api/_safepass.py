@@ -67,9 +67,10 @@ def get_json(url, timeout=12):
 
 # ---------- 화면 설정 ----------
 def config(q):
+    from _register import demo_on   # _register 가 이 파일을 불러오므로 여기서만 (CDN 5분이라 끈 뒤 5분 안에 화면에 반영)
     return {"ok": True, "kakaoJsKey": env("javascriptKey"), "naverMapKeyId": env("NAVER_MAP_KEY_ID"),
             "hasDataKey": bool(data_key()),
-            "hasSeoulKey": bool(env("seoulOpenDataKey"))}
+            "hasSeoulKey": bool(env("seoulOpenDataKey")), "demoOn": demo_on()}
 
 
 # ---------- 날씨: 기상청 단기예보 ----------

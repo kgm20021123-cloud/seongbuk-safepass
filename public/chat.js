@@ -67,6 +67,12 @@
     if (data.fixed) m.appendChild(el("span", "chat-fixed", data.fixed));   // 고정 문장을 답보다 먼저
     if (data.answer) m.appendChild(el("span", null, data.answer));
     if (data.sources && data.sources.length) m.appendChild(el("span", "chat-src", T[lang].src + ": " + data.sources.join(" · ")));
+    // 가까운 곳 목록 카드: 서버는 주제(near)만 주고, 목록은 화면(index.html SP_CHAT_NEAR)이 공공데이터로 그린다
+    if (data.near && typeof window.SP_CHAT_NEAR === "function") {
+      var nb = el("div", "chat-near");
+      m.appendChild(nb);
+      Promise.resolve().then(function () { return window.SP_CHAT_NEAR(data.near, nb); }).then(scrollDown, function () { nb.remove(); });
+    }
     log.appendChild(m);
     scrollDown();
     return m;
@@ -131,6 +137,8 @@
     fab.setAttribute("aria-expanded", "false");
     fab.focus();
   }
+
+  window.SP_CHAT_CLOSE = function () { if (box && !box.hidden) close(); };   // 목록 카드의 「더 보기」가 탭 · SOS 를 열 때
 
   function ask(q) {
     var c = context();

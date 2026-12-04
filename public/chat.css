@@ -34,6 +34,21 @@
   border-left:4px solid var(--celadon,#2F6B5C);font-weight:600}
 .chat-fixed:last-child{margin-bottom:0}
 .chat-src{display:block;margin-top:8px;padding-top:6px;border-top:1px solid var(--stone-2,#E6E4DC);font-size:13.5px;color:var(--giwa-2,#56677A)}
+/* 가까운 곳 목록 카드 (2026-12-04): 답 말풍선 안, 화면이 공공데이터로 그림 */
+.chat-near{display:block;margin-top:10px;padding:10px 12px;border:1px solid var(--stone,#D6D4CA);border-radius:10px;background:var(--hanji,#F1F2EC);white-space:normal}
+.chat-near p{margin:6px 0 0}
+.chat-near small{display:block;font-size:13.5px;color:var(--giwa-2,#56677A)}
+.chat-near-h{display:block;font-size:15.5px}
+.chat-near-it{padding:7px 0;border-top:1px solid var(--stone-2,#E6E4DC)}
+.chat-near-it:first-of-type{margin-top:6px}
+.chat-near-it b{display:block;font-size:15px}
+.chat-near .ok{color:var(--celadon-d,#1F4E42);font-weight:600}
+.chat-near .sos-ai{font-size:12.5px}
+.chat-near-src{margin-top:6px}
+.chat-near-go{margin-top:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--celadon,#2F6B5C);border-radius:8px;background:var(--paper,#FBFBF8);color:var(--celadon-d,#1F4E42);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.chat-near-go:focus-visible{outline:3px solid var(--giwa,#1F2B36);outline-offset:2px}
+html.hicon .chat-near,html.hicon .chat-near-go{border-color:#000}
+html.hicon .chat-near small{color:#000}
 .chat-ex{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .chat-ex button{min-height:44px;padding:8px 14px;border:1px solid var(--celadon,#2F6B5C);border-radius:22px;background:#fff;
   color:var(--celadon,#2F6B5C);font:inherit;font-size:15px;text-align:left;cursor:pointer}

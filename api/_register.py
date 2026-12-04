@@ -368,7 +368,29 @@ def _key_rec(b):
     key = _norm_key(b.get("key"))
     if not re.fullmatch(r"(DEMO-)?[A-Z0-9]{12,30}", key):
         return key, None
-    return key, store_key_get(key)
+    rec = store_key_get(key)
+    if rec and rec.get("demo") and not demo_on():   # 관리자가 시연 코드를 끄면 시연용 숙소 등록 키도 못 씀
+        return key, None
+    return key, rec
+
+
+# 시연 코드 켜기/끄기 (2026-12-04 강사 피드백): sp:demo_off = "1" 이면 꺼짐. 꺼지면 홈 시연 코드 창 · 등록 화면 시연 키 버튼을 숨기고
+# 시연용 숙소 등록 키(DEMO-) · 보기 전용 관리자 키를 막는다. 시연 숙소 SBDEMA · SBDEMB 는 그대로 열린다
+DEMO_OFF = "sp:demo_off"
+
+
+def demo_on():
+    try:
+        return _redis("GET", DEMO_OFF) != "1"
+    except Exception:
+        return True   # 저장소를 못 읽으면 예전처럼 켜짐
+
+
+def demo_mode(b):
+    """on 이 있으면 바꾸고(관리자 키만), 지금 상태를 돌려준다"""
+    if isinstance(b.get("on"), bool):
+        _redis("SET", DEMO_OFF, "0" if b["on"] else "1")
+    return 200, {"ok": True, "on": demo_on()}
 
 
 def _secret_ok(given, name):
@@ -443,8 +465,9 @@ def clean_stay(s):
         "notes": _langs(s.get("notes"), 500),   # 숙소 화면 「숙소에서 알려 드려요」 칸 (선택, 언어마다 500자)
         "photos": photos,
         "room": {"type": room.get("type") if room.get("type") in ROOMS else "",
+                 "rooms": _int(room.get("rooms"), 1, 20),   # 이런 방이 몇 개 (2026-12-04). 인원 · 침대 · 욕실은 방 하나 기준(독채는 집 전체)
                  "guests": _int(room.get("guests"), 1, 20),
-                 "beds": {k: _int(beds.get(k), 1, 10) for k in ("double", "single", "floor")},
+                 "beds": {k: _int(beds.get(k), 1, 10) for k in ("double", "single", "bunk", "floor")},
                  "baths": _int(room.get("baths"), 1, 10),
                  "bathPrivate": room.get("bathPrivate") is True},
         "high": [h for h in high if any(h["title"].values())],
@@ -466,7 +489,7 @@ Return ONLY one JSON object with exactly these fields, in this order:
  "addrKo": "", "addrEn": "",
  "checkIn": "HH:MM or empty", "checkOut": "HH:MM or empty",
  "tel": "", "email": "", "wifi": "", "wifiPw": "",
- "room": {"type": "private"|"entire"|"shared"|"", "guests": 0, "beds": {"double":0,"single":0,"floor":0}, "baths": 0, "bathPrivate": false},
+ "room": {"type": "private"|"entire"|"shared"|"", "rooms": 0, "guests": 0, "beds": {"double":0,"single":0,"bunk":0,"floor":0}, "baths": 0, "bathPrivate": false},
  "high": [{"icon": one of key bag train clock wifi bed bath kitchen yard tea head stairs, "title": {"en":"","zh":"","ja":"","ko":""}, "desc": {"en":"","zh":"","ja":"","ko":""}}],
  "amen": [subset of: wifi ac heat wash kitchen fridge dryer towel bag bed tea yard bath],
  "quiet": "HH:MM-HH:MM or empty", "noSmoke": true|false,
@@ -486,8 +509,14 @@ Strict rules:
 - addrEn: only if an English address is written in the text; do not romanize it yourself.
 - tel/email: only the property's main contact. Do not put any person's name or a personal mobile number anywhere.
 - room: type private = a private room in a shared house, entire = the whole place, shared = a bed in a shared room.
-  beds: double = 더블 · 퀸 · 킹 (double/queen/king), single = 싱글, floor = 요 · 이불 (Korean floor bedding; "요 2채" → floor 2).
+  rooms = how many rooms of this kind the place has (for entire: number of bedrooms).
+  guests, beds and baths describe ONE room (for entire: the whole place).
+  beds: double = 더블 · 퀸 · 킹 (double/queen/king), single = 싱글, bunk = 2층 침대 · 벙크 (bunk bed, count each bunk once),
+  floor = 요 · 이불 (Korean floor bedding; "요 2채" → floor 2).
   bathPrivate true only if the bathroom is private (전용 · 손님만 씀).
+  Room names: 더블룸 = a private room with one double bed; 트윈룸 = a private room with two single beds; 싱글룸 = a private room with one single bed.
+  A number after a room name is the room count: "더블룸 2개" → type private, rooms 2, beds double 1 (per room). Never turn the room count into a bed count.
+  If the rooms are of different kinds (e.g. "더블룸 1개, 트윈룸 1개"), set rooms to the total, leave room.beds empty and add "room.beds" to "unsure".
 - high: up to 4 short highlights (self check-in, luggage storage, quiet alley...). title under 6 words, desc one sentence.
   Do NOT add the nearest station or walking time — the site adds it from the map automatically.
 - Korean house words: 마루 = "maru (wooden hall)" — never translate it as "floor"; 마당 = courtyard; 독채 = entire house.
@@ -827,7 +856,7 @@ PUBLIC = {"open": open_key, "extract": extract, "photo": photo, "submit": submit
           "guest_new": guest_new, "guest_list": guest_list, "guest_end": guest_end}
 ADMIN = {"list": list_apps, "keys": list_keys, "history": history, "issue_key": issue_key,
          "reissue_key": reissue_key, "delete_stay": delete_stay, "decide": decide,
-         "dong_missing": dong_missing, "set_dong": set_dong, "stays": list_stays}
+         "dong_missing": dong_missing, "set_dong": set_dong, "stays": list_stays, "demo": demo_mode}
 # 보기 전용 관리자 키(ADMIN_VIEW_KEY, 2026-11-26 팀 요청 — 홈 화면에 공개): 아래 action 만. 승인 · 반려 · 삭제 · 키 발급 · 동 채우기는 못 함
 VIEW_OK = {"list", "keys", "history", "dong_missing", "stays"}
 
@@ -841,6 +870,8 @@ def handle(body):
             if _secret_ok(body.get("adminKey"), "ADMIN_KEY"):
                 return ADMIN[a]({**body, "_view": False})
             if _secret_ok(body.get("adminKey"), "ADMIN_VIEW_KEY"):
+                if not demo_on():
+                    return _fail("시연 코드가 꺼져 있어 보기 전용 키를 쓸 수 없습니다", 403)
                 if a not in VIEW_OK:
                     return _fail("보기 전용 관리자 키로는 바꿀 수 없습니다", 403)
                 return ADMIN[a]({**body, "_view": True})

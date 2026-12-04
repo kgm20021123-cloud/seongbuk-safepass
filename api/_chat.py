@@ -151,6 +151,34 @@ RE_JUDGE = re.compile(
     r"違法|不法|合法|許可|罰金|罰則|過料|処罰|"
     r"bất hợp pháp|hợp pháp|trái phép|giấy phép|\bphạt\b|\bluật\b",
     re.I)
+# 가까운 곳 목록 카드 (2026-12-04 강사 피드백 「밤에 문 연 약국」): 질문이 이 주제면 답에 near 를 붙이고,
+# 화면(index.html SP_CHAT_NEAR)이 자기 공공데이터로 숙소(홈은 구청)에서 가까운 곳을 그린다. AI 는 목록을 보지도 바꾸지도 않는다.
+# 앞에 있는 주제가 먼저 (응급실 질문에 「병원」이 섞여도 응급실)
+NEAR_TOPICS = [(k, re.compile(p, re.I)) for k, p in [
+    ("er", r"emergency room|\bER\b|응급실|急诊|急救室|救急外来|救急病院|phòng cấp cứu"),
+    ("aed", r"\bAED\b|defibrillat|심장충격기|제세동기|除颤|除細動|máy khử rung"),
+    ("quake", r"earthquake|지진|地震|động đất"),
+    ("shelter", r"shelter|evacuat|대피소|대피 ?시설|대피 ?장소|避难|避難|trú ẩn|sơ tán"),
+    ("pharm", r"pharmac|drug ?store|chemist|약국|药店|药房|薬局|ドラッグストア|nhà thuốc|hiệu thuốc"),
+    ("fire", r"fire station|소방서|안전센터|消防|cứu hỏa|phòng cháy"),
+    ("police", r"police|경찰|파출소|지구대|警察|派出所|交番|công an|cảnh sát"),
+    ("post", r"post office|우체국|邮局|郵便局|bưu điện"),
+    ("emb", r"embass|consulate|대사관|영사관|大使馆|领事馆|大使館|領事館|đại sứ quán|lãnh sự"),
+    ("imm", r"immigration|\bvisa\b|출입국|비자|出入境|签证|入管|出入国|ビザ|xuất nhập cảnh|thị thực"),
+    ("mwc", r"foreign(?:er)?s?'? resident|외국인 ?주민|外国居民|外国人住民|người nước ngoài cư trú"),
+    ("tic", r"tourist info|information (?:center|centre|desk)|관광 ?안내|旅游咨询|游客中心|観光案内|thông tin du lịch"),
+    ("hosp", r"hospital|clinic|doctor|dentist|병원|의원|치과|한의원|医院|诊所|牙科|病院|クリニック|歯医者|bệnh viện|phòng khám|nha khoa|bác sĩ"),
+    ("toilet", r"toilet|restroom|washroom|화장실|厕所|洗手间|卫生间|トイレ|お手洗い|nhà vệ sinh"),
+    ("wifi", r"(?:free|public) ?wi-?fi|(?:공공|무료) ?와이파이|(?:免费|公共) ?wi-?fi|(?:無料|公衆|フリー) ?wi-?fi|wi-?fi (?:miễn phí|công cộng)"),
+    ("locker", r"locker|luggage stor|짐 ?보관|짐 ?맡|보관함|寄存|储物柜|ロッカー|手荷物預|tủ đồ|gửi hành lý"),
+    ("events", r"event|festival|concert|행사|축제|공연|活动|节日|庆典|演出|イベント|祭り|お祭|公演|lễ hội|sự kiện|biểu diễn"),
+]]
+
+
+def near_topic(text):
+    return next((k for k, r in NEAR_TOPICS if r.search(text)), "")
+
+
 RE_WIFI_PW = re.compile(r"password|passcode|비밀번호|비번|패스워드|密码|パスワード|mật khẩu", re.I)
 RE_TEL = re.compile(r"phone|telephone|call the (host|owner)|전화|연락처|电话|電話|連絡先|điện thoại", re.I)
 RE_EMAIL = re.compile(r"e-?mail|이메일|메일|邮箱|邮件|メール", re.I)
@@ -346,7 +374,7 @@ def persona_public():
     return {"ok": ok, **out} if ok else {"ok": False, "reason": "페르소나 문서가 없거나 이름 · 첫 인사가 5개 언어로 다 있지 않습니다"}
 
 
-def _answer(q, lang, docs, stay_ai, history):
+def _answer(q, lang, docs, stay_ai, history, near=""):
     ctx = "\n\n".join(f"[{i + 1}] 출처: {c['head']}\n키워드: {c['kw']}\n{c['body'][:CHUNK_MAX]}" for i, c in enumerate(docs))
     hist = "\n".join(f"{'User' if h['role'] == 'user' else 'Assistant'}: {h['text']}" for h in history)
     prompt = f"""You are the guide chatbot of "Seongbuk SafePass", a web app for foreign short-term tourists staying in Seongbuk-gu, Seoul.
@@ -360,7 +388,7 @@ Rules:
 - Never state weather or fine-dust numbers.
 - Documents titled "서울시 한양도성 관심지점정보(영문)" must NOT be translated, summarized or restated in any way. If you use one, write only one short sentence such as "Here is the official description of <place>." and put the exact place titles (the 제목 column) in "hanyang". The server adds the original text.
 - When you name the stay's neighborhood (dong), copy STAY.dong exactly, character for character. Never translate, romanize or change it. If STAY.dong is empty, do not name the dong.
-- Write the answer in {LANG_NAME[lang]}, plain and short (at most about 6 sentences). No markdown tables.
+{NEAR_RULE if near else ""}- Write the answer in {LANG_NAME[lang]}, plain and short (at most about 6 sentences). No markdown tables.
 {_persona_block()}
 
 STAY: {json.dumps(stay_ai, ensure_ascii=False) if stay_ai is not None else "null"}
@@ -375,6 +403,11 @@ Question: {q}
 
 Return JSON only: {{"answer": "...", "used_docs": [numbers of documents you actually used], "used_stay": true/false, "hanyang": ["exact title", ...], "found": true/false}}"""
     return _ask_json(prompt, SONNET)   # 긴 문서 조각을 읽고 근거 · 모름 규칙을 지켜야 해서 Sonnet
+
+
+NEAR_RULE = ("- The app shows a list of the nearest such places (name, distance, open now, source) right under your answer. "
+             "If the documents do not list them, do not say you have no information: say in one sentence to check the list below, "
+             "and add any useful facts from the documents. Never write place names, distances or hours that are not in the documents.\n")
 
 
 # ---------- 본체 ----------
@@ -410,6 +443,7 @@ def handle(body):
         except Exception:
             pass   # 번역이 안 되면 첫 검색 결과를 쓴다
 
+    near = near_topic(query)   # 가까운 곳 목록 카드 주제 (번역한 검색어까지 보고 정함)
     fixed = []
     if emergency:
         fixed.append(EMERGENCY[lang])
@@ -422,16 +456,16 @@ def handle(body):
         sources = [STAY_SRC] if private else []
         if private and stay.get("sample") is True:
             fixed.append(SAMPLE[lang])
-        return 200, {"ok": True, "answer": "", "sources": sources, "fixed": "\n".join(fixed)}
+        return 200, {"ok": True, "answer": "", "sources": sources, "fixed": "\n".join(fixed), "near": near}
 
     stay_ai = _stay_for_ai(stay, lang) if stay else None
     if stay_ai is not None:
         stay_ai["dong"] = dong_label(dk, lang)   # 표에 없으면 빈칸 (AI 가 동 이름을 지어내지 않게)
     try:
-        r = _answer(q, lang, docs, stay_ai, history)
+        r = _answer(q, lang, docs, stay_ai, history, near)
     except Exception:
         if emergency:   # 응급이면 AI 가 안 돼도 고정 문장은 보낸다
-            return 200, {"ok": True, "answer": CONTACT[lang], "sources": [], "fixed": "\n".join(fixed)}
+            return 200, {"ok": True, "answer": CONTACT[lang], "sources": [], "fixed": "\n".join(fixed), "near": near}
         return 200, {"ok": False, "reason": "AI 답을 받지 못했습니다"}
 
     answer = str(r.get("answer") or "").strip()
@@ -459,7 +493,7 @@ def handle(body):
     judge = bool(RE_JUDGE.search(q))
     if r.get("found") is False or not sources:
         sources = [] if r.get("found") is False else sources
-        if not ("1330" in answer and "120" in answer) and not judge:   # JUDGE 에 같은 문의처가 있다
+        if not ("1330" in answer and "120" in answer) and not judge and not (near and r.get("found") is not False):   # 목록 카드가 답을 대신하면 문의처 생략   # JUDGE 에 같은 문의처가 있다
             extra.append(CONTACT[lang])
     # 법 · 허가 · 처벌 질문 (AI 답변 규칙: 판정 단정 금지)
     if judge:
@@ -469,4 +503,4 @@ def handle(body):
         extra.append(SAMPLE[lang])
 
     answer = "\n\n".join([x for x in [answer] + extra if x])
-    return 200, {"ok": True, "answer": answer, "sources": sources, "fixed": "\n".join(fixed)}
+    return 200, {"ok": True, "answer": answer, "sources": sources, "fixed": "\n".join(fixed), "near": near}

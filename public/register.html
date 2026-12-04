@@ -155,7 +155,7 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
     <button id="gateBtn">열기 <span class="en">Open</span></button>
   </form>
   <!-- 체험용 시연 키 (2026-11-27). index.html 의 HOME_NOTE.reg 와 같은 값 — 바꾸면 두 곳 다 고친다 -->
-  <p style="margin:8px 0 0"><button type="button" class="ghost mini" onclick="const k=document.getElementById('key');k.value='DEMO-GYUH2A72XQ0Y';k.focus()">시연용 숙소 등록 키 넣기 (샘플) <span class="en">Use demo key</span></button></p>
+  <p style="margin:8px 0 0" id="demoKeyP"><button type="button" class="ghost mini" onclick="const k=document.getElementById('key');k.value='DEMO-GYUH2A72XQ0Y';k.focus()">시연용 숙소 등록 키 넣기 (샘플) <span class="en">Use demo key</span></button></p>
   <p class="msg" id="gateMsg" role="status" aria-live="polite"></p>
 </section>
 
@@ -221,6 +221,8 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
 // 키는 이 변수(KEY)에만 둔다 — 주소 · 브라우저 저장소에 남기지 않는다(새로고침하면 다시 입력)
 // 숙박업자가 쓴 글은 화면에 넣을 때 모두 esc()
 const $=id=>document.getElementById(id);
+// 관리자가 시연 코드를 끄면 시연 키 버튼을 숨김 (서버도 그 키를 막음)
+fetch("/api/config").then(r=>r.json()).then(j=>{if(j&&j.demoOn===false)$("demoKeyP").hidden=true;}).catch(()=>{});
 const LANGS=["ko","en","zh","ja","vi"],LN={ko:"한국어",en:"English",zh:"中文",ja:"日本語",vi:"Tiếng Việt"};
 const AMEN=[["wifi","와이파이","Wi-Fi"],["ac","에어컨","Air conditioning"],["heat","온돌 난방","Floor heating"],["wash","세탁기","Washing machine"],["kitchen","주방","Kitchen"],["fridge","냉장고","Fridge"],["dryer","헤어드라이어","Hair dryer"],["towel","수건 · 세면도구","Towels & toiletries"],["bag","짐 보관","Luggage storage"],["bed","깨끗한 침구","Fresh bedding"],["tea","다기 세트","Tea set"],["yard","마당","Courtyard"],["bath","욕조","Bathtub"]];
 const HIGH_IC=[["key","열쇠 · 셀프 체크인","Key"],["bag","짐","Luggage"],["train","역","Station"],["clock","시간","Time"],["wifi","와이파이","Wi-Fi"],["bed","침대","Bed"],["bath","욕실","Bath"],["kitchen","주방","Kitchen"],["yard","마당","Courtyard"],["tea","차","Tea"],["head","집","House"],["stairs","계단","Stairs"]];
@@ -236,7 +238,7 @@ function say(el,t,k){el.textContent=t;el.className="msg"+(k?" "+k:"");}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 const empty4=()=>({en:"",zh:"",ja:"",ko:"",vi:""});
 function blank(){return {kind:"",name:empty4(),addrKo:"",addrEn:"",checkIn:"",checkOut:"",tel:"",email:"",wifi:"",wifiPw:"",amen:[],rules:[],notes:empty4(),
-  photos:[],room:{type:"",guests:0,beds:{double:0,single:0,floor:0},baths:0,bathPrivate:false},high:[],quiet:"",noSmoke:false,safe:[],intro:empty4()};}
+  photos:[],room:{type:"",rooms:0,guests:0,beds:{double:0,single:0,bunk:0,floor:0},baths:0,bathPrivate:false},high:[],quiet:"",noSmoke:false,safe:[],intro:empty4()};}
 function getP(o,p){return p.split(".").reduce((a,k)=>a==null?a:a[k],o);}
 function setP(o,p,v){const ks=p.split("."),last=ks.pop();const t=ks.reduce((a,k)=>a[k]??(a[k]={}),o);t[last]=v;}
 
@@ -307,7 +309,7 @@ $("gList").onclick=async e=>{const q=e.target.closest("[data-qr]");
 
 /* ---------- 칸 그리기 (구조가 바뀔 때만 다시 그린다. 글자를 칠 때는 ST 만 고친다) ---------- */
 const fid=p=>"f_"+p.replace(/\./g,"_");
-const uns=p=>[...UNSURE].some(u=>u===p||u.startsWith(p+"."))?`<span class="chk" data-u="${esc(p)}">확인해 주세요</span>`:"";
+const uns=p=>[...UNSURE].some(u=>u===p||u.startsWith(p+".")||p.startsWith(u+"."))?`<span class="chk" data-u="${esc(p)}">확인해 주세요</span>`:"";
 function F(p,ko,en,{type="text",max=200,ph="",req=false}={}){const v=getP(ST,p);
   return `<div><label for="${fid(p)}">${ko} <span class="en">${en}</span>${req?" *":""}${uns(p)}</label><input id="${fid(p)}" data-p="${p}" type="${type}" ${type==="number"?'min="0" max="20" inputmode="numeric"':`maxlength="${max}"`} value="${esc(type==="number"?(v||""):v)}" placeholder="${esc(ph)}"></div>`;}
 function L4(p,ko,en,{area=false,max=120,req=false}={}){const v=(getP(ST,p)||{})[LANG]||"",id=fid(p+"."+LANG);
@@ -346,11 +348,14 @@ function renderAll(){
 
   <section class="blk" aria-labelledby="hR">
     <h2 id="hR">방 <span class="en">Room</span></h2>
+    <p class="small" style="margin:0 0 8px">방 수는 이런 방이 몇 개 있는지 적어요. 최대 인원 · 침대 · 욕실은 <b>방 하나 기준</b>으로 적고, 집 전체를 빌려주면 집 전체 기준으로 적어요. <span class="en">Rooms = how many rooms of this kind. Guests, beds and bathrooms are per room (whole place if you rent it all).</span></p>
     <div class="grid">
       <div><label for="f_room_type">방 형태 <span class="en">Room type</span>${uns("room.type")}</label><select id="f_room_type" data-p="room.type"><option value="">— 고르기 Choose —</option>${opts([["private","개인실","Private room"],["entire","집 전체","Entire place"],["shared","다인실","Shared room"]],r.type)}</select></div>
+      ${F("room.rooms","방 수","Number of rooms",{type:"number"})}
       ${F("room.guests","최대 인원","Max guests",{type:"number"})}
       ${F("room.beds.double","더블 침대","Double beds",{type:"number"})}
       ${F("room.beds.single","싱글 침대","Single beds",{type:"number"})}
+      ${F("room.beds.bunk","2층 침대","Bunk beds",{type:"number"})}
       ${F("room.beds.floor","요 (바닥 침구)","Floor bedding",{type:"number"})}
       ${F("room.baths","욕실 수","Bathrooms",{type:"number"})}
     </div>

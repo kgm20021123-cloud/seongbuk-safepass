@@ -100,6 +100,9 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
 <p class="msg good" id="viewNote" hidden>보기 전용 관리자 키로 들어왔습니다. 신청 현황과 키 목록만 볼 수 있고, 승인 · 반려 · 삭제 · 키 발급은 할 수 없습니다. 손님 코드는 보이지 않습니다.</p>
 <section aria-labelledby="kh">
   <h2 id="kh">숙소 키</h2>
+  <div class="nv" style="margin:0 0 12px"><label style="display:flex;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="demoOn" style="width:20px;height:20px"> 시연 코드 켜기</label>
+    <p class="small" style="margin:2px 0 0">끄면 홈의 「시연 코드」 안내 창 · 숙소 등록 화면의 「시연용 숙소 등록 키 넣기」가 숨겨지고, 시연용 숙소 등록 키와 보기 전용 관리자 키를 쓸 수 없습니다. 시연 숙소(SBDEMA · SBDEMB)는 그대로 열립니다. 화면에는 5분 안에 반영됩니다.</p>
+    <div class="msg" id="demoMsg" role="status" aria-live="polite"></div></div>
   <p class="small" style="margin:0">숙소마다 키 1개. 숙박업자는 이 키로 등록하고, 나중에 같은 키로 고쳐서 다시 신청합니다. 새 키는 <strong>지금 한 번만</strong> 보여 줍니다.</p>
   <form id="issueF" class="row nv" novalidate>
     <div><label for="memo">숙소 임시 이름</label><input id="memo" maxlength="60" placeholder="예: 성북동 ○○ 게스트하우스" aria-describedby="memoH"></div>
@@ -157,7 +160,12 @@ $("akF").onsubmit=async e=>{e.preventDefault();
   $("akBtn").disabled=false;
   if(!j.ok){AK="";say($("akMsg"),j.reason||"오류","bad");return;}
   VIEW=!!j.view;document.body.classList.toggle("view",VIEW);$("viewNote").hidden=!VIEW;
-  $("ak").value="";$("login").hidden=true;$("main").hidden=false;$("out").hidden=false;draw(j.items);loadKeys();};
+  $("ak").value="";$("login").hidden=true;$("main").hidden=false;$("out").hidden=false;draw(j.items);loadKeys();if(!VIEW)loadDemo();};
+// 시연 코드 켜기/끄기 — 관리자 키만 (보기 전용 키는 칸이 숨겨지고 서버도 막음)
+async function loadDemo(on){const j=await api(on==null?{action:"demo"}:{action:"demo",on});
+  if(!j.ok){say($("demoMsg"),j.reason||"오류","bad");return;}
+  $("demoOn").checked=j.on;if(on!=null)say($("demoMsg"),j.on?"시연 코드를 켰습니다":"시연 코드를 껐습니다","good");}
+$("demoOn").onchange=e=>loadDemo(e.target.checked);
 $("out").onclick=()=>{AK="";location.reload();};
 // 세이프패스 관리자 모드(index.html)가 이 화면을 품을 때: 키는 같은 출처 postMessage 로만 받는다 (주소에 넣지 않음)
 addEventListener("message",e=>{

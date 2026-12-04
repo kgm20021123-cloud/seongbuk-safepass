@@ -2,6 +2,20 @@
 // AI 번역(Claude, 2026-12-02) · 베트남어를 아는 사람의 검토 전. 고칠 때는 오른쪽만 고친다
 // 여기에 없는 문장(영어 문장을 바꿨거나 사람 · 가게 이름 · 한식 800선 공식 영어 이름)은 영어 그대로 나온다 — viFill()
 const VI={
+// 방 수 · 2층 침대 (T15, 2026-12-04)
+"{n} bunk bed":"{n} giường tầng",
+"{n} bunk beds":"{n} giường tầng",
+"{n} room":"{n} phòng",
+"{n} rooms":"{n} phòng",
+"Each room:":"Mỗi phòng:",
+// 챗봇 가까운 곳 목록 카드 (T19, 2026-12-04)
+"Closest 3, measured from your stay":"3 nơi gần nhất, tính từ chỗ ở của bạn",
+"Closest 3, measured from Seongbuk-gu Office":"3 nơi gần nhất, tính từ Văn phòng quận Seongbuk",
+"from Seongbuk-gu Office":"từ Văn phòng quận Seongbuk",
+"See more":"Xem thêm",
+"Search by country name in the {t} tab.":"Hãy tìm theo tên quốc gia trong thẻ {t}.",
+"No events are listed for this week.":"Tuần này chưa có sự kiện nào được đăng.",
+"Couldn't load the list right now.":"Hiện chưa tải được danh sách.",
 "Hansung Univ. Station Guesthouse":"Nhà khách ga Đại học Hansung",
 "Seongbuk-dong Hanok Stay":"Nhà hanok Seongbuk-dong",
 "Seongbuk-gu Office (no stay selected)":"Văn phòng quận Seongbuk (chưa chọn chỗ ở)",

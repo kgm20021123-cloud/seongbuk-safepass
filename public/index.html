@@ -722,6 +722,7 @@ a.logo:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
 @media(max-width:380px){.home-pass{padding:20px 16px 18px}.home-perf::before{left:-22px}.home-perf::after{right:-22px}.home-code{--cell:40px;--gap:5px;font-size:24px}}
 
 /* 체험용 시연 코드: 숙소 찾기 카드 안 글자 링크 → 가운데 창, 관리자 모드 창에는 시연 키 넣기 (2026-11-27) */
+body.demo-off .home-note-link,body.demo-off #noteDlg{display:none!important} /* 관리자가 시연 코드를 끔 (/api/config demoOn) */
 .home-note-link{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:44px;margin-top:4px;padding:0;border:0;background:none;color:var(--celadon-d);font:inherit;font-size:14px;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .note-sheet{align-items:center;padding:16px}
 .note-sheet .hs-box{border-radius:12px;border-left:4px solid var(--celadon);color:var(--giwa)}
@@ -1701,14 +1702,14 @@ const LANGN={ko:{en:"Korean",zh:"韩语",ja:"韓国語",ko:"한국어",vi:"Tiế
 // 승인 숙소 상세 화면: 방 한 줄(정해진 낱말로 만들어 번역이 필요 없음) · 대표 연락처 · 소개. 끝에 s 가 붙은 이름은 2개 이상일 때 (영어만)
 const T15={
  en:{kinds:{guesthouse:"Guesthouse",hanok:"Hanok stay",minbak:"Minbak homestay",hotel:"Hotel"},rooms:{private:"Private room",entire:"Entire place",shared:"Shared room"},
-  guest:"{n} guest",guests:"{n} guests",double:"{n} double bed",doubles:"{n} double beds",single:"{n} single bed",singles:"{n} single beds",floor:"{n} floor bedding (yo)",floors:"{n} sets of floor bedding (yo)",
+  guest:"{n} guest",guests:"{n} guests",double:"{n} double bed",doubles:"{n} double beds",single:"{n} single bed",singles:"{n} single beds",floor:"{n} floor bedding (yo)",floors:"{n} sets of floor bedding (yo)",bunk:"{n} bunk bed",bunks:"{n} bunk beds",roomN:"{n} room",roomNs:"{n} rooms",per:"Each room:",
   bathP:"Private bathroom",bathPs:"{n} private bathrooms",bathS:"{n} shared bathroom",bathSs:"{n} shared bathrooms",contact:"Contact the property",aiStay:"Some of this stay's text is an AI translation.",email:"Email",about:"About this place"},
  zh:{kinds:{guesthouse:"民宿",hanok:"韩屋",minbak:"家庭民宿",hotel:"酒店"},rooms:{private:"独立房间",entire:"整套房源",shared:"合住房间"},
-  guest:"{n}位",double:"{n}张双人床",single:"{n}张单人床",floor:"{n}套地铺",bathP:"独立卫生间",bathPs:"{n}间独立卫生间",bathS:"{n}间共用卫生间",contact:"住宿联系方式",aiStay:"部分住宿介绍由AI翻译。",email:"邮件",about:"住宿介绍"},
+  guest:"{n}位",double:"{n}张双人床",single:"{n}张单人床",floor:"{n}套地铺",bunk:"{n}张上下铺",roomN:"{n}间",per:"每间",bathP:"独立卫生间",bathPs:"{n}间独立卫生间",bathS:"{n}间共用卫生间",contact:"住宿联系方式",aiStay:"部分住宿介绍由AI翻译。",email:"邮件",about:"住宿介绍"},
  ja:{kinds:{guesthouse:"ゲストハウス",hanok:"韓屋",minbak:"民泊",hotel:"ホテル"},rooms:{private:"個室",entire:"一棟貸し",shared:"相部屋"},
-  guest:"{n}名",double:"ダブルベッド{n}台",single:"シングルベッド{n}台",floor:"布団{n}組",bathP:"専用バスルーム",bathPs:"専用バスルーム{n}室",bathS:"共用バスルーム{n}室",contact:"宿の連絡先",aiStay:"宿の案内の一部はAI翻訳です。",email:"メール",about:"宿の紹介"},
+  guest:"{n}名",double:"ダブルベッド{n}台",single:"シングルベッド{n}台",floor:"布団{n}組",bunk:"二段ベッド{n}台",roomN:"{n}室",per:"各部屋",bathP:"専用バスルーム",bathPs:"専用バスルーム{n}室",bathS:"共用バスルーム{n}室",contact:"宿の連絡先",aiStay:"宿の案内の一部はAI翻訳です。",email:"メール",about:"宿の紹介"},
  ko:{kinds:{guesthouse:"게스트하우스",hanok:"한옥",minbak:"민박",hotel:"호텔"},rooms:{private:"개인실",entire:"집 전체",shared:"다인실"},
-  guest:"{n}인",double:"더블 침대 {n}개",single:"싱글 침대 {n}개",floor:"요 {n}채",bathP:"전용 욕실",bathPs:"전용 욕실 {n}개",bathS:"공용 욕실 {n}개",contact:"숙소 대표 연락처",aiStay:"숙소 글 일부는 AI 가 옮긴 것이에요.",email:"이메일",about:"숙소 소개"}
+  guest:"{n}인",double:"더블 침대 {n}개",single:"싱글 침대 {n}개",floor:"요 {n}채",bunk:"2층 침대 {n}개",roomN:"방 {n}개",per:"방마다",bathP:"전용 욕실",bathPs:"전용 욕실 {n}개",bathS:"공용 욕실 {n}개",contact:"숙소 대표 연락처",aiStay:"숙소 글 일부는 AI 가 옮긴 것이에요.",email:"이메일",about:"숙소 소개"}
 };
 const STAYX={
  A:{photos:[["a1",{en:"Building entrance on a quiet side street",zh:"安静小巷里的建筑入口",ja:"静かな路地の建物入口",ko:"조용한 골목의 건물 입구"}],
@@ -1806,10 +1807,12 @@ const Lr=o=>{if(!o||typeof o!=="object")return "";if(o[S.lang])return o[S.lang];
   if(S.lang!=="ko"){const src=S.lang!=="en"&&o.en?["stay",o.en]:o.ko?["stayko",o.ko]:null;
     if(src){const t=trText(src[0],src[1]);if(t){LR_AI=true;return t;}return src[1];}}
   return o.en||o.ko||o.zh||o.ja||"";};
+// 방 수(rooms, 2026-12-04): 인원 · 침대 · 욕실은 방 하나 기준 → 개인실 · 다인실이 2개 이상이면 그 앞에 「방마다」 (독채는 집 전체라 안 붙임)
 function roomLine(s){const w=T15[S.lang],m=s.room||{},b=m.beds||{},n=(k,x)=>(x>1&&w[k+"s"]?w[k+"s"]:w[k]).replace("{n}",x);
-  return [s.kind?w.kinds[s.kind]:"",m.type?w.rooms[m.type]:"",m.guests?n("guest",m.guests):"",
-    ...["double","single","floor"].map(k=>b[k]?n(k,b[k]):""),
-    m.bathPrivate?(m.baths>1?n("bathP",m.baths):w.bathP.replace("{n}","")):m.baths?n("bathS",m.baths):""].filter(Boolean).join(" · ");}
+  const one=[m.guests?n("guest",m.guests):"",...["double","single","bunk","floor"].map(k=>b[k]?n(k,b[k]):""),
+    m.bathPrivate?(m.baths>1?n("bathP",m.baths):w.bathP.replace("{n}","")):m.baths?n("bathS",m.baths):""].filter(Boolean);
+  if(one.length&&m.rooms>1&&m.type!=="entire")one[0]=w.per+" "+one[0];
+  return [s.kind?w.kinds[s.kind]:"",m.type?w.rooms[m.type]:"",m.rooms>1?n("roomN",m.rooms):"",...one].filter(Boolean).join(" · ");}
 function galHtmlR(ph){return ph.length?`<div class="gal" id="gal">`+ph.map((p,i)=>`<figure><img src="${esc(p.url)}" alt="${esc(Lr(p.cap))}" loading="${i?"lazy":"eager"}" onerror="galFail(this,'')"><figcaption>${esc(Lr(p.cap))}</figcaption></figure>`).join("")+`</div>`:"";}
 function stayHtmlR(){LR_AI=false;
   const st=STAYS[S.stay],s=st.reg,u=T4[S.lang],v=T7[S.lang],w=T15[S.lang],i=st.info,stn=i.stn?STN[i.stn]:null,mins=stn?Math.max(1,walkMin(km(st,stn))):0;
@@ -3173,6 +3176,56 @@ function officeHtml(){
 }
 function fmtD(d){return d==null?"":`${d<1?Math.round(d*1000)+" m":d.toFixed(1)+" km"}${d<=3?" · "+esc(wkTxt(d)):""}`;}
 
+// ---------- 챗봇 가까운 곳 목록 카드 (2026-12-04 강사 피드백 「밤에 문 연 약국을 물으면 모른다고 함」) ----------
+// 서버(_chat.py near_topic)는 질문 주제만 알려 주고, 목록은 이 화면이 SOS · 관공서 · 생활 탭과 같은 공공데이터로 그린다.
+// AI 는 이 목록을 보지도 바꾸지도 않는다. 거리 기준은 늘 숙소(홈 · 숙소 없음은 성북구청) — 이용자 위치는 쓰지 않는다
+const T19={
+ en:{near3:"Closest 3, measured from your stay",nearGu:"Closest 3, measured from Seongbuk-gu Office",fromGu:"from Seongbuk-gu Office",more:"See more",
+   embHint:"Search by country name in the {t} tab.",evNone:"No events are listed for this week.",fail:"Couldn't load the list right now."},
+ zh:{near3:"离住宿最近的3处",nearGu:"离城北区厅最近的3处",fromGu:"距城北区厅",more:"查看更多",
+   embHint:"请在「{t}」标签中按国家名称查找。",evNone:"本周没有登记的活动。",fail:"现在无法加载列表。"},
+ ja:{near3:"宿泊先から近い3か所",nearGu:"城北区庁から近い3か所",fromGu:"城北区庁から",more:"もっと見る",
+   embHint:"「{t}」タブで国名から探せます。",evNone:"今週の行事は掲載されていません。",fail:"今は一覧を読み込めませんでした。"},
+ ko:{near3:"숙소에서 가까운 3곳",nearGu:"성북구청에서 가까운 3곳",fromGu:"구청에서",more:"더 보기",
+   embHint:"「{t}」 탭에서 나라 이름으로 찾아보세요.",evNone:"이번 주에 실린 행사가 없어요.",fail:"지금은 목록을 불러오지 못했어요."}};
+const until=(f,ms)=>new Promise(r=>{const t0=Date.now(),k=()=>f()||Date.now()-t0>ms?r():setTimeout(k,150);k();});
+// 좌표 없는 줄(소방 · 우체국 · 경찰 · 옮겨 적은 기관)을 카카오 주소 검색으로 채움 — offGeo 와 같은 주소 자르기
+function geoRows(rows){if(!window.kakao||!kakao.maps||!kakao.maps.services)return Promise.resolve();
+  const gc=new kakao.maps.services.Geocoder(),OK=kakao.maps.services.Status.OK;
+  return Promise.all(rows.filter(p=>p.lat==null&&p.addr).map(p=>new Promise(res=>{const m=p.addr.match(/^.*?(?:로|길)\s?\d+(?:-\d+)?(?=[\s,(]|$)/);
+    gc.addressSearch(m?m[0]:p.addr,(r,s)=>{if(s===OK&&r[0]){p.lat=+r[0].y;p.lng=+r[0].x;}res();});})));}
+window.SP_CHAT_NEAR=async(topic,box)=>{
+  const v=V(),w=T16[S.lang],x=T19[S.lang],gu=S.home||S.stay==="G"||!STAYS[S.stay],o=gu?STAYS.G:STAYS[S.stay],from=gu?x.fromGu:v.fromStay;
+  const title={er:v.er,pharm:v.pharm,aed:v.aed,shelter:v.shelter,quake:v.quake,hosp:w.hosp,police:w.police,fire:w.fire,post:w.post,emb:w.emb,imm:w.imm,mwc:w.mwc,tic:w.tour,
+    toilet:T3[S.lang].toiletT,wifi:T3[S.lang].wifiT,locker:T17[S.lang].lkT,events:T13[S.lang].rows.events}[topic];
+  if(!title){box.remove();return;}
+  const sos=["er","pharm","aed","shelter","quake"].includes(topic),tab={toilet:3,wifi:3,locker:6,events:2}[topic]??7;
+  const btn=`<button type="button" class="chat-near-go" onclick="if(window.SP_CHAT_CLOSE)SP_CHAT_CLOSE();${sos?"openSOS()":`setTab(${tab})`}">${esc(x.more+(sos?" · SOS":TABLAB[tab]?" · "+TABLAB[tab]:""))}</button>`;
+  const head=sub=>`<b class="chat-near-h">${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:""}`,srcL=s=>s?`<small class="chat-near-src">${esc(s)}</small>`:"";
+  box.innerHTML=head()+`<p>${esc(v.loading)}</p>`;
+  if(topic==="emb"){box.innerHTML=head()+`<p>${esc(x.embHint.replace("{t}",w.tab))}</p>`+btn;return;}
+  await until(()=>D,5000);
+  if(topic==="events"){const td=todayStr(),wk=new Date(Date.parse(td)+7*864e5).toISOString().slice(0,10),ev=D?(D.events||[]).filter(e=>e.start<=wk&&e.end>=td).slice(0,3):[];
+    box.innerHTML=head()+(ev.length?ev.map(e=>`<div class="chat-near-it"><b>${esc(D.evDone?evName(e.title).t:e.title)}</b><small>${esc(evRange(e.start,e.end))} ${esc(e.place||"")}</small></div>`).join("")
+      :`<p>${esc(x.evNone)}</p>`)+srcL(evSrcLine())+btn;return;}
+  if(topic==="locker"){const j=await apiGet("/api/lockers"),l=T17[S.lang];
+    box.innerHTML=head()+(j&&j.ok&&j.rows.length?j.rows.slice(0,3).map(r=>`<div class="chat-near-it"><b>${esc(l.lkStn.replace("{s}",S.lang==="ko"||!LKSTN[r.stn]?r.stn:LKSTN[r.stn][S.lang]))} (${esc(l.lkLine.replace("{n}",r.line))})</b><small>${esc(r.where)}</small></div>`).join("")+srcL(l.lkSrc)
+      :`<p>${esc(x.fail)}</p>`)+btn;return;}
+  let rows=[],src="",hours=topic==="pharm";
+  if(sos){const j=await apiGet("/api/safety?set="+topic);if(j&&j.ok){rows=topic==="aed"?mergeAed(j.rows):j.rows;src=j.src;}}
+  else if(["hosp","fire","post"].includes(topic)){loadOffices();await until(()=>OFF[topic]&&!OFF[topic].loading,8000);if(OFF[topic]&&OFF[topic].rows){rows=OFF[topic].rows;src=OFF[topic].src||"";}}
+  else if(topic==="police"){const sb=OFFX.find(q=>q.k==="sbps");rows=[{...sb,name:sb.ko},...(D?D.police:[])];src=D?D.sources.police:"";}
+  else if(["imm","mwc","tic"].includes(topic)){const q=OFFX.find(r=>r.k===topic);rows=[{...q,name:q.ko}];src=q.src;}
+  else if(D){rows=topic==="toilet"?D.toilets:D.wifi;src=D.sources[topic==="toilet"?"toilets":"wifi"];}
+  if(rows.some(r=>r.lat==null)){await until(()=>window.kakao&&kakao.maps&&kakao.maps.services,4000);await geoRows(rows);}
+  const list=rows.filter(r=>r.lat!=null).map(r=>({...r,d:km(o,r)})).sort((a,b)=>a.d-b.d).slice(0,3);
+  const it=r=>{const op=r.hours?openState2(r.hours):null;
+    const bits=[`${fmtD(r.d)} ${esc(from)}`,r.n>1?esc(v.units(r.n)):"",hours||r.hours?`<span class="${op===true?"ok":op===false?"no":""}">${esc(op===true?v.openNow:op===false?v.closedNow:v.hoursUnk)}</span>`:"",
+      topic==="toilet"&&r.open?esc(trOpen(r.open)):""].filter(Boolean);
+    const nm=r.k&&r.n&&!showKo()?`<b>${esc(r.n[S.lang]||r.n.en)}</b><small lang="ko">${esc(r.ko)}</small>`:topic==="toilet"||topic==="wifi"?`<b>${withRoman(r.name)}</b>`:facName(r.name);
+    return `<div class="chat-near-it">${nm}<small>${bits.join(" · ")}</small></div>`;};
+  box.innerHTML=head(list.length>1?(gu?x.nearGu:x.near3):"")+(list.length?list.map(it).join("")+srcL(src):`<p>${esc(x.fail)}</p>`)+btn;};
+
 // ---------- 지도 카테고리 칩 (관광 · 화장실 · 와이파이 · 안전 · 음식) ----------
 let LAYERS=new Set(lsGet("sp_layers",[])),layerObjs=[],LITEMS=[];
 const LCOLOR={sight:"#2F6B5C",toilet:"#2B6CB0",wifi:"#6B4FA0",safe:"#B8402F",food:"#9A6200"};
@@ -3846,8 +3899,9 @@ function homeData(){
   R.spots=titems.filter(x=>x.kind==="spot"||x.kind==="culture").slice(0,12).map(x=>kto(x,"giwa"));
   R.food=titems.filter(x=>x.kind==="food").slice(0,12).map(x=>kto(x,"bowl"));
   R.tourLoading=!tj||tj.loading;
-  // 관광공사 결과가 6곳보다 적거나 실패하면, 성북구청 누리집 「성북 방문하기」 고정 목록(SPOTS)으로 6곳 이상 채운다
-  if(!R.tourLoading&&R.spots.length<6){const v=T14[S.lang],have=new Set(R.spots.map(c=>c.title));
+  // 관광공사 결과가 6곳보다 적거나 실패하거나 아직 오는 중이면, 성북구청 누리집 「성북 방문하기」 고정 목록(SPOTS)으로 6곳 이상 채운다
+  // (2026-12-04 강사 피드백: 첫 로딩 때 「불러오는 중…」만 보임 → 받는 동안 구청 대표 관광지를 먼저, 오면 renderHome 이 바꿈)
+  if(R.spots.length<6){const v=T14[S.lang],have=new Set(R.spots.map(c=>c.title));
     SPOTS.filter(s=>s.src==="gu").forEach(s=>{const nm=S.lang==="ko"?s.ko:(s.n[S.lang]||s.n.en);if(R.spots.length>=12||have.has(nm))return;
       R.spots.push({ph:hPh("","giwa"),title:nm,line:s.addr||"",src:v.repSrc,
         sheet:`<p>${esc(s.d[S.lang]||s.d.en)}</p>${s.addr?`<p>${esc(s.addr)}</p>`:""}<div class="hrs">${walkLink(s.q||s.ko,s.lat,s.lng)}${mapLinks(nm,s.lat,s.lng,s.ko+" 성북구")}</div><p class="note">${esc(v.repNote)}</p>`});});}
@@ -4259,7 +4313,7 @@ const QR_OLD=!!(STAY0||REG_CODE)&&isD(qs.get("out"))&&todayStr()>qs.get("out");
 if(QR_OLD){S.home=true;S.stay="G";S.tab=0;S.qrBan="qrOld";S.codeForm=true;}
 // 베트남어(vi.js): 공공누리 4유형 두 곳은 따로 쓴 문장, 나머지 언어 묶음은 영어 → 베트남어 (없는 문장은 영어 그대로)
 T8.vi=VI_SET.T8;ERA.vi=VI_SET.ERA;
-[STAYS,SBEN,SPOTS,FEST,DONG,T2,T3,STN,KOHINT,T4,T6,RIDE,TGROUP,TRSH,TSORT,T18,LKSTN,T17,ICON,T7,LANGN,T15,STAYX,AMEN,KIND,OPENW,TRFIX,T5,GOOD,TGOOD,GOODF,FOOD,WXT,T8,ERA,HOLI,HOLIT,T10,EVCAT,T9,T12,SK,VLANG,SAFE,SOSM,T16,HGROUP,OFFX,LAYERS,COURSE,TGUIDE,TSBL,A11Y,ONB,T11,PCAT,MAPTYPE,T13,HOME,HOME_NOTE,T14,DEMO_NOTES,WRONG].forEach(o=>viFill(o));
+[STAYS,SBEN,SPOTS,FEST,DONG,T2,T3,T19,STN,KOHINT,T4,T6,RIDE,TGROUP,TRSH,TSORT,T18,LKSTN,T17,ICON,T7,LANGN,T15,STAYX,AMEN,KIND,OPENW,TRFIX,T5,GOOD,TGOOD,GOODF,FOOD,WXT,T8,ERA,HOLI,HOLIT,T10,EVCAT,T9,T12,SK,VLANG,SAFE,SOSM,T16,HGROUP,OFFX,LAYERS,COURSE,TGUIDE,TSBL,A11Y,ONB,T11,PCAT,MAPTYPE,T13,HOME,HOME_NOTE,T14,DEMO_NOTES,WRONG].forEach(o=>viFill(o));
 showHomeView(S.home);
 // ?stay= 가 승인 코드 모양이면 그 숙소 하나만 받아 온다. 없으면(잘못된 · 지워진 QR) 홈 위에 안내 + 코드 입력
 if(REG_CODE&&!QR_OLD){$id("hCode").value=REG_CODE;S.hMsg="finding";
@@ -4270,7 +4324,7 @@ else if(RAW_STAY&&!STAY0&&!QR_OLD&&RAW_STAY.toLowerCase()!=="g"){$id("hCode").va
 rememberStay();   // QR(?stay=a · b · SBDEMA …)로 들어오면 코드(+날짜)를 이 기기에 기억
 render();drawQRs();
 apiGet("/api/dust").then(j=>{DUST=j;if(LIVE)render();});
-apiGet("/api/config").then(j=>{KAKAO_JS_KEY=(j&&j.kakaoJsKey)||"";NAVER_KEY=(j&&j.naverMapKeyId)||"";loadKakao();});
+apiGet("/api/config").then(j=>{KAKAO_JS_KEY=(j&&j.kakaoJsKey)||"";NAVER_KEY=(j&&j.naverMapKeyId)||"";document.body.classList.toggle("demo-off",!!j&&j.demoOn===false);loadKakao();});
 if(S.tab===0)loadTour();
 // 공공데이터 정리본 · 기상청 실제 예보 불러오기 (없으면 v1처럼 시연 값으로 동작)
 fetch("sp_data.json").then(r=>r.json()).then(j=>{D=viFill(j);renderStats();render();geocodePolice();splashOff();
