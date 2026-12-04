@@ -951,13 +951,63 @@ def lockers(q):
     return cached("lockers", 12 * 3600, go)
 
 
+# ---------- 지하철 첫차 · 막차: 서울교통공사 (OA-15492) + 역 좌표: 서울시 역사마스터 (OA-21232) ----------
+TRAIN_SVC = "SearchFirstAndLastTrainbyLineServiceNew"
+
+
+def hm(t):
+    """「244630」 → 「00:46」 (철도 시간표는 자정 넘은 막차를 24시 · 25시로 적는다)"""
+    t = str(t or "")
+    return f"{int(t[:2]) % 24:02d}:{t[2:4]}" if len(t) >= 4 and t[:4].isdigit() else ""
+
+
+def train_rows(key, line, ud, dow):
+    """호선(「4호선」) · 상하행(1 · 2) · 요일(1 평일 · 2 토요일 · 3 휴일) 의 모든 역 줄. tools 의 챗봇 문서 만들기도 쓴다"""
+    url = f"http://openapi.seoul.go.kr:8088/{quote(key)}/json/{TRAIN_SVC}/1/1000/{quote(line)}/{ud}/{dow}/"
+    return get_json(url, timeout=10).get(TRAIN_SVC, {}).get("row", [])
+
+
+def trains(q):
+    key = env("seoulOpenDataKey")
+    if not key:
+        return {"ok": False, "reason": ".env 에 seoulOpenDataKey 가 없습니다"}
+
+    def go():
+        out = {}
+        try:
+            jobs = [(line, ud, dow) for line in sorted(set(LOCKER_STN.values())) for dow in ("1", "2", "3") for ud in ("1", "2")]
+            with ThreadPoolExecutor(6) as ex:   # 12번을 차례로 부르면 처음 응답이 몇 초 걸려서 동시에
+                got = list(ex.map(lambda j: train_rows(key, j[0] + "호선", j[1], j[2]), jobs))
+            for (line, ud, dow), rows in zip(jobs, got):
+                for r in rows:
+                    stn = str(r.get("STTN") or "").strip()
+                    if LOCKER_STN.get(stn) != line:
+                        continue
+                    s = out.setdefault(stn, {"stn": stn, "line": line, "t": {}})
+                    s["t"].setdefault(dow, []).append({
+                        "dir": str(r.get("FSTT_ARVL_STTN") or "").strip(),   # 첫차가 가는 끝 역 = 방면
+                        "first": hm(r.get("FSTT_HRM")), "last": hm(r.get("LSTTM_HRM")),
+                        "lastTo": str(r.get("LSTTM_ARVL_STTN") or "").strip()})
+            for r in get_json(f"http://openapi.seoul.go.kr:8088/{quote(key)}/json/subwayStationMaster/1/1000/",
+                              timeout=10).get("subwayStationMaster", {}).get("row", []):
+                stn = re.sub(r"\(.*\)|역$", "", str(r.get("BLDN_NM") or "").strip())
+                if stn in out and str(r.get("ROUTE") or "").startswith(out[stn]["line"] + "호선"):
+                    out[stn]["lat"], out[stn]["lng"] = float(r["LAT"]), float(r["LOT"])
+        except Exception as e:
+            return {"ok": False, "reason": f"첫차 · 막차 호출 실패: {e}"}
+        rows = sorted(out.values(), key=lambda x: list(LOCKER_STN).index(x["stn"]))
+        return {"ok": True, "count": len(rows), "rows": rows,
+                "src": f"서울 열린데이터광장 서울교통공사_지하철 호선별 첫차와 막차 정보 (OA-15492) · 서울시 역사마스터 정보 (OA-21232) · {datetime.now(KST):%Y-%m-%d} 받음"}
+    return cached("trains", 12 * 3600, go)
+
+
 def persona(q):
     import _chat   # _chat 이 이 파일을 불러오므로 여기서 늦게 불러온다
     return _chat.persona_public()
 
 
 ROUTES = {
-    "offices": offices, "persona": persona, "lockers": lockers,
+    "offices": offices, "persona": persona, "lockers": lockers, "trains": trains,
     "stay": stay, "safety": safety, "wifi": wifi, "toilets": toilets,"config": config, "weather": weather, "dust": dust, "translate": translate, "models": ai_models, "data": data, "events": events, "tour": tour, "walk": walk}
 
 
