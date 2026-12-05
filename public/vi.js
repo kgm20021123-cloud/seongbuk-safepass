@@ -525,7 +525,7 @@ const VI={
 "Open the browser menu and choose “Add to Home Screen”.":"Mở menu trình duyệt và chọn “Thêm vào màn hình chính”.",
 "demo":"mẫu",
 "Names, addresses and times are shown as in the original data. No location or contact info is collected.":"Tên, địa chỉ và giờ hiển thị như dữ liệu gốc. Không thu thập vị trí hay thông tin liên hệ.",
-"Loading the map…":"Đang tải bản đồ…",
+"Loading the map…":"Đang tải bản đồ…","data fetched {t}":"dữ liệu lấy lúc {t}",
 "The map is unavailable right now. Lists still work.":"Bản đồ hiện không dùng được. Danh sách vẫn hoạt động.",
 "The map could not load. Lists still work.":"Không tải được bản đồ. Danh sách vẫn hoạt động.",
 "Today in Seongbuk":"Seongbuk hôm nay",

@@ -1111,7 +1111,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
       <div class="adm-row"><button type="button" class="demo-tog" onclick="admBack()">승인 숙소 목록</button><button type="button" class="demo-tog" onclick="admOpenList()">숙소 신청 현황 열기</button></div>
       <p class="note">홈 시연 코드: 숙소 A <b>SBDEMA</b> · 숙소 B <b>SBDEMB</b></p>
       <div id="demoOnBox" hidden><label class="adm-demo"><input type="checkbox" id="demoOn" onchange="admDemo(this.checked)"> 시연 코드 켜기</label>
-        <p class="note">끄면 홈의 「시연 코드」 안내 창 · 숙소 등록 화면의 「시연용 숙소 등록 키 넣기」가 숨겨지고, 시연용 숙소 등록 키와 보기 전용 관리자 키를 쓸 수 없습니다. 시연 숙소(SBDEMA · SBDEMB)는 그대로 열립니다. 화면에는 5분 안에 반영됩니다.</p>
+        <p class="note">끄면 홈의 「시연 코드」 안내 창 · 숙소 등록 화면의 「시연용 숙소 등록 키 넣기」가 숨겨지고, 시연용 숙소 등록 키와 보기 전용 관리자 키를 쓸 수 없습니다. 시연 숙소(SBDEMA · SBDEMB · 「샘플」 등록 숙소)도 손님에게 닫힙니다(관리자 목록에서는 열림). 화면에는 5분 안에 반영됩니다.</p>
         <p class="note" id="demoMsg" role="status" aria-live="polite"></p></div>
     </div>
     <details class="adm-dash" open><summary><h4>숙소 참여 현황</h4><span class="adm-dash-f" aria-hidden="true"></span></summary>
@@ -3213,13 +3213,13 @@ function fmtD(d){return d==null?"":`${d<1?Math.round(d*1000)+" m":d.toFixed(1)+"
 // 서버(_chat.py near_topic)는 질문 주제만 알려 주고, 목록은 이 화면이 SOS · 관공서 · 생활 탭과 같은 공공데이터로 그린다.
 // AI 는 이 목록을 보지도 바꾸지도 않는다. 거리 기준은 늘 숙소(홈 · 숙소 없음은 성북구청) — 이용자 위치는 쓰지 않는다
 const T19={
- en:{near3:"Closest 3, measured from your stay",nearGu:"Closest 3, measured from Seongbuk-gu Office",fromGu:"from Seongbuk-gu Office",more:"See more",
+ en:{near3:"Closest 3, measured from your stay",nearGu:"Closest 3, measured from Seongbuk-gu Office",fromGu:"from Seongbuk-gu Office",got:"data fetched {t}",more:"See more",
    embHint:"Search by country name in the {t} tab.",evNone:"No events are listed for this week.",fail:"Couldn't load the list right now."},
- zh:{near3:"离住宿最近的3处",nearGu:"离城北区厅最近的3处",fromGu:"距城北区厅",more:"查看更多",
+ zh:{near3:"离住宿最近的3处",nearGu:"离城北区厅最近的3处",fromGu:"距城北区厅",got:"{t} 获取的数据",more:"查看更多",
    embHint:"请在「{t}」标签中按国家名称查找。",evNone:"本周没有登记的活动。",fail:"现在无法加载列表。"},
- ja:{near3:"宿泊先から近い3か所",nearGu:"城北区庁から近い3か所",fromGu:"城北区庁から",more:"もっと見る",
+ ja:{near3:"宿泊先から近い3か所",nearGu:"城北区庁から近い3か所",fromGu:"城北区庁から",got:"{t} 取得のデータ",more:"もっと見る",
    embHint:"「{t}」タブで国名から探せます。",evNone:"今週の行事は掲載されていません。",fail:"今は一覧を読み込めませんでした。"},
- ko:{near3:"숙소에서 가까운 3곳",nearGu:"성북구청에서 가까운 3곳",fromGu:"구청에서",more:"더 보기",
+ ko:{near3:"숙소에서 가까운 3곳",nearGu:"성북구청에서 가까운 3곳",fromGu:"구청에서",got:"{t} 받은 자료",more:"더 보기",
    embHint:"「{t}」 탭에서 나라 이름으로 찾아보세요.",evNone:"이번 주에 실린 행사가 없어요.",fail:"지금은 목록을 불러오지 못했어요."}};
 const until=(f,ms)=>new Promise(r=>{const t0=Date.now(),k=()=>f()||Date.now()-t0>ms?r():setTimeout(k,150);k();});
 // 좌표 없는 줄(소방 · 우체국 · 경찰 · 옮겨 적은 기관)을 카카오 주소 검색으로 채움 — offGeo 와 같은 주소 자르기
@@ -3245,7 +3245,8 @@ window.SP_CHAT_NEAR=async(topic,box)=>{
     box.innerHTML=head()+(j&&j.ok&&j.rows.length?j.rows.slice(0,3).map(r=>`<div class="chat-near-it"><b>${esc(l.lkStn.replace("{s}",S.lang==="ko"||!LKSTN[r.stn]?r.stn:LKSTN[r.stn][S.lang]))} (${esc(l.lkLine.replace("{n}",r.line))})</b><small>${esc(r.where)}</small></div>`).join("")+srcL(l.lkSrc)
       :`<p>${esc(x.fail)}</p>`)+btn;return;}
   let rows=[],src="",hours=topic==="pharm";
-  if(sos){const j=await apiGet("/api/safety?set="+topic);if(j&&j.ok){rows=topic==="aed"?mergeAed(j.rows):j.rows;src=j.src;}}
+  if(sos){const j=await apiGet("/api/safety?set="+topic);if(j&&j.ok){rows=topic==="aed"?mergeAed(j.rows):j.rows;src=j.src;const a=j.at||"";   // 받은 시각: 서버가 원본 기관에서 받은 때 (지어내지 않음, 없으면 안 씀)
+    if(/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(a))src+=" · "+x.got.replace("{t}",`${+a.slice(5,7)}/${+a.slice(8,10)} ${a.slice(11)}`);}}
   else if(["hosp","fire","post"].includes(topic)){loadOffices();await until(()=>OFF[topic]&&!OFF[topic].loading,8000);if(OFF[topic]&&OFF[topic].rows){rows=OFF[topic].rows;src=OFF[topic].src||"";}}
   else if(topic==="police"){const sb=OFFX.find(q=>q.k==="sbps");rows=[{...sb,name:sb.ko},...(D?D.police:[])];src=D?D.sources.police:"";}
   else if(["imm","mwc","tic"].includes(topic)){const q=OFFX.find(r=>r.k===topic);rows=[{...q,name:q.ko}];src=q.src;}
@@ -4067,7 +4068,7 @@ function myValid(m){if(!m||!/^[A-Z0-9]{6}$/.test(m.code||""))return false;const 
   return isD(m.out)?td<=addD(m.out,1):(isD(m.at)&&td<=addD(m.at,7));}   // 체크아웃 다음 날까지 (날짜를 모르면 저장한 날부터 7일)
 var MY=lsGet("sp_my",null);if(MY&&!myValid(MY)){MY=null;try{localStorage.removeItem("sp_my");}catch(e){}}
 function saveMy(code,d){MY={code,in:d?d.in:"",out:d?d.out:"",at:todayStr()};lsSet("sp_my",MY);}
-let SRV_DATES=null;   // 손님 코드(/api/stay)가 알려 준 체크인 · 체크아웃
+let SRV_DATES=null,DEMO_ON=true;   // DEMO_ON: /api/config 의 demoOn (관리자가 시연 코드를 끄면 false)   // 손님 코드(/api/stay)가 알려 준 체크인 · 체크아웃
 function urlDates(){if(SRV_DATES)return SRV_DATES;const i=qs.get("in"),o=qs.get("out");return isD(i)&&isD(o)&&o>i?{in:i,out:o}:null;}
 function stayDates(){const c=codeOf(S.stay);if(!c)return null;
   if(MY&&MY.code===c&&isD(MY.in)&&isD(MY.out))return {in:MY.in,out:MY.out};
@@ -4208,7 +4209,7 @@ $id("hCode").addEventListener("input",e=>{const el=e.target,v=el.value.toUpperCa
 $id("hCode").addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData)?.getData("text");if(t==null)return;e.preventDefault();const el=e.target;el.value=t.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);el.dispatchEvent(new Event("input",{bubbles:true}));});
 $id("hForm").onsubmit=e=>{e.preventDefault();const c=$id("hCode").value.trim().toUpperCase(),say=k=>{S.hMsg=k;$id("hMsg").textContent=k?T13[S.lang][k]:"";};
   if(c.length!==6){shakePass();return say("short");}
-  if(DEMO_CODES[c]){tearPass(()=>location.href="?stay="+c);return;}
+  if(DEMO_CODES[c]){if(!DEMO_ON){shakePass();return say("notFound");}tearPass(()=>location.href="?stay="+c);return;}
   say("finding");apiGet("/api/stay?code="+encodeURIComponent(c)).then(j=>{if(j&&j.ok)tearPass(()=>location.href="?stay="+c);else{shakePass();say(j&&j.expired?"oldCode":"notFound");}});};
 // 모션: 확인 로직은 그대로 두고 성공 · 실패 시점에만 끼워 넣는다
 const reduceMo=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -4372,7 +4373,11 @@ else if(RAW_STAY&&!STAY0&&!QR_OLD&&RAW_STAY.toLowerCase()!=="g"){$id("hCode").va
 rememberStay();   // QR(?stay=a · b · SBDEMA …)로 들어오면 코드(+날짜)를 이 기기에 기억
 render();drawQRs();
 apiGet("/api/dust").then(j=>{DUST=j;if(LIVE)render();});
-apiGet("/api/config").then(j=>{KAKAO_JS_KEY=(j&&j.kakaoJsKey)||"";NAVER_KEY=(j&&j.naverMapKeyId)||"";document.body.classList.toggle("demo-off",!!j&&j.demoOn===false);loadKakao();});
+apiGet("/api/config").then(j=>{KAKAO_JS_KEY=(j&&j.kakaoJsKey)||"";NAVER_KEY=(j&&j.naverMapKeyId)||"";DEMO_ON=!(j&&j.demoOn===false);document.body.classList.toggle("demo-off",!DEMO_ON);
+  if(!DEMO_ON){if(MY&&DEMO_CODES[MY.code]){MY=null;try{localStorage.removeItem("sp_my");}catch(e){}}   // 시연 코드를 끄면 시연 숙소 A · B 도 손님에게 닫는다 (관리자 모드의 목록에서는 열림)
+    if(STAY0&&!ADMIN_KEY&&(S.stay==="A"||S.stay==="B")){S.home=true;S.stay="G";S.tab=0;S.qrBan="qrBad";S.codeForm=true;showHomeView(true);}
+    render();}
+  loadKakao();});
 if(S.tab===0)loadTour();
 // 공공데이터 정리본 · 기상청 실제 예보 불러오기 (없으면 v1처럼 시연 값으로 동작)
 fetch("sp_data.json").then(r=>r.json()).then(j=>{D=viFill(j);renderStats();render();geocodePolice();splashOff();

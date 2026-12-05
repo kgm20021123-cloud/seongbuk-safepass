@@ -731,7 +731,8 @@ def safety(q):
             if name == "shelter" and ((it.get("OPER_STTS") or "사용중") != "사용중" or (it.get("RMV_YMD") or "").strip()):   # 안 쓰는 · 없앤 대피소 제외
                 continue
             out.append(row)
-        return {"ok": True, "count": len(out), "rows": out, "src": {"pharm": "국립중앙의료원 전국 약국 정보", "er": "국립중앙의료원 전국 응급의료기관 정보",
+        return {"ok": True, "count": len(out), "rows": out, "at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),   # at = 원본 기관에서 받은 시각(KST)
+                "src": {"pharm": "국립중앙의료원 전국 약국 정보", "er": "국립중앙의료원 전국 응급의료기관 정보",
                 "aed": "국립중앙의료원 전국 자동심장충격기(AED) 정보", "shelter": "행정안전부 민방위대피시설",
                 "quake": "행정안전부 지진옥외대피장소 (재난안전데이터 공유플랫폼)"}[name]}
 
@@ -862,6 +863,13 @@ def stay(q):
         s = reg.get(g.get("base", "")) if isinstance(reg, dict) else None
     if not isinstance(s, dict):
         return {"ok": False, "reason": "없는 숙소 코드"}
+    if s.get("sample"):   # 「샘플」 시연 숙소는 관리자가 시연 코드를 끄면 손님에게 닫는다
+        try:
+            from _register import demo_on
+            if not demo_on():
+                return {"ok": False, "reason": "없는 숙소 코드"}
+        except Exception:
+            pass
     return {"ok": True, "code": code, "stay": s, "in": g.get("in", ""), "out": g.get("out", "")}
 
 

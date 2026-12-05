@@ -388,6 +388,7 @@ Rules:
 - Never state weather or fine-dust numbers.
 - Documents titled "서울시 한양도성 관심지점정보(영문)" must NOT be translated, summarized or restated in any way. If you use one, write only one short sentence such as "Here is the official description of <place>." and put the exact place titles (the 제목 column) in "hanyang". The server adds the original text.
 - When you name the stay's neighborhood (dong), copy STAY.dong exactly, character for character. Never translate, romanize or change it. If STAY.dong is empty, do not name the dong.
+- Never refer to the documents themselves in the answer (no "Document 1", "[2]", "the documents say", "according to the data"). Just state the facts directly; the app shows the source names under your answer.
 {NEAR_RULE if near else ""}- Write the answer in {LANG_NAME[lang]}, plain and short (at most about 6 sentences). No markdown tables.
 {_persona_block()}
 
