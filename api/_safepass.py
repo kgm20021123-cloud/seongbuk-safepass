@@ -1014,8 +1014,50 @@ def persona(q):
     return _chat.persona_public()
 
 
+
+# ---------- 숙소에서 가까운 버스 정류장 (2026-12-05) ----------
+# 서울특별시 정류소정보조회 서비스(공공데이터포털 15000303, 키 DATA_GO_KR_KEY): 좌표 근처 정류장(getStationByPos) + 정류장을 지나는 노선(getRouteByStation).
+# 좌표는 숙소(또는 구청) 좌표만 받는다 — 이용자 위치는 보내지 않는다. 소수 4자리로 잘라 CDN · 메모리 저장 단위를 맞춤
+def _bus(op, **p):   # 서비스 주소는 다른 API 처럼 .env 이름(seoulBusStationApi)으로 바꿀 수 있고, 없으면 아래 기본 주소
+    base = env("seoulBusStationApi", "http://ws.bus.go.kr/api/rest/stationinfo/").rstrip("/") + "/"
+    j = get_json(base + op + "?" + urlencode({"serviceKey": data_key(), "resultType": "json", **p}), timeout=8)
+    return (j.get("msgBody") or {}).get("itemList") or []
+
+
+def busstops(q):
+    try:
+        lat, lng = round(float((q.get("lat") or [""])[0]), 4), round(float((q.get("lng") or [""])[0]), 4)
+    except ValueError:
+        return {"ok": False, "reason": "lat · lng 가 숫자가 아닙니다"}
+    if not (37.4 < lat < 37.75 and 126.7 < lng < 127.25):
+        return {"ok": False, "reason": "서울 밖 좌표"}
+    if not data_key():
+        return {"ok": False, "reason": ".env 에 DATA_GO_KR_KEY 가 없습니다"}
+
+    def go():
+        try:
+            rows = []
+            for radius in ("300", "600"):   # 가까이 없으면 한 번 넓혀 본다
+                rows = _bus("getStationByPos", tmX=str(lng), tmY=str(lat), radius=radius)
+                if len(rows) >= 2:
+                    break
+            rows = sorted(rows, key=lambda r: float(r.get("dist") or 1e9))[:3]
+            with ThreadPoolExecutor(3) as ex:
+                routes = list(ex.map(lambda r: _bus("getRouteByStation", arsId=r.get("arsId", "")) if r.get("arsId") else [], rows))
+        except Exception as e:
+            return {"ok": False, "reason": f"정류소 호출 실패 (활용신청 확인): {type(e).__name__}"}
+        out = []
+        for r, rs in zip(rows, routes):
+            out.append({"name": (r.get("stationNm") or "").strip(), "ars": (r.get("arsId") or "").strip(),
+                        "lat": _num(r.get("gpsY")), "lng": _num(r.get("gpsX")),
+                        "routes": sorted({(x.get("busRouteNm") or "").strip() for x in rs if x.get("busRouteNm")})})
+        return {"ok": True, "rows": out, "src": "서울특별시 정류소정보조회 서비스 (공공데이터포털)"}
+
+    return cached(f"bus:{lat}:{lng}", 12 * 3600, go)
+
+
 ROUTES = {
-    "offices": offices, "persona": persona, "lockers": lockers, "trains": trains,
+    "offices": offices, "persona": persona, "lockers": lockers, "trains": trains, "busstops": busstops,
     "stay": stay, "safety": safety, "wifi": wifi, "toilets": toilets,"config": config, "weather": weather, "dust": dust, "translate": translate, "models": ai_models, "data": data, "events": events, "tour": tour, "walk": walk}
 
 

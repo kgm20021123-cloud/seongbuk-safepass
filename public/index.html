@@ -166,6 +166,7 @@ select.lang{height:32px;border:1px solid var(--stone);border-radius:6px;padding:
 .blk{padding:16px 0;border-bottom:1px solid var(--stone-2)}
 /* 다른 묶음이 시작되는 곳 — 묶음 안 칸 선(--stone-2)보다 진한 선 */
 .list>.grp{border-top:1.5px solid var(--stone);margin-top:28px;padding-top:16px}
+.blk .stn-h{margin:2px 0 6px;font-size:17px;font-weight:700}.blk .stn-h small{font-size:15px;font-weight:400;color:var(--giwa-2)} /* 가까운 역 이름 = 소제목 */
 .blk h3{margin:0 0 6px;font-family:var(--serif);font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .blk p{margin:4px 0;font-size:15px;line-height:1.6;max-width:62ch}
 details.fold{padding:4px 0}details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:48px;gap:8px}
@@ -513,6 +514,13 @@ body.night .sosbtn{animation:sospulse 1.6s ease-in-out infinite}
 .mapchips button{min-height:34px;display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;background:#fff;color:var(--giwa);padding:0 11px 0 6px;font-size:12.5px;font-weight:700;box-shadow:0 1px 5px rgba(0,0,0,.22);cursor:pointer}
 .mapchips i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:10px}
 .mapchips button[aria-pressed="true"]{background:var(--c);color:#fff}.mapchips button[aria-pressed="true"] i{background:#fff;color:var(--c)}
+.mapchips .lmore{padding:0 12px;font-size:16px;letter-spacing:1px}.mapchips .lmore[aria-expanded="true"]{background:var(--giwa);color:#fff}
+.lmenu{position:absolute;z-index:7;left:12px;right:12px;max-width:340px;background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.lmenu[hidden]{display:none}.lmenu button{min-height:40px;display:flex;align-items:center;gap:8px;border:0;border-radius:10px;background:none;color:var(--giwa);padding:0 8px;font:inherit;font-size:14px;font-weight:700;text-align:left}
+.lmenu button:hover{background:var(--stone-2)}.lmenu i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:10px}
+.lmenu button[aria-pressed="true"]{background:var(--c);color:#fff}.lmenu button[aria-pressed="true"] i{background:#fff;color:var(--c)}
+@media (max-width:950px){.lmenu{right:76px}} /* 휴대전화: 오른쪽 챗봇 · SOS 버튼을 비켜 감 */
+.lmenu-src{grid-column:1/-1;margin:4px 6px 2px;font-size:12px;line-height:1.5;color:var(--giwa-2)} /* 「···」 칩 메뉴 (2026-12-05) */
 .lp{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--c);color:#fff;font-size:10px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.4);cursor:pointer;padding:0}
 .cpin{background:var(--celadon);color:#fff;border:2px solid #fff;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 .cpin b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--celadon);margin-right:5px;font-size:11px}.cpin small{margin-left:6px;opacity:.85}
@@ -1453,25 +1461,25 @@ const T4={
 function walkUrl(name,lat,lng){const st=STAYS[S.stay],from=STAYS[S.stay].info?st.name.ko:"성북구청";
   return "https://map.kakao.com/link/by/walk/"+encodeURIComponent(from)+","+st.lat+","+st.lng+"/"+encodeURIComponent(name)+","+lat+","+lng;}
 const T6={
- en:{gT:"Getting around",gStn:"Nearest subway",gTap:"Tap your card when you get on AND off the bus — transfers are then discounted.",
+ en:{gT:"Nearest subway station to your stay",bT:"Nearest bus stops to your stay",bTg:"Nearest bus stops to Seongbuk-gu Office",bArs:"Stop no. {n}",bRt:"Buses",bLoad:"Loading bus stops…",bFail:"Couldn't load bus stops right now.",bHint:"Search the 5-digit stop number in Kakao Map or Naver Map to see when the next bus comes.",bSrc:"Source: Seoul bus stop information service (data.go.kr)",gTg:"Nearest subway station to Seongbuk-gu Office",gTap:"Tap your card when you get on AND off the bus — transfers are then discounted.",
   pWhere:"Buy the card (₩3,000) at the new ticket machines in Line 1–8 stations, or at convenience stores near Line 9, Ui-Sinseol and Sillim Line stations. Recharge at kiosks inside stations.",
   pCard:"From 17 Mar 2026, the new ticket machines at 273 stations on Lines 1–8 accept Visa · Mastercard and Kakao Pay · Naver Pay (about 3.7% fee).",
   pNot:"Covered: subways within Seoul (incl. Gimpo Airport Station; you can get OFF at Incheon Airport T1/T2) and Seoul city, village, night and circular buses. Not covered: Sinbundang Line, GTX, stations outside Seoul, express and airport buses, buses from other regions.",
   pPrice:"Valid from the first train (4 AM) on the day you charge it until the last train of the last day. No advance charging.",pReg:"Register your card on the Tmoney Card & Pay website (QR code on the back) — without it, no refund. Refund = charged − used − ₩500. Foreigners without a Korean bank account can get a refund at the Tmoney headquarters.",pDisc:"Pass holders get discounts: Seoul Botanic Park 50%, Seoul Grand Park 50%, Seoul Namsan & Donhwamun Traditional Theaters 20–30%, The Painters 30%.",pAsk:"Questions: 120 (Dasan Call Center) · 1644-0088 (Tmoney Customer Center)",pSrc:"Source: Seoul Metropolitan Government, Climate Card (world.seoul.go.kr) · press release 2026-03-16",
   myAddr:"My stay address (show to a taxi driver)"},
- zh:{gT:"出行方式",gStn:"最近的地铁站",gTap:"乘坐公交车时，上车和下车都要刷卡，这样换乘才有优惠。",
+ zh:{gT:"离住宿最近的地铁站",bT:"离住宿最近的公交站",bTg:"离城北区厅最近的公交站",bArs:"站牌号 {n}",bRt:"经过的公交",bLoad:"正在加载公交站…",bFail:"暂时无法加载公交站。",bHint:"在 Kakao 地图或 Naver 地图搜索5位站牌号，可以查看下一班车什么时候来。",bSrc:"出处：首尔特别市公交站信息查询服务（公共数据门户）",gTg:"离城北区厅最近的地铁站",gTap:"乘坐公交车时，上车和下车都要刷卡，这样换乘才有优惠。",
   pWhere:"卡（₩3,000）可在1~8号线车站的新型售票机购买，或在9号线、牛耳新设线、新林线车站附近的便利店购买。在站内充值机充值。",
   pCard:"自2026年3月17日起，1~8号线273个车站的新型售票机可使用 Visa · Mastercard 及 Kakao Pay · Naver Pay（约3.7%手续费）。",
   pNot:"可用：首尔市内地铁（含金浦机场站；仁川机场T1/T2只能下车）、首尔市内 · 村 · 夜间 · 循环公交。不可用：新盆唐线、GTX、首尔以外车站、快线和机场巴士、外地公交。",
   pPrice:"从充值当天首班车（凌晨4点）起，到最后一天末班车为止。不能提前充值。",pReg:"请在 Tmoney Card & Pay 网站登记卡片（卡背面有二维码），否则不能退款。退款 = 充值金额 − 已用金额 − ₩500。没有韩国银行账户的外国人可到 Tmoney 总部退款。",pDisc:"持卡优惠：首尔植物园 50%、首尔大公园 50%、首尔南山 · 敦化门国乐堂 20–30%、The Painters 30%。",pAsk:"咨询：120（茶山呼叫中心）· 1644-0088（Tmoney 客服）",pSrc:"来源：首尔特别市「Climate Card」· 2026-03-16 新闻稿",
   myAddr:"我的住宿地址（给出租车司机看）"},
- ja:{gT:"移動のしかた",gStn:"最寄りの地下鉄駅",gTap:"バスは乗るときと降りるときの両方でカードをタッチすると、乗り換えが割引になります。",
+ ja:{gT:"宿泊先から最寄りの地下鉄駅",bT:"宿泊先から最寄りのバス停",bTg:"城北区庁から最寄りのバス停",bArs:"停留所番号 {n}",bRt:"通るバス",bLoad:"バス停を読み込み中…",bFail:"いまはバス停を読み込めません。",bHint:"カカオマップやNAVER地図で5桁の停留所番号を検索すると、次のバスがいつ来るか分かります。",bSrc:"出典：ソウル特別市 停留所情報照会サービス（公共データポータル）",gTg:"城北区庁から最寄りの地下鉄駅",gTap:"バスは乗るときと降りるときの両方でカードをタッチすると、乗り換えが割引になります。",
   pWhere:"カード（₩3,000）は1～8号線の駅の新しい券売機、または9号線・牛耳新設線・新林線の駅近くのコンビニで。チャージは駅のチャージ機で。",
   pCard:"2026年3月17日から、1～8号線273駅の新しい券売機で Visa・Mastercard、Kakao Pay・Naver Pay が使えます（手数料 約3.7%）。",
   pNot:"使える：ソウル市内の地下鉄（金浦空港駅を含む。仁川空港T1/T2は降車のみ）、ソウルの市内・マウル・深夜・循環バス。使えない：新盆唐線、GTX、ソウル市外の駅、急行・空港バス、他地域のバス。",
   pPrice:"チャージした日の始発（午前4時）から最終日の終電まで。事前チャージはできません。",pReg:"Tmoney Card & Pay サイトでカード登録を（裏面のQRコード）。登録しないと払い戻しできません。払い戻し＝チャージ額−利用額−₩500。韓国の銀行口座がない外国人は Tmoney 本社で払い戻し。",pDisc:"パス所持者の割引：ソウル植物園 50%、ソウル大公園 50%、ソウル南山・敦化門国楽堂 20–30%、The Painters 30%。",pAsk:"問い合わせ：120（茶山コールセンター）· 1644-0088（Tmoney カスタマーセンター）",pSrc:"出典：ソウル特別市「Climate Card」· 2026-03-16 報道資料",
   myAddr:"宿泊先の住所（タクシーの運転手に見せる）"},
- ko:{gT:"이동 방법",gStn:"가까운 지하철역",gTap:"버스는 탈 때와 내릴 때 모두 카드를 대야 환승 할인이 됩니다.",
+ ko:{gT:"숙소에서 가까운 지하철역",bT:"숙소에서 가까운 버스 정류장",bTg:"구청에서 가까운 버스 정류장",bArs:"정류소 번호 {n}",bRt:"지나는 버스",bLoad:"버스 정류장을 불러오는 중…",bFail:"지금은 버스 정류장을 불러오지 못했어요.",bHint:"카카오맵 · 네이버 지도에서 정류소 번호 5자리를 검색하면 다음 버스가 언제 오는지 볼 수 있어요.",bSrc:"출처: 서울특별시 정류소정보조회 서비스 (공공데이터포털)",gTg:"구청에서 가까운 지하철역",gTap:"버스는 탈 때와 내릴 때 모두 카드를 대야 환승 할인이 돼요.",
   pWhere:"카드(3,000원)는 1~8호선 역 새 발매기나, 9호선 · 우이신설선 · 신림선 역 근처 편의점에서 사요. 충전은 역 안 충전기에서.",
   pCard:"2026년 3월 17일부터 1~8호선 273개 역 새 발매기에서 해외 비자 · 마스터카드, 카카오페이 · 네이버페이로 살 수 있어요 (이용료 약 3.7%).",
   pNot:"되는 곳: 서울 안 지하철(김포공항역 포함, 인천공항 1·2터미널은 내리기만) · 서울 시내 · 마을 · 심야 · 순환버스. 안 되는 곳: 신분당선, GTX, 서울 밖 역, 광역 · 공항버스, 다른 지역 버스.",
@@ -1494,7 +1502,7 @@ const RIDE={
     {tip:"One card works on buses, the subway, taxis and Ttareungi public bikes. Reload machines in subway stations have language settings and take cash, cards or mobile transfer."}]},
   {h:"Bus",p:[{b:"Before you ride",c:1},["","Have your card ready."],["","Check when your bus comes on Kakao Map or Naver Map, or on the screen at the stop."],
     {b:"Getting on",c:2},["bus1","Get on through the FRONT door and tap your card on the reader next to the driver. Paying for several people? Tell the driver how many."],
-    {b:"Getting off",c:3},["bus2","Press the stop bell BEFORE your stop, tap your card at the BACK door, then get off."],
+    {b:"Getting off",c:3},["bus2","Press the stop bell BEFORE your stop, tap your card at the BACK door, then get off."],["",T6.en.gTap],
     {tip:"Bus colours — blue: long routes across Seoul · green: local, links to the subway · yellow: city-centre loop · red: express to outside Seoul. Night buses (N) run after midnight."}]},
   {h:"Subway",p:[["sub1","Tap your card on the gate reader to go in."],
     ["sub2","Check the line colour and the direction (the next station's name) before going down to the platform. Wait behind the yellow line / screen doors."],
@@ -1517,7 +1525,7 @@ const RIDE={
     {tip:"一张卡可乘坐公交、地铁、出租车和公共自行车“叮铃”。地铁站的充值机可选语言，可用现金、银行卡或手机转账。"}]},
   {h:"公交",p:[{b:"上车前",c:1},["","准备好交通卡。"],["","用 Kakao Map、Naver Map 或车站屏幕查看公交何时到站。"],
     {b:"上车",c:2},["bus1","从前门上车，在司机旁的读卡器刷卡。多人一起付款时，告诉司机人数。"],
-    {b:"下车",c:3},["bus2","到站前先按下车铃，在后门刷卡后下车。"],
+    {b:"下车",c:3},["bus2","到站前先按下车铃，在后门刷卡后下车。"],["",T6.zh.gTap],
     {tip:"公交颜色 — 蓝色：首尔长线 · 绿色：社区线，连接地铁 · 黄色：市中心循环 · 红色：开往首尔以外的快线。凌晨有夜间公交（N）。"}]},
   {h:"地铁",p:[["sub1","在闸机读卡器上刷卡进站。"],
     ["sub2","下到站台前，先确认线路颜色和方向（下一站站名）。在黄线 / 屏蔽门后等车。"],
@@ -1540,7 +1548,7 @@ const RIDE={
     {tip:"1枚でバス・地下鉄・タクシー・公共自転車「タルンイ」に使えます。地下鉄駅のチャージ機は言語を選べ、現金・カード・モバイル送金で払えます。"}]},
   {h:"バス",p:[{b:"乗る前に",c:1},["","カードを用意します。"],["","Kakao Map や Naver Map、停留所の画面でバスの到着時間を確かめます。"],
     {b:"乗るとき",c:2},["bus1","前のドアから乗り、運転席横の読み取り機にカードをタッチ。複数人分を払うときは運転手に人数を伝えます。"],
-    {b:"降りるとき",c:3},["bus2","降りる停留所の手前で降車ボタンを押し、後ろのドアでカードをタッチして降ります。"],
+    {b:"降りるとき",c:3},["bus2","降りる停留所の手前で降車ボタンを押し、後ろのドアでカードをタッチして降ります。"],["",T6.ja.gTap],
     {tip:"バスの色 — 青：ソウル市内の長距離 · 緑：地域路線（地下鉄と接続）· 黄：都心循環 · 赤：ソウル市外への急行。深夜は夜間バス（N）。"}]},
   {h:"地下鉄",p:[["sub1","改札の読み取り機にカードをタッチして入ります。"],
     ["sub2","ホームに下りる前に、路線の色と方向（次の駅名）を確かめます。黄色い線・ホームドアの内側で待ちます。"],
@@ -1563,7 +1571,7 @@ const RIDE={
     {tip:"카드 한 장으로 버스 · 지하철 · 택시 · 따릉이를 탈 수 있어요. 지하철역 충전기는 언어를 고를 수 있고 현금 · 카드 · 모바일 이체가 돼요."}]},
   {h:"버스",p:[{b:"타기 전",c:1},["","교통카드를 준비해요."],["","카카오맵 · 네이버지도나 정류장 화면에서 버스가 언제 오는지 확인해요."],
     {b:"탈 때",c:2},["bus1","앞문으로 타고 운전석 옆 단말기에 카드를 대요. 여러 명을 한 카드로 낼 때는 기사님께 인원을 말해요."],
-    {b:"내릴 때",c:3},["bus2","내릴 정류장 전에 하차 벨을 누르고, 뒷문 단말기에 카드를 댄 뒤 내려요."],
+    {b:"내릴 때",c:3},["bus2","내릴 정류장 전에 하차 벨을 누르고, 뒷문 단말기에 카드를 댄 뒤 내려요."],["",T6.ko.gTap],
     {tip:"버스 색 — 파랑: 서울 시내 긴 노선 · 초록: 동네 노선, 지하철 연결 · 노랑: 도심 순환 · 빨강: 서울 밖으로 가는 급행. 자정 넘어서는 심야버스(N)."}]},
   {h:"지하철",p:[["sub1","개찰구 단말기에 카드를 대고 들어가요."],
     ["sub2","승강장으로 내려가기 전에 노선 색과 방향(다음 역 이름)을 확인해요. 노란 선 · 스크린도어 뒤에서 기다려요."],
@@ -1676,6 +1684,14 @@ function lockerHtml(){const w=T17[S.lang];
   return `<div class="blk"><h3>${esc(w.lkT)}</h3><p class="note">${esc(w.lkD)}</p>${rows}<p class="srcl"><a href="https://data.seoul.go.kr/dataList/OA-22489/S/1/datasetView.do" target="_blank" rel="noopener">${esc(w.lkSrc)}</a></p></div>
     <div class="blk"><h3>${esc(w.lfT)}</h3><p>${esc(w.lf1)}</p><div class="hrs" style="margin:0 0 6px"><a class="sos-mini" href="tel:15771234">${IC(ICP.phone)} ${esc(w.call)}</a></div><p style="white-space:pre-line">${esc(w.lf2)}</p><p class="note">${esc(w.lf3)}</p>
     <p class="srcl"><a href="https://news.seoul.go.kr/traffic/archives/514397" target="_blank" rel="noopener">${esc(w.lfSrc)}</a></p></div>`;}
+// 숙소(홈 · 구청 기준이면 구청)에서 가까운 버스 정류장 3곳 + 지나는 버스 (서버 /api/busstops, 숙소 좌표만 보냄 — 이용자 위치는 보내지 않음)
+let BUS=null;
+function busHtml(){const w=T6[S.lang],st=STAYS[S.stay],key=S.stay;
+  if(!BUS||BUS.key!==key){BUS={key,busy:true};apiGet(`/api/busstops?lat=${(+st.lat).toFixed(4)}&lng=${(+st.lng).toFixed(4)}`).then(j=>{if(BUS.key!==key)return;BUS=j&&j.ok?{key,rows:j.rows}:{key,fail:true};if(S.tab===6&&!S.home)renderList();});}
+  const body=BUS.busy?`<p class="note">${esc(w.bLoad)}</p>`:BUS.fail||!BUS.rows.length?`<p class="note">${esc(w.bFail)}</p>`
+    :BUS.rows.map(p=>`<h4 class="stn-h">${withRoman(p.name)} <small>· ${esc(w.bArs.replace("{n}",p.ars))}${p.lat?" · "+esc(T4[S.lang].walk.replace("{m}",walkMin(km(st,p)))):""}</small></h4>`
+      +(p.routes.length?`<p>${esc(w.bRt)} · <span class="num">${p.routes.map(esc).join(" · ")}</span></p>`:"")+(p.lat?`<div class="hrs" style="margin:0 0 8px">${walkLink(p.name,p.lat,p.lng)}</div>`:"")).join("")+`<p class="note">${esc(w.bHint)}</p>`;
+  return `<div class="blk"><h3>${esc(S.stay==="G"||S.home?w.bTg:w.bT)}</h3>${body}<p class="srcl">${esc(w.bSrc)}</p></div>`;}
 function rideHtml(){const r=RIDE[S.lang];
   const part=x=>Array.isArray(x)?`<li${x[2]?' class="tip"':""}><span>${esc(x[1])}</span></li>`
     :x.b?`<li class="band b${x.c}">${esc(x.b)}</li>`
@@ -2462,10 +2478,10 @@ function renderList0(){
   }else if(S.tab===6){
     // 대중교통 탭: 가까운 역 → 타는 방법 → 기후동행카드 단기권
     L.innerHTML=holiHtml()+`
-      <div class="blk"><h3>${esc(T6[S.lang].gT)}</h3>${(()=>{const tn=trNear(),sn=tn?{n:T17[S.lang].lkStn.replace("{s}",trName(tn.stn))+" ("+T17[S.lang].lkLine.replace("{n}",tn.line)+")",ko:tn.line+"호선 "+tn.stn+"역",lat:tn.lat,lng:tn.lng}:{n:STN[(STAYS[S.stay].info||{}).stn||"hansung"].n[S.lang],ko:STN.hansung.n.ko,lat:STN.hansung.lat,lng:STN.hansung.lng};
-        return `<p><b>${esc(T6[S.lang].gStn)}</b> · ${esc(sn.n)} · ${esc(T4[S.lang].walk.replace("{m}",walkMin(km(STAYS[S.stay],sn))))}</p><div class="hrs" style="margin:0 0 4px">${walkLink(sn.ko,sn.lat,sn.lng)}</div>`;})()}${trainHtml()}<p>${esc(T6[S.lang].gTap)}</p></div>
-      `+rideHtml()+`
-      <div class="blk"><h3>${esc(t.pass)}</h3><p>${esc(t.passTxt)}</p><p>${esc(T6[S.lang].pPrice)}</p><p>${esc(T6[S.lang].pWhere)}</p><p>${esc(T6[S.lang].pCard)}</p><p class="note">${esc(T6[S.lang].pNot)}</p><p class="note">${esc(T6[S.lang].pReg)}</p><p class="note">${IC(ICP.bulb)} ${esc(T6[S.lang].pDisc)}</p><p class="note">${esc(T6[S.lang].pAsk)}</p><p class="srcl"><a href="https://world.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">${esc(T6[S.lang].pSrc)}</a></p></div>`+lockerHtml();foldIn(L,1);
+      <div class="blk"><h3>${esc(S.stay==="G"||S.home?T6[S.lang].gTg:T6[S.lang].gT)}</h3>${(()=>{const tn=trNear(),sn=tn?{n:T17[S.lang].lkStn.replace("{s}",trName(tn.stn))+" ("+T17[S.lang].lkLine.replace("{n}",tn.line)+")",ko:tn.line+"호선 "+tn.stn+"역",lat:tn.lat,lng:tn.lng}:{n:STN[(STAYS[S.stay].info||{}).stn||"hansung"].n[S.lang],ko:STN.hansung.n.ko,lat:STN.hansung.lat,lng:STN.hansung.lng};
+        return `<h4 class="stn-h">${esc(sn.n)} <small>· ${esc(T4[S.lang].walk.replace("{m}",walkMin(km(STAYS[S.stay],sn))))}</small></h4><div class="hrs" style="margin:0 0 4px">${walkLink(sn.ko,sn.lat,sn.lng)}</div>`;})()}${trainHtml()}</div>
+      `+busHtml()+rideHtml()+`
+      <div class="blk"><h3>${esc(t.pass)}</h3><p>${esc(t.passTxt)}</p><p>${esc(T6[S.lang].pPrice)}</p><p>${esc(T6[S.lang].pWhere)}</p><p>${esc(T6[S.lang].pCard)}</p><p class="note">${esc(T6[S.lang].pNot)}</p><p class="note">${esc(T6[S.lang].pReg)}</p><p class="note">${IC(ICP.bulb)} ${esc(T6[S.lang].pDisc)}</p><p class="note">${esc(T6[S.lang].pAsk)}</p><p class="srcl"><a href="https://world.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">${esc(T6[S.lang].pSrc)}</a></p></div>`+lockerHtml();foldIn(L,2);
   }else if(S.tab===7){
     // 관공서 탭. 결과가 올 때마다 다시 그려도 대사관 검색 칸의 입력 · 커서를 지킨다
     const a=document.activeElement,typing=a&&a.id==="embQ"?a.selectionStart:null;
@@ -2787,7 +2803,8 @@ const T12={
   eraT:"Emergency Ready App (Ministry of the Interior and Safety)",eraD:"Free disaster alerts and shelter maps in 22 languages.",android:"Android",ios:"iPhone",
   route:"Directions",routeT:"Open transit directions in",kakaoM:"Kakao Map",naverM:"Naver Map",googleM:"Google Maps",
   wk:"≈{m} min walk",wfrom:"From your stay",walkMe:"From your location",walkStay:"From your stay",
-  layers:["Sights","Toilets","Wi-Fi","Safety","Food"],
+  layers:["Sights","Toilets","Wi-Fi","Safety","Food"],layers2:["Convenience stores","Supermarkets","Restaurants","Pharmacies","Hospitals & clinics","Public offices"],layMore:"More places",
+  laySrc:"Convenience stores, supermarkets, restaurants: Kakao Map place search. Pharmacies, hospitals, public offices: public data.",
   skT:"Show this to a Korean",skNote:"The main sentence is always in Korean.",skPick:"Choose a sentence",skSym:"Symptom",skIng:"Ingredient",
   listen:"Listen",stop:"Stop",sayKo:"Hear it in Korean",noVoice:"This device has no voice for this language.",
   todayT:"Good to know today",sumT:"Today at a glance",moreA:"More",sTrashT:"Garbage day today · {s}–{e}",sTrashN:"Next garbage day: {d}",sRain:"Rain from about {h}:00 → indoor places",sEv:"{n} Seongbuk event(s) today or tomorrow",sSos:"In an emergency, press SOS",dismiss:"Hide for today",
@@ -2822,7 +2839,8 @@ const T12={
   eraT:"Emergency Ready App（行政安全部）",eraD:"22种语言的免费灾害警报和避难所地图。",android:"安卓",ios:"iPhone",
   route:"路线",routeT:"用以下地图查看公共交通路线",kakaoM:"Kakao Map",naverM:"Naver 地图",googleM:"Google 地图",
   wk:"步行约{m}分",wfrom:"距住宿",walkMe:"从当前位置出发",walkStay:"从住处出发",
-  layers:["景点","洗手间","Wi-Fi","安全","美食"],
+  layers:["景点","洗手间","Wi-Fi","安全","美食"],layers2:["便利店","超市","餐厅","药店","医院","政府机关"],layMore:"更多地点",
+  laySrc:"便利店、超市、餐厅：Kakao 地图地点搜索。药店、医院、政府机关：公共数据。",
   skT:"给韩国人看",skNote:"主句始终用韩文显示。",skPick:"选择句子",skSym:"症状",skIng:"食材",
   listen:"朗读",stop:"停止",sayKo:"听韩语发音",noVoice:"此设备没有该语言的语音。",
   todayT:"今天须知",sumT:"今日一览",moreA:"更多",sTrashT:"今天是垃圾投放日 · {s}–{e}",sTrashN:"下次垃圾投放日：{d}",sRain:"约{h}点起有雨 → 室内景点",sEv:"今天或明天有{n}个城北活动",sSos:"紧急时请按 SOS",dismiss:"今天不再显示",
@@ -2857,7 +2875,8 @@ const T12={
   eraT:"Emergency Ready App（行政安全部）",eraD:"22言語で災害アラートと避難所マップを無料で。",android:"Android",ios:"iPhone",
   route:"道案内",routeT:"公共交通ルートを開くアプリ",kakaoM:"Kakao Map",naverM:"NAVER マップ",googleM:"Google マップ",
   wk:"徒歩約{m}分",wfrom:"宿から",walkMe:"現在地から",walkStay:"宿から",
-  layers:["観光","トイレ","Wi-Fi","安全","グルメ"],
+  layers:["観光","トイレ","Wi-Fi","安全","グルメ"],layers2:["コンビニ","スーパー","飲食店","薬局","病院","官公庁"],layMore:"ほかの場所",
+  laySrc:"コンビニ・スーパー・飲食店：カカオマップの場所検索。薬局・病院・官公庁：公共データ。",
   skT:"韓国の人に見せる",skNote:"メインの文はいつも韓国語です。",skPick:"文を選ぶ",skSym:"症状",skIng:"食材",
   listen:"読み上げ",stop:"停止",sayKo:"韓国語の発音を聞く",noVoice:"この端末にはこの言語の音声がありません。",
   todayT:"今日知っておきたいこと",sumT:"今日のまとめ",moreA:"その他",sTrashT:"今日はゴミの日 · {s}–{e}",sTrashN:"次のゴミの日：{d}",sRain:"{h}時ごろから雨 → 屋内スポット",sEv:"今日・明日の城北イベント {n}件",sSos:"緊急時は SOS",dismiss:"今日は表示しない",
@@ -2892,7 +2911,8 @@ const T12={
   eraT:"안전디딤돌 (Emergency Ready App · 행정안전부)",eraD:"22개 언어 재난 알림 · 대피소 지도, 무료.",android:"안드로이드",ios:"아이폰",
   route:"길찾기",routeT:"대중교통 길찾기를 열 지도",kakaoM:"카카오맵",naverM:"네이버 지도",googleM:"구글 지도",
   wk:"걸어서 약 {m}분",wfrom:"숙소에서",walkMe:"내 위치에서",walkStay:"숙소에서",
-  layers:["관광","화장실","와이파이","안전","음식"],
+  layers:["관광","화장실","와이파이","안전","음식"],layers2:["편의점","마트","음식점","약국","병원","관공서"],layMore:"다른 장소 더 보기",
+  laySrc:"편의점 · 마트 · 음식점: 카카오맵 장소 검색. 약국 · 병원 · 관공서: 공공데이터.",
   skT:"한국인에게 보여 주기",skNote:"큰 문장은 항상 한국어로 보여 줘요.",skPick:"문장 고르기",skSym:"증상",skIng:"재료",
   listen:"읽어 주기",stop:"멈추기",sayKo:"한국어 발음 듣기",noVoice:"이 기기에는 이 언어 음성이 없어요.",
   todayT:"오늘 꼭 알아야 할 것",sumT:"오늘 한눈에",moreA:"더 보기",sTrashT:"오늘 쓰레기 내놓는 날 · {s}~{e}",sTrashN:"다음 쓰레기 내놓는 날: {d}",sRain:"{h}시쯤부터 비 → 실내 관광지",sEv:"오늘 · 내일 성북 행사 {n}개",sSos:"급할 때는 SOS",dismiss:"오늘 그만 보기",
@@ -3262,12 +3282,36 @@ window.SP_CHAT_NEAR=async(topic,box)=>{
 
 // ---------- 지도 카테고리 칩 (관광 · 화장실 · 와이파이 · 안전 · 음식) ----------
 let LAYERS=new Set(lsGet("sp_layers",[])),layerObjs=[],LITEMS=[];
-const LCOLOR={sight:"#2F6B5C",toilet:"#2B6CB0",wifi:"#6B4FA0",safe:"#B8402F",food:"#9A6200"};
-const LICON={sight:"관",toilet:"WC",wifi:"W",safe:"!",food:"食"};
+const LCOLOR={sight:"#2F6B5C",toilet:"#2B6CB0",wifi:"#6B4FA0",safe:"#B8402F",food:"#9A6200",cs:"#00808A",mart:"#5E6E1A",rest:"#7B4B2A",pharm:"#A03A7A",hosp:"#2D3E8C",gov:"#55606E"};
+const LICON={sight:"관",toilet:"WC",wifi:"W",safe:"!",food:"食",cs:"24",mart:"M",rest:"R",pharm:"Rx",hosp:"+",gov:"i"};
+// 칩: 늘 보이는 5개 + 「···」 안 6개(2026-12-05, 네이버 지도처럼). 「···」에서 켠 칩은 줄에도 보인다
+const LKEYS=["sight","toilet","wifi","safe","food"],LMORE=["cs","mart","rest","pharm","hosp","gov"];
+const lname=k=>{const v=V(),i=LKEYS.indexOf(k);return i>=0?v.layers[i]:v.layers2[LMORE.indexOf(k)];};
+let LMOPEN=false;
 const licon=k=>k==="sight"?({en:"S",zh:"景",ja:"観",ko:"관",vi:"Đ"})[S.lang]:LICON[k];   // 관광 표시는 화면 언어 글자
-function renderChips(){const el=document.getElementById("mapchips");if(!el)return;const v=V();
-  el.innerHTML=["sight","toilet","wifi","safe","food"].map((k,i)=>`<button type="button" aria-pressed="${LAYERS.has(k)}" style="--c:${LCOLOR[k]}" onclick="toggleLayer('${k}')"><i>${licon(k)}</i>${esc(v.layers[i])}</button>`).join("");}
-function toggleLayer(k){LAYERS.has(k)?LAYERS.delete(k):LAYERS.add(k);lsSet("sp_layers",[...LAYERS]);renderChips();drawLayers();}
+function renderChips(){const el=document.getElementById("mapchips");if(!el)return;const v=V(),chip=k=>`<button type="button" aria-pressed="${LAYERS.has(k)}" style="--c:${LCOLOR[k]}" onclick="toggleLayer('${k}')"><i>${licon(k)}</i>${esc(lname(k))}</button>`;
+  el.innerHTML=[...LKEYS,...LMORE.filter(k=>LAYERS.has(k))].map(chip).join("")+`<button type="button" class="lmore" aria-expanded="${LMOPEN}" aria-controls="lmenu" aria-label="${esc(v.layMore)}" onclick="toggleLMenu()"><span aria-hidden="true">···</span></button>`;
+  let m=$id("lmenu");if(!m){m=document.createElement("div");m.id="lmenu";m.className="lmenu";el.after(m);}
+  m.hidden=!LMOPEN;if(LMOPEN){m.innerHTML=LMORE.map(chip).join("")+`<p class="lmenu-src">${esc(v.laySrc)}</p>`;m.style.top=(el.offsetTop+el.offsetHeight+6)+"px";}}
+function toggleLMenu(){LMOPEN=!LMOPEN;renderChips();if(LMOPEN){const b=$id("lmenu").querySelector("button");if(b)b.focus();}}
+document.addEventListener("click",e=>{if(LMOPEN&&!e.target.closest("#lmenu,.lmore")){LMOPEN=false;renderChips();}});
+document.addEventListener("keydown",e=>{if(LMOPEN&&e.key==="Escape"){LMOPEN=false;renderChips();const b=document.querySelector(".lmore");if(b)b.focus();}});
+function toggleLayer(k){LAYERS.has(k)?LAYERS.delete(k):LAYERS.add(k);if(!LAYERS.has(k))delete XL[k];lsSet("sp_layers",[...LAYERS]);renderChips();drawLayers();}
+// 「···」 칩 자료. 편의점 · 마트 · 음식점은 카카오 장소 검색을 그때그때 부름 — 화면 메모리에만 두고 저장하지 않음(카카오 로컬 API 정책), 칩을 끄면 지움.
+// 약국 · 병원 · 관공서는 우리가 이미 쓰는 공공데이터 (약국 · 병원은 「지금 운영 중」까지)
+const XL={},KCAT={cs:"CS2",mart:"MT1",rest:"FD6"};
+function loadXL(k){const key=S.stay,st=STAYS[S.stay];if(XL[k]&&XL[k].key===key)return;XL[k]={key,busy:true};
+  const done=rows=>{if(XL[k]&&XL[k].key===key){XL[k]={key,rows};drawLayers();}};
+  if(KCAT[k]){if(!ps){delete XL[k];return;}const out=[];
+    ps.categorySearch(KCAT[k],(r,s,pg)=>{if(s===kakao.maps.services.Status.OK){out.push(...r.map(p=>({name:p.place_name,addr:p.road_address_name||p.address_name,tel:p.phone,lat:+p.y,lng:+p.x,src:"Kakao Map"})));
+      if(pg&&pg.hasNextPage&&pg.current<3)return pg.nextPage();}done(out);},{location:KLL(st.lat,st.lng),radius:1000,sort:kakao.maps.services.SortBy.DISTANCE});}
+  else if(k==="pharm")apiGet("/api/safety?set=pharm").then(j=>done(j&&j.ok?j.rows:[]));
+  else if(k==="hosp"){loadOffices();until(()=>OFF.hosp&&!OFF.hosp.loading,8000).then(()=>done(OFF.hosp.rows||[]));}
+  else if(k==="gov"){loadOffices();loadLife();
+    until(()=>OFF.fire&&!OFF.fire.loading&&OFF.post&&!OFF.post.loading&&API.center&&!API.center.loading&&OFFX.some(x=>x.lat!=null),8000).then(()=>done([
+      ...OFFX.filter(x=>x.lat!=null&&x.k!=="tic").map(x=>({name:x.ko,addr:x.addr,tel:x.tel,lat:x.lat,lng:x.lng})),...(D?D.police:[]),
+      ...(API.center&&API.center.ok?API.center.rows.filter(x=>x["위도"]).map(x=>({name:x["주민센터명"],addr:x["주소"],tel:x["전화번호"],lat:+x["위도"],lng:+x["경도"]})):[]),
+      ...((OFF.fire&&OFF.fire.rows)||[]),...((OFF.post&&OFF.post.rows)||[])]));}}
 function drawLayers(){
   if(!map)return;layerObjs.forEach(o=>o.setMap(null));layerObjs=[];LITEMS=[];const st=STAYS[S.stay];
   const near=(arr,n,max)=>arr.filter(p=>p.lat).map(p=>({...p,d:km(st,p)})).filter(p=>p.d<=max).sort((a,b)=>a.d-b.d).slice(0,n);
@@ -3282,6 +3326,7 @@ function drawLayers(){
   if(LAYERS.has("safe")){if(D)D.police.filter(p=>p.lat).forEach(p=>add("safe",{name:p.name,addr:p.addr,lat:p.lat,lng:p.lng}));
     ["er","pharm","aed","shelter","quake"].forEach(k=>(SAFE[k]&&SAFE[k].rows||[]).forEach(r=>r.lat&&add("safe",{name:r.name,addr:r.addr,tel:r.tel,lat:r.lat,lng:r.lng})));
     if(!SAFE.done&&ps)loadSafety();}
+  LMORE.forEach(k=>{if(!LAYERS.has(k))return;loadXL(k);const x=XL[k];if(x&&x.rows)near(x.rows,45,k==="gov"?5:2).forEach(p=>add(k,{name:p.name,addr:p.addr||"",tel:p.tel||"",lat:p.lat,lng:p.lng,hours:p.hours,src:p.src}));});
 }
 function layerInfo(i){const p=LITEMS[i];if(!p)return;if(pcDot){pcDot.setMap(null);pcDot=null;}
   PC={custom:{...p,dm:km(ORIGIN(),p)*1000}};renderPlaceCard();}
@@ -3618,8 +3663,8 @@ function renderPlaceCard(){
   const el=document.getElementById("pcard"),v=T11[S.lang];if(!PC){el.hidden=true;return;}
   let h=`<button type="button" class="pc-x" onclick="closePlaceCard()" aria-label="${esc(v.close)}">×</button>`;
   if(PC.custom){const p=PC.custom,d=p.dm<1000?Math.round(p.dm)+" m":(p.dm/1000).toFixed(1)+" km";
-    el.innerHTML=h+`<div class="pc-it big"><div class="pc-h"><b>${showKo()?esc(p.name):withRoman(p.name)}</b><span class="chip">${esc(V().layers[["sight","toilet","wifi","safe","food"].indexOf(p.k)])}</span></div>
-      ${p.addr?`<small>${esc(p.addr)}</small>`:""}${p.note?`<small>${esc(trOpen(p.note))}</small>`:""}<small>${d} · ${esc(wkTxt(p.dm/1000))} ${esc(ME?V().fromMe:V().fromStay)}</small>${p.tel?`<small><a href="tel:${p.tel.replace(/[^0-9]/g,"")}">${esc(p.tel)}</a></small>`:""}
+    el.innerHTML=h+`<div class="pc-it big"><div class="pc-h"><b>${showKo()?esc(p.name):withRoman(p.name)}</b><span class="chip">${esc(lname(p.k))}</span></div>
+      ${p.addr?`<small>${esc(p.addr)}</small>`:""}${p.note?`<small>${esc(trOpen(p.note))}</small>`:""}${p.hours?(op=>`<small class="${op===true?"ok":op===false?"no":""}">${esc(op===true?V().openNow:op===false?V().closedNow:V().hoursUnk)}</small>`)(openState2(p.hours)):""}<small>${d} · ${esc(wkTxt(p.dm/1000))} ${esc(ME?V().fromMe:V().fromStay)}</small>${p.tel?`<small><a href="tel:${p.tel.replace(/[^0-9]/g,"")}">${esc(p.tel)}</a></small>`:""}
       <div class="pc-act"><button type="button" onclick="pcRoute(${p.lat},${p.lng},'${esc(p.name).replace(/'/g,"")}')">${esc(T4[S.lang].walkDir)}</button>${routeBtn(p.name,p.lat,p.lng)}${skBtn({place:p.name,addr:p.addr||""})}${rvBtn(p.lat,p.lng,p.name)}</div></div>`;el.hidden=false;return;}
   if(PC.loading)h+=`<p class="note">${esc(v.loading)}</p>`;
   else{
