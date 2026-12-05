@@ -469,7 +469,7 @@ Rules:
 - Documents titled "서울시 한양도성 관심지점정보(영문)" must NOT be translated, summarized or restated in any way. If you use one, write only one short sentence such as "Here is the official description of <place>." and put the exact place titles (the 제목 column) in "hanyang". The server adds the original text.
 - When you name the stay's neighborhood (dong), copy STAY.dong exactly, character for character. Never translate, romanize or change it. If STAY.dong is empty, do not name the dong.
 - Never refer to the documents themselves in the answer (no "Document 1", "[2]", "the documents say", "according to the data"). Just state the facts directly; the app shows the source names under your answer.
-{NEAR_RULE if near else ""}- Write the answer in {LANG_NAME[lang]}, plain and short (at most about 6 sentences). No markdown tables.
+{NEAR_RULE if near else ""}{NEAR_NOHOURS if near in ("cs", "mart", "rest") else ""}- Write the answer in {LANG_NAME[lang]}, plain and short (at most about 6 sentences). No markdown tables.
 {_persona_block()}
 
 STAY: {json.dumps(stay_ai, ensure_ascii=False) if stay_ai is not None else "null"}
@@ -486,13 +486,15 @@ Return JSON only: {{"answer": "...", "used_docs": [numbers of documents you actu
     return _ask_json(prompt, SONNET)   # 긴 문서 조각을 읽고 근거 · 모름 규칙을 지켜야 해서 Sonnet
 
 
-NEAR_RULE = ("- The app shows a list of the nearest such places (name, distance, open now, source) right under your answer. "
+NEAR_RULE = ("- The app shows a list of the nearest such places (name, distance, source) right under your answer. "
              "If the documents do not list them, do not say you have no information: say in one sentence to check the list below, "
              "and add any useful facts from the documents. Never write place names, distances or hours that are not in the documents. "
              "Do not offer places from a document about something else as if they were the asked kind of place "
              "(e.g. garbage-bag sellers are not a list of convenience stores).\n")
 
 
+# 편의점 · 마트 · 음식점 목록(카카오 장소 검색)에는 영업 여부가 없다 — AI 가 「영업 중인지도 나와요」라고 하지 않게 (2026-12-05)
+NEAR_NOHOURS = "- That list shows only name, distance and source. It does NOT show opening hours or whether a place is open now; never say it does.\n"
 NEAR_SEE = {k: {"en": f"Here are the nearest {v[0]}. Please check the list below.",
                  "zh": f"下面是最近的{v[1]}，请查看下方列表。",
                  "ja": f"近くの{v[2]}は下の一覧をご覧ください。",
