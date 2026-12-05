@@ -725,6 +725,8 @@ a.logo:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
   margin-right:calc(-1*(var(--cell) - var(--gap) - 1ch)/2)}
 .home-go{flex:1 1 96px;height:56px;padding:0 20px;border:0;border-radius:999px;background:var(--celadon);color:#fff;font-weight:600;font-size:16px}
 .home-msg{margin:12px 0 0;font-size:14.5px;color:var(--giwa)}
+.home-keep{flex-basis:100%;display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--giwa);cursor:pointer}
+.home-keep input{width:20px;height:20px;margin:0;accent-color:var(--celadon)}
 .home-msg:empty{display:none}
 .home-out{display:inline-block;margin:3px 4px 0 0;font-size:13px;font-weight:400;color:var(--giwa-2);border:1px solid var(--stone);border-radius:4px;padding:0 5px;white-space:nowrap}
 .home-ban{position:relative;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--stone);border-left:4px solid var(--giwa);color:var(--giwa);font-size:14.5px;line-height:1.55}
@@ -1059,6 +1061,7 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
       <form class="home-form" id="hForm" novalidate>
         <input class="home-code" id="hCode" maxlength="6" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
         <button type="submit" class="home-go" id="hGo"></button>
+        <label class="home-keep"><input type="checkbox" id="hKeep"> <span id="hKeepL"></span></label>
       </form>
       <p class="home-msg" id="hMsg" role="status" aria-live="polite"></p>
       <button type="button" class="home-note-link" id="hNoteBtn" aria-haspopup="dialog" onclick="noteOpen()"></button>
@@ -1461,25 +1464,25 @@ const T4={
 function walkUrl(name,lat,lng){const st=STAYS[S.stay],from=STAYS[S.stay].info?st.name.ko:"성북구청";
   return "https://map.kakao.com/link/by/walk/"+encodeURIComponent(from)+","+st.lat+","+st.lng+"/"+encodeURIComponent(name)+","+lat+","+lng;}
 const T6={
- en:{gT:"Nearest subway station to your stay",bT:"Nearest bus stops to your stay",bTg:"Nearest bus stops to Seongbuk-gu Office",bArs:"Stop no. {n}",bRt:"Buses",bLoad:"Loading bus stops…",bFail:"Couldn't load bus stops right now.",bHint:"Search the 5-digit stop number in Kakao Map or Naver Map to see when the next bus comes.",bSrc:"Source: Seoul bus stop information service (data.go.kr)",gTg:"Nearest subway station to Seongbuk-gu Office",gTap:"Tap your card when you get on AND off the bus — transfers are then discounted.",
+ en:{gT:"Nearest subway station to your stay",bT:"Nearest bus stops to your stay",bTg:"Nearest bus stops to Seongbuk-gu Office",bArs:"Stop no. {n}",bRt:"Buses",bLoad:"Loading bus stops…",bFail:"Couldn't load bus stops right now.",bNone:"No bus stop within 600 m.",bHint:"Search the 5-digit stop number in Kakao Map or Naver Map to see when the next bus comes.",bSrc:"Source: Seoul bus stop information service (data.go.kr)",gTg:"Nearest subway station to Seongbuk-gu Office",gTap:"Tap your card when you get on AND off the bus — transfers are then discounted.",
   pWhere:"Buy the card (₩3,000) at the new ticket machines in Line 1–8 stations, or at convenience stores near Line 9, Ui-Sinseol and Sillim Line stations. Recharge at kiosks inside stations.",
   pCard:"From 17 Mar 2026, the new ticket machines at 273 stations on Lines 1–8 accept Visa · Mastercard and Kakao Pay · Naver Pay (about 3.7% fee).",
   pNot:"Covered: subways within Seoul (incl. Gimpo Airport Station; you can get OFF at Incheon Airport T1/T2) and Seoul city, village, night and circular buses. Not covered: Sinbundang Line, GTX, stations outside Seoul, express and airport buses, buses from other regions.",
   pPrice:"Valid from the first train (4 AM) on the day you charge it until the last train of the last day. No advance charging.",pReg:"Register your card on the Tmoney Card & Pay website (QR code on the back) — without it, no refund. Refund = charged − used − ₩500. Foreigners without a Korean bank account can get a refund at the Tmoney headquarters.",pDisc:"Pass holders get discounts: Seoul Botanic Park 50%, Seoul Grand Park 50%, Seoul Namsan & Donhwamun Traditional Theaters 20–30%, The Painters 30%.",pAsk:"Questions: 120 (Dasan Call Center) · 1644-0088 (Tmoney Customer Center)",pSrc:"Source: Seoul Metropolitan Government, Climate Card (world.seoul.go.kr) · press release 2026-03-16",
   myAddr:"My stay address (show to a taxi driver)"},
- zh:{gT:"离住宿最近的地铁站",bT:"离住宿最近的公交站",bTg:"离城北区厅最近的公交站",bArs:"站牌号 {n}",bRt:"经过的公交",bLoad:"正在加载公交站…",bFail:"暂时无法加载公交站。",bHint:"在 Kakao 地图或 Naver 地图搜索5位站牌号，可以查看下一班车什么时候来。",bSrc:"出处：首尔特别市公交站信息查询服务（公共数据门户）",gTg:"离城北区厅最近的地铁站",gTap:"乘坐公交车时，上车和下车都要刷卡，这样换乘才有优惠。",
+ zh:{gT:"离住宿最近的地铁站",bT:"离住宿最近的公交站",bTg:"离城北区厅最近的公交站",bArs:"站牌号 {n}",bRt:"经过的公交",bLoad:"正在加载公交站…",bFail:"暂时无法加载公交站。",bNone:"600米内没有公交站。",bHint:"在 Kakao 地图或 Naver 地图搜索5位站牌号，可以查看下一班车什么时候来。",bSrc:"出处：首尔特别市公交站信息查询服务（公共数据门户）",gTg:"离城北区厅最近的地铁站",gTap:"乘坐公交车时，上车和下车都要刷卡，这样换乘才有优惠。",
   pWhere:"卡（₩3,000）可在1~8号线车站的新型售票机购买，或在9号线、牛耳新设线、新林线车站附近的便利店购买。在站内充值机充值。",
   pCard:"自2026年3月17日起，1~8号线273个车站的新型售票机可使用 Visa · Mastercard 及 Kakao Pay · Naver Pay（约3.7%手续费）。",
   pNot:"可用：首尔市内地铁（含金浦机场站；仁川机场T1/T2只能下车）、首尔市内 · 村 · 夜间 · 循环公交。不可用：新盆唐线、GTX、首尔以外车站、快线和机场巴士、外地公交。",
   pPrice:"从充值当天首班车（凌晨4点）起，到最后一天末班车为止。不能提前充值。",pReg:"请在 Tmoney Card & Pay 网站登记卡片（卡背面有二维码），否则不能退款。退款 = 充值金额 − 已用金额 − ₩500。没有韩国银行账户的外国人可到 Tmoney 总部退款。",pDisc:"持卡优惠：首尔植物园 50%、首尔大公园 50%、首尔南山 · 敦化门国乐堂 20–30%、The Painters 30%。",pAsk:"咨询：120（茶山呼叫中心）· 1644-0088（Tmoney 客服）",pSrc:"来源：首尔特别市「Climate Card」· 2026-03-16 新闻稿",
   myAddr:"我的住宿地址（给出租车司机看）"},
- ja:{gT:"宿泊先から最寄りの地下鉄駅",bT:"宿泊先から最寄りのバス停",bTg:"城北区庁から最寄りのバス停",bArs:"停留所番号 {n}",bRt:"通るバス",bLoad:"バス停を読み込み中…",bFail:"いまはバス停を読み込めません。",bHint:"カカオマップやNAVER地図で5桁の停留所番号を検索すると、次のバスがいつ来るか分かります。",bSrc:"出典：ソウル特別市 停留所情報照会サービス（公共データポータル）",gTg:"城北区庁から最寄りの地下鉄駅",gTap:"バスは乗るときと降りるときの両方でカードをタッチすると、乗り換えが割引になります。",
+ ja:{gT:"宿泊先から最寄りの地下鉄駅",bT:"宿泊先から最寄りのバス停",bTg:"城北区庁から最寄りのバス停",bArs:"停留所番号 {n}",bRt:"通るバス",bLoad:"バス停を読み込み中…",bFail:"いまはバス停を読み込めません。",bNone:"600m以内にバス停がありません。",bHint:"カカオマップやNAVER地図で5桁の停留所番号を検索すると、次のバスがいつ来るか分かります。",bSrc:"出典：ソウル特別市 停留所情報照会サービス（公共データポータル）",gTg:"城北区庁から最寄りの地下鉄駅",gTap:"バスは乗るときと降りるときの両方でカードをタッチすると、乗り換えが割引になります。",
   pWhere:"カード（₩3,000）は1～8号線の駅の新しい券売機、または9号線・牛耳新設線・新林線の駅近くのコンビニで。チャージは駅のチャージ機で。",
   pCard:"2026年3月17日から、1～8号線273駅の新しい券売機で Visa・Mastercard、Kakao Pay・Naver Pay が使えます（手数料 約3.7%）。",
   pNot:"使える：ソウル市内の地下鉄（金浦空港駅を含む。仁川空港T1/T2は降車のみ）、ソウルの市内・マウル・深夜・循環バス。使えない：新盆唐線、GTX、ソウル市外の駅、急行・空港バス、他地域のバス。",
   pPrice:"チャージした日の始発（午前4時）から最終日の終電まで。事前チャージはできません。",pReg:"Tmoney Card & Pay サイトでカード登録を（裏面のQRコード）。登録しないと払い戻しできません。払い戻し＝チャージ額−利用額−₩500。韓国の銀行口座がない外国人は Tmoney 本社で払い戻し。",pDisc:"パス所持者の割引：ソウル植物園 50%、ソウル大公園 50%、ソウル南山・敦化門国楽堂 20–30%、The Painters 30%。",pAsk:"問い合わせ：120（茶山コールセンター）· 1644-0088（Tmoney カスタマーセンター）",pSrc:"出典：ソウル特別市「Climate Card」· 2026-03-16 報道資料",
   myAddr:"宿泊先の住所（タクシーの運転手に見せる）"},
- ko:{gT:"숙소에서 가까운 지하철역",bT:"숙소에서 가까운 버스 정류장",bTg:"구청에서 가까운 버스 정류장",bArs:"정류소 번호 {n}",bRt:"지나는 버스",bLoad:"버스 정류장을 불러오는 중…",bFail:"지금은 버스 정류장을 불러오지 못했어요.",bHint:"카카오맵 · 네이버 지도에서 정류소 번호 5자리를 검색하면 다음 버스가 언제 오는지 볼 수 있어요.",bSrc:"출처: 서울특별시 정류소정보조회 서비스 (공공데이터포털)",gTg:"구청에서 가까운 지하철역",gTap:"버스는 탈 때와 내릴 때 모두 카드를 대야 환승 할인이 돼요.",
+ ko:{gT:"숙소에서 가까운 지하철역",bT:"숙소에서 가까운 버스 정류장",bTg:"구청에서 가까운 버스 정류장",bArs:"정류소 번호 {n}",bRt:"지나는 버스",bLoad:"버스 정류장을 불러오는 중…",bFail:"지금은 버스 정류장을 불러오지 못했어요.",bNone:"600m 안에 버스 정류장이 없어요.",bHint:"카카오맵 · 네이버 지도에서 정류소 번호 5자리를 검색하면 다음 버스가 언제 오는지 볼 수 있어요.",bSrc:"출처: 서울특별시 정류소정보조회 서비스 (공공데이터포털)",gTg:"구청에서 가까운 지하철역",gTap:"버스는 탈 때와 내릴 때 모두 카드를 대야 환승 할인이 돼요.",
   pWhere:"카드(3,000원)는 1~8호선 역 새 발매기나, 9호선 · 우이신설선 · 신림선 역 근처 편의점에서 사요. 충전은 역 안 충전기에서.",
   pCard:"2026년 3월 17일부터 1~8호선 273개 역 새 발매기에서 해외 비자 · 마스터카드, 카카오페이 · 네이버페이로 살 수 있어요 (이용료 약 3.7%).",
   pNot:"되는 곳: 서울 안 지하철(김포공항역 포함, 인천공항 1·2터미널은 내리기만) · 서울 시내 · 마을 · 심야 · 순환버스. 안 되는 곳: 신분당선, GTX, 서울 밖 역, 광역 · 공항버스, 다른 지역 버스.",
@@ -1688,7 +1691,7 @@ function lockerHtml(){const w=T17[S.lang];
 let BUS=null;
 function busHtml(){const w=T6[S.lang],st=STAYS[S.stay],key=S.stay;
   if(!BUS||BUS.key!==key){BUS={key,busy:true};apiGet(`/api/busstops?lat=${(+st.lat).toFixed(4)}&lng=${(+st.lng).toFixed(4)}`).then(j=>{if(BUS.key!==key)return;BUS=j&&j.ok?{key,rows:j.rows}:{key,fail:true};if(S.tab===6&&!S.home)renderList();});}
-  const body=BUS.busy?`<p class="note">${esc(w.bLoad)}</p>`:BUS.fail||!BUS.rows.length?`<p class="note">${esc(w.bFail)}</p>`
+  const body=BUS.busy?`<p class="note">${esc(w.bLoad)}</p>`:BUS.fail?`<p class="note">${esc(w.bFail)}</p>`:!BUS.rows.length?`<p class="note">${esc(w.bNone)}</p>`   // 서버가 600m 까지 넓혀 찾음
     :BUS.rows.map(p=>`<h4 class="stn-h">${withRoman(p.name)} <small>· ${esc(w.bArs.replace("{n}",p.ars))}${p.lat?" · "+esc(T4[S.lang].walk.replace("{m}",walkMin(km(st,p)))):""}</small></h4>`
       +(p.routes.length?`<p>${esc(w.bRt)} · <span class="num">${p.routes.map(esc).join(" · ")}</span></p>`:"")+(p.lat?`<div class="hrs" style="margin:0 0 8px">${walkLink(p.name,p.lat,p.lng)}</div>`:"")).join("")+`<p class="note">${esc(w.bHint)}</p>`;
   return `<div class="blk"><h3>${esc(S.stay==="G"||S.home?w.bTg:w.bT)}</h3>${body}<p class="srcl">${esc(w.bSrc)}</p></div>`;}
@@ -2295,12 +2298,15 @@ function addRegistered(code,s){
 try{const sv=localStorage.getItem("sp_lang");if(sv&&T[sv])S.lang=sv;}catch(e){}   // 지난번에 고른 언어
 if(qs.get("lang")&&T[qs.get("lang")])S.lang=qs.get("lang");
 // 챗봇(chat.js)에 넘길 {lang, stay} — stay 는 docs/팀작업지시/A_챗봇.md 4절 모양. 구청 기준(G)이면 null
-window.SP_CHAT_CONTEXT=()=>{const st=STAYS[S.stay],i=st.info;if(S.home||!i)return{lang:S.lang,stay:null};
+// 챗봇의 숙소: 숙소 화면이면 그 숙소, 홈이면 이 기기에 기억된 숙소(2026-12-05 사용자 결정 — 「이 기기에 저장하기」와 함께), 없으면 null(구청 기준)
+function chatKey(){if(!S.home)return S.stay!=="G"&&STAYS[S.stay]&&STAYS[S.stay].info?S.stay:null;
+  const k=MY?DEMO_CODES[MY.code]||MY.code:"";return k&&STAYS[k]&&STAYS[k].info?k:null;}
+window.SP_CHAT_CONTEXT=()=>{const k=chatKey();if(!k)return{lang:S.lang,stay:null};const st=STAYS[k],i=st.info;
   if(st.reg)return{lang:S.lang,stay:st.reg};   // 승인 숙소는 이미 같은 모양
-  const x=STAYX[S.stay],L=["en","zh","ja","ko","vi"],by=f=>Object.fromEntries(L.map(l=>[l,f(l)]));
+  const x=STAYX[k],L=["en","zh","ja","ko","vi"],by=f=>Object.fromEntries(L.map(l=>[l,f(l)]));
   const rules=x?[by(l=>T7[l].quiet+" "+x.quiet),by(l=>T7[l].noSmoke),...x.rules.map(r=>r[1])]:[];
   const notes=by(l=>x?[...x.high.map(([,a,b])=>(a?a[l]+": ":"")+b[l]),...x.safe.map(s=>s[1][l])].join(" / "):"");
-  return{lang:S.lang,stay:{kind:S.stay==="B"?"hanok":"guesthouse",name:st.name,dong:(DONG[S.stay]||{}).ko||"",addrKo:i.addrKo,addrEn:i.addrEn,
+  return{lang:S.lang,stay:{kind:k==="B"?"hanok":"guesthouse",name:st.name,dong:(DONG[k]||{}).ko||"",addrKo:i.addrKo,addrEn:i.addrEn,
     checkIn:i.checkIn,checkOut:i.checkOut,tel:i.tel,email:"",wifi:i.wifi,wifiPw:i.wifiPw,amen:x?x.amen:[],rules,notes,sample:true}};};
 document.getElementById("app").classList.add("nodemo");   // 시연판은 관리자 모드에서만 (☰ → 관리자 모드)
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -3231,24 +3237,65 @@ function fmtD(d){return d==null?"":`${d<1?Math.round(d*1000)+" m":d.toFixed(1)+"
 
 // ---------- 챗봇 가까운 곳 목록 카드 (2026-12-04 강사 피드백 「밤에 문 연 약국을 물으면 모른다고 함」) ----------
 // 서버(_chat.py near_topic)는 질문 주제만 알려 주고, 목록은 이 화면이 SOS · 관공서 · 생활 탭과 같은 공공데이터로 그린다.
-// AI 는 이 목록을 보지도 바꾸지도 않는다. 거리 기준은 늘 숙소(홈 · 숙소 없음은 성북구청) — 이용자 위치는 쓰지 않는다
+// AI 는 이 목록을 보지도 바꾸지도 않는다. 거리 기준은 늘 숙소(홈 · 숙소 없음은 성북구청, 버스 · 지하철역은 아래 chatTrans) — 이용자 위치는 쓰지 않는다
 const T19={
  en:{near3:"Closest 3, measured from your stay",nearGu:"Closest 3, measured from Seongbuk-gu Office",fromGu:"from Seongbuk-gu Office",got:"data fetched {t}",more:"See more",
-   embHint:"Search by country name in the {t} tab.",evNone:"No events are listed for this week.",fail:"Couldn't load the list right now."},
+   embHint:"Search by country name in the {t} tab.",evNone:"No events are listed for this week.",fail:"Couldn't load the list right now.",
+   stnT:"Nearest subway stations",busT:"Nearest bus stops",tabStay:"From your stay",tabPlace:"Another place",placeQ:"Near which place? Type a place name in Seoul.",placePh:"e.g. 경복궁, 명동역",find:"Search",pick:"Which one?",notFound:"Couldn't find that place. Try another name (Korean names work best).",outSeoul:"Only places in Seoul are supported.",searchFail:"Couldn't search places right now.",stnP:"Near {p}",noTime:"No first and last train data for this line.",stnFail:"Couldn't load stations right now.",stnSrc:"Source: Seoul Open Data Plaza station master and Seoul Metro first and last trains"},
  zh:{near3:"离住宿最近的3处",nearGu:"离城北区厅最近的3处",fromGu:"距城北区厅",got:"{t} 获取的数据",more:"查看更多",
-   embHint:"请在「{t}」标签中按国家名称查找。",evNone:"本周没有登记的活动。",fail:"现在无法加载列表。"},
+   embHint:"请在「{t}」标签中按国家名称查找。",evNone:"本周没有登记的活动。",fail:"现在无法加载列表。",
+   stnT:"最近的地铁站",busT:"最近的公交车站",tabStay:"以住宿为准",tabPlace:"其他地点",placeQ:"想查哪里附近？请输入首尔市内的地点名称。",placePh:"例：경복궁、명동역",find:"查找",pick:"是哪一个？",notFound:"找不到这个地点。请换个名称试试（韩文名称最准确）。",outSeoul:"只支持首尔市内的地点。",searchFail:"现在无法查找地点。",stnP:"{p}附近",noTime:"此线路没有首末班车资料。",stnFail:"现在无法加载车站。",stnSrc:"出处：首尔开放数据广场 车站信息 · 首尔交通公社首末班车"},
  ja:{near3:"宿泊先から近い3か所",nearGu:"城北区庁から近い3か所",fromGu:"城北区庁から",got:"{t} 取得のデータ",more:"もっと見る",
-   embHint:"「{t}」タブで国名から探せます。",evNone:"今週の行事は掲載されていません。",fail:"今は一覧を読み込めませんでした。"},
+   embHint:"「{t}」タブで国名から探せます。",evNone:"今週の行事は掲載されていません。",fail:"今は一覧を読み込めませんでした。",
+   stnT:"近くの地下鉄駅",busT:"近くのバス停",tabStay:"宿泊先から",tabPlace:"ほかの場所",placeQ:"どこの近くを探しますか？ソウル市内の場所の名前を入れてください。",placePh:"例：경복궁、명동역",find:"探す",pick:"どちらですか？",notFound:"その場所が見つかりませんでした。別の名前で探してください（韓国語の名前がいちばん確実です）。",outSeoul:"ソウル市内の場所のみ対応しています。",searchFail:"いまは場所を探せません。",stnP:"{p}の近く",noTime:"この路線は始発・終電の資料がありません。",stnFail:"いまは駅を読み込めません。",stnSrc:"出典：ソウル開放データ広場 駅情報・ソウル交通公社 始発・終電"},
  ko:{near3:"숙소에서 가까운 3곳",nearGu:"성북구청에서 가까운 3곳",fromGu:"구청에서",got:"{t} 받은 자료",more:"더 보기",
-   embHint:"「{t}」 탭에서 나라 이름으로 찾아보세요.",evNone:"이번 주에 실린 행사가 없어요.",fail:"지금은 목록을 불러오지 못했어요."}};
+   embHint:"「{t}」 탭에서 나라 이름으로 찾아보세요.",evNone:"이번 주에 실린 행사가 없어요.",fail:"지금은 목록을 불러오지 못했어요.",
+   stnT:"가까운 지하철역",busT:"가까운 버스 정류장",tabStay:"숙소 기준",tabPlace:"다른 장소",placeQ:"어디에서 가까운 곳을 찾을까요? 서울 안 장소 이름을 넣어 주세요.",placePh:"예: 경복궁, 명동역",find:"찾기",pick:"어느 곳인가요?",notFound:"그 장소를 찾지 못했어요. 다른 이름으로 찾아보세요.",outSeoul:"서울 안의 장소만 알려 드려요.",searchFail:"지금은 장소를 찾지 못했어요.",stnP:"{p} 근처",noTime:"이 노선은 첫차 · 막차 자료가 없어요.",stnFail:"지금은 역을 불러오지 못했어요.",stnSrc:"출처: 서울 열린데이터광장 역사마스터 · 서울교통공사 첫차 · 막차"}};
 const until=(f,ms)=>new Promise(r=>{const t0=Date.now(),k=()=>f()||Date.now()-t0>ms?r():setTimeout(k,150);k();});
 // 좌표 없는 줄(소방 · 우체국 · 경찰 · 옮겨 적은 기관)을 카카오 주소 검색으로 채움 — offGeo 와 같은 주소 자르기
 function geoRows(rows){if(!window.kakao||!kakao.maps||!kakao.maps.services)return Promise.resolve();
   const gc=new kakao.maps.services.Geocoder(),OK=kakao.maps.services.Status.OK;
   return Promise.all(rows.filter(p=>p.lat==null&&p.addr).map(p=>new Promise(res=>{const m=p.addr.match(/^.*?(?:로|길)\s?\d+(?:-\d+)?(?=[\s,(]|$)/);
     gc.addressSearch(m?m[0]:p.addr,(r,s)=>{if(s===OK&&r[0]){p.lat=+r[0].y;p.lng=+r[0].x;}res();});})));}
+// 버스 정류장 · 가까운 지하철역 (2026-12-05): 숙소 코드가 있으면 [숙소 기준 | 다른 장소], 없으면 장소 이름으로만. 이용자 위치는 쓰지 않는다.
+// 장소는 카카오 장소 검색(저장 안 함)으로 찾고 주소가 「서울」인 곳만. 서버로 가는 건 숙소 · 고른 장소의 좌표뿐
+function chatTrans(topic,box){const x=T19[S.lang],ck=chatKey(),hasStay=!!ck;
+  box.innerHTML=`<b class="chat-near-h">${esc(topic==="bus"?x.busT:x.stnT)}</b>`+(hasStay?`<div class="chat-near-tabs" role="group"><button type="button" data-m="stay">${esc(x.tabStay)}</button><button type="button" data-m="place">${esc(x.tabPlace)}</button></div>`:"")+`<div class="chat-near-body"></div>`;
+  const body=box.querySelector(".chat-near-body"),bs=box.querySelectorAll(".chat-near-tabs button");
+  const show=m=>{bs.forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));return m==="stay"?transList(topic,body,STAYS[ck],""):placeForm(topic,body);};
+  bs.forEach(b=>b.onclick=()=>show(b.dataset.m));
+  return show(hasStay?"stay":"place");}
+function placeForm(topic,body){const x=T19[S.lang];
+  body.innerHTML=`<form class="chat-near-form"><label>${esc(x.placeQ)}<input type="text" maxlength="40" placeholder="${esc(x.placePh)}" autocomplete="off"></label><button type="submit">${esc(x.find)}</button></form><div class="chat-near-res" aria-live="polite"></div>`;
+  const f=body.querySelector("form"),res=body.querySelector(".chat-near-res"),say=t=>{res.innerHTML=`<p>${esc(t)}</p>`;res.scrollIntoView({block:"nearest"});};
+  f.onsubmit=async e=>{e.preventDefault();const q=f.querySelector("input").value.trim();if(!q)return;
+    say(V().loading);await until(()=>ps,5000);if(!ps)return say(x.searchFail);
+    ps.keywordSearch(q,(d,st)=>{const ST=kakao.maps.services.Status;if(st===ST.ERROR)return say(x.searchFail);
+      const all=st===ST.OK?d:[],seoul=all.filter(p=>/^서울/.test(p.address_name||"")).slice(0,3);
+      if(!all.length)return say(x.notFound);if(!seoul.length)return say(x.outSeoul);
+      const pick=p=>transList(topic,res,{lat:+p.y,lng:+p.x},p.place_name);
+      if(seoul.length===1)return pick(seoul[0]);
+      res.innerHTML=`<p>${esc(x.pick)}</p>`+seoul.map((p,i)=>`<button type="button" class="chat-near-pick" data-i="${i}"><b>${withRoman(p.place_name)}</b><small>${esc(p.road_address_name||p.address_name)}</small></button>`).join("");
+      res.querySelectorAll(".chat-near-pick").forEach(b=>b.onclick=()=>pick(seoul[+b.dataset.i]));res.scrollIntoView({block:"nearest"});},{size:15});};}
+const dirName=k=>{const t=trName(k);return t!==k||showKo()?t:roman(k);};
+const lineName=l=>{const m=/^(\d)호선$/.exec(l);return m?T17[S.lang].lkLine.replace("{n}",m[1]):showKo()?l:roman(l);};
+async function transList(topic,el,o,pn){const x=T19[S.lang],w=T6[S.lang],t=TTR[S.lang],from=pn?"":" "+esc(V().fromStay);   // 고른 장소는 머리 줄에만 이름
+  el.innerHTML=`<p>${esc(V().loading)}</p>`;
+  const q=`lat=${(+o.lat).toFixed(4)}&lng=${(+o.lng).toFixed(4)}`,sub=pn?`<small>${esc(x.stnP).replace("{p}",withRoman(pn))}</small>`:"";
+  const go=pn||S.home?"":`<button type="button" class="chat-near-go" onclick="if(window.SP_CHAT_CLOSE)SP_CHAT_CLOSE();setTab(6)">${esc(x.more+(TABLAB[6]?" · "+TABLAB[6]:""))}</button>`;
+  if(topic==="bus"){const j=await apiGet("/api/busstops?"+q);
+    el.innerHTML=sub+(!j||!j.ok?`<p>${esc(w.bFail)}</p>`:!j.rows.length?`<p>${esc(w.bNone)}</p>`
+      :j.rows.slice().sort((a,b)=>(a.lat?km(o,a):9)-(b.lat?km(o,b):9)).map(p=>`<div class="chat-near-it"><b>${withRoman(p.name)}</b><small>${esc(w.bArs.replace("{n}",p.ars))}${p.lat?" · "+fmtD(km(o,p))+from:""}</small>${p.routes.length?`<small>${esc(w.bRt)} · <span class="num">${p.routes.map(esc).join(" · ")}</span></small>`:""}</div>`).join("")
+        +`<small>${esc(w.bHint)}</small><small class="chat-near-src">${esc(w.bSrc)}</small>`)+go;}
+  else{const j=await apiGet("/api/stations?"+q),dw=trDow();
+    el.innerHTML=sub+(!j||!j.ok||!j.rows.length?`<p>${esc(x.stnFail)}</p>`
+      :j.rows.map(r=>{const tt=r.t&&r.t[dw];return `<div class="chat-near-it"><b>${withRoman(r.name)} · ${esc(lineName(r.line))}</b><small>${fmtD(r.km)}${from}</small>`
+        +(tt&&tt.length?`<small>${esc(t.trT.replace("{d}",t["dw"+dw]))}</small>`+tt.map(d=>`<small>${esc(t.trDir.replace("{s}",dirName(d.dir)))} · ${esc(t.trFirst)} <span class="num">${esc(d.first)}</span> · ${esc(t.trLast)} <span class="num">${esc(d.last)}</span>${d.lastTo&&d.lastTo!==d.dir?` (${esc(t.trTo.replace("{s}",dirName(d.lastTo)))})`:""}</small>`).join(""):`<small>${esc(x.noTime)}</small>`)+`</div>`;}).join("")
+        +`<small>${esc(t.trNote)}</small><small class="chat-near-src">${esc(x.stnSrc)}</small>`)+go;}
+  el.scrollIntoView({block:"nearest"});}
 window.SP_CHAT_NEAR=async(topic,box)=>{
-  const v=V(),w=T16[S.lang],x=T19[S.lang],gu=S.home||S.stay==="G"||!STAYS[S.stay],o=gu?STAYS.G:STAYS[S.stay],from=gu?x.fromGu:v.fromStay;
+  if(topic==="bus"||topic==="subway")return chatTrans(topic,box);
+  const v=V(),w=T16[S.lang],x=T19[S.lang],ck=chatKey(),gu=!ck,o=gu?STAYS.G:STAYS[ck],from=gu?x.fromGu:v.fromStay;
   const title={er:v.er,pharm:v.pharm,aed:v.aed,shelter:v.shelter,quake:v.quake,hosp:w.hosp,police:w.police,fire:w.fire,post:w.post,emb:w.emb,imm:w.imm,mwc:w.mwc,tic:w.tour,
     toilet:T3[S.lang].toiletT,wifi:T3[S.lang].wifiT,locker:T17[S.lang].lkT,events:T13[S.lang].rows.events}[topic];
   if(!title){box.remove();return;}
@@ -3899,7 +3946,7 @@ const T13={
   privT:"About & privacy",footP:"A university capstone prototype. Not an official service of the Seongbuk-gu Office.",fa1:"About SafePass",fa2:"Privacy",fa3:"Terms of use",
   helpT:"Contact",h1330:"Korea Travel Hotline (24 h, English · 中文 · 日本語)",h120:"Dasan Call Center (Seoul city info)",hTeam:"About this service",
   heroT:["A safe day in ","Seongbuk",""],heroS:"Weather, events, getting around and emergency help near your stay, all in one place.",
-  findT:"Find my stay",findS:"Enter the 6-character stay code from your booking message.",code:"6-character stay code",find:"Find",
+  findT:"Find my stay",findS:"Enter the 6-character stay code from your booking message.",code:"6-character stay code",find:"Find",keep:"Save on this device (leave unchecked on a shared computer)",
   finding:"Looking it up…",notFound:"No stay found for this code. Check the code and try again.",oldCode:"This stay code has ended. If you're staying again, ask your host for a new code.",qrBad:"We couldn't find the stay for this QR code. Enter your stay code below, or ask your host.",qrOld:"This QR code was for a stay that has ended. If you're staying again, ask your host for a new one.",short:"Enter all 6 characters.",
   rows:{today:"Today in Seongbuk",spots:"Places to visit",events:"Events and festivals this week",food:"Flavors of Seongbuk",move:"Getting around",life:"Living and safety"},
   all:"See all",prev:"Previous",next:"Next",close:"Close",loading:"Loading…",none:"Nothing to show right now.",
@@ -3913,7 +3960,7 @@ const T13={
   privT:"服务说明 · 个人信息",footP:"大学毕业设计课程的试用版，不是城北区厅的官方服务。",fa1:"关于 SafePass",fa2:"个人信息处理说明",fa3:"使用说明",
   helpT:"联系方式",h1330:"韩国旅游热线（24小时，中文 · English · 日本語）",h120:"茶山呼叫中心（首尔市政咨询）",hTeam:"服务咨询",
   heroT:["在","城北","安心度过每一天"],heroS:"住处附近的天气、活动、交通和紧急求助，一处就能查看。",
-  findT:"查找我的住宿",findS:"请输入预订消息中的6位住宿代码。",code:"6位住宿代码",find:"查找",
+  findT:"查找我的住宿",findS:"请输入预订消息中的6位住宿代码。",code:"6位住宿代码",find:"查找",keep:"保存在这台设备上（公用电脑请不要勾选）",
   finding:"正在查找…",notFound:"找不到此代码对应的住宿。请确认代码后重试。",oldCode:"此住宿代码已过期。如再次入住，请向房东索取新的代码。",qrBad:"找不到此二维码对应的住宿。请在下方输入住宿代码，或询问房东。",qrOld:"此二维码对应的住宿期间已结束。如再次入住，请向房东索取新的二维码。",short:"请输入全部6位。",
   rows:{today:"今日城北",spots:"值得一去的地方",events:"本周活动与庆典",food:"城北风味",move:"轻松出行",life:"生活与安全"},
   all:"查看全部",prev:"上一页",next:"下一页",close:"关闭",loading:"正在加载…",none:"目前没有可显示的内容。",
@@ -3927,7 +3974,7 @@ const T13={
   privT:"サービス案内 · 個人情報",footP:"大学のキャップストーン課題で作った試作品です。城北区庁の公式サービスではありません。",fa1:"SafePass について",fa2:"個人情報の取り扱い",fa3:"利用案内",
   helpT:"お問い合わせ",h1330:"観光案内電話（24時間、日本語 · English · 中文）",h120:"タサン・コールセンター（ソウル市の案内）",hTeam:"サービスについて",
   heroT:["","城北","で安心な一日を"],heroS:"宿の近くの天気、イベント、交通、緊急時の連絡先をひとつの画面で。",
-  findT:"宿泊先を探す",findS:"予約案内にある6桁の宿泊コードを入力してください。",code:"6桁の宿泊コード",find:"探す",
+  findT:"宿泊先を探す",findS:"予約案内にある6桁の宿泊コードを入力してください。",code:"6桁の宿泊コード",find:"探す",keep:"この端末に保存する（共用パソコンではチェックしないでください）",
   finding:"確認しています…",notFound:"このコードの宿泊先が見つかりません。コードを確認してもう一度お試しください。",oldCode:"この宿泊コードの期間は終わりました。また泊まる場合は、宿泊先から新しいコードを受け取ってください。",qrBad:"このQRコードの宿泊先が見つかりません。下に宿泊コードを入力するか、宿泊先にお問い合わせください。",qrOld:"このQRコードの滞在期間は終わりました。また泊まる場合は、宿泊先から新しいQRコードを受け取ってください。",short:"6桁すべて入力してください。",
   rows:{today:"今日の城北",spots:"行ってみたい場所",events:"今週のイベント・祭り",food:"城北の味",move:"かんたん移動",life:"生活・安全"},
   all:"すべて見る",prev:"前へ",next:"次へ",close:"閉じる",loading:"読み込み中…",none:"今は表示できる情報がありません。",
@@ -3941,7 +3988,7 @@ const T13={
   privT:"서비스 안내 · 개인정보",footP:"대학 캡스톤디자인 과제로 만든 시제품이에요. 성북구청의 공식 서비스가 아니에요.",fa1:"세이프패스 소개",fa2:"개인정보 처리 안내",fa3:"이용 안내",
   helpT:"문의처",h1330:"관광통역안내 (24시간, 외국어)",h120:"다산콜센터 (서울시 안내)",hTeam:"서비스 문의",
   heroT:["","성북","에서 안전한 하루"],heroS:"숙소 근처 날씨, 행사, 교통, 응급 연락처를 한곳에서 봐요.",
-  findT:"나의 숙소 찾기",findS:"예약 안내 메시지에 있는 숙소 코드 6자리를 넣어 주세요.",code:"숙소 코드 6자리",find:"찾기",
+  findT:"나의 숙소 찾기",findS:"예약 안내 메시지에 있는 숙소 코드 6자리를 넣어 주세요.",code:"숙소 코드 6자리",find:"찾기",keep:"이 기기에 저장하기 (공용 PC 에서는 체크하지 마세요)",
   finding:"찾는 중…",notFound:"이 코드로 찾은 숙소가 없어요. 코드를 다시 확인해 주세요.",oldCode:"기간이 끝난 숙소 코드예요. 다시 묵는다면 숙소에서 새 코드를 받아 주세요.",qrBad:"이 QR 의 숙소를 찾지 못했어요. 아래에 숙소 코드를 넣거나 숙소에 물어봐 주세요.",qrOld:"머무는 기간이 끝난 QR 이에요. 다시 묵는다면 숙소에서 새 QR 을 받아 주세요.",short:"6자리를 모두 넣어 주세요.",
   rows:{today:"오늘의 성북",spots:"가 볼 만한 곳",events:"이번 주 행사·축제",food:"성북의 맛",move:"쉽게 다니기",life:"생활·안전"},
   all:"전체 보기",prev:"이전",next:"다음",close:"닫기",loading:"불러오는 중…",none:"지금 보여 줄 것이 없어요.",
@@ -4047,7 +4094,7 @@ function mapChooser(k){const m=MP[k];if(!m)return;const e=encodeURIComponent,v=V
 function skipGo(){const t=document.body.classList.contains("is-home")?$id("home"):$id("list");if(t){t.setAttribute("tabindex","-1");t.focus();}return false;}
 function renderHome(){MP={};
   const u=T13[S.lang];
-  heroGate(u);$id("hHeroS").textContent=u.heroS;$id("hT").textContent=u.findT;$id("hS").textContent=u.findS;$id("hGo").textContent=u.find;
+  heroGate(u);$id("hHeroS").textContent=u.heroS;$id("hT").textContent=u.findT;$id("hS").textContent=u.findS;$id("hGo").textContent=u.find;$id("hKeepL").textContent=u.keep;
   $id("hCode").setAttribute("aria-label",u.code);$id("hCode").setAttribute("aria-describedby","hS");
   $id("hMsg").textContent=S.hMsg?u[S.hMsg]:"";
   renderNote(u);   // 시연 코드 창은 자동으로 열지 않고, 카드 안 링크로만 연다
@@ -4111,8 +4158,14 @@ const codeOf=s=>s==="A"?"SBDEMA":s==="B"?"SBDEMB":(STAYS[s]&&STAYS[s].reg&&s!=="
 // 이 기기에 저장하는 것은 코드와 날짜뿐 {code,in,out,at} — 이름 · 전화번호 같은 개인정보는 저장하지 않는다
 function myValid(m){if(!m||!/^[A-Z0-9]{6}$/.test(m.code||""))return false;const td=todayStr();
   return isD(m.out)?td<=addD(m.out,1):(isD(m.at)&&td<=addD(m.at,7));}   // 체크아웃 다음 날까지 (날짜를 모르면 저장한 날부터 7일)
-var MY=lsGet("sp_my",null);if(MY&&!myValid(MY)){MY=null;try{localStorage.removeItem("sp_my");}catch(e){}}
-function saveMy(code,d){MY={code,in:d?d.in:"",out:d?d.out:"",at:todayStr()};lsSet("sp_my",MY);}
+// 「이 기기에 저장하기」(2026-12-05, 공용 PC 대비): 코드 입력 때 켜면 localStorage(체크아웃 다음 날까지), 끄면(기본) sessionStorage(창을 닫으면 지워짐).
+// 꺼 두고 찾으면 sessionStorage sp_nokeep = 그 코드. QR 로 바로 들어오면 지금처럼 이 기기에 저장
+function ssGet(k){try{const v=sessionStorage.getItem(k);return v==null?null:JSON.parse(v);}catch(e){return null;}}
+function myClear(){MY=null;try{localStorage.removeItem("sp_my");}catch(e){}try{sessionStorage.removeItem("sp_my");}catch(e){}}
+var MY=lsGet("sp_my",null)||ssGet("sp_my");if(MY&&!myValid(MY))myClear();
+function saveMy(code,d){MY={code,in:d?d.in:"",out:d?d.out:"",at:todayStr()};
+  if(ssGet("sp_nokeep")===code){try{localStorage.removeItem("sp_my");sessionStorage.setItem("sp_my",JSON.stringify(MY));}catch(e){}}
+  else{lsSet("sp_my",MY);try{sessionStorage.removeItem("sp_my");}catch(e){}}}
 let SRV_DATES=null,DEMO_ON=true;   // DEMO_ON: /api/config 의 demoOn (관리자가 시연 코드를 끄면 false)   // 손님 코드(/api/stay)가 알려 준 체크인 · 체크아웃
 function urlDates(){if(SRV_DATES)return SRV_DATES;const i=qs.get("in"),o=qs.get("out");return isD(i)&&isD(o)&&o>i?{in:i,out:o}:null;}
 function stayDates(){const c=codeOf(S.stay);if(!c)return null;
@@ -4150,9 +4203,9 @@ function renderMy(){const v=T14[S.lang],show=!!MY&&(!S.codeForm||!!S.qrBan),pass
   $id("hMyS").hidden=!(DEMO_CODES[MY.code]||(st&&st.reg&&st.reg.sample));$id("hMyS").textContent=v.sample;
   $id("hMyGo").textContent=v.view;$id("hMyGo").href="?stay="+MY.code;$id("hMyOther").textContent=v.other;$id("hMyDel").textContent=v.forget;
   if(!st&&!S.myLoading){S.myLoading=true;apiGet("/api/stay?code="+MY.code).then(j=>{if(j&&j.ok&&j.stay){addRegistered(j.code,j.stay);renderMy();}
-    else if(j&&j.expired){MY=null;try{localStorage.removeItem("sp_my");}catch(e){}render();}});}}
+    else if(j&&j.expired){myClear();render();}});}}
 $id("hMyOther").onclick=()=>{S.codeForm=true;renderMy();$id("hCode").focus();};
-$id("hMyDel").onclick=()=>{MY=null;try{localStorage.removeItem("sp_my");}catch(e){}S.codeForm=false;render();$id("hCode").focus();};
+$id("hMyDel").onclick=()=>{myClear();S.codeForm=false;render();$id("hCode").focus();};
 // 홈 달력: 행사 시작일에 점, 이번 주 옅게, 이 기기의 숙박 기간은 옅은 주홍 띠 + 체크인 · 체크아웃 표시
 ICP.ciIn='<path d="M14 4h5v16h-5M4 12h11M11 8l4 4-4 4"/>';
 ICP.coOut='<path d="M10 4H5v16h5M9 12h11M16 8l4 4-4 4"/>';
@@ -4254,6 +4307,7 @@ $id("hCode").addEventListener("input",e=>{const el=e.target,v=el.value.toUpperCa
 $id("hCode").addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData)?.getData("text");if(t==null)return;e.preventDefault();const el=e.target;el.value=t.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);el.dispatchEvent(new Event("input",{bubbles:true}));});
 $id("hForm").onsubmit=e=>{e.preventDefault();const c=$id("hCode").value.trim().toUpperCase(),say=k=>{S.hMsg=k;$id("hMsg").textContent=k?T13[S.lang][k]:"";};
   if(c.length!==6){shakePass();return say("short");}
+  try{if($id("hKeep").checked)sessionStorage.removeItem("sp_nokeep");else sessionStorage.setItem("sp_nokeep",JSON.stringify(c));}catch(e){}
   if(DEMO_CODES[c]){if(!DEMO_ON){shakePass();return say("notFound");}tearPass(()=>location.href="?stay="+c);return;}
   say("finding");apiGet("/api/stay?code="+encodeURIComponent(c)).then(j=>{if(j&&j.ok)tearPass(()=>location.href="?stay="+c);else{shakePass();say(j&&j.expired?"oldCode":"notFound");}});};
 // 모션: 확인 로직은 그대로 두고 성공 · 실패 시점에만 끼워 넣는다
@@ -4419,7 +4473,7 @@ rememberStay();   // QR(?stay=a · b · SBDEMA …)로 들어오면 코드(+날�
 render();drawQRs();
 apiGet("/api/dust").then(j=>{DUST=j;if(LIVE)render();});
 apiGet("/api/config").then(j=>{KAKAO_JS_KEY=(j&&j.kakaoJsKey)||"";NAVER_KEY=(j&&j.naverMapKeyId)||"";DEMO_ON=!(j&&j.demoOn===false);document.body.classList.toggle("demo-off",!DEMO_ON);
-  if(!DEMO_ON){if(MY&&DEMO_CODES[MY.code]){MY=null;try{localStorage.removeItem("sp_my");}catch(e){}}   // 시연 코드를 끄면 시연 숙소 A · B 도 손님에게 닫는다 (관리자 모드의 목록에서는 열림)
+  if(!DEMO_ON){if(MY&&DEMO_CODES[MY.code])myClear();   // 시연 코드를 끄면 시연 숙소 A · B 도 손님에게 닫는다 (관리자 모드의 목록에서는 열림)
     if(STAY0&&!ADMIN_KEY&&(S.stay==="A"||S.stay==="B")){S.home=true;S.stay="G";S.tab=0;S.qrBan="qrBad";S.codeForm=true;showHomeView(true);}
     render();}
   loadKakao();});

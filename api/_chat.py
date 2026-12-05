@@ -152,7 +152,7 @@ RE_JUDGE = re.compile(
     r"bất hợp pháp|hợp pháp|trái phép|giấy phép|\bphạt\b|\bluật\b",
     re.I)
 # 가까운 곳 목록 카드 (2026-12-04 강사 피드백 「밤에 문 연 약국」): 질문이 이 주제면 답에 near 를 붙이고,
-# 화면(index.html SP_CHAT_NEAR)이 자기 공공데이터로 숙소(홈은 구청)에서 가까운 곳을 그린다. AI 는 목록을 보지도 바꾸지도 않는다.
+# 화면(index.html SP_CHAT_NEAR)이 자기 공공데이터로 숙소(홈은 구청)에서 가까운 곳을 그린다(버스 · 지하철역은 숙소 또는 고른 장소). AI 는 목록을 보지도 바꾸지도 않는다.
 # 앞에 있는 주제가 먼저 (응급실 질문에 「병원」이 섞여도 응급실)
 NEAR_TOPICS = [(k, re.compile(p, re.I)) for k, p in [
     ("er", r"emergency room|\bER\b|응급실|急诊|急救室|救急外来|救急病院|phòng cấp cứu"),
@@ -172,11 +172,19 @@ NEAR_TOPICS = [(k, re.compile(p, re.I)) for k, p in [
     ("wifi", r"(?:free|public) ?wi-?fi|(?:공공|무료) ?와이파이|(?:免费|公共) ?wi-?fi|(?:無料|公衆|フリー) ?wi-?fi|wi-?fi (?:miễn phí|công cộng)"),
     ("locker", r"locker|luggage stor|짐 ?보관|짐 ?맡|보관함|寄存|储物柜|ロッカー|手荷物預|tủ đồ|gửi hành lý"),
     ("events", r"event|festival|concert|행사|축제|공연|活动|节日|庆典|演出|イベント|祭り|お祭|公演|lễ hội|sự kiện|biểu diễn"),
+    # 2026-12-05: 버스 정류장 · 가까운 지하철역 — 화면이 숙소 기준 또는 이용자가 이름으로 고른 서울 안 장소 기준으로 그린다(내 위치는 안 씀)
+    ("bus", r"bus ?stop|bus station|버스 ?정류|정류장|정류소|公交站|公交车站|巴士站|バス停|trạm xe buýt|điểm dừng xe buýt"),
 ]]
+# 지하철역은 「가까운 · 근처」 말이 함께 있을 때만 — 「한성대입구역 막차?」는 지금처럼 문서로 답한다
+RE_NEAR_WORD = re.compile(r"가까운|가깝|근처|주변|nearest|closest|near|nearby|最近|附近|近く|最寄|gần nhất|gần đây|gần", re.I)
+RE_STN_WORD = re.compile(r"subway|metro|station|지하철|전철|(?<![지경영구])역|地铁|车站|駅|ga tàu|tàu điện ngầm", re.I)
 
 
 def near_topic(text):
-    return next((k for k, r in NEAR_TOPICS if r.search(text)), "")
+    k = next((k for k, r in NEAR_TOPICS if r.search(text)), "")
+    if not k and RE_NEAR_WORD.search(text) and RE_STN_WORD.search(text):
+        k = "subway"
+    return k
 
 
 RE_WIFI_PW = re.compile(r"password|passcode|비밀번호|비번|패스워드|密码|パスワード|mật khẩu", re.I)

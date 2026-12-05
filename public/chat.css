@@ -47,6 +47,16 @@
 .chat-near-src{margin-top:6px}
 .chat-near-go{margin-top:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--celadon,#2F6B5C);border-radius:8px;background:var(--paper,#FBFBF8);color:var(--celadon-d,#1F4E42);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
 .chat-near-go:focus-visible{outline:3px solid var(--giwa,#1F2B36);outline-offset:2px}
+/* 버스 정류장 · 가까운 지하철역: 숙소 기준 | 다른 장소, 장소 이름 찾기 (2026-12-05) */
+.chat-near-tabs{display:flex;gap:6px;margin-top:8px}
+.chat-near-tabs button,.chat-near-form button{min-height:40px;padding:0 12px;border:1.5px solid var(--celadon,#2F6B5C);border-radius:8px;background:var(--paper,#FBFBF8);color:var(--celadon-d,#1F4E42);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.chat-near-tabs button[aria-pressed="true"],.chat-near-form button{background:var(--celadon,#2F6B5C);color:#fff}
+.chat-near-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;margin-top:8px}
+.chat-near-form label{flex:1 1 180px;font-size:14px}
+.chat-near-form input{display:block;width:100%;box-sizing:border-box;min-height:40px;margin-top:4px;padding:0 10px;border:1.5px solid var(--stone,#D6D4CA);border-radius:8px;background:#fff;font:inherit;font-size:16px}
+.chat-near-pick{display:block;width:100%;margin-top:6px;padding:8px 10px;text-align:left;border:1px solid var(--stone,#D6D4CA);border-radius:8px;background:var(--paper,#FBFBF8);font:inherit;cursor:pointer}
+.chat-near-tabs button:focus-visible,.chat-near-form button:focus-visible,.chat-near-form input:focus-visible,.chat-near-pick:focus-visible{outline:3px solid var(--giwa,#1F2B36);outline-offset:2px}
+html.hicon .chat-near-tabs button,html.hicon .chat-near-form input,html.hicon .chat-near-pick{border-color:#000}
 html.hicon .chat-near,html.hicon .chat-near-go{border-color:#000}
 html.hicon .chat-near small{color:#000}
 .chat-ex{display:flex;flex-direction:column;align-items:flex-start;gap:6px}

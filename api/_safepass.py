@@ -3,6 +3,7 @@
 # - Vercel: api/<이름>.py 가 같은 respond() 를 부른다
 # 키는 환경변수(.env / Vercel Environment Variables)에서만 읽는다. 브라우저로는 카카오 JavaScript 키만 보낸다.
 import json
+import math
 import os
 import re
 import threading
@@ -1017,7 +1018,7 @@ def persona(q):
 
 # ---------- 숙소에서 가까운 버스 정류장 (2026-12-05) ----------
 # 서울특별시 정류소정보조회 서비스(공공데이터포털 15000303, 키 DATA_GO_KR_KEY): 좌표 근처 정류장(getStationByPos) + 정류장을 지나는 노선(getRouteByStation).
-# 좌표는 숙소(또는 구청) 좌표만 받는다 — 이용자 위치는 보내지 않는다. 소수 4자리로 잘라 CDN · 메모리 저장 단위를 맞춤
+# 좌표는 숙소(또는 구청) · 챗봇에서 이름으로 고른 장소 좌표만 받는다 — 이용자 위치는 보내지 않는다. 소수 4자리로 잘라 CDN · 메모리 저장 단위를 맞춤
 def _bus(op, **p):   # 서비스 주소는 다른 API 처럼 .env 이름(seoulBusStationApi)으로 바꿀 수 있고, 없으면 아래 기본 주소
     base = env("seoulBusStationApi", "http://ws.bus.go.kr/api/rest/stationinfo/").rstrip("/") + "/"
     j = get_json(base + op + "?" + urlencode({"serviceKey": data_key(), "resultType": "json", **p}), timeout=8)
@@ -1038,7 +1039,8 @@ def busstops(q):
         try:
             rows = []
             for radius in ("300", "600"):   # 가까이 없으면 한 번 넓혀 본다
-                rows = _bus("getStationByPos", tmX=str(lng), tmY=str(lat), radius=radius)
+                rows = [r for r in _bus("getStationByPos", tmX=str(lng), tmY=str(lat), radius=radius)   # 정류소 번호가 없는 「미정차」 지점은 뺌
+                        if str(r.get("arsId") or "").strip("0 ") and "미정차" not in str(r.get("stationNm") or "")]
                 if len(rows) >= 2:
                     break
             rows = sorted(rows, key=lambda r: float(r.get("dist") or 1e9))[:3]
@@ -1056,8 +1058,70 @@ def busstops(q):
     return cached(f"bus:{lat}:{lng}", 12 * 3600, go)
 
 
+# 챗봇 「가까운 지하철역」(2026-12-05): 숙소 또는 이용자가 이름으로 고른 서울 안 장소의 좌표 → 가까운 역 2곳 + 오늘 쓸 첫차 · 막차.
+# 역 좌표 = 서울시 역사마스터(784줄, 서울 밖 수도권 역도 섞임), 시간 = 서울교통공사 1~9호선(OA-15492). 그 밖 노선은 시간 없음
+TRAIN_LINE = {"경부선": "1", "경원선": "1", "경인선": "1", "장항선": "1", "일산선": "3", "안산선": "4", "과천선": "4", "진접선": "4"}
+
+
+def _station_book(key):
+    def go():
+        times = {}   # (역, 호선 숫자) → 요일 → [방면 줄]
+        jobs = [(str(n), ud, dow) for n in range(1, 10) for dow in ("1", "2", "3") for ud in ("1", "2")]
+        with ThreadPoolExecutor(8) as ex:
+            got = list(ex.map(lambda j: train_rows(key, j[0] + "호선", j[1], j[2]), jobs))
+        for (n, ud, dow), rows in zip(jobs, got):
+            for r in rows:
+                stn = re.sub(r"\(.*\)|역$", "", str(r.get("STTN") or "").strip()) or str(r.get("STTN") or "").strip()
+                times.setdefault((stn, n), {}).setdefault(dow, []).append({
+                    "dir": str(r.get("FSTT_ARVL_STTN") or "").strip(),
+                    "first": hm(r.get("FSTT_HRM")), "last": hm(r.get("LSTTM_HRM")),
+                    "lastTo": str(r.get("LSTTM_ARVL_STTN") or "").strip()})
+        book = []
+        for r in get_json(f"http://openapi.seoul.go.kr:8088/{quote(key)}/json/subwayStationMaster/1/1000/",
+                          timeout=10).get("subwayStationMaster", {}).get("row", []):
+            raw = str(r.get("BLDN_NM") or "").strip()
+            stn = re.sub(r"\(.*\)|역$", "", raw) or raw
+            route = str(r.get("ROUTE") or "").strip()
+            m = re.match(r"([1-9])호선", route)
+            n = m.group(1) if m else TRAIN_LINE.get(route, "")
+            lat, lng = _num(r.get("LAT")), _num(r.get("LOT"))
+            if lat and lng:
+                t = times.get((stn, n)) if n else None   # 시간이 맞춰진 역만 「N호선」, 아니면 역사마스터 노선 이름 그대로
+                book.append({"stn": stn, "name": raw, "line": f"{n}호선" if t else route, "lat": lat, "lng": lng, "t": t})
+        return {"ok": True, "book": book}   # cached() 는 ok 가 있는 dict 만 저장
+    return cached("stationbook", 12 * 3600, go)["book"]
+
+
+def stations(q):
+    try:
+        lat, lng = round(float((q.get("lat") or [""])[0]), 4), round(float((q.get("lng") or [""])[0]), 4)
+    except ValueError:
+        return {"ok": False, "reason": "lat · lng 가 숫자가 아닙니다"}
+    if not (37.4 < lat < 37.75 and 126.7 < lng < 127.25):
+        return {"ok": False, "reason": "서울 밖 좌표"}
+    key = env("seoulOpenDataKey")
+    if not key:
+        return {"ok": False, "reason": ".env 에 seoulOpenDataKey 가 없습니다"}
+    try:
+        book = _station_book(key)
+    except Exception as e:
+        return {"ok": False, "reason": f"역 자료 호출 실패: {type(e).__name__}"}
+    rad = math.radians
+    def dist(s):   # km, 짧은 거리라 평면 근사
+        return math.hypot(rad(s["lat"] - lat) * 6371, rad(s["lng"] - lng) * 6371 * math.cos(rad(lat)))
+    names, out = [], []
+    for s in sorted(book, key=dist):   # 가까운 역 이름 2개, 환승역은 노선마다 한 줄
+        if s["stn"] not in names:
+            if len(names) == 2:
+                continue
+            names.append(s["stn"])
+        out.append({**s, "km": round(dist(s), 3)})
+    return {"ok": True, "rows": out,
+            "src": "서울 열린데이터광장 서울시 역사마스터 정보 (OA-21232) · 서울교통공사_지하철 호선별 첫차와 막차 정보 (OA-15492)"}
+
+
 ROUTES = {
-    "offices": offices, "persona": persona, "lockers": lockers, "trains": trains, "busstops": busstops,
+    "offices": offices, "persona": persona, "lockers": lockers, "trains": trains, "busstops": busstops, "stations": stations,
     "stay": stay, "safety": safety, "wifi": wifi, "toilets": toilets,"config": config, "weather": weather, "dust": dust, "translate": translate, "models": ai_models, "data": data, "events": events, "tour": tour, "walk": walk}
 
 
