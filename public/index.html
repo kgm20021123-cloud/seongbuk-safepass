@@ -526,13 +526,15 @@ body.night .sosbtn{animation:sospulse 1.6s ease-in-out infinite}
 .mapfull-go svg,.mapfull-x svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:950px){
   .mapfull-go{display:flex}
+  .mtype{flex-direction:column;gap:6px;padding:4px}.mtype button{width:36px;height:36px}   /* 일반 · 위성: 휴대전화는 늘 세로로 작게 (오른쪽 버튼 줄과 같은 폭) */
+  .mapchips{right:68px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mapchips::-webkit-scrollbar{display:none}   /* 칩은 한 줄 · 옆으로 넘김 */
   html:has(body.mapfull){overflow:hidden}
   body.mapfull #map{position:fixed;inset:0;z-index:80;height:100dvh;min-height:0;margin:0;border:0;border-radius:0}
   body.mapfull .mapfull-x{display:flex;align-items:center;justify-content:center;position:absolute;z-index:8;left:12px;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.2)}
   body.mapfull .mapfull-x svg{width:20px;height:20px}
   body.mapfull .mapchips{left:64px;right:12px;top:calc(14px + env(safe-area-inset-top));flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.mapfull .mapchips::-webkit-scrollbar{display:none}   /* 칩은 한 줄 · 옆으로 넘김 */
-  body.mapfull .mapctl{top:calc(66px + env(safe-area-inset-top));right:18px;gap:8px}   /* 오른쪽 버튼은 모두 SOS 가운데 선에 맞춤 */
-  body.mapfull .mtype{flex-direction:column;gap:6px;padding:4px}body.mapfull .mtype button{width:36px;height:36px}   /* 일반 · 위성: 세로로 작게 */
+  body.mapfull .mapctl{top:calc(62px + env(safe-area-inset-top));right:18px;gap:4px}   /* 오른쪽 버튼은 모두 SOS 가운데 선에 맞춤, 축소 바로 밑에 일반 · 위성 */
+  body.mapfull .mtype{gap:4px;padding:3px;align-self:center}body.mapfull .mtype button{width:32px;height:32px}   /* 전체 화면은 핀을 덜 가리게 더 작게 */
   /* 오른쪽 아래 한 줄(위에서 로드뷰 · 내 위치 · SOS): 핀 카드가 열리면 카드 높이(--pch)만큼 올라감 */
   body.mapfull #rvbtn,body.mapfull #myloc{position:fixed;right:18px;z-index:8}
   body.mapfull #myloc{bottom:calc(var(--pch,0px) + 92px + env(safe-area-inset-bottom))}
