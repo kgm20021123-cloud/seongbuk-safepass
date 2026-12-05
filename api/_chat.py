@@ -5,10 +5,12 @@ import json
 import math
 import re
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _safepass import cached, _ask_ai, HAIKU, SONNET  # noqa: E402
+from _safepass import weather as _wx_data, dust as _dust_data  # noqa: E402
 
 CHUNK_DIR = Path(__file__).resolve().parent / ".." / "docs" / "답변참고문서" / "청킹"
 PERSONA_FILE = Path(__file__).resolve().parent / ".." / "docs" / "페르소나.md"   # 답의 근거가 아니다 (청킹 밖)
@@ -74,13 +76,76 @@ EMERGENCY = {
     "ko": "긴급 전화: 119(화재·구급), 112(경찰), 1330(관광 통역, 24시간). 무료이며 통역을 받을 수 있습니다.",
     "vi": "Số khẩn cấp: 119 (cứu hỏa · cấp cứu), 112 (cảnh sát), 1330 (phiên dịch du lịch, 24 giờ). Gọi miễn phí và có phiên dịch.",
 }
-WEATHER = {
-    "en": "Please check the weather notice on the pass card at the top of the screen for current weather and fine dust.",
-    "zh": "当前天气和雾霾情况，请查看屏幕上方通行卡中的天气提示。",
-    "ja": "現在の天気と微細粉じんは、画面上部のパスカードの天気案内をご確認ください。",
-    "ko": "지금 날씨와 미세먼지는 화면 위 패스 카드의 날씨 안내를 확인해 주세요.",
-    "vi": "Thời tiết và bụi mịn hiện tại, hãy xem phần thời tiết trên thẻ ở phía trên màn hình.",
+# 날씨 · 미세먼지 질문 (2026-12-05): 서버가 받은 기상청 · 에어코리아 값으로 만든 고정 문장. AI 는 숫자를 말하지 않는다
+WX = {
+    "en": {"now": "Now in Seongbuk-gu: {c}, {t}°C.", "next": "Next {n} hours: {lo}–{hi}°C, {r}.", "dry": "no rain or snow expected",
+           "till": "{k} until about {h}:00", "all": "{k} through the period", "wet": "{k} from {h}:00", "dust": "Fine dust (PM10): {g} (PM10 {a} · PM2.5 {b} µg/m³, measured {h}:00).",
+           "wxFail": "I couldn't get the weather forecast right now (KMA).", "dustFail": "I couldn't get fine dust data right now (AirKorea).",
+           "src": "Source: KMA short-term forecast · AirKorea Seongbuk-gu station",
+           "sky": {1: "clear", 3: "mostly cloudy", 4: "cloudy"}, "pty": {1: "rain", 2: "rain/snow", 3: "snow", 4: "showers"},
+           "grade": ["good", "moderate", "bad", "very bad"]},
+    "zh": {"now": "城北区现在：{c}，{t}°C。", "next": "接下来{n}小时：{lo}–{hi}°C，{r}。", "dry": "预计无雨雪",
+           "till": "{k}到{h}点左右", "all": "{k}持续", "wet": "{h}点起有{k}", "dust": "细颗粒物（PM10）：{g}（PM10 {a} · PM2.5 {b} µg/m³，{h}点测量）。",
+           "wxFail": "现在无法获取天气预报（气象厅）。", "dustFail": "现在无法获取细颗粒物数据（AirKorea）。",
+           "src": "出处：气象厅短期预报 · AirKorea 城北区测量站",
+           "sky": {1: "晴", 3: "多云", 4: "阴"}, "pty": {1: "雨", 2: "雨夹雪", 3: "雪", 4: "阵雨"},
+           "grade": ["良好", "一般", "差", "很差"]},
+    "ja": {"now": "城北区の今：{c}、{t}°C。", "next": "この先{n}時間：{lo}〜{hi}°C、{r}。", "dry": "雨や雪の予報はありません",
+           "till": "{h}時ごろまで{k}", "all": "ずっと{k}", "wet": "{h}時から{k}", "dust": "微細粉じん（PM10）：{g}（PM10 {a} ・ PM2.5 {b} µg/m³、{h}時の測定）。",
+           "wxFail": "今は天気予報を取得できませんでした（気象庁）。", "dustFail": "今は微細粉じんのデータを取得できませんでした（エアコリア）。",
+           "src": "出典：気象庁 短期予報 ・ エアコリア 城北区測定所",
+           "sky": {1: "晴れ", 3: "くもりがち", 4: "くもり"}, "pty": {1: "雨", 2: "雨か雪", 3: "雪", 4: "にわか雨"},
+           "grade": ["良い", "普通", "悪い", "とても悪い"]},
+    "ko": {"now": "지금 성북구: {c}, {t}°C.", "next": "앞으로 {n}시간: {lo}~{hi}°C, {r}.", "dry": "비 · 눈 소식 없음",
+           "till": "{h}시쯤까지 {k}", "all": "계속 {k}", "wet": "{h}시부터 {k}", "dust": "미세먼지(PM10): {g} (PM10 {a} · PM2.5 {b} µg/m³, {h}시 측정).",
+           "wxFail": "지금 날씨 예보를 받지 못했어요 (기상청).", "dustFail": "지금 미세먼지 자료를 받지 못했어요 (에어코리아).",
+           "src": "출처: 기상청 단기예보 · 에어코리아 성북구 측정소",
+           "sky": {1: "맑음", 3: "구름 많음", 4: "흐림"}, "pty": {1: "비", 2: "비 또는 눈", 3: "눈", 4: "소나기"},
+           "grade": ["좋음", "보통", "나쁨", "매우 나쁨"]},
+    "vi": {"now": "Seongbuk-gu bây giờ: {c}, {t}°C.", "next": "{n} giờ tới: {lo}–{hi}°C, {r}.", "dry": "không có mưa hay tuyết",
+           "till": "{k} đến khoảng {h}:00", "all": "{k} suốt thời gian này", "wet": "{k} từ {h}:00", "dust": "Bụi mịn (PM10): {g} (PM10 {a} · PM2.5 {b} µg/m³, đo lúc {h}:00).",
+           "wxFail": "Hiện không lấy được dự báo thời tiết (KMA).", "dustFail": "Hiện không lấy được dữ liệu bụi mịn (AirKorea).",
+           "src": "Nguồn: Dự báo ngắn hạn KMA · Trạm đo Seongbuk-gu của AirKorea",
+           "sky": {1: "trời quang", 3: "nhiều mây", 4: "u ám"}, "pty": {1: "mưa", 2: "mưa hoặc tuyết", 3: "tuyết", 4: "mưa rào"},
+           "grade": ["tốt", "trung bình", "xấu", "rất xấu"]},
 }
+
+
+def weather_text(lang):
+    L, out = WX[lang], []
+    try:
+        w = _wx_data({})
+    except Exception:
+        w = {}
+    if w.get("ok") and w.get("hours"):
+        hs, h0 = w["hours"], w["hours"][0]
+        c = L["pty"].get(h0["pty"]) or L["sky"].get(h0["sky"], L["sky"][1])
+        t = lambda v: f"{v:g}"
+        kind = lambda x: L["pty"].get(x["pty"], L["pty"][1])
+        if h0["pty"]:   # 지금 비 · 눈이면 언제 그치는지
+            dry = next((x for x in hs[1:] if not x["pty"]), None)
+            r = L["till"].format(k=kind(h0), h=dry["h"]) if dry else L["all"].format(k=kind(h0))
+        else:
+            wet = next((x for x in hs[1:] if x["pty"]), None)
+            r = L["wet"].format(k=kind(wet), h=wet["h"]) if wet else L["dry"]
+        out.append(L["now"].format(c=c, t=t(h0["tmp"])))
+        out.append(L["next"].format(n=len(hs), lo=t(min(x["tmp"] for x in hs)), hi=t(max(x["tmp"] for x in hs)), r=r))
+    else:
+        out.append(L["wxFail"])
+    try:
+        d = _dust_data({})
+    except Exception:
+        d = {}
+    if d.get("ok") and d.get("latest"):
+        a, b = d["latest"]["pm10"], d["latest"]["pm25"]
+        g10 = 1 if a <= 30 else 2 if a <= 80 else 3 if a <= 150 else 4   # 화면(index.html dustG)과 같이 PM10 등급
+        out.append(L["dust"].format(g=L["grade"][g10 - 1], a=a, b=b, h=d["latest"]["h"]))
+    else:
+        out.append(L["dustFail"])
+    out.append(L["src"])
+    return " ".join(out[:-1]) + "\n" + out[-1]
+
+
 CONTACT = {
     "en": "For more help, call 1330 (tourist interpretation, 24 h) or 120 (Seoul Dasan Call Center).",
     "zh": "如需更多帮助，请拨打1330（旅游翻译，24小时）或120（首尔茶山呼叫中心）。",
@@ -171,6 +236,10 @@ NEAR_TOPICS = [(k, re.compile(p, re.I)) for k, p in [
     ("toilet", r"toilet|restroom|washroom|화장실|厕所|洗手间|卫生间|トイレ|お手洗い|nhà vệ sinh"),
     ("wifi", r"(?:free|public) ?wi-?fi|(?:공공|무료) ?와이파이|(?:免费|公共) ?wi-?fi|(?:無料|公衆|フリー) ?wi-?fi|wi-?fi (?:miễn phí|công cộng)"),
     ("locker", r"locker|luggage stor|짐 ?보관|짐 ?맡|보관함|寄存|储物柜|ロッカー|手荷物預|tủ đồ|gửi hành lý"),
+    # 2026-12-05: 편의점 · 마트 · 음식점 — 화면이 카카오 장소 검색으로 그때그때 찾는다(저장 안 함)
+    ("cs", r"convenience store|편의점|便利店|コンビニ|cửa hàng tiện lợi"),
+    ("mart", r"supermarket|grocery|(?<!스)마트|超市|スーパー|siêu thị"),
+    ("rest", r"restaurant|place to eat|음식점|식당|餐厅|饭店|饭馆|レストラン|食堂|飲食店|nhà hàng|quán ăn"),
     ("events", r"event|festival|concert|행사|축제|공연|活动|节日|庆典|演出|イベント|祭り|お祭|公演|lễ hội|sự kiện|biểu diễn"),
     # 2026-12-05: 버스 정류장 · 가까운 지하철역 — 화면이 숙소 기준 또는 이용자가 이름으로 고른 서울 안 장소 기준으로 그린다(내 위치는 안 씀)
     ("bus", r"bus ?stop|bus station|버스 ?정류|정류장|정류소|公交站|公交车站|巴士站|バス停|trạm xe buýt|điểm dừng xe buýt"),
@@ -387,6 +456,8 @@ def _answer(q, lang, docs, stay_ai, history, near=""):
     hist = "\n".join(f"{'User' if h['role'] == 'user' else 'Assistant'}: {h['text']}" for h in history)
     prompt = f"""You are the guide chatbot of "Seongbuk SafePass", a web app for foreign short-term tourists staying in Seongbuk-gu, Seoul.
 
+Today in Seoul: {datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d (%A)")}
+
 Rules:
 - Use ONLY the numbered documents and the STAY data below. Never use outside knowledge, never guess, never invent facts.
 - Use a document only for what it is about (e.g. a public toilet list is not a list of hospitals).
@@ -394,6 +465,7 @@ Rules:
 - If the question is about the stay (check-in, check-out, Wi-Fi name, rules, address, etc.) and STAY is null, say no stay has been selected so you have no stay information, and set "found" to false.
 - Give guidance only. Do not make definitive legal, licensing or penalty judgments.
 - Never state weather or fine-dust numbers.
+- For events, festivals, opening periods and schedules, compare the dates with today: do not present ones that have already ended as upcoming. If all of them have ended, say so.
 - Documents titled "서울시 한양도성 관심지점정보(영문)" must NOT be translated, summarized or restated in any way. If you use one, write only one short sentence such as "Here is the official description of <place>." and put the exact place titles (the 제목 column) in "hanyang". The server adds the original text.
 - When you name the stay's neighborhood (dong), copy STAY.dong exactly, character for character. Never translate, romanize or change it. If STAY.dong is empty, do not name the dong.
 - Never refer to the documents themselves in the answer (no "Document 1", "[2]", "the documents say", "according to the data"). Just state the facts directly; the app shows the source names under your answer.
@@ -416,7 +488,19 @@ Return JSON only: {{"answer": "...", "used_docs": [numbers of documents you actu
 
 NEAR_RULE = ("- The app shows a list of the nearest such places (name, distance, open now, source) right under your answer. "
              "If the documents do not list them, do not say you have no information: say in one sentence to check the list below, "
-             "and add any useful facts from the documents. Never write place names, distances or hours that are not in the documents.\n")
+             "and add any useful facts from the documents. Never write place names, distances or hours that are not in the documents. "
+             "Do not offer places from a document about something else as if they were the asked kind of place "
+             "(e.g. garbage-bag sellers are not a list of convenience stores).\n")
+
+
+NEAR_SEE = {k: {"en": f"Here are the nearest {v[0]}. Please check the list below.",
+                 "zh": f"下面是最近的{v[1]}，请查看下方列表。",
+                 "ja": f"近くの{v[2]}は下の一覧をご覧ください。",
+                 "ko": f"가까운 {v[3]} 아래 목록을 확인해 주세요.",
+                 "vi": f"{v[4]} gần nhất có trong danh sách bên dưới."}
+            for k, v in {"cs": ("convenience stores", "便利店", "コンビニ", "편의점은", "Cửa hàng tiện lợi"),
+                         "mart": ("supermarkets", "超市", "スーパー", "마트는", "Siêu thị"),
+                         "rest": ("restaurants", "餐厅", "飲食店", "음식점은", "Nhà hàng")}.items()}
 
 
 # ---------- 본체 ----------
@@ -452,12 +536,14 @@ def handle(body):
         except Exception:
             pass   # 번역이 안 되면 첫 검색 결과를 쓴다
 
-    near = near_topic(query)   # 가까운 곳 목록 카드 주제 (번역한 검색어까지 보고 정함)
+    near = near_topic(q) or near_topic(query)   # 가까운 곳 목록 카드 주제: 질문 글자가 먼저, 없으면 번역한 검색어까지 (「마트」 질문의 번역에 「편의점」이 섞여도 마트)
+    if near in ("cs", "mart", "rest"):   # 쓰레기봉투 판매소 목록을 편의점 · 마트 목록처럼 내놓지 않게
+        docs = [c for c in docs if c["doc"] != "성북구 종량제 봉투 판매소"]
     fixed = []
     if emergency:
         fixed.append(EMERGENCY[lang])
     if weather:
-        fixed.append(WEATHER[lang])
+        fixed.append(weather_text(lang))
     fixed += private
 
     # 날씨 · 개인정보 질문은 AI 를 부르지 않는다 (규칙 6 · 11)
@@ -478,6 +564,8 @@ def handle(body):
         return 200, {"ok": False, "reason": "AI 답을 받지 못했습니다"}
 
     answer = str(r.get("answer") or "").strip()
+    if near in NEAR_SEE and r.get("found") is False:   # 편의점 · 마트 · 음식점: 문서에 없어도 아래 카드가 답이다 (「정보가 없어요」와 어긋나지 않게)
+        answer, r = NEAR_SEE[near][lang], {**r, "found": True, "used_docs": []}
     used = [docs[i - 1] for i in r.get("used_docs") or [] if isinstance(i, int) and 1 <= i <= len(docs)]
     used_stay = bool(stay) and r.get("used_stay") is True
     sources = list(dict.fromkeys(c["doc"] for c in used))

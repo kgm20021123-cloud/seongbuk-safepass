@@ -1620,9 +1620,10 @@ const T18={en:{1:"Explore",3:"Living & help"},zh:{1:"游玩",3:"生活·帮助"}
 function subTabs(){const g=TGROUP.find(x=>x.includes(S.tab)),m=g?g.filter(i=>i in TABLAB):[];if(m.length<2)return "";
   TLAST[TGROUP.indexOf(g)]=S.tab;
   return `<div class="subtabs" role="tablist">${m.map(i=>`<button type="button" role="tab" aria-selected="${i===S.tab}" onclick="setTab(${i})">${esc(TABLAB[i])}</button>`).join("")}</div>`;}
-function foldIn(L,keep){let i=0;[...L.children].forEach(b=>{const h=b.classList.contains("blk")&&b.querySelector(":scope>h3");if(!h)return;
+// keep: 맨 앞 몇 칸은 접지 않음. openN: 그다음 몇 칸은 접을 수 있게 하되 처음엔 펼친 채(교통 탭의 지하철역 · 버스 정류장, 2026-12-05)
+function foldIn(L,keep,openN){let i=0;[...L.children].forEach(b=>{const h=b.classList.contains("blk")&&b.querySelector(":scope>h3");if(!h)return;
   if(i++<keep)return;const k=S.tab+"|"+i,n=b.querySelectorAll(".sos-it").length,d=document.createElement("details"),sm=document.createElement("summary");
-  d.className="blk fold";d.open=!!FOLDOPEN[k];d.addEventListener("toggle",()=>{FOLDOPEN[k]=d.open;if(S.tab===7&&map)drawMarkers();});
+  d.className="blk fold";d.open=k in FOLDOPEN?!!FOLDOPEN[k]:i<=keep+(openN||0);d.addEventListener("toggle",()=>{FOLDOPEN[k]=d.open;if(S.tab===7&&map)drawMarkers();});
   if(n>1)h.insertAdjacentHTML("beforeend",`<span class=\"fold-n\">${n}</span>`);sm.appendChild(h);b.classList.remove("blk");b.classList.add("fold-b");
   b.before(d);d.append(sm,b);});}
 // 지하철 물품보관함 · 유실물 (대중교통 탭). 보관함: /api/lockers (서울 열린데이터광장 OA-22489).
@@ -1690,7 +1691,7 @@ function lockerHtml(){const w=T17[S.lang];
 // 숙소(홈 · 구청 기준이면 구청)에서 가까운 버스 정류장 3곳 + 지나는 버스 (서버 /api/busstops, 숙소 좌표만 보냄 — 이용자 위치는 보내지 않음)
 let BUS=null;
 function busHtml(){const w=T6[S.lang],st=STAYS[S.stay],key=S.stay;
-  if(!BUS||BUS.key!==key){BUS={key,busy:true};apiGet(`/api/busstops?lat=${(+st.lat).toFixed(4)}&lng=${(+st.lng).toFixed(4)}`).then(j=>{if(BUS.key!==key)return;BUS=j&&j.ok?{key,rows:j.rows}:{key,fail:true};if(S.tab===6&&!S.home)renderList();});}
+  if(!BUS||BUS.key!==key){BUS={key,busy:true};apiGet(`/api/busstops?lat=${(+st.lat).toFixed(4)}&lng=${(+st.lng).toFixed(4)}`).then(j=>{if(BUS.key!==key)return;BUS=j&&j.ok?{key,rows:j.rows}:{key,fail:true};if(S.tab===6&&!S.home){renderList();if(map)drawMarkers();}});}
   const body=BUS.busy?`<p class="note">${esc(w.bLoad)}</p>`:BUS.fail?`<p class="note">${esc(w.bFail)}</p>`:!BUS.rows.length?`<p class="note">${esc(w.bNone)}</p>`   // 서버가 600m 까지 넓혀 찾음
     :BUS.rows.map(p=>`<h4 class="stn-h">${withRoman(p.name)} <small>· ${esc(w.bArs.replace("{n}",p.ars))}${p.lat?" · "+esc(T4[S.lang].walk.replace("{m}",walkMin(km(st,p)))):""}</small></h4>`
       +(p.routes.length?`<p>${esc(w.bRt)} · <span class="num">${p.routes.map(esc).join(" · ")}</span></p>`:"")+(p.lat?`<div class="hrs" style="margin:0 0 8px">${walkLink(p.name,p.lat,p.lng)}</div>`:"")).join("")+`<p class="note">${esc(w.bHint)}</p>`;
@@ -2487,7 +2488,7 @@ function renderList0(){
       <div class="blk"><h3>${esc(S.stay==="G"||S.home?T6[S.lang].gTg:T6[S.lang].gT)}</h3>${(()=>{const tn=trNear(),sn=tn?{n:T17[S.lang].lkStn.replace("{s}",trName(tn.stn))+" ("+T17[S.lang].lkLine.replace("{n}",tn.line)+")",ko:tn.line+"호선 "+tn.stn+"역",lat:tn.lat,lng:tn.lng}:{n:STN[(STAYS[S.stay].info||{}).stn||"hansung"].n[S.lang],ko:STN.hansung.n.ko,lat:STN.hansung.lat,lng:STN.hansung.lng};
         return `<h4 class="stn-h">${esc(sn.n)} <small>· ${esc(T4[S.lang].walk.replace("{m}",walkMin(km(STAYS[S.stay],sn))))}</small></h4><div class="hrs" style="margin:0 0 4px">${walkLink(sn.ko,sn.lat,sn.lng)}</div>`;})()}${trainHtml()}</div>
       `+busHtml()+rideHtml()+`
-      <div class="blk"><h3>${esc(t.pass)}</h3><p>${esc(t.passTxt)}</p><p>${esc(T6[S.lang].pPrice)}</p><p>${esc(T6[S.lang].pWhere)}</p><p>${esc(T6[S.lang].pCard)}</p><p class="note">${esc(T6[S.lang].pNot)}</p><p class="note">${esc(T6[S.lang].pReg)}</p><p class="note">${IC(ICP.bulb)} ${esc(T6[S.lang].pDisc)}</p><p class="note">${esc(T6[S.lang].pAsk)}</p><p class="srcl"><a href="https://world.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">${esc(T6[S.lang].pSrc)}</a></p></div>`+lockerHtml();foldIn(L,2);
+      <div class="blk"><h3>${esc(t.pass)}</h3><p>${esc(t.passTxt)}</p><p>${esc(T6[S.lang].pPrice)}</p><p>${esc(T6[S.lang].pWhere)}</p><p>${esc(T6[S.lang].pCard)}</p><p class="note">${esc(T6[S.lang].pNot)}</p><p class="note">${esc(T6[S.lang].pReg)}</p><p class="note">${IC(ICP.bulb)} ${esc(T6[S.lang].pDisc)}</p><p class="note">${esc(T6[S.lang].pAsk)}</p><p class="srcl"><a href="https://world.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">${esc(T6[S.lang].pSrc)}</a></p></div>`+lockerHtml();foldIn(L,0,2);
   }else if(S.tab===7){
     // 관공서 탭. 결과가 올 때마다 다시 그려도 대사관 검색 칸의 입력 · 커서를 지킨다
     const a=document.activeElement,typing=a&&a.id==="embQ"?a.selectionStart:null;
@@ -3297,13 +3298,17 @@ window.SP_CHAT_NEAR=async(topic,box)=>{
   if(topic==="bus"||topic==="subway")return chatTrans(topic,box);
   const v=V(),w=T16[S.lang],x=T19[S.lang],ck=chatKey(),gu=!ck,o=gu?STAYS.G:STAYS[ck],from=gu?x.fromGu:v.fromStay;
   const title={er:v.er,pharm:v.pharm,aed:v.aed,shelter:v.shelter,quake:v.quake,hosp:w.hosp,police:w.police,fire:w.fire,post:w.post,emb:w.emb,imm:w.imm,mwc:w.mwc,tic:w.tour,
-    toilet:T3[S.lang].toiletT,wifi:T3[S.lang].wifiT,locker:T17[S.lang].lkT,events:T13[S.lang].rows.events}[topic];
+    toilet:T3[S.lang].toiletT,wifi:T3[S.lang].wifiT,locker:T17[S.lang].lkT,events:T13[S.lang].rows.events,cs:lname("cs"),mart:lname("mart"),rest:lname("rest")}[topic];
   if(!title){box.remove();return;}
   const sos=["er","pharm","aed","shelter","quake"].includes(topic),tab={toilet:3,wifi:3,locker:6,events:2}[topic]??7;
   const btn=`<button type="button" class="chat-near-go" onclick="if(window.SP_CHAT_CLOSE)SP_CHAT_CLOSE();${sos?"openSOS()":`setTab(${tab})`}">${esc(x.more+(sos?" · SOS":TABLAB[tab]?" · "+TABLAB[tab]:""))}</button>`;
   const head=sub=>`<b class="chat-near-h">${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:""}`,srcL=s=>s?`<small class="chat-near-src">${esc(s)}</small>`:"";
   box.innerHTML=head()+`<p>${esc(v.loading)}</p>`;
   if(topic==="emb"){box.innerHTML=head()+`<p>${esc(x.embHint.replace("{t}",w.tab))}</p>`+btn;return;}
+  // 편의점 · 마트 · 음식점(2026-12-05): 카카오 장소 검색으로 그때그때 찾아 보여 주기만 (저장 안 함, 지도 칩과 같은 KCAT)
+  if(KCAT[topic]){await until(()=>window.kakao&&kakao.maps&&kakao.maps.services&&ps,5000);
+    const r=ps?await new Promise(res=>ps.categorySearch(KCAT[topic],(r,st)=>res(st===kakao.maps.services.Status.OK?r:[]),{location:KLL(o.lat,o.lng),radius:1000,sort:kakao.maps.services.SortBy.DISTANCE})):[];
+    box.innerHTML=head(r.length>1?(gu?x.nearGu:x.near3):"")+(r.length?r.slice(0,3).map(p=>`<div class="chat-near-it"><b>${withRoman(p.place_name)}</b><small>${fmtD(km(o,{lat:+p.y,lng:+p.x}))} ${esc(from)}</small></div>`).join("")+srcL("Kakao Map"):`<p>${esc(x.fail)}</p>`);return;}
   await until(()=>D,5000);
   if(topic==="events"){const td=todayStr(),wk=new Date(Date.parse(td)+7*864e5).toISOString().slice(0,10),ev=D?(D.events||[]).filter(e=>e.start<=wk&&e.end>=td).slice(0,3):[];
     box.innerHTML=head()+(ev.length?ev.map(e=>`<div class="chat-near-it"><b>${esc(D.evDone?evName(e.title).t:e.title)}</b><small>${esc(evRange(e.start,e.end))} ${esc(e.place||"")}</small></div>`).join("")
@@ -3787,7 +3792,8 @@ function drawMarkers(){
   add(st.lat,st.lng,pinHtml("home",IC(ICP.home),""),10);
   const bounds=new NM.Bounds();bounds.extend(new naver.maps.LatLng(st.lat,st.lng));
   if(S.showStays&&D)D.stays.forEach(s=>add(s.lat,s.lng,`<div class="dot" title="${esc(s.name)}" style="background:${({minbak:"#7048e8",hanok:"#e8590c",lodging:"#868e96",hotel:"#1c7ed6"})[s.kind]}"></div>`,2));
-  if(S.tab===5||S.tab===6){const sn=trNear()||STN.hansung;add(sn.lat,sn.lng,pinHtml("","M","#2F6B5C"),5);bounds.extend(new naver.maps.LatLng(sn.lat,sn.lng));}
+  if(S.tab===5||S.tab===6){const sn=trNear()||STN.hansung;add(sn.lat,sn.lng,pinHtml("","M","#2F6B5C"),5);bounds.extend(new naver.maps.LatLng(sn.lat,sn.lng));
+    if(S.tab===6&&BUS&&BUS.key===S.stay&&BUS.rows)BUS.rows.filter(p=>p.lat).forEach(p=>{add(p.lat,p.lng,pinHtml("","B","#1971C2"),5);bounds.extend(new naver.maps.LatLng(p.lat,p.lng));});}   // 교통 탭: 가까운 버스 정류장 (2026-12-05)
   else if(S.tab===1&&API.cent&&API.cent.ok){sortedFood().forEach((f,i)=>add(f.lat,f.lng,pinHtml("",i+1,"#8C3B4A"),5));API.cent.rows.filter(c=>c.lat).forEach(c=>{add(c.lat,c.lng,pinHtml("","百","#8C3B4A"),5);bounds.extend(new naver.maps.LatLng(c.lat,c.lng));});}
   else if(S.tab===1)sortedFood().forEach((f,i)=>{add(f.lat,f.lng,pinHtml("",i+1,"#d6336c"),5);bounds.extend(new naver.maps.LatLng(f.lat,f.lng));});
   else if(S.tab===2&&D){D.events.filter(e=>e.lat).forEach(e=>{add(e.lat,e.lng,pinHtml("",IC(ICP.star),"#ae3ec9"),5);bounds.extend(new naver.maps.LatLng(e.lat,e.lng));});}
