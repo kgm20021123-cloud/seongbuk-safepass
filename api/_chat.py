@@ -209,6 +209,14 @@ RE_WEATHER = re.compile(
     r"天気|雨|雪|気温|黄砂|微細粉|PM2\.5|傘|"
     r"thời tiết|\bmưa\b|tuyết|nhiệt độ|bụi mịn|chất lượng không khí",
     re.I)
+# 날씨 말고 다른 것도 묻는 질문 (「비 오는 날 실내 갈 곳」): 날씨 고정 문장은 그대로 두고 AI 답도 붙인다 (2026-12-06)
+RE_WEATHER_MORE = re.compile(
+    r"indoor|visit|places?|recommend|things to do|what to do|where (?:to|can|should)|museum|"
+    r"실내|갈 ?곳|가 ?볼|볼 ?만한|추천|할 ?거리|뭐 ?하|어디 ?가|"
+    r"室内|去哪|推荐|景点|好玩|"
+    r"行く|行け|おすすめ|観光|"
+    r"trong nhà|đi đâu|tham quan|gợi ý",
+    re.I)
 RE_JUDGE = re.compile(
     r"illegal|\blegal|\blaw\b|licen[cs]|permit|\bfine[ds]\b|\bfine (?:for|of)\b|penalt|punish|"
     r"불법|합법|위법|무허가|허가|벌금|과태료|처벌|고소|소송|"
@@ -549,7 +557,8 @@ def handle(body):
     fixed += private
 
     # 날씨 · 개인정보 질문은 AI 를 부르지 않는다 (규칙 6 · 11)
-    if (weather or private) and not emergency:
+    weather_only = weather and not RE_WEATHER_MORE.search(q)
+    if (weather_only or private) and not emergency:
         sources = [STAY_SRC] if private else []
         if private and stay.get("sample") is True:
             fixed.append(SAMPLE[lang])
