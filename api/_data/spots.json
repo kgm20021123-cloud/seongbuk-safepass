@@ -1,0 +1,1312 @@
+{
+ "note": "tools/관광지_서버자료_만들기.mjs 가 public/index.html 에서 만든 파일 — 손으로 고치지 않는다",
+ "stays": {
+  "A": {
+   "lat": 37.589,
+   "lng": 127.005
+  },
+  "B": {
+   "lat": 37.5962,
+   "lng": 126.9968
+  },
+  "G": {
+   "lat": 37.5894,
+   "lng": 127.0167
+  }
+ },
+ "spots": [
+  {
+   "ko": "의릉",
+   "n": {
+    "en": "Uireung Royal Tomb",
+    "zh": "懿陵",
+    "ja": "懿陵（ウィルン）",
+    "vi": "Lăng Uireung"
+   },
+   "lat": 37.6127,
+   "lng": 127.0569,
+   "indoor": false,
+   "tag": "tomb",
+   "why": {
+    "ko": "조선 20대 경종과 선의왕후의 능이에요. 두 능이 나란히가 아니라 앞뒤로 놓인 모습을 볼 수 있어요.",
+    "en": "Tomb of King Gyeongjong (Joseon's 20th king) and Queen Seonui. The two mounds stand one in front of the other, not side by side.",
+    "zh": "朝鲜第20代王景宗与宣懿王后的陵墓，两座陵不是并排，而是一前一后。",
+    "ja": "朝鮮第20代王・景宗と宣懿王后の陵。2つの陵が横並びではなく前後に並ぶ姿が見られます。"
+   },
+   "hrs": {
+    "0": [
+     "09:00",
+     "18:00"
+    ],
+    "2": [
+     "09:00",
+     "18:00"
+    ],
+    "3": [
+     "09:00",
+     "18:00"
+    ],
+    "4": [
+     "09:00",
+     "18:00"
+    ],
+    "5": [
+     "09:00",
+     "18:00"
+    ],
+    "6": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "정릉",
+   "n": {
+    "en": "Jeongneung Royal Tomb",
+    "zh": "贞陵",
+    "ja": "貞陵",
+    "vi": "Lăng Jeongneung"
+   },
+   "lat": 37.6026,
+   "lng": 127.0118,
+   "indoor": false,
+   "tag": "tomb",
+   "why": {
+    "ko": "조선을 세운 태조의 왕비 신덕왕후의 능이에요. 조선 초기의 소박한 양식을 보고 숲길도 걸을 수 있어요.",
+    "en": "Tomb of Queen Sindeok, wife of King Taejo who founded Joseon. See the simple early-Joseon style and walk the forest path.",
+    "zh": "朝鲜开国君主太祖之妃神德王后的陵墓。可以看到朝鲜初期的简朴样式，还能走林间小路。",
+    "ja": "朝鮮を建国した太祖の妃・神徳王后の陵。朝鮮初期の素朴な様式を見て、森の道も歩けます。"
+   },
+   "hrs": {
+    "0": [
+     "06:00",
+     "18:00"
+    ],
+    "1": [
+     "06:00",
+     "18:00"
+    ],
+    "2": [
+     "06:00",
+     "18:00"
+    ],
+    "3": [
+     "06:00",
+     "18:00"
+    ],
+    "4": [
+     "06:00",
+     "18:00"
+    ],
+    "5": [
+     "06:00",
+     "18:00"
+    ],
+    "6": [
+     "06:00",
+     "18:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "숙정문",
+   "n": {
+    "en": "Sukjeongmun Gate",
+    "zh": "肃靖门",
+    "ja": "粛靖門",
+    "vi": "Cổng Sukjeongmun"
+   },
+   "lat": 37.5958,
+   "lng": 126.9813,
+   "indoor": false,
+   "tag": "wall",
+   "why": {
+    "ko": "1396년에 세운 한양도성의 북문이에요. 가파른 산길 위에 있고, 2006년에 다시 개방됐어요.",
+    "en": "North gate of the Seoul City Wall, built in 1396. It sits on a steep mountain trail and reopened in 2006.",
+    "zh": "建于1396年的汉阳都城北门，位于陡峭山路上，2006年重新开放。",
+    "ja": "1396年に建てられた漢陽都城の北門。険しい山道の上にあり、2006年に再び公開されました。"
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "혜화문",
+   "n": {
+    "en": "Hyehwamun Gate",
+    "zh": "惠化门",
+    "ja": "恵化門",
+    "vi": "Cổng Hyehwamun"
+   },
+   "lat": 37.5877,
+   "lng": 127.0034,
+   "indoor": false,
+   "tag": "wall",
+   "why": {
+    "ko": "한양도성의 동북쪽 작은 문이에요. 1397년에 처음 쌓고 1992년에 다시 세웠어요.",
+    "en": "The small northeast gate of the Seoul City Wall, first built in 1397 and restored in 1992.",
+    "zh": "汉阳都城东北侧的小门，始建于1397年，1992年复原。",
+    "ja": "漢陽都城の北東の小門。1397年に築かれ、1992年に復元されました。"
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "심우장",
+   "n": {
+    "en": "Simujang (Han Yong-un's House)",
+    "zh": "寻牛庄（韩龙云故居）",
+    "ja": "尋牛荘（韓龍雲の家）",
+    "vi": "Simujang (nhà của Han Yong-un)"
+   },
+   "lat": 37.5977,
+   "lng": 126.9994,
+   "indoor": false,
+   "tag": "house",
+   "why": {
+    "ko": "시인이자 독립운동가 한용운이 1933년부터 1944년까지 살던 집이에요. 북쪽을 향한 소박한 한옥이에요.",
+    "en": "Where poet and independence activist Han Yong-un lived from 1933 to 1944, a modest hanok facing north.",
+    "zh": "诗人、独立运动家韩龙云1933年至1944年居住的地方，是一座朴素的朝北韩屋。",
+    "ja": "詩人で独立運動家の韓龍雲が1933年から1944年まで暮らした家。北向きの質素な韓屋です。"
+   },
+   "hrs": {
+    "0": [
+     "09:00",
+     "18:00"
+    ],
+    "1": [
+     "09:00",
+     "18:00"
+    ],
+    "2": [
+     "09:00",
+     "18:00"
+    ],
+    "3": [
+     "09:00",
+     "18:00"
+    ],
+    "4": [
+     "09:00",
+     "18:00"
+    ],
+    "5": [
+     "09:00",
+     "18:00"
+    ],
+    "6": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "이태준 가옥 (수연산방)",
+   "n": {
+    "en": "Lee Tae-jun House (Suyeon Sanbang tea house)",
+    "zh": "李泰俊故居（寿砚山房茶馆）",
+    "ja": "李泰俊の家（寿硯山房・伝統茶房）",
+    "vi": "Nhà Lee Tae-jun (quán trà Suyeon Sanbang)"
+   },
+   "lat": 37.5949,
+   "lng": 126.9958,
+   "indoor": true,
+   "tag": "house",
+   "why": {
+    "ko": "소설가 이태준의 1933년 한옥이 지금은 전통 찻집이에요. 옛집 안에서 차를 마시며 쉬어 갈 수 있어요.",
+    "en": "Novelist Lee Tae-jun's 1933 hanok is now a traditional tea house. Rest with a cup of tea inside the old home.",
+    "zh": "小说家李泰俊1933年的韩屋如今是传统茶馆，可以在老宅里喝茶歇脚。",
+    "ja": "小説家・李泰俊の1933年の韓屋は今は伝統茶房。旧宅の中でお茶を飲んでひと休みできます。"
+   },
+   "hrs": {
+    "0": [
+     "11:30",
+     "22:00"
+    ],
+    "2": [
+     "11:30",
+     "18:00"
+    ],
+    "3": [
+     "11:30",
+     "18:00"
+    ],
+    "4": [
+     "11:30",
+     "18:00"
+    ],
+    "5": [
+     "11:30",
+     "18:00"
+    ],
+    "6": [
+     "11:30",
+     "22:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "최순우 옛집",
+   "n": {
+    "en": "Choi Sun-u's House",
+    "zh": "崔淳雨故居",
+    "ja": "崔淳雨旧宅",
+    "vi": "Nhà Choi Sun-u"
+   },
+   "lat": 37.5934,
+   "lng": 126.9958,
+   "indoor": true,
+   "tag": "house",
+   "why": {
+    "ko": "미술사학자 최순우가 살던 1930년대 한옥이에요. 시민들이 모금(내셔널트러스트)으로 지켜 낸 집이에요.",
+    "en": "1930s hanok of art historian Choi Sun-u, saved by citizens' donations through the National Trust.",
+    "zh": "美术史学家崔淳雨居住过的20世纪30年代韩屋，是市民通过国民信托募捐保存下来的。",
+    "ja": "美術史家・崔淳雨が暮らした1930年代の韓屋。市民の募金（ナショナル・トラスト）で守られた家です。"
+   },
+   "hrs": {
+    "2": [
+     "10:00",
+     "16:00"
+    ],
+    "3": [
+     "10:00",
+     "16:00"
+    ],
+    "4": [
+     "10:00",
+     "16:00"
+    ],
+    "5": [
+     "10:00",
+     "16:00"
+    ],
+    "6": [
+     "10:00",
+     "16:00"
+    ]
+   },
+   "closedMonths": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "closedExplicit": true
+  },
+  {
+   "ko": "한양도성 (성북동 구간)",
+   "n": {
+    "en": "Seoul City Wall (Seongbuk-dong section)",
+    "zh": "汉阳都城（城北洞段）",
+    "ja": "漢陽都城（城北洞区間）",
+    "vi": "Tường thành Seoul (đoạn Seongbuk-dong)"
+   },
+   "lat": 37.5946,
+   "lng": 126.999,
+   "indoor": false,
+   "tag": "wall",
+   "why": {
+    "ko": "1396년에 쌓은 18.6km 도성 가운데, 성북동 위 능선 구간을 직접 걸어 볼 수 있어요.",
+    "en": "Walk the ridge section above Seongbuk-dong of the 18.6 km city wall built in 1396.",
+    "zh": "可以亲自走一走1396年修建、全长18.6公里的都城中城北洞上方的山脊段。",
+    "ja": "1396年築、全長18.6kmの都城のうち、城北洞の上の尾根区間を実際に歩けます。"
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "길상사",
+   "n": {
+    "en": "Gilsangsa Temple",
+    "zh": "吉祥寺",
+    "ja": "吉祥寺（キルサンサ）",
+    "vi": "Chùa Gilsangsa"
+   },
+   "lat": 37.5995,
+   "lng": 126.9946,
+   "indoor": false,
+   "tag": "",
+   "why": {
+    "ko": "옛 대원각 터에 1997년 문을 연 절이에요. 조용한 숲과 오래된 느티나무 두 그루가 있어요.",
+    "en": "A temple opened in 1997 on the site of the former Daewongak. Quiet woods and two old zelkova trees.",
+    "zh": "1997年在原大苑阁旧址上开设的寺庙，有幽静的树林和两棵古榉树。",
+    "ja": "旧大苑閣の跡に1997年に開かれた寺。静かな林と2本の古いケヤキがあります。"
+   },
+   "hrs": "gilsangsa",
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "성북구립미술관",
+   "n": {
+    "en": "Seongbuk Museum of Art",
+    "zh": "城北区立美术馆",
+    "ja": "城北区立美術館",
+    "vi": "Bảo tàng Mỹ thuật Seongbuk"
+   },
+   "lat": 37.5927,
+   "lng": 126.9985,
+   "indoor": true,
+   "tag": "museum",
+   "why": {
+    "ko": "성북로에 있는 구립 미술관이에요.",
+    "en": "The district's public art museum on Seongbuk-ro.",
+    "zh": "位于城北路的区立美术馆。",
+    "ja": "城北路にある区立美術館です。"
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "성북선잠박물관",
+   "n": {
+    "en": "Seongbuk Seonjam Museum",
+    "zh": "城北先蚕博物馆",
+    "ja": "城北先蚕博物館",
+    "vi": "Bảo tàng Seonjam Seongbuk"
+   },
+   "lat": 37.5925,
+   "lng": 126.997,
+   "indoor": true,
+   "tag": "museum",
+   "why": {
+    "ko": "왕실의 누에 제사인 선잠제를 소개하는 박물관이에요.",
+    "en": "A museum on Seonjamje, the royal rite for silkworms.",
+    "zh": "介绍王室蚕神祭祀“先蚕祭”的博物馆。",
+    "ja": "王室の蚕の祭祀・先蚕祭を紹介する博物館です。"
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "낙산공원",
+   "n": {
+    "en": "Naksan Park",
+    "zh": "骆山公园",
+    "ja": "駱山公園",
+    "vi": "Công viên Naksan"
+   },
+   "lat": 37.5806,
+   "lng": 127.0072,
+   "indoor": false,
+   "tag": "wall",
+   "why": {
+    "ko": "한양도성을 따라 자리한 공원으로, 야경이 좋은 곳이에요.",
+    "en": "A park along the city wall, known for its night views.",
+    "zh": "沿汉阳都城而建的公园，夜景很好。",
+    "ja": "漢陽都城に沿った公園で、夜景がよい場所です。"
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "북정마을",
+   "n": {
+    "en": "Bukjeong Village",
+    "zh": "北井村",
+    "ja": "北井（プクチョン）村",
+    "vi": "Làng Bukjeong"
+   },
+   "lat": 37.5953,
+   "lng": 127.0016,
+   "indoor": false,
+   "tag": "wall",
+   "why": {
+    "ko": "한양도성 바로 아래 언덕 마을이에요. 옛 골목을 걸으며 성북동을 내려다볼 수 있어요.",
+    "en": "A hillside village right below the city wall. Walk old alleys and look out over Seongbuk-dong.",
+    "zh": "就在城墙下方的山坡村落，走在老胡同里能俯瞰城北洞。",
+    "ja": "城壁のすぐ下の坂の村。古い路地を歩きながら城北洞を見下ろせます。"
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "말바위안내소",
+   "n": {
+    "en": "Malbawi Information Center",
+    "zh": "马岩咨询处",
+    "ja": "マルバウィ案内所",
+    "vi": "Trạm thông tin Malbawi"
+   },
+   "lat": 37.5925,
+   "lng": 126.9853,
+   "indoor": false,
+   "tag": "wall",
+   "why": {
+    "ko": "숙정문으로 이어지는 북악산 구간 한양도성 길이 여기서 시작돼요.",
+    "en": "The Bugaksan section of the city wall trail toward Sukjeongmun Gate starts here.",
+    "zh": "通往肃靖门的北岳山段城墙步道从这里开始。",
+    "ja": "粛靖門へ続く北岳山区間の城壁の道がここから始まります。"
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "낙산정",
+   "n": {
+    "en": "Naksanjeong Pavilion",
+    "zh": "骆山亭",
+    "ja": "駱山亭",
+    "vi": "Đình Naksanjeong"
+   },
+   "lat": 37.5838,
+   "lng": 127.0081,
+   "indoor": false,
+   "tag": "wall",
+   "why": {
+    "ko": "한양도성 낙산 구간에 있는 작은 정자예요.",
+    "en": "A small pavilion on the Naksan section of the city wall.",
+    "zh": "汉阳都城骆山段上的小亭子。",
+    "ja": "漢陽都城・駱山区間にある小さな東屋です。"
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "성북근현대문학관",
+   "n": {
+    "en": "Seongbuk Modern Literature Museum",
+    "zh": "城北近现代文学馆",
+    "ja": "城北近現代文学館",
+    "vi": "Bảo tàng Văn học Hiện đại Seongbuk"
+   },
+   "lat": 37.5925,
+   "lng": 126.99705,
+   "indoor": true,
+   "tag": "museum",
+   "why": {
+    "en": "Museum on the many writers who lived in Seongbuk, opened in March 2024. Free.",
+    "zh": "介绍曾居住在城北的作家们的文学馆，2024年3月开馆，免费。",
+    "ja": "城北に暮らした作家たちを紹介する文学館です。2024年3月に開館し、無料です。",
+    "ko": "성북에 살았던 문인들의 문학을 모은 문학관이에요. 2024년 3월에 문을 열었고 무료예요."
+   },
+   "hrs": {
+    "0": [
+     "10:00",
+     "18:00"
+    ],
+    "2": [
+     "10:00",
+     "18:00"
+    ],
+    "3": [
+     "10:00",
+     "18:00"
+    ],
+    "4": [
+     "10:00",
+     "18:00"
+    ],
+    "5": [
+     "10:00",
+     "18:00"
+    ],
+    "6": [
+     "10:00",
+     "18:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": true
+  },
+  {
+   "ko": "우리옛돌박물관",
+   "n": {
+    "en": "Korea Stone Art Museum (Uriyetdol)",
+    "zh": "韩国古石博物馆",
+    "ja": "ウリ古石博物館",
+    "vi": "Bảo tàng Nghệ thuật Đá Hàn Quốc (Uriyetdol)"
+   },
+   "lat": 37.6009,
+   "lng": 126.99013,
+   "indoor": true,
+   "tag": "museum",
+   "why": {
+    "en": "Old Korean stone sculptures, embroidery and modern paintings, with an outdoor exhibition.",
+    "zh": "展出韩国古代石雕、刺绣和近现代绘画，还有户外展区。",
+    "ja": "韓国の古い石彫・刺繍・近現代絵画を展示する博物館です。屋外展示もあります。",
+    "ko": "옛 돌조각 · 자수 · 근현대 회화를 전시하는 박물관이에요. 야외 전시관도 있어요."
+   },
+   "hrs": {
+    "0": [
+     "10:00",
+     "18:00"
+    ],
+    "2": [
+     "10:00",
+     "18:00"
+    ],
+    "3": [
+     "10:00",
+     "18:00"
+    ],
+    "4": [
+     "10:00",
+     "18:00"
+    ],
+    "5": [
+     "10:00",
+     "18:00"
+    ],
+    "6": [
+     "10:00",
+     "18:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": true
+  },
+  {
+   "ko": "간송미술관",
+   "n": {
+    "en": "Kansong Art Museum",
+    "zh": "涧松美术馆",
+    "ja": "澗松美術館",
+    "vi": "Bảo tàng Mỹ thuật Kansong"
+   },
+   "lat": 37.59446,
+   "lng": 126.99624,
+   "indoor": true,
+   "tag": "museum",
+   "why": {
+    "en": "Korea's first private art museum, built in 1938 by collector Jeon Hyeong-pil (building: Bohwagak). Listed hours 10:00–18:00; days not listed.",
+    "zh": "收藏家全鎣弼于1938年建立的韩国第一家私立美术馆（建筑：葆华阁）。开放时间10:00–18:00，未注明星期。",
+    "ja": "収集家・全鎣弼が1938年に建てた韓国初の私立美術館です（建物は葆華閣）。10:00〜18:00の運営ですが、曜日は掲載されていません。",
+    "ko": "간송 전형필이 1938년에 세운 우리나라 첫 사립 미술관이에요(건물: 보화각). 10:00~18:00에 여는데, 요일은 누리집에 없어요."
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "고려대학교 박물관",
+   "n": {
+    "en": "Korea University Museum",
+    "zh": "高丽大学博物馆",
+    "ja": "高麗大学校博物館",
+    "vi": "Bảo tàng Đại học Korea"
+   },
+   "lat": 37.58871,
+   "lng": 127.03514,
+   "indoor": true,
+   "tag": "museum",
+   "why": {
+    "en": "Korea's first university museum (1934), about 100,000 items of history, archaeology, folk culture and art. Closed Sundays and national holidays.",
+    "zh": "韩国最早的大学博物馆（1934年），藏有约10万件历史、考古、民俗、美术藏品。周日和国庆日闭馆。",
+    "ja": "韓国初の大学博物館です（1934年）。歴史・考古・民俗・美術の約10万点を所蔵しています。日曜・国慶日は休館です。",
+    "ko": "1934년에 시작한 우리나라 첫 대학 박물관이에요. 역사 · 고고 · 민속 · 미술 소장품이 약 10만 점이에요. 일요일 · 국경일에 쉬어요."
+   },
+   "hrs": {
+    "1": [
+     "10:00",
+     "17:00"
+    ],
+    "2": [
+     "10:00",
+     "17:00"
+    ],
+    "3": [
+     "10:00",
+     "17:00"
+    ],
+    "4": [
+     "10:00",
+     "17:00"
+    ],
+    "5": [
+     "10:00",
+     "17:00"
+    ],
+    "6": [
+     "10:00",
+     "17:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": true
+  },
+  {
+   "ko": "국민대학교 명원박물관",
+   "n": {
+    "en": "Kookmin University Myungwon Museum",
+    "zh": "国民大学明园博物馆",
+    "ja": "国民大学校 明園博物館",
+    "vi": "Bảo tàng Myungwon Đại học Kookmin"
+   },
+   "lat": 37.61094,
+   "lng": 127.00024,
+   "indoor": true,
+   "tag": "museum",
+   "why": {
+    "en": "University museum of archaeology, art, folk culture and crafts. Weekdays (vacation 10:00–16:00).",
+    "zh": "国民大学的博物馆，展出考古、美术、民俗、工艺。仅工作日（假期10:00–16:00）。",
+    "ja": "考古・美術・民俗・工芸の大学博物館です。平日のみ開館します（休暇期間は10:00〜16:00）。",
+    "ko": "고고 · 미술 · 민속 · 공예 유물을 전시하는 대학 박물관이에요. 평일에만 열어요(방학에는 10:00~16:00)."
+   },
+   "hrs": {
+    "1": [
+     "10:00",
+     "17:00"
+    ],
+    "2": [
+     "10:00",
+     "17:00"
+    ],
+    "3": [
+     "10:00",
+     "17:00"
+    ],
+    "4": [
+     "10:00",
+     "17:00"
+    ],
+    "5": [
+     "10:00",
+     "17:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": true
+  },
+  {
+   "ko": "성신여자대학교 박물관",
+   "n": {
+    "en": "Sungshin Women's University Museum",
+    "zh": "诚信女子大学博物馆",
+    "ja": "誠信女子大学校博物館",
+    "vi": "Bảo tàng Đại học Nữ Sungshin"
+   },
+   "lat": 37.59165,
+   "lng": 127.02215,
+   "indoor": true,
+   "tag": "museum",
+   "why": {
+    "en": "University museum on traditional Korean daily life and culture. Weekdays; closed during vacations.",
+    "zh": "展示韩国传统生活文化的大学博物馆。仅工作日，假期闭馆。",
+    "ja": "韓国の伝統的な暮らしと文化を紹介する大学博物館です。平日のみ開館し、休暇期間は休館です。",
+    "ko": "전통 생활문화 유산을 모은 대학 박물관이에요. 평일에만 열고, 방학 기간에는 쉬어요."
+   },
+   "hrs": {
+    "1": [
+     "10:00",
+     "17:00"
+    ],
+    "2": [
+     "10:00",
+     "17:00"
+    ],
+    "3": [
+     "10:00",
+     "17:00"
+    ],
+    "4": [
+     "10:00",
+     "17:00"
+    ],
+    "5": [
+     "10:00",
+     "17:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": true
+  },
+  {
+   "ko": "동덕여자대학교 박물관",
+   "n": {
+    "en": "Dongduk Women's University Museum",
+    "zh": "同德女子大学博物馆",
+    "ja": "同徳女子大学校博物館",
+    "vi": "Bảo tàng Đại học Nữ Dongduk"
+   },
+   "lat": 37.60681,
+   "lng": 127.04121,
+   "indoor": true,
+   "tag": "museum",
+   "why": {
+    "en": "University museum of Korean cultural relics and records, founded in 1977. Weekdays (vacation 10:00–16:00).",
+    "zh": "1977年成立的大学博物馆，收藏民族文化遗物和史料。仅工作日（假期10:00–16:00）。",
+    "ja": "1977年に設立された大学博物館です。民族文化の遺物と史料を所蔵しています。平日のみ開館します（休暇期間は10:00〜16:00）。",
+    "ko": "1977년에 세운 대학 박물관이에요. 민족문화 유물과 사료를 모았어요. 평일에만 열어요(방학에는 10:00~16:00)."
+   },
+   "hrs": {
+    "1": [
+     "10:00",
+     "17:00"
+    ],
+    "2": [
+     "10:00",
+     "17:00"
+    ],
+    "3": [
+     "10:00",
+     "17:00"
+    ],
+    "4": [
+     "10:00",
+     "17:00"
+    ],
+    "5": [
+     "10:00",
+     "17:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": true
+  },
+  {
+   "ko": "성북구립 최만린미술관",
+   "n": {
+    "en": "Choi Man-lin Museum of Art",
+    "zh": "崔万麟美术馆",
+    "ja": "崔万麟美術館",
+    "vi": "Bảo tàng Mỹ thuật Choi Man-lin"
+   },
+   "lat": 37.61066,
+   "lng": 127.00429,
+   "indoor": true,
+   "tag": "museum",
+   "why": {
+    "en": "The Jeongneung home of sculptor Choi Man-lin, where he lived for 30 years, now a public museum.",
+    "zh": "雕塑家崔万麟居住30年的贞陵住宅，现为区立美术馆。",
+    "ja": "彫刻家・崔万麟が30年暮らした貞陵の自宅を区立美術館にした場所です。",
+    "ko": "조각가 최만린이 30년 동안 살던 정릉 집을 구립 미술관으로 연 곳이에요."
+   },
+   "hrs": {
+    "2": [
+     "10:00",
+     "18:00"
+    ],
+    "3": [
+     "10:00",
+     "18:00"
+    ],
+    "4": [
+     "10:00",
+     "18:00"
+    ],
+    "5": [
+     "10:00",
+     "18:00"
+    ],
+    "6": [
+     "10:00",
+     "18:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "성북역사문화센터",
+   "n": {
+    "en": "Seongbuk History and Culture Center (Tourist Information)",
+    "zh": "城北历史文化中心（旅游咨询处）",
+    "ja": "城北歴史文化センター（観光案内所）",
+    "vi": "Trung tâm Lịch sử Văn hóa Seongbuk (Thông tin du lịch)"
+   },
+   "lat": 37.59259,
+   "lng": 126.99746,
+   "indoor": true,
+   "tag": "",
+   "why": {
+    "en": "Seongbuk-dong's tourist information center (opened 2020) with local history displays and books. Free; in January closed Sun and Mon.",
+    "zh": "城北洞的旅游咨询处（2020年开馆），有地方历史资料和图书。免费；1月周日、周一闭馆。",
+    "ja": "2020年に開館した城北洞の観光案内所です。地域の歴史資料や本があり、無料です。1月は日・月曜日が休館です。",
+    "ko": "2020년에 문을 연 성북동 관광안내소예요. 지역 역사 자료와 책이 있고 무료예요. 1월에는 일 · 월요일에 쉬어요."
+   },
+   "hrs": {
+    "0": [
+     "09:00",
+     "18:00"
+    ],
+    "1": [
+     "09:00",
+     "18:00"
+    ],
+    "2": [
+     "09:00",
+     "18:00"
+    ],
+    "3": [
+     "09:00",
+     "18:00"
+    ],
+    "4": [
+     "09:00",
+     "18:00"
+    ],
+    "5": [
+     "09:00",
+     "18:00"
+    ],
+    "6": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "성북 예향재",
+   "n": {
+    "en": "Seongbuk Yehyangjae (traditional culture hanok)",
+    "zh": "城北艺香斋（传统文化体验韩屋）",
+    "ja": "城北 芸香斎（伝統文化体験の韓屋）",
+    "vi": "Seongbuk Yehyangjae (hanok văn hóa truyền thống)"
+   },
+   "lat": 37.59404,
+   "lng": 126.98869,
+   "indoor": true,
+   "tag": "house",
+   "why": {
+    "en": "Hanok for traditional culture programs on the slope of Bukhansan. Closed Mondays and public holidays.",
+    "zh": "位于北汉山脚下的传统文化体验韩屋。周一和法定节假日闭馆。",
+    "ja": "北漢山のふもとにある伝統文化体験の韓屋です。月曜・祝日は休館です。",
+    "ko": "북한산 자락에서 전통문화를 체험하는 한옥이에요. 월요일 · 법정 공휴일에 쉬어요."
+   },
+   "hrs": {
+    "0": [
+     "09:00",
+     "18:00"
+    ],
+    "2": [
+     "09:00",
+     "18:00"
+    ],
+    "3": [
+     "09:00",
+     "18:00"
+    ],
+    "4": [
+     "09:00",
+     "18:00"
+    ],
+    "5": [
+     "09:00",
+     "18:00"
+    ],
+    "6": [
+     "09:00",
+     "18:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": true
+  },
+  {
+   "ko": "문화공간 이육사",
+   "n": {
+    "en": "Culture Space Yi Yuksa",
+    "zh": "文化空间 李陆史",
+    "ja": "文化空間 李陸史",
+    "vi": "Không gian Văn hóa Yi Yuksa"
+   },
+   "lat": 37.59814,
+   "lng": 127.0326,
+   "indoor": true,
+   "tag": "museum",
+   "why": {
+    "en": "Space honoring poet and independence activist Yi Yuksa, whose family lived in Jongam-dong. Opened December 2019.",
+    "zh": "纪念诗人、独立运动家李陆史的文化空间（其家人曾住在钟岩洞），2019年12月开馆。",
+    "ja": "詩人で独立運動家の李陸史（家族が鍾岩洞に住みました）を記念する文化空間です。2019年12月に開館しました。",
+    "ko": "시인이자 독립운동가 이육사를 기념하는 공간이에요(가족이 종암동에 살았어요). 2019년 12월에 문을 열었어요."
+   },
+   "hrs": {
+    "2": [
+     "10:00",
+     "18:00"
+    ],
+    "3": [
+     "10:00",
+     "18:00"
+    ],
+    "4": [
+     "10:00",
+     "18:00"
+    ],
+    "5": [
+     "10:00",
+     "18:00"
+    ],
+    "6": [
+     "10:00",
+     "18:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "성북동 이종석 별장",
+   "n": {
+    "en": "Yi Jong-seok's Villa",
+    "zh": "李钟奭别墅",
+    "ja": "李鍾奭の別荘",
+    "vi": "Biệt thự Yi Jong-seok"
+   },
+   "lat": 37.59433,
+   "lng": 126.99467,
+   "indoor": false,
+   "tag": "house",
+   "why": {
+    "en": "Hanok villa built around 1900 by Yi Jong-seok, who grew rich selling salted shrimp in Mapo.",
+    "zh": "在麻浦靠卖虾酱致富的李钟奭于1900年左右建造的韩屋别墅。",
+    "ja": "麻浦でアミの塩辛を売って財を成した李鍾奭が1900年ごろ建てた韓屋の別荘です。",
+    "ko": "마포에서 새우젓 장사로 부자가 된 이종석이 1900년쯤 지은 한옥 별장이에요."
+   },
+   "hrs": {
+    "1": [
+     "10:00",
+     "17:00"
+    ],
+    "2": [
+     "10:00",
+     "17:00"
+    ],
+    "3": [
+     "10:00",
+     "17:00"
+    ],
+    "4": [
+     "10:00",
+     "17:00"
+    ],
+    "5": [
+     "10:00",
+     "17:00"
+    ],
+    "6": [
+     "10:00",
+     "17:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "장교동 한규설 가옥",
+   "n": {
+    "en": "Han Gyu-seol's House",
+    "zh": "韩圭卨故居",
+    "ja": "韓圭卨の家",
+    "vi": "Nhà Han Gyu-seol"
+   },
+   "lat": 37.61075,
+   "lng": 126.99973,
+   "indoor": false,
+   "tag": "house",
+   "why": {
+    "en": "1890s house of Han Gyu-seol, who opposed the 1905 treaty, moved to Kookmin University in 1980.",
+    "zh": "反对1905年条约的韩圭卨1890年代的住宅，1980年迁到国民大学。",
+    "ja": "1905年の条約に反対した韓圭卨の1890年代の家です。1980年に国民大学へ移築されました。",
+    "ko": "을사조약에 끝까지 반대한 한규설의 1890년대 집이에요. 1980년에 국민대로 옮겨 지었어요."
+   },
+   "hrs": {
+    "1": [
+     "09:00",
+     "17:00"
+    ],
+    "2": [
+     "09:00",
+     "17:00"
+    ],
+    "3": [
+     "09:00",
+     "17:00"
+    ],
+    "4": [
+     "09:00",
+     "17:00"
+    ],
+    "5": [
+     "09:00",
+     "17:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "장위동 김진흥 가옥",
+   "n": {
+    "en": "Kim Jin-heung's House",
+    "zh": "金镇兴故居",
+    "ja": "金鎮興の家",
+    "vi": "Nhà Kim Jin-heung"
+   },
+   "lat": 37.6161,
+   "lng": 127.05175,
+   "indoor": false,
+   "tag": "house",
+   "why": {
+    "en": "House from around 1865 where Yun Ui-seon, husband of King Sunjo's third daughter, lived.",
+    "zh": "约建于1865年，纯祖第三女德温公主的丈夫尹宜善曾居住于此。",
+    "ja": "純祖の三女・徳温公主の夫、尹宜善が暮らした家です（1865年ごろ建立）。",
+    "ko": "순조의 셋째 딸 덕온공주의 남편 윤의선이 살던 집이에요(1865년쯤)."
+   },
+   "hrs": {
+    "0": [
+     "04:00",
+     "18:00"
+    ],
+    "1": [
+     "04:00",
+     "18:00"
+    ],
+    "2": [
+     "04:00",
+     "18:00"
+    ],
+    "3": [
+     "04:00",
+     "18:00"
+    ],
+    "4": [
+     "04:00",
+     "18:00"
+    ],
+    "5": [
+     "04:00",
+     "18:00"
+    ],
+    "6": [
+     "04:00",
+     "18:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "삼군부 총무당",
+   "n": {
+    "en": "Chongmudang Hall of Samgunbu",
+    "zh": "三军府总务堂",
+    "ja": "三軍府 総務堂",
+    "vi": "Điện Chongmudang của Samgunbu"
+   },
+   "lat": 37.5818,
+   "lng": 127.00919,
+   "indoor": false,
+   "tag": "",
+   "why": {
+    "en": "Main hall of Joseon's military headquarters (1868), moved here in 1930.",
+    "zh": "朝鲜末期军事总部三军府的主建筑（1868年），1930年迁至此地。",
+    "ja": "朝鮮末の軍事本部・三軍府の中心建物です（1868年）。1930年にここへ移築されました。",
+    "ko": "조선 말 삼군부의 중심 건물이에요(1868). 1930년에 지금 자리로 옮겼어요."
+   },
+   "hrs": {
+    "0": [
+     "00:00",
+     "24:00"
+    ],
+    "1": [
+     "00:00",
+     "24:00"
+    ],
+    "2": [
+     "00:00",
+     "24:00"
+    ],
+    "3": [
+     "00:00",
+     "24:00"
+    ],
+    "4": [
+     "00:00",
+     "24:00"
+    ],
+    "5": [
+     "00:00",
+     "24:00"
+    ],
+    "6": [
+     "00:00",
+     "24:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "성북동 한국순교복자성직수도회 구 본원",
+   "n": {
+    "en": "Former Main House of the Korean Martyrs' Congregation",
+    "zh": "韩国殉教福者圣职修道会旧本院",
+    "ja": "韓国殉教福者聖職修道会 旧本院",
+    "vi": "Nhà chính cũ của Dòng Tử đạo Hàn Quốc"
+   },
+   "lat": 37.59472,
+   "lng": 126.99538,
+   "indoor": false,
+   "tag": "",
+   "why": {
+    "en": "1955 church designed by a Korean priest, with statues of 12 Korean martyrs on its outer wall.",
+    "zh": "1955年由韩国神父设计的建筑，外墙有12位韩国殉教者像。",
+    "ja": "1955年に韓国人神父が設計した建物です。外壁に韓国の殉教者12人の像があります。",
+    "ko": "한국인 신부가 설계한 1955년 건물이에요. 바깥벽에 순교자 12명의 상이 있어요."
+   },
+   "hrs": {
+    "0": [
+     "00:00",
+     "24:00"
+    ],
+    "1": [
+     "00:00",
+     "24:00"
+    ],
+    "2": [
+     "00:00",
+     "24:00"
+    ],
+    "3": [
+     "00:00",
+     "24:00"
+    ],
+    "4": [
+     "00:00",
+     "24:00"
+    ],
+    "5": [
+     "00:00",
+     "24:00"
+    ],
+    "6": [
+     "00:00",
+     "24:00"
+    ]
+   },
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "삼청각",
+   "n": {
+    "en": "Samcheonggak",
+    "zh": "三清阁",
+    "ja": "三清閣",
+    "vi": "Samcheonggak"
+   },
+   "lat": 37.59728,
+   "lng": 126.98353,
+   "indoor": false,
+   "tag": "",
+   "why": {
+    "en": "Five hanok and two pavilions for performances, exhibitions and traditional food, reopened in June 2022.",
+    "zh": "由5栋韩屋和2座亭子组成，可看演出、展览、体验传统饮食，2022年6月重新开放。",
+    "ja": "韓屋5棟と東屋2つがあります。公演・展示・伝統料理を楽しめます。2022年6月に再オープンしました。",
+    "ko": "한옥 5채와 정자 2곳이 있어요. 공연 · 전시 · 전통음식 체험을 할 수 있어요(2022년 6월 새로 개관)."
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "돈암동 성당",
+   "n": {
+    "en": "Donam-dong Catholic Church",
+    "zh": "敦岩洞天主教堂",
+    "ja": "敦岩洞聖堂",
+    "vi": "Nhà thờ Công giáo Donam-dong"
+   },
+   "lat": 37.59022,
+   "lng": 127.01755,
+   "indoor": false,
+   "tag": "",
+   "why": {
+    "en": "Gothic stone church built in 1955 by the Columban missionaries.",
+    "zh": "1955年由高隆庞外方传教会建造的哥特式石造教堂。",
+    "ja": "1955年にコロンバン会が建てたゴシック様式の石造聖堂です。",
+    "ko": "1955년 성 콜룸반 외방선교회가 지은 고딕 양식 석조 성당이에요."
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "경국사",
+   "n": {
+    "en": "Gyeongguksa Temple",
+    "zh": "庆国寺",
+    "ja": "慶国寺",
+    "vi": "Chùa Gyeongguksa"
+   },
+   "lat": 37.61496,
+   "lng": 127.00455,
+   "indoor": false,
+   "tag": "",
+   "why": {
+    "en": "Buddhist temple founded in 1325, in the hills and valleys of Jeongneung.",
+    "zh": "创建于1325年的寺庙，位于贞陵的山谷间。",
+    "ja": "1325年創建の寺です。貞陵の山と渓谷の間にあります。",
+    "ko": "1325년에 세운 절이에요. 정릉의 산과 계곡 사이에 있어요."
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "오동근린공원",
+   "n": {
+    "en": "Odong Neighborhood Park",
+    "zh": "梧桐近邻公园",
+    "ja": "梧桐近隣公園",
+    "vi": "Công viên khu phố Odong"
+   },
+   "lat": 37.61065,
+   "lng": 127.04041,
+   "indoor": false,
+   "tag": "",
+   "why": {
+    "en": "Forest park with walking trails, the Odong Forest Library and a water garden.",
+    "zh": "有散步道、梧桐森林图书馆和水景花园的森林公园。",
+    "ja": "散策路・梧桐森の図書館・水辺の庭がある森の公園です。",
+    "ko": "산책로 · 오동숲속도서관 · 물빛정원이 있는 숲 공원이에요."
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  },
+  {
+   "ko": "성북천",
+   "n": {
+    "en": "Seongbukcheon Stream",
+    "zh": "城北川",
+    "ja": "城北川",
+    "vi": "Suối Seongbukcheon"
+   },
+   "lat": 37.58817,
+   "lng": 127.00673,
+   "indoor": false,
+   "tag": "",
+   "why": {
+    "en": "Urban stream path from Hansung Univ. Station's fountain plaza toward Sungshin Women's Univ., known for cherry blossoms in spring.",
+    "zh": "从汉城大入口站喷泉广场通往诚信女大的城市溪流步道，春天樱花有名。",
+    "ja": "漢城大入口駅の噴水広場から誠信女大へ続く都市河川の散策路です。春の桜で有名です。",
+    "ko": "한성대입구역 분수마루에서 성신여대로 이어지는 하천 길이에요. 봄 벚꽃길로 유명해요."
+   },
+   "hrs": null,
+   "closedMonths": [],
+   "closedExplicit": false
+  }
+ ]
+}

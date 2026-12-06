@@ -1120,7 +1120,13 @@ def stations(q):
             "src": "서울 열린데이터광장 서울시 역사마스터 정보 (OA-21232) · 서울교통공사_지하철 호선별 첫차와 막차 정보 (OA-15492)"}
 
 
+def course(q):   # 반나절 코스 (AI 가 고르고 하루 단위로 저장) — 본체는 api/_course.py
+    from _course import course as make
+    return make(q)
+
+
 ROUTES = {
+    "course": course,
     "offices": offices, "persona": persona, "lockers": lockers, "trains": trains, "busstops": busstops, "stations": stations,
     "stay": stay, "safety": safety, "wifi": wifi, "toilets": toilets,"config": config, "weather": weather, "dust": dust, "translate": translate, "models": ai_models, "data": data, "events": events, "tour": tour, "walk": walk}
 

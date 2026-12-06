@@ -43,6 +43,7 @@
 <tr><td>Chatbot “Hướng dẫn viên Seongbuk”</td><td>Tìm tài liệu công phù hợp với câu hỏi, trả lời bằng ngôn ngữ của khách và ghi tên tài liệu căn cứ</td><td>Thông báo về số khẩn cấp, thời tiết và câu hỏi pháp luật là câu cố định do máy chủ đặt sẵn, không phải AI viết, và được hiển thị trước. Khi bạn hỏi về một địa điểm như nhà thuốc, phòng cấp cứu hay nhà vệ sinh, ứng dụng dùng dữ liệu công để gắn dưới câu trả lời danh sách 3 nơi gần chỗ ở nhất (ở màn hình chính là gần Văn phòng quận Seongbuk) — danh sách này không do AI tạo và không dùng vị trí của bạn. Với trạm xe buýt và ga tàu điện ngầm gần nhất, ứng dụng tính từ chỗ ở (nếu bạn có mã chỗ ở) hoặc từ một địa điểm ở Seoul mà bạn tìm theo tên và chọn — tên được tìm bằng tìm kiếm địa điểm của Kakao, và chỉ tọa độ của địa điểm đã chọn được gửi đến máy chủ của chúng tôi. Cửa hàng tiện lợi, siêu thị và nhà hàng được tìm ngay lúc đó bằng tìm kiếm địa điểm Kakao, chỉ hiển thị và không lưu. Thời tiết và bụi mịn là câu do máy chủ tạo từ giá trị hiện tại của KMA và AirKorea</td></tr>
 <tr><td>“Tự điền từ bài giới thiệu” khi đăng ký chỗ ở</td><td>Điền các ô đăng ký từ bài giới thiệu chủ chỗ ở dán vào. Ô nào nghĩa không rõ sẽ để trống và ghi “Vui lòng kiểm tra”</td><td>Chủ chỗ ở kiểm tra, sửa rồi nộp; khách chỉ thấy sau khi cán bộ quận đã xem xét</td></tr>
 <tr><td>Dịch</td><td>Dịch tên và địa điểm sự kiện, và nội dung chỗ ở có ô tiếng Việt còn trống</td><td>Nội dung do AI dịch được ghi “AI dịch”. Tài liệu Gongnuri loại 4 không được dịch</td></tr>
+<tr><td>Lộ trình nửa ngày</td><td>Trong các nơi mở cửa hôm nay, chọn những nơi hợp với thời tiết và giờ mở cửa, rồi viết “Vì sao chọn lộ trình này?”. Chỉ dữ liệu công khai (tên nơi, giờ mở cửa, thời tiết) được gửi cho AI — không gửi địa chỉ chỗ ở hay thông tin của bạn</td><td>Mã máy chủ bỏ các nơi đóng cửa và thu hẹp lựa chọn. Nếu có đoạn đi bộ quá 25 phút hoặc phần giải thích có con số không có trong dữ liệu hôm nay, kết quả bị bỏ và ứng dụng hiện lộ trình chọn theo quy tắc cũ. Phần giải thích được ghi “Do AI viết chỉ dựa trên dữ liệu hôm nay”</td></tr>
 </table>
 <p><b>Khi AI không phản hồi:</b> hệ thống hỏi AI tiếp theo theo thứ tự Claude (Anthropic) → Groq → Gemini (Google). Nếu tất cả đều lỗi, sẽ báo “Vui lòng hỏi lại sau ít phút”. Số khẩn cấp và thông báo thời tiết do máy chủ tạo mà không dùng AI, nên lúc đó vẫn hiển thị bình thường. Các chức năng khác (bản đồ · danh sách · SOS) không dùng AI nên không bị ảnh hưởng.</p>
 
@@ -116,7 +117,7 @@
 <tr><td>Vercel</td><td>Lưu trữ màn hình và máy chủ, lưu ảnh chỗ ở</td></tr>
 <tr><td>Upstash</td><td>Lưu thông tin chỗ ở đã duyệt · mã khách</td></tr>
 <tr><td>Kakao Map · Naver Map</td><td>Hình bản đồ, tìm địa điểm · tìm địa chỉ</td></tr>
-<tr><td>Anthropic · Groq · Google</td><td>Câu trả lời chatbot, điền ô đăng ký, dịch</td></tr>
+<tr><td>Anthropic · Groq · Google</td><td>Câu trả lời chatbot, điền ô đăng ký, dịch, lộ trình nửa ngày</td></tr>
 <tr><td>Google Fonts</td><td>Phông chữ màn hình</td></tr>
 </table>
 

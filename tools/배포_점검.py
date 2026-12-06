@@ -123,6 +123,20 @@ if leak:
 else:
     print("\n[통과] 올라갈 파일 안에 .env 키 값 없음")
 
+# 3-1) 반나절 코스 서버 자료(api/_data/spots.json)가 화면의 관광지 목록(SPOTS)과 같은지 (2026-12-06)
+import subprocess
+try:
+    r = subprocess.run(["node", "tools/관광지_서버자료_만들기.mjs", "--check"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=60)
+    same = r.returncode == 0
+except Exception as e:
+    same, r = False, None
+    print(f"\n[확인] node 를 돌리지 못했습니다: {e}")
+if same:
+    print("\n[통과] 반나절 코스 서버 자료(spots.json)가 화면의 관광지 목록과 같음")
+else:
+    problems += 1
+    print("\n[위험] api/_data/spots.json 이 화면의 관광지 목록과 다릅니다 → node tools\\관광지_서버자료_만들기.mjs 를 돌린 뒤 다시 점검")
+
 # 4) Vercel 에 넣을 이름
 print("\nVercel Environment Variables (Import .env 로 한 번에 넣으면 됨)")
 for name, why in NEED:

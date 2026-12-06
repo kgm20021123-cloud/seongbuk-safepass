@@ -2,6 +2,21 @@
 // AI 번역(Claude, 2026-12-02) · 베트남어를 아는 사람의 검토 전. 고칠 때는 오른쪽만 고친다
 // 여기에 없는 문장(영어 문장을 바꿨거나 사람 · 가게 이름 · 한식 800선 공식 영어 이름)은 영어 그대로 나온다 — viFill()
 const VI={
+// 반나절 코스 AI 추천 · 날씨 바뀜 알림 (T12, 2026-12-06)
+"Picking today's course… (the first time each day can take about 30 seconds)":"Đang chọn lộ trình hôm nay… (lần đầu mỗi ngày có thể mất khoảng 30 giây)",
+"Written by AI from today's data only · forecast of {f}":"Do AI viết chỉ dựa trên dữ liệu hôm nay · dự báo lúc {f}",
+"The weather has changed since this course was picked at {t}: {what}. Get a new course for the new weather?":"Thời tiết đã thay đổi kể từ khi lộ trình này được chọn lúc {t}: {what}. Bạn có muốn nhận lộ trình mới theo thời tiết mới không?",
+"rain from {h}:00 (up to {p}%)":"có mưa từ {h}:00 (tối đa {p}%)",
+"fine dust is now '{lv}' (PM10 {v})":"bụi mịn hiện ở mức '{lv}' (PM10 {v})",
+"the rain or fine-dust warning is gone":"cảnh báo mưa hoặc bụi mịn đã hết",
+"Get a new course":"Nhận lộ trình mới",
+"Keep this course":"Giữ lộ trình này",
+"Picking a course for the new weather…":"Đang chọn lộ trình theo thời tiết mới…",
+"A new course could not be made, so this course stays.":"Không tạo được lộ trình mới, nên vẫn giữ lộ trình này.",
+"No more new courses today, so this course stays.":"Hôm nay không thể đề xuất lại nữa, nên vẫn giữ lộ trình này.",
+"See the earlier course":"Xem lộ trình trước",
+"See the new course":"Xem lộ trình mới",
+"New course for the changed weather":"Lộ trình mới theo thời tiết đã thay đổi",
 // 방 수 · 2층 침대 (T15, 2026-12-04)
 "{n} bunk bed":"{n} giường tầng",
 "{n} bunk beds":"{n} giường tầng",

@@ -43,6 +43,7 @@
 <tr><td>Chatbot “Seongbuk Guide”</td><td>Finds the public documents that fit the question, answers in the guest’s language and names the source documents</td><td>Emergency numbers, weather and legal-question notices are fixed sentences set by the server, not by the AI, and come first. When you ask about a place such as a pharmacy, emergency room or toilet, the app adds a list of the 3 closest ones from your stay (from Seongbuk-gu Office on the home screen) under the answer, using public data — the AI does not make this list, and your location is not used. For bus stops and the nearest subway stations, it uses your stay (if you have a stay code) or a place in Seoul that you search for by name and pick — the name is searched with Kakao place search, and only the picked place’s coordinates go to our server. Convenience stores, supermarkets and restaurants are found right then with Kakao place search, only shown and not saved. Weather and fine dust are sentences the server makes from the current KMA and AirKorea values</td></tr>
 <tr><td>“Fill in from description” in stay registration</td><td>Fills the registration fields from the description the host pastes. Unclear fields are left empty and marked “Please check”</td><td>The host checks, corrects and applies; guests see it only after a district officer has reviewed it</td></tr>
 <tr><td>Translation</td><td>Translates event names and venues, and stay texts whose Vietnamese field is empty</td><td>Text translated by AI is marked “AI translation”. Materials under KOGL Type 4 are not translated</td></tr>
+<tr><td>Half-day course</td><td>From the places open today, picks ones that suit the weather and opening hours and writes “Why this course?”. Only public data (place names, opening hours, weather) goes to the AI — not the stay's address or anything about you</td><td>Server code removes closed places and narrows the choices. If a walk is over 25 minutes or the text has a number missing from today's data, the result is dropped and a course picked by the earlier rules is shown. The text is marked “Written by AI from today's data only”</td></tr>
 </table>
 <p><b>When the AI does not respond:</b> it asks the next AI in the order Claude (Anthropic) → Groq → Gemini (Google). If all fail, it tells you “Please ask again in a moment”. Emergency numbers and weather notices are made by the server without AI, so they still appear. Other features (map · lists · SOS) do not use AI and are not affected.</p>
 
@@ -116,7 +117,7 @@
 <tr><td>Vercel</td><td>Hosting the screens and server, storing stay photos</td></tr>
 <tr><td>Upstash</td><td>Storing approved stay information · guest codes</td></tr>
 <tr><td>Kakao Map · Naver Map</td><td>Map images, place search · address lookup</td></tr>
-<tr><td>Anthropic · Groq · Google</td><td>Chatbot answers, filling registration fields, translation</td></tr>
+<tr><td>Anthropic · Groq · Google</td><td>Chatbot answers, filling registration fields, translation, half-day course</td></tr>
 <tr><td>Google Fonts</td><td>Screen fonts</td></tr>
 </table>
 
