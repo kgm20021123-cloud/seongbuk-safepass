@@ -1703,8 +1703,9 @@ function trDow(){let d=todayStr();if(!qs.get("date")&&new Date(Date.now()+9*3600
 function trNear(){const st=STAYS[S.stay];if(!TRAIN||!TRAIN.rows)return null;let b=null,bd=1e9;
   for(const r of TRAIN.rows){if(!r.lat)continue;const d=km(st,r);if(d<bd){bd=d;b=r;}}
   return b&&{stn:b.stn,lat:b.lat,lng:b.lng,lines:TRAIN.rows.filter(r=>r.stn===b.stn)};}
+// /api/trains?v=2 : 2026-12-07 응답 모양(노선 「4호선」 · 철도 데이터 포털)이 바뀌어 CDN 의 예전 저장본(12시간)을 피함
 function trainHtml(){const w=TTR[S.lang];
-  if(!TRAIN){TRAIN={busy:true};apiGet("/api/trains").then(j=>{TRAIN=j&&j.ok?j:{fail:true};if(S.tab===6&&!S.home){renderList();if(map)drawMarkers();}}).catch(()=>{TRAIN={fail:true};if(S.tab===6&&!S.home)renderList();});}
+  if(!TRAIN){TRAIN={busy:true};apiGet("/api/trains?v=2").then(j=>{TRAIN=j&&j.ok?j:{fail:true};if(S.tab===6&&!S.home){renderList();if(map)drawMarkers();}}).catch(()=>{TRAIN={fail:true};if(S.tab===6&&!S.home)renderList();});}
   if(TRAIN.busy)return `<p class="note">${esc(w.trLoad)}</p>`;
   const n=trNear(),dw=trDow();   // 토요일 자료가 없는 노선(서울교통공사 · 코레일)은 휴일 시간표를 「휴일 시간표」라고 밝혀 보여 줌
   const ls=n?n.lines.map(l=>{const own=l.t&&l.t[dw],hol=!own&&dw==="2"&&l.t&&l.t["3"];return {line:l.line,rows:own||hol||[],hol:!!hol};}).filter(l=>l.rows.length):[];
