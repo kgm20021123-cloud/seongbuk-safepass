@@ -1680,7 +1680,7 @@ const T17={
       lf2:"4호선: 충무로 유실물센터(3·4호선)\n6호선: 태릉입구역 태릉 유실물센터(6·7호선)\n평일 9:00~18:00",
       lf3:"lost112.go.kr(경찰청)에서도 습득물을 찾아볼 수 있어요. 찾으러 갈 때는 신분증을 가져가세요.",call:"1577-1234 전화",lfSrc:"출처: 서울시 소식 (2022년 · 2025년)"}};
 let LK=null;   // /api/lockers 결과 (처음 대중교통 탭을 열 때 한 번 받음)
-// 첫차 · 막차 (/api/trains — 서울교통공사 4 · 6호선, 성북구 역 + 좌표). 교통 탭 「가까운 역」 칸에 오늘 것만
+// 첫차 · 막차 (/api/trains — 철도 데이터 포털 열차 시각표, 성북구 역 12곳 + 좌표). 교통 탭 「가까운 역」 칸에 오늘 것만
 const TTR={en:{trT:"First and last trains today ({d})",dw1:"weekday",dw2:"Saturday",dw3:"Sunday / holiday",trDir:"Toward {s}",trFirst:"First",trLast:"Last",trTo:"to {s}",
     trNote:"Some last trains stop before the end of the line. Check the sign on the platform before you board.",trLoad:"Loading train times…",trFail:"Couldn't load train times right now.",dwH:"holiday timetable",trSrc:"Source: Korea National Railway rail data portal, train timetables"},
   zh:{trT:"今天的首班车和末班车（{d}）",dw1:"工作日",dw2:"星期六",dw3:"星期日·公休日",trDir:"开往{s}方向",trFirst:"首班车",trLast:"末班车",trTo:"到{s}",
