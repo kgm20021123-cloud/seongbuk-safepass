@@ -167,6 +167,7 @@ select.lang{height:32px;border:1px solid var(--stone);border-radius:6px;padding:
 /* 다른 묶음이 시작되는 곳 — 묶음 안 칸 선(--stone-2)보다 진한 선 */
 .list>.grp{border-top:1.5px solid var(--stone);margin-top:28px;padding-top:16px}
 .blk .stn-h{margin:2px 0 6px;font-size:17px;font-weight:700}.blk .stn-h small{font-size:15px;font-weight:400;color:var(--giwa-2)} /* 가까운 역 이름 = 소제목 */
+.blk .tr-ln{margin:10px 0 2px} /* 교통 탭 첫차 · 막차: 노선 이름(환승역은 노선마다) */
 .blk h3{margin:0 0 6px;font-family:var(--serif);font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .blk p{margin:4px 0;font-size:15px;line-height:1.6;max-width:62ch}
 details.fold{padding:4px 0}details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:48px;gap:8px}
@@ -1655,7 +1656,8 @@ function foldIn(L,keep,openN){let i=0;[...L.children].forEach(b=>{const h=b.clas
 // 유실물: 서울시 미디어허브 2022-01-14 · 서울시 교통 누리집 2025-06 기사의 사실만 우리 말로 (공공누리 4유형이라 문장은 옮기지 않음)
 const LKSTN={"한성대입구":{en:"Hansung Univ.",zh:"汉城大入口",ja:"漢城大入口"},"성신여대입구":{en:"Sungshin Women's Univ.",zh:"诚信女大入口",ja:"誠信女大入口"},
   "길음":{en:"Gireum",zh:"吉音",ja:"吉音"},"보문":{en:"Bomun",zh:"普门",ja:"普門"},"안암":{en:"Anam",zh:"安岩",ja:"安岩"},"고려대":{en:"Korea Univ.",zh:"高丽大",ja:"高麗大"},
-  "월곡":{en:"Wolgok",zh:"月谷",ja:"月谷"},"상월곡":{en:"Sangwolgok",zh:"上月谷",ja:"上月谷"},"돌곶이":{en:"Dolgoji",zh:"石串",ja:"トルコジ"},"석계":{en:"Seokgye",zh:"石溪",ja:"石渓"}};
+  "월곡":{en:"Wolgok",zh:"月谷",ja:"月谷"},"상월곡":{en:"Sangwolgok",zh:"上月谷",ja:"上月谷"},"돌곶이":{en:"Dolgoji",zh:"石串",ja:"トルコジ"},"석계":{en:"Seokgye",zh:"石溪",ja:"石渓"},
+  "정릉":{en:"Jeongneung",zh:"贞陵",ja:"貞陵"},"북한산보국문":{en:"Bukhansan Bogungmun",zh:"北汉山辅国门",ja:"北漢山輔国門"}};
 const T17={
   en:{lkT:"Lockers in subway stations",lkD:"Seoul Metro lockers (T-locker) at stations in Seongbuk.",lkLine:"Line {n}",lkStn:"{s} Station",lkEdge:"on the Seongbuk–Nowon border",
       lkLoad:"Loading the locker list…",lkFail:"Couldn't load the locker list right now.",lkSrc:"Source: Seoul Open Data Plaza, Seoul Metro locker locations",
@@ -1680,29 +1682,35 @@ const T17={
 let LK=null;   // /api/lockers 결과 (처음 대중교통 탭을 열 때 한 번 받음)
 // 첫차 · 막차 (/api/trains — 서울교통공사 4 · 6호선, 성북구 역 + 좌표). 교통 탭 「가까운 역」 칸에 오늘 것만
 const TTR={en:{trT:"First and last trains today ({d})",dw1:"weekday",dw2:"Saturday",dw3:"Sunday / holiday",trDir:"Toward {s}",trFirst:"First",trLast:"Last",trTo:"to {s}",
-    trNote:"Some last trains stop before the end of the line. Check the sign on the platform before you board.",trLoad:"Loading train times…",trFail:"Couldn't load train times right now.",trSrc:"Source: Seoul Open Data Plaza, Seoul Metro first and last train times"},
+    trNote:"Some last trains stop before the end of the line. Check the sign on the platform before you board.",trLoad:"Loading train times…",trFail:"Couldn't load train times right now.",dwH:"holiday timetable",trSrc:"Source: Korea National Railway rail data portal, train timetables"},
   zh:{trT:"今天的首班车和末班车（{d}）",dw1:"工作日",dw2:"星期六",dw3:"星期日·公休日",trDir:"开往{s}方向",trFirst:"首班车",trLast:"末班车",trTo:"到{s}",
-    trNote:"有些末班车不开到终点站。上车前请确认站台上的指示。",trLoad:"正在加载列车时间…",trFail:"暂时无法加载列车时间。",trSrc:"出处：首尔开放数据广场 首尔交通公社首末班车信息"},
+    trNote:"有些末班车不开到终点站。上车前请确认站台上的指示。",trLoad:"正在加载列车时间…",trFail:"暂时无法加载列车时间。",dwH:"按节假日时刻表",trSrc:"出处：国家铁道公团 铁道数据门户 列车时刻表"},
   ja:{trT:"今日の始発・終電（{d}）",dw1:"平日",dw2:"土曜日",dw3:"日曜・祝日",trDir:"{s}方面",trFirst:"始発",trLast:"終電",trTo:"{s}行き",
-    trNote:"終電は終点まで行かないことがあります。乗る前にホームの表示を確かめてください。",trLoad:"列車の時刻を読み込み中…",trFail:"いまは列車の時刻を読み込めません。",trSrc:"出典：ソウル開放データ広場 ソウル交通公社 始発・終電情報"},
+    trNote:"終電は終点まで行かないことがあります。乗る前にホームの表示を確かめてください。",trLoad:"列車の時刻を読み込み中…",trFail:"いまは列車の時刻を読み込めません。",dwH:"休日ダイヤ",trSrc:"出典：国家鉄道公団 鉄道データポータル 列車時刻表"},
   ko:{trT:"오늘 첫차 · 막차 ({d})",dw1:"평일",dw2:"토요일",dw3:"일요일 · 공휴일",trDir:"{s} 방면",trFirst:"첫차",trLast:"막차",trTo:"{s}까지",
-    trNote:"막차는 끝 역까지 가지 않을 수 있어요. 타기 전에 승강장 안내를 확인하세요.",trLoad:"열차 시간을 불러오는 중…",trFail:"지금은 열차 시간을 불러오지 못했어요.",trSrc:"출처: 서울 열린데이터광장 서울교통공사 첫차 · 막차 정보"}};
+    trNote:"막차는 끝 역까지 가지 않을 수 있어요. 타기 전에 승강장 안내를 확인하세요.",trLoad:"열차 시간을 불러오는 중…",trFail:"지금은 열차 시간을 불러오지 못했어요.",dwH:"휴일 시간표",trSrc:"출처: 국가철도공단 철도 데이터 포털 열차별 운행시각표"}};
 const TRN={"진접":{en:"Jinjeop",zh:"榛接",ja:"榛接"},"오이도":{en:"Oido",zh:"乌耳岛",ja:"烏耳島"},"불암산":{en:"Buramsan",zh:"佛岩山",ja:"仏岩山"},
   "서울역":{en:"Seoul Station",zh:"首尔站",ja:"ソウル駅"},"응암":{en:"Eungam",zh:"鹰岩",ja:"鷹岩"},"신내":{en:"Sinnae",zh:"新内",ja:"新内"},
-  "한강진":{en:"Hangangjin",zh:"汉江镇",ja:"漢江鎮"},"봉화산":{en:"Bonghwasan",zh:"烽火山",ja:"烽火山"},"노원":{en:"Nowon",zh:"芦原",ja:"蘆原"},"사당":{en:"Sadang",zh:"舍堂",ja:"舎堂"}};
+  "한강진":{en:"Hangangjin",zh:"汉江镇",ja:"漢江鎮"},"봉화산":{en:"Bonghwasan",zh:"烽火山",ja:"烽火山"},"노원":{en:"Nowon",zh:"芦原",ja:"蘆原"},"사당":{en:"Sadang",zh:"舍堂",ja:"舎堂"},
+  "북한산우이":{en:"Bukhansan Ui",zh:"北汉山牛耳",ja:"北漢山牛耳"},"신설동":{en:"Sinseol-dong",zh:"新设洞",ja:"新設洞"},"청량리":{en:"Cheongnyangni",zh:"清凉里",ja:"清凉里"},"광운대":{en:"Kwangwoon Univ.",zh:"光云大",ja:"光云大"}};
+const LINEX={"우이신설선":{en:"Ui LRT",zh:"牛耳新设线",ja:"牛耳新設線"}};   // 숫자 없는 노선 이름 (교통 탭 · 챗봇 역 카드)
 let TRAIN=null;   // /api/trains 결과 (처음 대중교통 탭을 열 때 한 번 받음)
 function trName(k){const x=TRN[k]||LKSTN[k];return S.lang==="ko"||!x||!x[S.lang]?k:x[S.lang];}
 // 오늘 시간표 종류: 1 평일 · 2 토요일 · 3 일요일 · 공휴일(HOLI). 새벽 4시 전은 전날 운행으로 본다(?date= 시연 때는 그 날짜)
 function trDow(){let d=todayStr();if(!qs.get("date")&&new Date(Date.now()+9*3600e3).getUTCHours()<4){const t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()-1);d=t.toISOString().slice(0,10);}
   const wd=new Date(d+"T00:00:00Z").getUTCDay();return wd===0||HOLI.some(h=>d>=h.s&&d<=h.e)?"3":wd===6?"2":"1";}
-// 숙소에서 가장 가까운 역(좌표 있는 것만). 아직 못 받았거나 실패면 null
+// 숙소에서 가장 가까운 역(좌표 있는 것만) + 그 역의 노선 모두(환승역). 아직 못 받았거나 실패면 null
 function trNear(){const st=STAYS[S.stay];if(!TRAIN||!TRAIN.rows)return null;let b=null,bd=1e9;
-  for(const r of TRAIN.rows){if(!r.lat)continue;const d=km(st,r);if(d<bd){bd=d;b=r;}}return b;}
+  for(const r of TRAIN.rows){if(!r.lat)continue;const d=km(st,r);if(d<bd){bd=d;b=r;}}
+  return b&&{stn:b.stn,lat:b.lat,lng:b.lng,lines:TRAIN.rows.filter(r=>r.stn===b.stn)};}
 function trainHtml(){const w=TTR[S.lang];
   if(!TRAIN){TRAIN={busy:true};apiGet("/api/trains").then(j=>{TRAIN=j&&j.ok?j:{fail:true};if(S.tab===6&&!S.home){renderList();if(map)drawMarkers();}}).catch(()=>{TRAIN={fail:true};if(S.tab===6&&!S.home)renderList();});}
   if(TRAIN.busy)return `<p class="note">${esc(w.trLoad)}</p>`;
-  const n=trNear(),dw=trDow(),rows=n&&n.t&&n.t[dw];if(!rows||!rows.length)return `<p class="note">${esc(w.trFail)}</p>`;
-  return `<p><b>${esc(w.trT.replace("{d}",w["dw"+dw]))}</b></p>`+rows.map(r=>`<p><b>${esc(w.trDir.replace("{s}",trName(r.dir)))}</b> · ${esc(w.trFirst)} <span class="num">${esc(r.first)}</span> · ${esc(w.trLast)} <span class="num">${esc(r.last)}</span>${r.lastTo&&r.lastTo!==r.dir?` (${esc(w.trTo.replace("{s}",trName(r.lastTo)))})`:""}</p>`).join("")
+  const n=trNear(),dw=trDow();   // 토요일 자료가 없는 노선(서울교통공사 · 코레일)은 휴일 시간표를 「휴일 시간표」라고 밝혀 보여 줌
+  const ls=n?n.lines.map(l=>{const own=l.t&&l.t[dw],hol=!own&&dw==="2"&&l.t&&l.t["3"];return {line:l.line,rows:own||hol||[],hol:!!hol};}).filter(l=>l.rows.length):[];
+  if(!ls.length)return `<p class="note">${esc(w.trFail)}</p>`;
+  return `<p><b>${esc(w.trT.replace("{d}",w["dw"+dw]))}</b></p>`+ls.map(l=>`<p class="tr-ln"><b>${esc(lineName(l.line))}</b>${l.hol?` <small>(${esc(w.dwH)})</small>`:""}</p>`
+    +l.rows.map(r=>`<p><b>${esc(w.trDir.replace("{s}",trName(r.dir)))}</b> · ${esc(w.trFirst)} <span class="num">${esc(r.first)}</span> · ${esc(w.trLast)} <span class="num">${esc(r.last)}</span>${r.lastTo&&r.lastTo!==r.dir?` (${esc(w.trTo.replace("{s}",trName(r.lastTo)))})`:""}</p>`).join("")).join("")
     +`<p class="note">${esc(w.trNote)}</p><p class="srcl">${esc(w.trSrc)}</p>`;}
 function lockerHtml(){const w=T17[S.lang];
   if(!LK){LK={busy:true};apiGet("/api/lockers").then(j=>{LK=j&&j.ok?j:{fail:true};if(S.tab===6&&!S.home)renderList();}).catch(()=>{LK={fail:true};if(S.tab===6&&!S.home)renderList();});}
@@ -2510,7 +2518,7 @@ function renderList0(){
   }else if(S.tab===6){
     // 대중교통 탭: 가까운 역 → 타는 방법 → 기후동행카드 단기권
     L.innerHTML=holiHtml()+`
-      <div class="blk"><h3>${esc(S.stay==="G"||S.home?T6[S.lang].gTg:T6[S.lang].gT)}</h3>${(()=>{const tn=trNear(),sn=tn?{n:T17[S.lang].lkStn.replace("{s}",trName(tn.stn))+" ("+T17[S.lang].lkLine.replace("{n}",tn.line)+")",ko:tn.line+"호선 "+tn.stn+"역",lat:tn.lat,lng:tn.lng}:{n:STN[(STAYS[S.stay].info||{}).stn||"hansung"].n[S.lang],ko:STN.hansung.n.ko,lat:STN.hansung.lat,lng:STN.hansung.lng};
+      <div class="blk"><h3>${esc(S.stay==="G"||S.home?T6[S.lang].gTg:T6[S.lang].gT)}</h3>${(()=>{const tn=trNear(),sn=tn?{n:T17[S.lang].lkStn.replace("{s}",trName(tn.stn))+" ("+tn.lines.map(l=>lineName(l.line)).join(" · ")+")",ko:tn.lines[0].line+" "+tn.stn+"역",lat:tn.lat,lng:tn.lng}:{n:STN[(STAYS[S.stay].info||{}).stn||"hansung"].n[S.lang],ko:STN.hansung.n.ko,lat:STN.hansung.lat,lng:STN.hansung.lng};
         return `<h4 class="stn-h">${esc(sn.n)} <small>· ${esc(T4[S.lang].walk.replace("{m}",walkMin(km(STAYS[S.stay],sn))))}</small></h4><div class="hrs" style="margin:0 0 4px">${walkLink(sn.ko,sn.lat,sn.lng)}</div>`;})()}${trainHtml()}</div>
       `+busHtml()+rideHtml()+`
       <div class="blk"><h3>${esc(t.pass)}</h3><p>${esc(t.passTxt)}</p><p>${esc(T6[S.lang].pPrice)}</p><p>${esc(T6[S.lang].pWhere)}</p><p>${esc(T6[S.lang].pCard)}</p><p class="note">${esc(T6[S.lang].pNot)}</p><p class="note">${esc(T6[S.lang].pReg)}</p><p class="note">${IC(ICP.bulb)} ${esc(T6[S.lang].pDisc)}</p><p class="note">${esc(T6[S.lang].pAsk)}</p><p class="srcl"><a href="https://world.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">${esc(T6[S.lang].pSrc)}</a></p></div>`+lockerHtml();foldIn(L,0,2);
@@ -3267,16 +3275,16 @@ function fmtD(d){return d==null?"":`${d<1?Math.round(d*1000)+" m":d.toFixed(1)+"
 const T19={
  en:{near3:"Closest 3, measured from your stay",nearGu:"Closest 3, measured from Seongbuk-gu Office",fromGu:"from Seongbuk-gu Office",got:"data fetched {t}",more:"See more",
    embHint:"Search by country name in the {t} tab.",evNone:"No events are listed for this week.",fail:"Couldn't load the list right now.",
-   stnT:"Nearest subway stations",busT:"Nearest bus stops",tabStay:"From your stay",tabPlace:"Another place",placeQ:"Near which place? Type a place name in Seoul.",placePh:"e.g. 경복궁, 명동역",find:"Search",pick:"Which one?",notFound:"Couldn't find that place. Try another name (Korean names work best).",outSeoul:"Only places in Seoul are supported.",searchFail:"Couldn't search places right now.",stnP:"Near {p}",noTime:"No first and last train data for this line.",stnFail:"Couldn't load stations right now.",stnSrc:"Source: Seoul Open Data Plaza station master and Seoul Metro first and last trains"},
+   stnT:"Nearest subway stations",busT:"Nearest bus stops",tabStay:"From your stay",tabPlace:"Another place",placeQ:"Near which place? Type a place name in Seoul.",placePh:"e.g. 경복궁, 명동역",find:"Search",pick:"Which one?",notFound:"Couldn't find that place. Try another name (Korean names work best).",outSeoul:"Only places in Seoul are supported.",searchFail:"Couldn't search places right now.",stnP:"Near {p}",noTime:"No first and last train data for this line.",stnFail:"Couldn't load stations right now.",stnSrc:"Source: Seoul Open Data Plaza station master and Seoul Metro first and last trains, Korea National Railway rail data portal"},
  zh:{near3:"离住宿最近的3处",nearGu:"离城北区厅最近的3处",fromGu:"距城北区厅",got:"{t} 获取的数据",more:"查看更多",
    embHint:"请在「{t}」标签中按国家名称查找。",evNone:"本周没有登记的活动。",fail:"现在无法加载列表。",
-   stnT:"最近的地铁站",busT:"最近的公交车站",tabStay:"以住宿为准",tabPlace:"其他地点",placeQ:"想查哪里附近？请输入首尔市内的地点名称。",placePh:"例：경복궁、명동역",find:"查找",pick:"是哪一个？",notFound:"找不到这个地点。请换个名称试试（韩文名称最准确）。",outSeoul:"只支持首尔市内的地点。",searchFail:"现在无法查找地点。",stnP:"{p}附近",noTime:"此线路没有首末班车资料。",stnFail:"现在无法加载车站。",stnSrc:"出处：首尔开放数据广场 车站信息 · 首尔交通公社首末班车"},
+   stnT:"最近的地铁站",busT:"最近的公交车站",tabStay:"以住宿为准",tabPlace:"其他地点",placeQ:"想查哪里附近？请输入首尔市内的地点名称。",placePh:"例：경복궁、명동역",find:"查找",pick:"是哪一个？",notFound:"找不到这个地点。请换个名称试试（韩文名称最准确）。",outSeoul:"只支持首尔市内的地点。",searchFail:"现在无法查找地点。",stnP:"{p}附近",noTime:"此线路没有首末班车资料。",stnFail:"现在无法加载车站。",stnSrc:"出处：首尔开放数据广场 车站信息 · 首尔交通公社首末班车 · 国家铁道公团 铁道数据门户"},
  ja:{near3:"宿泊先から近い3か所",nearGu:"城北区庁から近い3か所",fromGu:"城北区庁から",got:"{t} 取得のデータ",more:"もっと見る",
    embHint:"「{t}」タブで国名から探せます。",evNone:"今週の行事は掲載されていません。",fail:"今は一覧を読み込めませんでした。",
-   stnT:"近くの地下鉄駅",busT:"近くのバス停",tabStay:"宿泊先から",tabPlace:"ほかの場所",placeQ:"どこの近くを探しますか？ソウル市内の場所の名前を入れてください。",placePh:"例：경복궁、명동역",find:"探す",pick:"どちらですか？",notFound:"その場所が見つかりませんでした。別の名前で探してください（韓国語の名前がいちばん確実です）。",outSeoul:"ソウル市内の場所のみ対応しています。",searchFail:"いまは場所を探せません。",stnP:"{p}の近く",noTime:"この路線は始発・終電の資料がありません。",stnFail:"いまは駅を読み込めません。",stnSrc:"出典：ソウル開放データ広場 駅情報・ソウル交通公社 始発・終電"},
+   stnT:"近くの地下鉄駅",busT:"近くのバス停",tabStay:"宿泊先から",tabPlace:"ほかの場所",placeQ:"どこの近くを探しますか？ソウル市内の場所の名前を入れてください。",placePh:"例：경복궁、명동역",find:"探す",pick:"どちらですか？",notFound:"その場所が見つかりませんでした。別の名前で探してください（韓国語の名前がいちばん確実です）。",outSeoul:"ソウル市内の場所のみ対応しています。",searchFail:"いまは場所を探せません。",stnP:"{p}の近く",noTime:"この路線は始発・終電の資料がありません。",stnFail:"いまは駅を読み込めません。",stnSrc:"出典：ソウル開放データ広場 駅情報・ソウル交通公社 始発・終電・国家鉄道公団 鉄道データポータル"},
  ko:{near3:"숙소에서 가까운 3곳",nearGu:"성북구청에서 가까운 3곳",fromGu:"구청에서",got:"{t} 받은 자료",more:"더 보기",
    embHint:"「{t}」 탭에서 나라 이름으로 찾아보세요.",evNone:"이번 주에 실린 행사가 없어요.",fail:"지금은 목록을 불러오지 못했어요.",
-   stnT:"가까운 지하철역",busT:"가까운 버스 정류장",tabStay:"숙소 기준",tabPlace:"다른 장소",placeQ:"어디에서 가까운 곳을 찾을까요? 서울 안 장소 이름을 넣어 주세요.",placePh:"예: 경복궁, 명동역",find:"찾기",pick:"어느 곳인가요?",notFound:"그 장소를 찾지 못했어요. 다른 이름으로 찾아보세요.",outSeoul:"서울 안의 장소만 알려 드려요.",searchFail:"지금은 장소를 찾지 못했어요.",stnP:"{p} 근처",noTime:"이 노선은 첫차 · 막차 자료가 없어요.",stnFail:"지금은 역을 불러오지 못했어요.",stnSrc:"출처: 서울 열린데이터광장 역사마스터 · 서울교통공사 첫차 · 막차"}};
+   stnT:"가까운 지하철역",busT:"가까운 버스 정류장",tabStay:"숙소 기준",tabPlace:"다른 장소",placeQ:"어디에서 가까운 곳을 찾을까요? 서울 안 장소 이름을 넣어 주세요.",placePh:"예: 경복궁, 명동역",find:"찾기",pick:"어느 곳인가요?",notFound:"그 장소를 찾지 못했어요. 다른 이름으로 찾아보세요.",outSeoul:"서울 안의 장소만 알려 드려요.",searchFail:"지금은 장소를 찾지 못했어요.",stnP:"{p} 근처",noTime:"이 노선은 첫차 · 막차 자료가 없어요.",stnFail:"지금은 역을 불러오지 못했어요.",stnSrc:"출처: 서울 열린데이터광장 역사마스터 · 서울교통공사 첫차 · 막차 · 국가철도공단 철도 데이터 포털"}};
 const until=(f,ms)=>new Promise(r=>{const t0=Date.now(),k=()=>f()||Date.now()-t0>ms?r():setTimeout(k,150);k();});
 // 좌표 없는 줄(소방 · 우체국 · 경찰 · 옮겨 적은 기관)을 카카오 주소 검색으로 채움 — offGeo 와 같은 주소 자르기
 function geoRows(rows){if(!window.kakao||!kakao.maps||!kakao.maps.services)return Promise.resolve();
@@ -3304,7 +3312,7 @@ function placeForm(topic,body){const x=T19[S.lang];
       res.innerHTML=`<p>${esc(x.pick)}</p>`+seoul.map((p,i)=>`<button type="button" class="chat-near-pick" data-i="${i}"><b>${withRoman(p.place_name)}</b><small>${esc(p.road_address_name||p.address_name)}</small></button>`).join("");
       res.querySelectorAll(".chat-near-pick").forEach(b=>b.onclick=()=>pick(seoul[+b.dataset.i]));res.scrollIntoView({block:"nearest"});},{size:15});};}
 const dirName=k=>{const t=trName(k);return t!==k||showKo()?t:roman(k);};
-const lineName=l=>{const m=/^(\d)호선$/.exec(l);return m?T17[S.lang].lkLine.replace("{n}",m[1]):showKo()?l:roman(l);};
+const lineName=l=>{const m=/^(\d)호선$/.exec(l);return m?T17[S.lang].lkLine.replace("{n}",m[1]):showKo()?l:LINEX[l]?LINEX[l][S.lang]||LINEX[l].en:roman(l);};   // vi 는 영어 이름
 async function transList(topic,el,o,pn){const x=T19[S.lang],w=T6[S.lang],t=TTR[S.lang],from=pn?"":" "+esc(V().fromStay);   // 고른 장소는 머리 줄에만 이름
   el.innerHTML=`<p>${esc(V().loading)}</p>`;
   const q=`lat=${(+o.lat).toFixed(4)}&lng=${(+o.lng).toFixed(4)}`,sub=pn?`<small>${esc(x.stnP).replace("{p}",withRoman(pn))}</small>`:"";

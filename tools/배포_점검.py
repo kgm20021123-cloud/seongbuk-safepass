@@ -15,6 +15,7 @@ NEED = [
     ("javascriptKey", "카카오 지도 (화면)"),
     ("DATA_GO_KR_KEY", "공공데이터포털: 날씨 · 미세먼지 · 관광공사 · 백년가게 · 주민센터 · 봉투 판매소"),
     ("seoulOpenDataKey", "서울 열린데이터광장: 문화행사"),
+    ("KRIC_API_KEY", "철도 데이터 포털: 교통 탭 첫차 · 막차 · 우이신설선 (Vercel 두 프로젝트에도)"),
     ("baengnyeonShopApi", "백년가게 서비스 주소"),
     ("sbCommunityCenterApi", "주민센터 서비스 주소"),
     ("sbTrashBagShopApi", "종량제 봉투 판매소 서비스 주소"),
