@@ -140,7 +140,7 @@ button:not(:disabled):active{translate:0 1px;scale:.97;filter:brightness(.92)}
 // 관리자 키는 이 변수(AK)에만 둔다 (주소 · 브라우저 저장소에 남기지 않음). 신청 글은 숙박업자가 쓴 것이라 화면에 넣을 때 모두 esc()
 const $=id=>document.getElementById(id);
 const STN={pending:"대기",approved:"승인",rejected:"반려",replaced:"새 신청으로 바뀜"};
-const KIND={guesthouse:"게스트하우스",hanok:"한옥",minbak:"민박",hotel:"호텔"};
+const KIND={guesthouse:"게스트하우스",hanok:"한옥",minbak:"민박",hotel:"호텔",apt:"빌라 · 아파트",house:"단독주택",hostel:"호스텔",other:"기타"};
 let AK="",status="pending";let VIEW=false;
 
 async function api(body){
@@ -283,8 +283,8 @@ function card(a){
   const s=a.stay||{},n=s.name||{},r=s.room||{},d=document.createElement("div");d.className="item"+(s.sample&&DEMO_OFF?" off":"");
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
   d.innerHTML=`<h3>${esc(n.ko||n.en||n.zh||n.ja||"(이름 없음)")}<span class="tag ${a.kind==="edit"?"edit":"new"}">${a.kind==="edit"?"수정 신청":"새 신청"}</span><span class="tag ${esc(a.status)}" data-st>${esc(STN[a.status]||a.status)}</span>${s.sample?'<span class="tag sample">샘플</span>'+(DEMO_OFF?OFF_TAG:""):""}</h3>
-   <dl>${row("숙소 임시 이름",a.memo)}${row("숙소 코드",a.code)}${row("종류",KIND[s.kind])}${row("주소",s.addrKo)}${row("영문 주소",s.addrEn)}
-   ${row("방",[{private:"개인실",entire:"집 전체",shared:"다인실"}[r.type],r.guests?r.guests+"인":"",(s.photos||[]).length?"사진 "+s.photos.length+"장":""].filter(Boolean).join(" · "))}
+   <dl>${row("숙소 임시 이름",a.memo)}${row("숙소 코드",a.code)}${row("종류",KIND[s.kind])}${row("주소",s.addrKo)}${row("동 · 호수",s.kind==="apt"?s.unit:"")}${row("영문 주소",s.addrEn)}
+   ${row("숙소 구성",[{private:"개인실",entire:"집 전체",shared:"다인실"}[r.type],Array.isArray(r.list)&&r.list.length?(r.type==="entire"?"침실 ":"방 ")+r.list.length+"개":r.rooms>1?"방 "+r.rooms+"개":"",r.guests?r.guests+"인":"",(s.photos||[]).length?"사진 "+s.photos.length+"장":""].filter(Boolean).join(" · "))}
    ${row("체크인 · 아웃",[s.checkIn,s.checkOut].filter(Boolean).join(" / "))}${row("대표 전화",s.tel)}${row("대표 이메일",s.email)}
    ${row("신청 시각",a.submittedAt)}${row("결정 시각",a.decidedAt)}</dl>
    <div class="row" style="margin-top:0"><button type="button" class="ghost mini" data-pv>손님 화면으로 미리보기</button><button type="button" class="warn mini nv" data-del>숙소 삭제</button></div>`;

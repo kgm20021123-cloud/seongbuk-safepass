@@ -237,8 +237,13 @@ async function api(body){
 function say(el,t,k){el.textContent=t;el.className="msg"+(k?" "+k:"");}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 const empty4=()=>({en:"",zh:"",ja:"",ko:"",vi:""});
-function blank(){return {kind:"",name:empty4(),addrKo:"",addrEn:"",checkIn:"",checkOut:"",tel:"",email:"",wifi:"",wifiPw:"",amen:[],rules:[],notes:empty4(),
-  photos:[],room:{type:"",rooms:0,guests:0,beds:{double:0,single:0,bunk:0,floor:0},baths:0,bathPrivate:false},high:[],quiet:"",noSmoke:false,safe:[],intro:empty4()};}
+function blank(){return {kind:"",name:empty4(),addrKo:"",addrEn:"",unit:"",checkIn:"",checkOut:"",tel:"",email:"",wifi:"",wifiPw:"",amen:[],rules:[],notes:empty4(),
+  photos:[],room:{type:"",guests:0,baths:0,bathPrivate:false,living:false,list:[]},high:[],quiet:"",noSmoke:false,safe:[],intro:empty4()};}
+// 숙소 구성(2026-12-07): 방마다 침대 한 줄(room.list). 예전 모양(rooms 개수 + beds 하나 — 임시저장 · 예전 승인본)은 같은 방 rooms 개로 바꿔 읽는다
+const BEDK=["double","single","bunk","floor"],bed0=()=>({double:0,single:0,bunk:0,floor:0});
+function normRoom(r){r=r||{};const o=Object.assign(blank().room,r);
+  if(!Array.isArray(r.list)){const b=r.beds||{},n=Math.min(10,+r.rooms||0);o.list=BEDK.some(k=>+b[k])||n?Array.from({length:Math.max(1,n)},()=>({...bed0(),...b})):[];}
+  o.list=o.list.slice(0,10).map(x=>({...bed0(),...x}));delete o.rooms;delete o.beds;return o;}
 function getP(o,p){return p.split(".").reduce((a,k)=>a==null?a:a[k],o);}
 function setP(o,p,v){const ks=p.split("."),last=ks.pop();const t=ks.reduce((a,k)=>a[k]??(a[k]={}),o);t[last]=v;}
 
@@ -250,7 +255,7 @@ $("gateF").onsubmit=async e=>{e.preventDefault();
   const j=await api({action:"open",key:k});$("gateBtn").disabled=false;
   if(!j.ok){say($("gateMsg"),j.reason||"열지 못했습니다","bad");return;}
   KEY=k;$("key").value="";$("gate").hidden=true;$("work").hidden=false;$("bar").hidden=false;
-  ST=Object.assign(blank(),j.stay);ST.room=Object.assign(blank().room,j.stay.room||{});
+  ST=Object.assign(blank(),j.stay);ST.room=normRoom(j.stay.room);
   showState(j);renderAll();postPv();window.scrollTo(0,0);await draftOffer();};
 function showState(j){
   const st={new:["새 등록","New listing"],pending:["승인 대기 중","Waiting for approval"],rejected:["반려됨 — 고쳐서 다시 신청해 주세요","Not approved — please edit and resubmit"],approved:["승인됨","Approved"]}[j.state];
@@ -318,7 +323,7 @@ function L4(p,ko,en,{area=false,max=120,req=false}={}){const v=(getP(ST,p)||{})[
     :`<input id="${id}" data-p="${p}.${LANG}" maxlength="${max}" value="${esc(v)}">`}</div>`;}
 const opts=(list,cur)=>list.map(([v,k,e])=>`<option value="${v}"${v===cur?" selected":""}>${esc(k)} · ${esc(e)}</option>`).join("");
 const ico4=(p,list,ko)=>`<div><label for="${fid(p)}">아이콘 <span class="en">Icon</span></label><select id="${fid(p)}" data-p="${p}">${opts(list,getP(ST,p))}</select></div>`;
-const rowBtns=(arr,i)=>`<button type="button" class="ghost mini" data-mv="${arr}.${i}.-1" ${i?"":"disabled"} aria-label="위로 Move up">↑</button><button type="button" class="ghost mini" data-mv="${arr}.${i}.1" ${i<ST[arr].length-1?"":"disabled"} aria-label="아래로 Move down">↓</button><button type="button" class="ghost mini" data-rm="${arr}.${i}">지우기 <span class="en">Remove</span></button>`;
+const rowBtns=(arr,i)=>`<button type="button" class="ghost mini" data-mv="${arr}.${i}.-1" ${i?"":"disabled"} aria-label="위로 Move up">↑</button><button type="button" class="ghost mini" data-mv="${arr}.${i}.1" ${i<getP(ST,arr).length-1?"":"disabled"} aria-label="아래로 Move down">↓</button><button type="button" class="ghost mini" data-rm="${arr}.${i}">지우기 <span class="en">Remove</span></button>`;
 
 function renderAll(){
   const r=ST.room;
@@ -340,26 +345,31 @@ function renderAll(){
     <h2 id="hB">숙소 이름 · 주소 <span class="en">Name &amp; address</span></h2>
     ${L4("name","숙소 이름","Name",{req:true})}
     <div class="grid">
-      <div><label for="f_kind">숙소 종류 <span class="en">Type</span>${uns("kind")}</label><select id="f_kind" data-p="kind"><option value="">— 고르기 Choose —</option>${opts([["guesthouse","게스트하우스","Guesthouse"],["hanok","한옥","Hanok"],["minbak","민박","Minbak"],["hotel","호텔","Hotel"]],ST.kind)}</select></div>
+      <div><label for="f_kind">숙소 종류 <span class="en">Type</span>${uns("kind")}</label><select id="f_kind" data-p="kind"><option value="">— 고르기 Choose —</option>${opts([["guesthouse","게스트하우스","Guesthouse"],["apt","빌라 · 아파트","Apartment"],["house","단독주택","House"],["hanok","한옥","Hanok"],["minbak","민박","Minbak"],["hostel","호스텔","Hostel"],["hotel","호텔","Hotel"],["other","기타","Other"]],ST.kind)}</select></div>
       ${F("addrKo","주소(한글)","Address (Korean)",{req:true,ph:"서울 성북구 …"})}
       ${F("addrEn","주소(영문)","Address (English)")}
+      ${ST.kind==="apt"?F("unit","동 · 호수","Unit",{max:30,ph:"예: 201호, 3동 302호"}):""}
     </div>
+    ${ST.kind==="apt"?`<p class="small" style="margin:0">동 · 호수는 손님 화면 · 택시 · SOS 주소 뒤에 붙어요. 지도 위치는 주소로만 찾아요. <span class="en">The unit is added after the address for guests, taxis and SOS.</span></p>`:""}
   </section>
 
   <section class="blk" aria-labelledby="hR">
-    <h2 id="hR">방 <span class="en">Room</span></h2>
-    <p class="small" style="margin:0 0 8px">방 수는 이런 방이 몇 개 있는지 적어요. 최대 인원 · 침대 · 욕실은 <b>방 하나 기준</b>으로 적고, 집 전체를 빌려주면 집 전체 기준으로 적어요. <span class="en">Rooms = how many rooms of this kind. Guests, beds and bathrooms are per room (whole place if you rent it all).</span></p>
+    <h2 id="hR">숙소 구성 <span class="en">Layout</span>${uns("room.list")}</h2>
+    <p class="small" style="margin:0 0 8px">최대 인원 · 욕실은 집 전체를 빌려주면 <b>집 전체</b>, 개인실 · 다인실이면 <b>방 하나</b> 기준으로 적어요. 아래에는 ${r.type==="entire"?"침실":"손님 방"}마다 침대를 적어요. <span class="en">Guests and bathrooms: whole place if you rent it all, otherwise per room. Below, list the beds in each ${r.type==="entire"?"bedroom":"guest room"}.</span></p>
     <div class="grid">
       <div><label for="f_room_type">방 형태 <span class="en">Room type</span>${uns("room.type")}</label><select id="f_room_type" data-p="room.type"><option value="">— 고르기 Choose —</option>${opts([["private","개인실","Private room"],["entire","집 전체","Entire place"],["shared","다인실","Shared room"]],r.type)}</select></div>
-      ${F("room.rooms","방 수","Number of rooms",{type:"number"})}
       ${F("room.guests","최대 인원","Max guests",{type:"number"})}
-      ${F("room.beds.double","더블 침대","Double beds",{type:"number"})}
-      ${F("room.beds.single","싱글 침대","Single beds",{type:"number"})}
-      ${F("room.beds.bunk","2층 침대","Bunk beds",{type:"number"})}
-      ${F("room.beds.floor","요 (바닥 침구)","Floor bedding",{type:"number"})}
       ${F("room.baths","욕실 수","Bathrooms",{type:"number"})}
     </div>
     <label class="inl"><input type="checkbox" data-p="room.bathPrivate"${r.bathPrivate?" checked":""}> 욕실을 이 방 손님만 씀 <span class="en">Private bathroom</span>${uns("room.bathPrivate")}</label>
+    <label class="inl"><input type="checkbox" data-p="room.living"${r.living?" checked":""}> 거실 있음 <span class="en">Living room</span>${uns("room.living")}</label>
+    ${r.list.map((x,i)=>`<div class="it"><b>${r.type==="entire"?"침실":"방"} ${i+1} <span class="en">${r.type==="entire"?"Bedroom":"Room"} ${i+1}</span></b><div class="grid">
+      ${F(`room.list.${i}.double`,"더블 침대","Double beds",{type:"number"})}
+      ${F(`room.list.${i}.single`,"싱글 침대","Single beds",{type:"number"})}
+      ${F(`room.list.${i}.bunk`,"2층 침대","Bunk beds",{type:"number"})}
+      ${F(`room.list.${i}.floor`,"요 (바닥 침구)","Floor bedding",{type:"number"})}</div>
+      <div class="it-h"><span></span><span>${rowBtns("room.list",i)}</span></div></div>`).join("")}
+    ${r.list.length<10?`<div class="row"><button type="button" class="ghost mini" data-add="room.list">+ ${r.type==="entire"?"침실":"방"} 추가 <span class="en">Add ${r.type==="entire"?"bedroom":"room"}</span></button></div>`:""}
   </section>
 
   <section class="blk" aria-labelledby="hH">
@@ -423,7 +433,8 @@ $("langbar").onclick=e=>{const b=e.target.closest("button[data-lang]");if(!b)ret
 
 /* ---------- 입력 → ST ---------- */
 $("f").addEventListener("input",e=>{const el=e.target;
-  if(el.dataset.p){let v=el.type==="checkbox"?el.checked:el.type==="number"?Math.max(0,Math.min(20,parseInt(el.value)||0)):el.value;setP(ST,el.dataset.p,v);clearUns(el.dataset.p);}
+  if(el.dataset.p){let v=el.type==="checkbox"?el.checked:el.type==="number"?Math.max(0,Math.min(20,parseInt(el.value)||0)):el.value;setP(ST,el.dataset.p,v);clearUns(el.dataset.p);
+    if(el.dataset.p==="kind"||el.dataset.p==="room.type"){DIRTY=true;renderAll();postPv();return;}}   // 호수 칸 · 침실/방 이름이 바뀜
   else if(el.dataset.amen){ST.amen=el.checked?[...new Set([...ST.amen,el.dataset.amen])]:ST.amen.filter(a=>a!==el.dataset.amen);clearUns("amen."+el.dataset.amen);}
   else if(el.dataset.q){const q=[$("f_q1").value,$("f_q2").value];ST.quiet=q[0]&&q[1]?q[0]+"–"+q[1]:"";clearUns("quiet");}
   if(el.dataset.cnt)el.nextElementSibling.firstElementChild.textContent=el.value.length;
@@ -432,9 +443,10 @@ function clearUns(p){[...UNSURE].forEach(u=>{if(p===u||p.startsWith(u+"."))UNSUR
   document.querySelectorAll(".chk[data-u]").forEach(c=>{if(![...UNSURE].some(u=>u===c.dataset.u||u.startsWith(c.dataset.u+".")))c.remove();});}
 $("exBtn").onclick=()=>extract();
 $("f").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.add){const a=b.dataset.add;ST[a].push(a==="high"?{icon:"key",title:empty4(),desc:empty4()}:a==="safe"?{icon:"alarm",text:empty4()}:empty4());}
-  else if(b.dataset.rm){const [a,i]=b.dataset.rm.split(".");ST[a].splice(+i,1);UNSURE.clear();}
-  else if(b.dataset.mv){const [a,i,d]=b.dataset.mv.split(".");const j=+i+ +d;[ST[a][+i],ST[a][j]]=[ST[a][j],ST[a][+i]];UNSURE.clear();}
+  // 목록 경로는 「room.list」처럼 점이 들어갈 수 있어 끝에서부터 나눈다
+  if(b.dataset.add){const a=b.dataset.add;getP(ST,a).push(a==="high"?{icon:"key",title:empty4(),desc:empty4()}:a==="safe"?{icon:"alarm",text:empty4()}:a==="room.list"?bed0():empty4());}
+  else if(b.dataset.rm){const p=b.dataset.rm.split("."),i=+p.pop();getP(ST,p.join(".")).splice(i,1);UNSURE.clear();}
+  else if(b.dataset.mv){const p=b.dataset.mv.split("."),d=+p.pop(),i=+p.pop(),A=getP(ST,p.join(".")),j=i+d;[A[i],A[j]]=[A[j],A[i]];UNSURE.clear();}
   else return;
   DIRTY=true;renderAll();postPv();});
 
@@ -445,7 +457,7 @@ async function extract(){const t=$("text").value.trim();
   $("exBtn").disabled=true;say($("exMsg"),"AI 가 칸을 채우는 중입니다 (10~30초) · Filling in…");
   const j=await api({action:"extract",key:KEY,text:t});$("exBtn").disabled=false;
   if(!j.ok){say($("exMsg"),j.busy?"AI가 잠시 바빠요. 1분 뒤 다시 눌러 주세요 · AI is busy. Please try again in a minute":j.reason||"오류","bad");return;}
-  const photos=ST.photos;ST=Object.assign(blank(),j.draft,{photos});UNSURE=new Set(j.unsure||[]);DIRTY=true;
+  const photos=ST.photos;ST=Object.assign(blank(),j.draft,{photos});ST.room=normRoom(ST.room);UNSURE=new Set(j.unsure||[]);DIRTY=true;
   renderAll();postPv();
   $("aiChk").hidden=false;   // 신청 버튼 위에도 「AI가 채운 칸」 안내
   say($("exMsg"),(UNSURE.size?`AI가 칸을 채웠어요. 뜻이 분명하지 않은 ${UNSURE.size}칸은 비워 두고 「확인해 주세요」로 표시했어요. 내용을 확인한 뒤 신청해 주세요 · AI filled in the fields; ${UNSURE.size} unclear field(s) left empty`:"AI가 칸을 채웠어요. 아래 칸과 미리보기를 확인한 뒤 신청해 주세요 · AI filled in the fields — please check them before you submit"),"good");}
@@ -503,7 +515,7 @@ async function draftOffer(){DRAFT_ID=await draftId();const x=draftGet();if(!x||x
   const t=new Date(x.at),w=`${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}`,box=document.createElement("div");
   box.className="draft";box.innerHTML=`<span>이 기기에 적던 내용이 있습니다 (${esc(w)} 저장) <span class="en">You have unsent changes on this device</span></span><button type="button" class="mini">이어서 쓰기 <span class="en">Continue</span></button><button type="button" class="ghost mini">버리기 <span class="en">Discard</span></button>`;
   $("state").after(box);const [ok,no]=box.querySelectorAll("button");
-  ok.onclick=()=>{ST=Object.assign(blank(),x.st);ST.room=Object.assign(blank().room,x.st.room||{});UNSURE=new Set(x.unsure||[]);DIRTY=true;box.remove();renderAll();postPv();};
+  ok.onclick=()=>{ST=Object.assign(blank(),x.st);ST.room=normRoom(x.st.room);UNSURE=new Set(x.unsure||[]);DIRTY=true;box.remove();renderAll();postPv();};
   no.onclick=()=>{draftDel();box.remove();};}
 </script>
 </body>

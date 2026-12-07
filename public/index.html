@@ -1270,7 +1270,7 @@ let LIVE = null;   // /api/weather : 기상청 단기예보 (서버가 공공데
 
 const STAYS = {
   A:{lat:37.5890,lng:127.0050,name:{en:"Hansung Univ. Station Guesthouse",zh:"汉城大入口站旁民宿",ja:"漢城大入口駅前ゲストハウス",ko:"한성대입구역 근처 게스트하우스"},zone:"A",
-     info:{addrKo:"서울 성북구 삼선교로 ○○ (시연용 가상 주소)",addrEn:"○○ Samseongyo-ro, Seongbuk-gu, Seoul (demo address)",
+     info:{addrKo:"서울 성북구 삼선교로 ○○ ○○○호 (시연용 가상 주소)",addrEn:"Unit ○○○, ○○ Samseongyo-ro, Seongbuk-gu, Seoul (demo address)",
        stn:"hansung",checkIn:"15:00",checkOut:"11:00",tel:"010-0000-0000",wifi:"SafePass_Guest_A",wifiPw:"seongbuk-a"}},
   B:{lat:37.5962,lng:126.9968,name:{en:"Seongbuk-dong Hanok Stay",zh:"城北洞韩屋民宿",ja:"城北洞 韓屋ステイ",ko:"성북동 한옥 스테이"},zone:"B",
      info:{addrKo:"서울 성북구 성북로 ○○길 (시연용 가상 주소)",addrEn:"○○ Seongbuk-ro, Seongbuk-gu, Seoul (demo address)",
@@ -1787,14 +1787,14 @@ const T7={
 const LANGN={ko:{en:"Korean",zh:"韩语",ja:"韓国語",ko:"한국어",vi:"Tiếng Hàn"},en:{en:"English",zh:"英语",ja:"英語",ko:"영어",vi:"Tiếng Anh"},zh:{en:"Chinese",zh:"中文",ja:"中国語",ko:"중국어",vi:"Tiếng Trung"},ja:{en:"Japanese",zh:"日语",ja:"日本語",ko:"일본어",vi:"Tiếng Nhật"}};
 // 승인 숙소 상세 화면: 방 한 줄(정해진 낱말로 만들어 번역이 필요 없음) · 대표 연락처 · 소개. 끝에 s 가 붙은 이름은 2개 이상일 때 (영어만)
 const T15={
- en:{kinds:{guesthouse:"Guesthouse",hanok:"Hanok stay",minbak:"Minbak homestay",hotel:"Hotel"},rooms:{private:"Private room",entire:"Entire place",shared:"Shared room"},
+ en:{kinds:{guesthouse:"Guesthouse",hanok:"Hanok stay",minbak:"Minbak homestay",hotel:"Hotel",apt:"Apartment",house:"House",hostel:"Hostel",other:"Other stay"},bed:"Bedroom {n}",rm:"Room {n}",bedN:"{n} bedroom",bedNs:"{n} bedrooms",living:"Living room",rooms:{private:"Private room",entire:"Entire place",shared:"Shared room"},
   guest:"{n} guest",guests:"{n} guests",double:"{n} double bed",doubles:"{n} double beds",single:"{n} single bed",singles:"{n} single beds",floor:"{n} floor bedding (yo)",floors:"{n} sets of floor bedding (yo)",bunk:"{n} bunk bed",bunks:"{n} bunk beds",roomN:"{n} room",roomNs:"{n} rooms",per:"Each room:",
   bathP:"Private bathroom",bathPs:"{n} private bathrooms",bathS:"{n} shared bathroom",bathSs:"{n} shared bathrooms",contact:"Contact the property",aiStay:"Some of this stay's text is an AI translation.",email:"Email",about:"About this place"},
- zh:{kinds:{guesthouse:"民宿",hanok:"韩屋",minbak:"家庭民宿",hotel:"酒店"},rooms:{private:"独立房间",entire:"整套房源",shared:"合住房间"},
+ zh:{kinds:{guesthouse:"民宿",hanok:"韩屋",minbak:"家庭民宿",hotel:"酒店",apt:"公寓",house:"独栋住宅",hostel:"青年旅舍",other:"其他住宿"},bed:"卧室{n}",rm:"房间{n}",bedN:"{n}间卧室",living:"客厅",rooms:{private:"独立房间",entire:"整套房源",shared:"合住房间"},
   guest:"{n}位",double:"{n}张双人床",single:"{n}张单人床",floor:"{n}套地铺",bunk:"{n}张上下铺",roomN:"{n}间",per:"每间",bathP:"独立卫生间",bathPs:"{n}间独立卫生间",bathS:"{n}间共用卫生间",contact:"住宿联系方式",aiStay:"部分住宿介绍由AI翻译。",email:"邮件",about:"住宿介绍"},
- ja:{kinds:{guesthouse:"ゲストハウス",hanok:"韓屋",minbak:"民泊",hotel:"ホテル"},rooms:{private:"個室",entire:"一棟貸し",shared:"相部屋"},
+ ja:{kinds:{guesthouse:"ゲストハウス",hanok:"韓屋",minbak:"民泊",hotel:"ホテル",apt:"アパート・マンション",house:"一戸建て",hostel:"ホステル",other:"その他の宿"},bed:"寝室{n}",rm:"部屋{n}",bedN:"寝室{n}室",living:"リビング",rooms:{private:"個室",entire:"一棟貸し",shared:"相部屋"},
   guest:"{n}名",double:"ダブルベッド{n}台",single:"シングルベッド{n}台",floor:"布団{n}組",bunk:"二段ベッド{n}台",roomN:"{n}室",per:"各部屋",bathP:"専用バスルーム",bathPs:"専用バスルーム{n}室",bathS:"共用バスルーム{n}室",contact:"宿の連絡先",aiStay:"宿の案内の一部はAI翻訳です。",email:"メール",about:"宿の紹介"},
- ko:{kinds:{guesthouse:"게스트하우스",hanok:"한옥",minbak:"민박",hotel:"호텔"},rooms:{private:"개인실",entire:"집 전체",shared:"다인실"},
+ ko:{kinds:{guesthouse:"게스트하우스",hanok:"한옥",minbak:"민박",hotel:"호텔",apt:"빌라·아파트",house:"단독주택",hostel:"호스텔",other:"기타 숙소"},bed:"침실 {n}",rm:"방 {n}",bedN:"침실 {n}개",living:"거실",rooms:{private:"개인실",entire:"집 전체",shared:"다인실"},
   guest:"{n}인",double:"더블 침대 {n}개",single:"싱글 침대 {n}개",floor:"요 {n}채",bunk:"2층 침대 {n}개",roomN:"방 {n}개",per:"방마다",bathP:"전용 욕실",bathPs:"전용 욕실 {n}개",bathS:"공용 욕실 {n}개",contact:"숙소 대표 연락처",aiStay:"숙소 글 일부는 AI 가 옮긴 것이에요.",email:"이메일",about:"숙소 소개"}
 };
 const STAYX={
@@ -1803,7 +1803,7 @@ const STAYX={
             ["a3",{en:"Private bathroom",zh:"独立卫生间",ja:"専用バスルーム",ko:"전용 욕실"}],
             ["a4",{en:"Shared lounge & kitchenette",zh:"公共休息区和小厨房",ja:"共用ラウンジとミニキッチン",ko:"공용 라운지 · 간이 주방"}],
             ["a5",{en:"Keypad door — self check-in",zh:"密码门——自助入住",ja:"暗証番号ドア — セルフチェックイン",ko:"번호키 현관 — 셀프 체크인"}]],
-  kind:{en:"Private room in a guesthouse · 2 guests · 1 double bed · private bathroom",zh:"民宿独立房间 · 2位 · 1张双人床 · 独立卫生间",ja:"ゲストハウスの個室 · 2名 · ダブルベッド1台 · 専用バス",ko:"게스트하우스 개인실 · 2인 · 더블 침대 1개 · 전용 욕실"},
+  kind:{en:"Private room in an apartment (villa) · 2 guests · 1 double bed · private bathroom",zh:"公寓独立房间 · 2位 · 1张双人床 · 独立卫生间",ja:"アパート・マンションの個室 · 2名 · ダブルベッド1台 · 専用バス",ko:"빌라·아파트 개인실 · 2인 · 더블 침대 1개 · 전용 욕실"},
   high:[["train",null,{en:"Hansung Univ. Station, exit 6",zh:"汉城大入口站6号出口",ja:"漢城大入口駅6番出口",ko:"한성대입구역 6번 출구"}],
         ["key",{en:"Self check-in",zh:"自助入住",ja:"セルフチェックイン",ko:"셀프 체크인"},{en:"Door code is sent the day before",zh:"前一天发送门锁密码",ja:"前日に暗証番号をお送りします",ko:"하루 전에 현관 비밀번호를 보내 드려요"}],
         ["bag",{en:"Luggage storage",zh:"行李寄存",ja:"荷物預かり",ko:"짐 보관"},{en:"Leave bags from 10:00 and until 18:00 on check-out day",zh:"入住日10:00起、退房日至18:00可寄存",ja:"チェックイン日10:00から・チェックアウト日18:00まで",ko:"체크인 날 10시부터 · 체크아웃 날 18시까지"}]],
@@ -1893,12 +1893,21 @@ const Lr=o=>{if(!o||typeof o!=="object")return "";if(o[S.lang])return o[S.lang];
   if(S.lang!=="ko"){const src=S.lang!=="en"&&o.en?["stay",o.en]:o.ko?["stayko",o.ko]:null;
     if(src){const t=trText(src[0],src[1]);if(t){LR_AI=true;return t;}return src[1];}}
   return o.en||o.ko||o.zh||o.ja||"";};
-// 방 수(rooms, 2026-12-04): 인원 · 침대 · 욕실은 방 하나 기준 → 개인실 · 다인실이 2개 이상이면 그 앞에 「방마다」 (독채는 집 전체라 안 붙임)
-function roomLine(s){const w=T15[S.lang],m=s.room||{},b=m.beds||{},n=(k,x)=>(x>1&&w[k+"s"]?w[k+"s"]:w[k]).replace("{n}",x);
-  const one=[m.guests?n("guest",m.guests):"",...["double","single","bunk","floor"].map(k=>b[k]?n(k,b[k]):""),
-    m.bathPrivate?(m.baths>1?n("bathP",m.baths):w.bathP.replace("{n}","")):m.baths?n("bathS",m.baths):""].filter(Boolean);
-  if(one.length&&m.rooms>1&&m.type!=="entire")one[0]=w.per+" "+one[0];
-  return [s.kind?w.kinds[s.kind]:"",m.type?w.rooms[m.type]:"",m.rooms>1?n("roomN",m.rooms):"",...one].filter(Boolean).join(" · ");}
+// 숙소 구성(2026-12-07): 방마다 침대 한 줄(room.list). 예전 모양(rooms 개수 + beds 하나, 2026-12-04)은 같은 방 rooms 개로 읽는다
+// 인원 · 욕실은 집 전체면 집 전체, 개인실 · 다인실이면 방 하나 기준 → 방이 2개 이상이면 그 앞에 「방마다」
+function roomList(m){if(Array.isArray(m.list))return m.list;const b=m.beds||{},c=Math.min(10,+m.rooms||0);
+  return ["double","single","bunk","floor"].some(k=>+b[k])||c?Array.from({length:Math.max(1,c)},()=>b):[];}
+function roomLine(s){const w=T15[S.lang],m=s.room||{},n=(k,x)=>(x>1&&w[k+"s"]?w[k+"s"]:w[k]).replace("{n}",x);
+  const L=roomList(m),ent=m.type==="entire",beds=b=>["double","single","bunk","floor"].map(k=>+b[k]?n(k,+b[k]):"").filter(Boolean);
+  const bath=m.bathPrivate?(m.baths>1?n("bathP",m.baths):w.bathP.replace("{n}","")):m.baths?n("bathS",m.baths):"";
+  const each=lb=>L.map((x,i)=>{const t=beds(x).join(", ");return t?lb.replace("{n}",i+1)+": "+t:"";}).filter(Boolean).join(" / ");
+  const head=[s.kind&&w.kinds[s.kind]||"",m.type?w.rooms[m.type]:""];
+  if(ent)return [...head,L.length?n("bedN",L.length):"",m.living?w.living:"",m.guests?n("guest",m.guests):"",bath,
+    L.length===1?beds(L[0]).join(" · "):each(w.bed)].filter(Boolean).join(" · ");
+  const same=L.every(x=>JSON.stringify(beds(x))===JSON.stringify(beds(L[0]))),
+    one=[m.guests?n("guest",m.guests):"",...(same?beds(L[0]||{}):[]),bath].filter(Boolean);
+  if(one.length&&L.length>1)one[0]=w.per+" "+one[0];
+  return [...head,L.length>1?n("roomN",L.length):"",m.living?w.living:"",...one,same?"":each(w.rm)].filter(Boolean).join(" · ");}
 function galHtmlR(ph){return ph.length?`<div class="gal" id="gal">`+ph.map((p,i)=>`<figure><img src="${esc(p.url)}" alt="${esc(Lr(p.cap))}" loading="${i?"lazy":"eager"}" onerror="galFail(this,'')"><figcaption>${esc(Lr(p.cap))}</figcaption></figure>`).join("")+`</div>`:"";}
 function stayHtmlR(){LR_AI=false;
   const st=STAYS[S.stay],s=st.reg,u=T4[S.lang],v=T7[S.lang],w=T15[S.lang],i=st.info,stn=i.stn?STN[i.stn]:null,mins=stn?Math.max(1,walkMin(km(st,stn))):0;
@@ -2327,7 +2336,8 @@ function addRegistered(code,s){
   const stn=has?Object.keys(STN).find(k=>km(pos,STN[k])<=1.5)||null:null;
   STAYS[code]={...pos,zone:"A",reg:s,
     name:{en:nm.en||any,zh:nm.zh||any,ja:nm.ja||any,ko:nm.ko||any,vi:nm.vi||nm.en||any},
-    info:{addrKo:s.addrKo||"",addrEn:s.addrEn||"",stn,checkIn:s.checkIn||"",checkOut:s.checkOut||"",tel:s.tel||"",wifi:s.wifi||"",wifiPw:s.wifiPw||""}};
+    // 빌라 · 아파트의 동 · 호수(unit)는 주소 뒤에 붙여 손님 화면 · 택시 · SOS · 챗봇이 함께 쓴다 (2026-12-07)
+    info:{addrKo:[s.addrKo||"",s.kind==="apt"&&s.unit||""].filter(Boolean).join(" "),addrEn:s.addrEn?[s.addrEn,s.kind==="apt"&&s.unit||""].filter(Boolean).join(", "):"",stn,checkIn:s.checkIn||"",checkOut:s.checkOut||"",tel:s.tel||"",wifi:s.wifi||"",wifiPw:s.wifiPw||""}};
   DONG[code]=DONG.G;
 }
 try{const sv=localStorage.getItem("sp_lang");if(sv&&T[sv])S.lang=sv;}catch(e){}   // 지난번에 고른 언어
@@ -2341,7 +2351,7 @@ window.SP_CHAT_CONTEXT=()=>{const k=chatKey();if(!k)return{lang:S.lang,stay:null
   const x=STAYX[k],L=["en","zh","ja","ko","vi"],by=f=>Object.fromEntries(L.map(l=>[l,f(l)]));
   const rules=x?[by(l=>T7[l].quiet+" "+x.quiet),by(l=>T7[l].noSmoke),...x.rules.map(r=>r[1])]:[];
   const notes=by(l=>x?[...x.high.map(([,a,b])=>(a?a[l]+": ":"")+b[l]),...x.safe.map(s=>s[1][l])].join(" / "):"");
-  return{lang:S.lang,stay:{kind:k==="B"?"hanok":"guesthouse",name:st.name,dong:(DONG[k]||{}).ko||"",addrKo:i.addrKo,addrEn:i.addrEn,
+  return{lang:S.lang,stay:{kind:k==="B"?"hanok":"apt",name:st.name,dong:(DONG[k]||{}).ko||"",addrKo:i.addrKo,addrEn:i.addrEn,
     checkIn:i.checkIn,checkOut:i.checkOut,tel:i.tel,email:"",wifi:i.wifi,wifiPw:i.wifiPw,amen:x?x.amen:[],rules,notes,sample:true}};};
 document.getElementById("app").classList.add("nodemo");   // 시연판은 관리자 모드에서만 (☰ → 관리자 모드)
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

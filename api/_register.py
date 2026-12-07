@@ -29,7 +29,7 @@ from _chat import dong_key  # noqa: E402  성북구 20개 행정동 표에 있�
 
 SITE = "https://seongbuk-safepass.vercel.app/"
 LANGS = ("en", "zh", "ja", "ko", "vi")   # vi 는 숙박업자가 쓰는 선택 칸 — AI 칸 채우기는 4개 언어만, 비면 손님 화면이 영어판을 AI 로 옮긴다
-KINDS = ("guesthouse", "hanok", "minbak", "hotel")
+KINDS = ("guesthouse", "hanok", "minbak", "hotel", "apt", "house", "hostel", "other")   # apt = 빌라 · 아파트 (2026-12-07)
 ROOMS = ("private", "entire", "shared")
 AMEN = ("wifi", "ac", "heat", "wash", "kitchen", "fridge", "dryer", "towel", "bag", "bed", "tea", "yard", "bath")
 HIGH_ICONS = ("key", "bag", "train", "clock", "wifi", "bed", "bath", "kitchen", "yard", "tea", "head", "stairs")
@@ -440,6 +440,13 @@ def clean_stay(s):
     s = s if isinstance(s, dict) else {}
     room = s.get("room") if isinstance(s.get("room"), dict) else {}
     beds = room.get("beds") if isinstance(room.get("beds"), dict) else {}
+    # 숙소 구성(2026-12-07): 방마다 침대 한 줄(room.list, 10개까지). 예전 모양(rooms 개수 + beds 하나)은 같은 방을 rooms 개로 바꿔 읽는다
+    bk = ("double", "single", "bunk", "floor")
+    rlist = [{k: _int(x.get(k), 1, 10) for k in bk} for x in _list(room.get("list"))[:10] if isinstance(x, dict)]
+    if not rlist and (any(_int(beds.get(k), 1, 10) for k in bk) or _int(room.get("rooms"), 1, 20)):
+        one = {k: _int(beds.get(k), 1, 10) for k in bk}
+        rlist = [dict(one) for _ in range(min(10, max(1, _int(room.get("rooms"), 1, 20))))]
+    kind = s.get("kind") if s.get("kind") in KINDS else ""
     photos, seen = [], set()
     for p in _list(s.get("photos")):
         u = p.get("url") if isinstance(p, dict) else None
@@ -454,9 +461,10 @@ def clean_stay(s):
     rules = [_langs(r, 300) for r in _list(s.get("rules"))[:20]]
     amen = _list(s.get("amen"))
     return {
-        "kind": s.get("kind") if s.get("kind") in KINDS else "",
+        "kind": kind,
         "name": _langs(s.get("name"), 120),
         "addrKo": _s(s.get("addrKo"), 200), "addrEn": _s(s.get("addrEn"), 200),
+        "unit": _s(s.get("unit"), 30) if kind == "apt" else "",   # 동 · 호수 — 빌라 · 아파트만. 주소와 따로 둬서 관리자 주소 검색이 틀어지지 않게
         "checkIn": _time(s.get("checkIn")), "checkOut": _time(s.get("checkOut")),
         "tel": _s(s.get("tel"), 40), "email": _s(s.get("email"), 120),
         "wifi": _s(s.get("wifi"), 100), "wifiPw": _s(s.get("wifiPw"), 100),
@@ -465,11 +473,11 @@ def clean_stay(s):
         "notes": _langs(s.get("notes"), 500),   # 숙소 화면 「숙소에서 알려 드려요」 칸 (선택, 언어마다 500자)
         "photos": photos,
         "room": {"type": room.get("type") if room.get("type") in ROOMS else "",
-                 "rooms": _int(room.get("rooms"), 1, 20),   # 이런 방이 몇 개 (2026-12-04). 인원 · 침대 · 욕실은 방 하나 기준(독채는 집 전체)
-                 "guests": _int(room.get("guests"), 1, 20),
-                 "beds": {k: _int(beds.get(k), 1, 10) for k in ("double", "single", "bunk", "floor")},
+                 "guests": _int(room.get("guests"), 1, 20),   # 인원 · 욕실: 집 전체면 집 전체, 개인실 · 다인실이면 방 하나 기준
                  "baths": _int(room.get("baths"), 1, 10),
-                 "bathPrivate": room.get("bathPrivate") is True},
+                 "bathPrivate": room.get("bathPrivate") is True,
+                 "living": room.get("living") is True,          # 거실 있음
+                 "list": rlist},
         "high": [h for h in high if any(h["title"].values())],
         "quiet": _span(s.get("quiet")),
         "noSmoke": s.get("noSmoke") is True,
@@ -484,12 +492,12 @@ PROMPT = """You fill a guesthouse registration form from text the owner pasted.
 First read every line and find phrases whose meaning is unclear (a word with two meanings and no context).
 Return ONLY one JSON object with exactly these fields, in this order:
 {"unsure": ["field paths you left empty because the meaning was unclear"],
- "kind": "guesthouse"|"hanok"|"minbak"|"hotel"|"",
+ "kind": "guesthouse"|"hanok"|"minbak"|"hotel"|"apt"|"house"|"hostel"|"other"|"",
  "name": {"en":"","zh":"","ja":"","ko":""},
- "addrKo": "", "addrEn": "",
+ "addrKo": "", "addrEn": "", "unit": "",
  "checkIn": "HH:MM or empty", "checkOut": "HH:MM or empty",
  "tel": "", "email": "", "wifi": "", "wifiPw": "",
- "room": {"type": "private"|"entire"|"shared"|"", "rooms": 0, "guests": 0, "beds": {"double":0,"single":0,"bunk":0,"floor":0}, "baths": 0, "bathPrivate": false},
+ "room": {"type": "private"|"entire"|"shared"|"", "guests": 0, "baths": 0, "bathPrivate": false, "living": false, "list": [{"double":0,"single":0,"bunk":0,"floor":0}]},
  "high": [{"icon": one of key bag train clock wifi bed bath kitchen yard tea head stairs, "title": {"en":"","zh":"","ja":"","ko":""}, "desc": {"en":"","zh":"","ja":"","ko":""}}],
  "amen": [subset of: wifi ac heat wash kitchen fridge dryer towel bag bed tea yard bath],
  "quiet": "HH:MM-HH:MM or empty", "noSmoke": true|false,
@@ -506,23 +514,29 @@ Strict rules:
   (paths like "amen.tea", "room.guests", "high.0", "safe.1", "quiet"). Never drop an unclear fact silently: either decide it or list it.
   amen.tea means a tea set (다기 · 찻잔 · 티백 · 차 세트 written in the text). A bare 차 ("차 있어요", "차를 드립니다")
   is NOT enough: do not set amen.tea and do not make a highlight from it; put "amen.tea" in unsure.
+- kind: apt = a unit in a villa (빌라 · 다세대 · 연립) or apartment (아파트 · 오피스텔); house = a detached house (단독주택);
+  hostel = 호스텔; guesthouse = 게스트하우스; hanok = 한옥; minbak = 민박; hotel = 호텔; other = a type named in the text that is none of these.
+- addrKo: the street address only. Put the building/unit number (e.g. "201호", "3동 302호", "2층 201호") in unit, not in addrKo.
+  unit only when kind is apt; otherwise "".
 - addrEn: only if an English address is written in the text; do not romanize it yourself.
 - tel/email: only the property's main contact. Do not put any person's name or a personal mobile number anywhere.
 - room: type private = a private room in a shared house, entire = the whole place, shared = a bed in a shared room.
-  rooms = how many rooms of this kind the place has (for entire: number of bedrooms).
-  guests, beds and baths describe ONE room (for entire: the whole place).
+  list = one entry per room (for entire: per bedroom), each with the beds in THAT room. Up to 10 entries.
+  guests and baths describe ONE room for private/shared, the whole place for entire. living true only if a living room (거실) is written.
   beds: double = 더블 · 퀸 · 킹 (double/queen/king), single = 싱글, bunk = 2층 침대 · 벙크 (bunk bed, count each bunk once),
   floor = 요 · 이불 (Korean floor bedding; "요 2채" → floor 2).
   bathPrivate true only if the bathroom is private (전용 · 손님만 씀).
   Room names: 더블룸 = a private room with one double bed; 트윈룸 = a private room with two single beds; 싱글룸 = a private room with one single bed.
-  A number after a room name is the room count: "더블룸 2개" → type private, rooms 2, beds double 1 (per room). Never turn the room count into a bed count.
-  If the rooms are of different kinds (e.g. "더블룸 1개, 트윈룸 1개"), set rooms to the total, leave room.beds empty and add "room.beds" to "unsure".
+  A number after a room name is the room count: "더블룸 2개" → type private, list [{"double":1},{"double":1}]. Never turn the room count into a bed count.
+  Mixed rooms are fine: "더블룸 1개, 트윈룸 1개" → list [{"double":1},{"single":2}].
+  "방 2개(퀸 1, 싱글 2)" for a whole flat → type entire, list [{"double":1},{"single":2}] only if the text says which room has which beds;
+  if it does not, leave list [] and add "room.list" to "unsure".
 - high: up to 4 short highlights (self check-in, luggage storage, quiet alley...). title under 6 words, desc one sentence.
   Do NOT add the nearest station or walking time — the site adds it from the map automatically.
 - Korean house words: 마루 = "maru (wooden hall)" — never translate it as "floor"; 마당 = courtyard; 독채 = entire house.
 - amen meanings: wifi=Wi-Fi, ac=air conditioner, heat=heating/ondol, wash=washing machine, kitchen=kitchen,
   fridge=refrigerator, dryer=hair dryer, towel=towels & toiletries, bag=luggage storage,
-  bed=fresh/clean bedding only when the text says so (a bed or 요 count is room.beds, not amen.bed), tea=tea set,
+  bed=fresh/clean bedding only when the text says so (a bed or 요 count goes in room.list, not amen.bed), tea=tea set,
   yard=courtyard/garden, bath=bathtub only. A private bathroom (전용 욕실) is room.bathPrivate, NOT amen.bath.
 - rules: house rules other than quiet hours and smoking (shoes off, max guests, no parties...).
 - safe: safety equipment and where it is (smoke alarm, fire extinguisher, emergency exit, first-aid kit).
