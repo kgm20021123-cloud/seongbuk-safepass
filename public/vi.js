@@ -678,7 +678,7 @@ const VI={
 "Today's weather":"Thời tiết hôm nay",
 "Tabs":"Các tab",
 "Ask the guide":"Hỏi hướng dẫn viên",
-"Change the language here. ☰ has text size, high contrast, Home and this guide again.":"Đổi ngôn ngữ ở đây. ☰ có cỡ chữ, độ tương phản cao, Trang chủ và hướng dẫn này.",
+"Change the language here. ☰ has text size, display (dark · high contrast), Home and this guide again.":"Đổi ngôn ngữ ở đây. ☰ có cỡ chữ, hiển thị (tối · tương phản cao), Trang chủ và hướng dẫn này.",
 "Your stay's name. Its address, your dates and Wi-Fi are listed below.":"Tên chỗ ở của bạn. Địa chỉ, ngày ở và Wi-Fi ở bên dưới.",
 "“Show to taxi driver” shows your stay's address large, in Korean.":"“Cho tài xế taxi xem” hiện địa chỉ chỗ ở cỡ lớn bằng tiếng Hàn.",
 "Sky and temperature now. Tap “Details ▾” for the hourly forecast.":"Bầu trời và nhiệt độ bây giờ. Chạm “Chi tiết ▾” để xem dự báo theo giờ.",
