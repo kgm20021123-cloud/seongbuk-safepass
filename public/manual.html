@@ -2,17 +2,24 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이용 매뉴얼 — 성북 세이프패스</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 /* 고대비 · 글자 크기는 홈 화면과 같은 설정(sp_a11y)을 따른다. 그리기 전에 걸어 깜박임을 막는다 */
-(function(){try{var a=JSON.parse(localStorage.getItem("sp_a11y")||"null");if(a){if(a.hc)document.documentElement.classList.add("hicon");if(a.size)document.documentElement.setAttribute("data-size",String(a.size));}}catch(e){}})();
+(function(){var a=null;try{a=JSON.parse(localStorage.getItem("sp_a11y")||"null");}catch(e){}
+function mq(q){try{return matchMedia(q).matches;}catch(e){return false;}}
+/* 2026-12-08: 테마(system · light · dark)도 앱과 같이. 고대비가 테마보다 우선 */
+var hc=a&&typeof a.hc==="boolean"?a.hc:mq("(prefers-contrast: more)"),th=a&&a.theme||"system",dk=!hc&&(th==="dark"||(th==="system"&&mq("(prefers-color-scheme: dark)"))),r=document.documentElement;
+if(hc)r.classList.add("hicon");r.setAttribute("data-theme",hc?"hc":dk?"dark":"light");r.style.colorScheme=dk?"dark":"light";if(a&&a.size)r.setAttribute("data-size",String(a.size));})();
 </script>
 <style>
 :root{--hanji:#F1F2EC;--paper:#FCF9F1;--giwa:#1F2B36;--giwa-2:#56677A;--stone:#D6D4CA;--stone-2:#E6E4DC;--celadon:#2F6B5C;--celadon-s:#E1ECE7;--juhong:#A64A32;--juhong-s:#F3E2DA;--amber:#8A5A00}
 html.hicon{--giwa:#000;--giwa-2:#1f1f1f;--stone:#5a5a5a;--stone-2:#8a8a8a;--celadon:#00563F;--celadon-s:#E3EFEA;--juhong:#7A2E1C;--hanji:#fff;--paper:#fff}
+:root{--fill-accent:var(--celadon)}
+:root[data-theme=dark]{color-scheme:dark;--hanji:#121212;--paper:#1E1F1D;--giwa:#E8E6DF;--giwa-2:#B4B9B5;--stone:#6B706B;--stone-2:#363936;--celadon:#7CC4AD;--celadon-s:#1F3A32;--juhong:#F0957A;--juhong-s:#3A231C;--amber:#E2B457;--fill-accent:#2E7462}
 *{box-sizing:border-box}
 html{scroll-padding-top:116px}
 body{margin:0;background:var(--hanji);color:var(--giwa);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums}
@@ -31,7 +38,7 @@ a{color:var(--celadon)}
 .tabs{display:flex;gap:6px;max-width:920px;margin:0 auto;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--stone);border-radius:999px;color:var(--giwa);text-decoration:none;font-size:14.5px;white-space:nowrap}
-.tabs a[aria-current="true"]{background:var(--celadon);border-color:var(--celadon);color:#fff}
+.tabs a[aria-current="true"]{background:var(--fill-accent);border-color:var(--fill-accent);color:#fff}
 main{max-width:920px;margin:0 auto;padding:8px 16px 72px}
 .note{margin:16px 0 0;padding:10px 14px;border-left:3px solid var(--juhong);background:var(--paper);font-size:15px}
 .note[hidden]{display:none}
