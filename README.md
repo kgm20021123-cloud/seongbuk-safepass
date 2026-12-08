@@ -66,24 +66,6 @@ docs/      시스템설계도, 배포가이드.md, 페르소나.md, 답변참고
 tools/     로컬 서버, 배포 전 점검, 공공데이터 받기, 챗봇 문서 만들기
 ```
 
-## 내 컴퓨터에서 실행하기
-
-Python 3 이 필요합니다.
-
-```
-py -m pip install -r requirements.txt
-py tools\로컬서버.py
-```
-
-브라우저에서 http://localhost:5173 을 엽니다. 키는 프로젝트 폴더의 `.env` 에 넣습니다(깃허브에 올라가지 않음, 값은 팀 안에서 따로 나눔). 키가 비어 있는 기능은 그 부분만 안내 문구로 보이고, 지도는 지도 회사에 등록된 주소(localhost:5173 · 배포 주소)에서만 뜹니다.
-
-| 쓰임 | `.env` 이름 |
-|---|---|
-| AI | `CLAUDE_API_KEY`, `GROQ_API_KEYS`, `GEMINI_API_KEYS` (팀원 키 여러 개는 쉼표로) |
-| 공공 API | `DATA_GO_KR_KEY`, `seoulOpenDataKey`, `safetyDataKey`, `KRIC_API_KEY` |
-| 지도 | `javascriptKey`(카카오), `NAVER_MAP_KEY_ID` |
-| 숙소 등록 · 관리자 | `ADMIN_KEY`, `ADMIN_VIEW_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `BLOB_READ_WRITE_TOKEN`, 선택: `SHEET_WEBHOOK_URL` · `SHEET_SECRET`(구글 시트 백업) |
-
 ## 배포
 
 - Vercel 에 연결되어 있어 `main` 에 push 하면 자동으로 배포됩니다. 키는 Vercel 의 Environment Variables 에 `.env` 와 같은 이름으로 넣습니다.
