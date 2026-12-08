@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="성북 세이프패스">
 <meta property="og:title" content="성북 세이프패스 — 성북 관광 · 생활 안내">
-<meta property="og:description" content="숙소 QR 하나로 여는 5개 언어 생활 · 안전 안내. 가까운 약국 · 응급실, 쓰레기 배출일, 날씨, 행사, SOS.">
+<meta property="og:description" content="여행객을 위한 성북 세이프패스. QR 한 번이면 열려요 — 내 언어로, 내 숙소 기준으로. 위급할 땐 SOS 한 번.">
 <meta property="og:image" content="https://seongbuk-safepass.vercel.app/sp-icon-512.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -63,7 +63,6 @@ header{height:56px;background:var(--hanji);border-bottom:1px solid var(--stone);
 .logo small{color:var(--giwa-2);font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:baseline;line-height:1.1;border-left:1.5px solid var(--giwa-2);padding-left:9px;margin-left:1px}
 .hd-r{margin-left:auto;display:flex;align-items:center;gap:8px}
 .hbtn{height:32px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--stone);background:transparent;border-radius:6px;padding:0 10px;font-size:12.5px;white-space:nowrap}
-.hbtn.install{background:var(--celadon);border-color:var(--celadon);color:#fff;font-weight:600}
 select.lang{height:32px;border:1px solid var(--stone);border-radius:6px;padding:0 8px;font:inherit;font-size:13px;background:var(--paper);color:var(--giwa)}
 
 /* 세 칸: 정보 · 지도 · 시연판 */
@@ -307,8 +306,6 @@ details.off small{color:var(--giwa-2)}
 .dong-more{margin-left:6px;border:1px solid var(--stone);background:var(--paper);border-radius:999px;padding:2px 10px;font:inherit;font-size:14px;color:var(--celadon);cursor:pointer;vertical-align:2px}
 .pin.home{background:var(--giwa);width:30px;height:30px}
 .dot{width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 2px rgba(38,56,74,.6)}
-.install-tip{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:99;background:var(--giwa);color:#fff;border-radius:8px;padding:12px 40px 12px 14px;font-size:14.5px;line-height:1.55}
-.install-tip button{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:20px}
 
 
 
@@ -412,8 +409,6 @@ select.zone{display:block;width:100%;min-width:0}
 .app.nodemo .wx{padding-top:16px}
 @media(max-width:600px){
   .hd-r{gap:6px}
-  #installTxt{display:none}
-  .hbtn.install{padding:0 9px}
   .logo b{font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis}   /* 자리가 모자라면 버튼 밑으로 겹치지 않고 … 로 줄임 */
   /* 언어는 지구 아이콘 단추만 (아이폰은 「앱 설치」 버튼까지 떠서 로고와 겹쳤음). 이름은 aria-label 로 읽힘 */
   header .hd-lang select.lang{width:40px;max-width:40px;padding:0;color:transparent}
@@ -1037,7 +1032,6 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
   <a class="logo" href="./" id="logoLink"><img src="sp-icon-192.png" alt=""><b>SafePass <span class="kn">세이프패스</span></b><small id="tagline"></small></a>
   <div class="hd-r">
     <button type="button" class="a11y" id="aSize" onclick="cycleSize()">가</button><button type="button" class="a11y" id="aHc" onclick="toggleHc()" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
-    <button class="hbtn install" id="installBtn" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg> <span id="installTxt"></span></button>
     <!-- 언어: 메뉴 밖, 머리줄에 늘 보임 (🌐 + 지금 언어 이름). 기기 고유 선택 창이 떠서 휴대전화에서도 쓰기 쉽다 -->
     <span class="lgw hd-lang"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select class="lang" id="lang">
       <option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option>
@@ -1052,7 +1046,6 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
         <button type="button" class="menu-it" id="menuGuide" onclick="menuOpen(false);onbOpen()"></button>
         <a class="menu-it" id="menuMan" href="manual.html"></a>
         <a class="menu-it" id="menuPriv" href="about.html"></a>
-        <details class="menu-d"><summary class="menu-it" id="menuHelp"></summary><div id="menuHelpT"></div></details>
         <!-- 운영용: 아래에 작게 -->
         <div class="menu-ops"><a class="menu-it" href="register.html" id="menuReg"></a>
         <button type="button" class="menu-it" id="menuAdmin" onclick="adminMenu()"></button></div>
@@ -1227,7 +1220,6 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
 <div class="sheet" id="rsheet" hidden onclick="if(event.target===this)this.hidden=true"></div>
 <div class="sheet" id="wrongDlg" hidden onclick="if(event.target===this)this.hidden=true"></div>
 <div class="onb" id="onb" hidden></div>
-<div class="install-tip" id="installTip" hidden><span id="installTipTxt"></span><button aria-label="닫기" onclick="this.parentNode.hidden=true">×</button></div>
 
 <script>
 // v2: 이모지 대신 선 아이콘 (24×24, currentColor) — 크기는 글자 크기(1em)를 따른다
@@ -2259,7 +2251,7 @@ const T = {
   transit:"Bus & subway",transitTxt:"Line 4 · Hansung Univ. Station. Tap your card when getting on and off for free transfers.",
   pass:"Climate Card short-term pass",passTxt:"1 day ₩5,000 · 2 days ₩8,000 · 3 days ₩10,000 · 5 days ₩15,000 · 7 days ₩20,000",
   h1:"Korea Travel Helpline (24h, many languages)",h2:"Seoul Dasan Call Center",h3:"Seongbuk-gu English website",h4:"Visit Seoul",
-  install:"Install app",installTip:"Open the browser menu and choose “Add to Home Screen”.",demo:"demo",
+  demo:"demo",
   foot:"Names, addresses and times are shown as in the original data. No location or contact info is collected.",
   mapLoading:"Loading the map…",mapNoKey:"The map is unavailable right now. Lists still work.",mapFail:"The map could not load. Lists still work."},
  zh:{tag:"城北旅游与生活指南",stayK:"您的住宿",via:{A:"来自预订信息的二维码",B:"房间内的二维码",G:"城北区厅网站的二维码"},
@@ -2275,7 +2267,7 @@ const T = {
   transit:"公交与地铁",transitTxt:"4号线 · 汉城大入口站。上下车都刷卡可免费换乘。",
   pass:"气候同行卡短期券",passTxt:"1日 ₩5,000 · 2日 ₩8,000 · 3日 ₩10,000 · 5日 ₩15,000 · 7日 ₩20,000",
   h1:"1330 旅游咨询热线（24小时，多语言）",h2:"首尔茶山呼叫中心",h3:"城北区英文网站",h4:"Visit Seoul",
-  install:"安装应用",installTip:"打开浏览器菜单，选择“添加到主屏幕”。",demo:"演示",
+  demo:"演示",
   foot:"名称、地址、时间按原始数据显示。不收集位置或联系方式。",
   mapLoading:"正在加载地图…",mapNoKey:"地图暂时无法使用。列表仍可使用。",mapFail:"地图无法加载。列表仍可使用。"},
  ja:{tag:"城北の観光・生活ガイド",stayK:"ご宿泊先",via:{A:"予約案内メッセージのQR",B:"お部屋のQR",G:"城北区庁サイトのQR"},
@@ -2291,7 +2283,7 @@ const T = {
   transit:"バス・地下鉄",transitTxt:"4号線 · 漢城大入口駅。乗車時と降車時にカードをタッチすると乗り換え無料。",
   pass:"気候同行カード短期券",passTxt:"1日 ₩5,000 · 2日 ₩8,000 · 3日 ₩10,000 · 5日 ₩15,000 · 7日 ₩20,000",
   h1:"1330 観光通訳案内（24時間・多言語）",h2:"ソウル茶山コールセンター",h3:"城北区 英語サイト",h4:"Visit Seoul",
-  install:"アプリを追加",installTip:"ブラウザのメニューから「ホーム画面に追加」を選んでください。",demo:"デモ",
+  demo:"デモ",
   foot:"名称・住所・時間は元データのまま表示します。位置情報や連絡先は収集しません。",
   mapLoading:"地図を読み込み中…",mapNoKey:"今は地図を表示できません。リストは使えます。",mapFail:"地図を読み込めませんでした。リストは使えます。"},
  ko:{tag:"성북 관광 · 생활 안내",stayK:"내 숙소",via:{A:"예약 안내 메시지 QR",B:"숙소 안내문 QR",G:"성북구청 누리집 QR"},
@@ -2307,7 +2299,7 @@ const T = {
   transit:"버스 · 지하철",transitTxt:"4호선 한성대입구역. 탈 때와 내릴 때 모두 카드를 대면 환승 할인.",
   pass:"기후동행카드 단기권",passTxt:"1일 5,000원 · 2일 8,000원 · 3일 10,000원 · 5일 15,000원 · 7일 20,000원",
   h1:"1330 관광통역안내 (24시간, 다국어)",h2:"120 다산콜센터",h3:"성북구청 영문 누리집",h4:"비짓서울",
-  install:"앱 설치",installTip:"브라우저 메뉴에서 「홈 화면에 추가」를 누르세요.",demo:"시연",
+  demo:"시연",
   foot:"이름 · 주소 · 시간은 원래 데이터 그대로 보여 줍니다. 위치 · 연락처를 받지 않습니다.",
   mapLoading:"지도를 불러오는 중…",mapNoKey:"지금은 지도를 볼 수 없어요. 목록은 그대로 쓸 수 있어요.",mapFail:"지도를 불러오지 못했어요. 목록은 그대로 쓸 수 있어요."}
 };
@@ -2470,7 +2462,6 @@ function render(){
   document.getElementById("stayName").textContent=st.name[S.lang];
   document.getElementById("via").textContent=t.via[S.stay]||t.via.A;
   document.getElementById("foot").textContent=t.foot;
-  document.getElementById("installTxt").textContent=t.install;
   renderWeather();
   const tabList=t.tabs.map((x,i)=>[i,i===2?T2[S.lang].tabs2[0]:x[0]]);
   tabList.splice(3,0,[6,T10[S.lang]]);   // 행사 다음에 「교통」
@@ -4037,13 +4028,6 @@ async function drawQRs(){
   mk("qrA","?stay=a");mk("qrB","?stay=b");mk("qrG","?from=gu");
 }
 
-// ---------- 앱 설치 (틈길 방식) ----------
-let deferred=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;document.getElementById("installBtn").hidden=false;});
-document.getElementById("installBtn").onclick=async()=>{
-  if(deferred){deferred.prompt();deferred=null;return;}
-  document.getElementById("installTipTxt").textContent=T[S.lang].installTip;document.getElementById("installTip").hidden=false;};
-if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)document.getElementById("installBtn").hidden=false;
 // 서비스워커는 등록하지 않음: 틈길과 같은 주소(localhost:5173)를 쓰므로 틈길의 서비스워커를 덮어쓰지 않도록 함
 
 // ---------- 홈 화면 · ☰ 메뉴 · 관리자 모드 ----------
@@ -4051,7 +4035,7 @@ if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)document.getE
 const T13={
  en:{menu:"Menu",lang:"Language",reg:"Register your stay",admin:"Admin mode",adminOff:"Leave admin mode",home:"Home",
   privT:"About & privacy",footP:"A university capstone prototype. Not an official service of the Seongbuk-gu Office.",fa1:"About SafePass",fa2:"Privacy",fa3:"Terms of use",
-  helpT:"Contact",h1330:"Korea Travel Hotline (24 h, English · 中文 · 日本語)",h120:"Dasan Call Center (Seoul city info)",hTeam:"About this service",
+  
   heroT:["A safe day in ","Seongbuk",""],heroS:"Weather, events, getting around and emergency help near your stay, all in one place.",
   findT:"Find my stay",findS:"Enter the 6-character stay code from your booking message.",code:"6-character stay code",find:"Find",keep:"Save on this device (leave unchecked on a shared computer)",
   finding:"Looking it up…",notFound:"No stay found for this code. Check the code and try again.",oldCode:"This stay code has ended. If you're staying again, ask your host for a new code.",qrBad:"We couldn't find the stay for this QR code. Enter your stay code below, or ask your host.",qrOld:"This QR code was for a stay that has ended. If you're staying again, ask your host for a new one.",short:"Enter all 6 characters.",
@@ -4065,7 +4049,7 @@ const T13={
   adminT:"Admin mode",adminL:"Admin key",adminGo:"Enter",adminBad:"The admin key is not correct.",adminNet:"Could not reach the server. Try again."},
  zh:{menu:"菜单",lang:"语言",reg:"住宿登记申请",admin:"管理员模式",adminOff:"退出管理员模式",home:"首页",
   privT:"服务说明 · 个人信息",footP:"大学毕业设计课程的试用版，不是城北区厅的官方服务。",fa1:"关于 SafePass",fa2:"个人信息处理说明",fa3:"使用说明",
-  helpT:"联系方式",h1330:"韩国旅游热线（24小时，中文 · English · 日本語）",h120:"茶山呼叫中心（首尔市政咨询）",hTeam:"服务咨询",
+  
   heroT:["在","城北","安心度过每一天"],heroS:"住处附近的天气、活动、交通和紧急求助，一处就能查看。",
   findT:"查找我的住宿",findS:"请输入预订消息中的6位住宿代码。",code:"6位住宿代码",find:"查找",keep:"保存在这台设备上（公用电脑请不要勾选）",
   finding:"正在查找…",notFound:"找不到此代码对应的住宿。请确认代码后重试。",oldCode:"此住宿代码已过期。如再次入住，请向房东索取新的代码。",qrBad:"找不到此二维码对应的住宿。请在下方输入住宿代码，或询问房东。",qrOld:"此二维码对应的住宿期间已结束。如再次入住，请向房东索取新的二维码。",short:"请输入全部6位。",
@@ -4079,7 +4063,7 @@ const T13={
   adminT:"管理员模式",adminL:"管理员密钥",adminGo:"进入",adminBad:"管理员密钥不正确。",adminNet:"无法连接服务器，请重试。"},
  ja:{menu:"メニュー",lang:"言語",reg:"宿泊施設の登録申請",admin:"管理者モード",adminOff:"管理者モードを終了",home:"ホーム",
   privT:"サービス案内 · 個人情報",footP:"大学のキャップストーン課題で作った試作品です。城北区庁の公式サービスではありません。",fa1:"SafePass について",fa2:"個人情報の取り扱い",fa3:"利用案内",
-  helpT:"お問い合わせ",h1330:"観光案内電話（24時間、日本語 · English · 中文）",h120:"タサン・コールセンター（ソウル市の案内）",hTeam:"サービスについて",
+  
   heroT:["","城北","で安心な一日を"],heroS:"宿の近くの天気、イベント、交通、緊急時の連絡先をひとつの画面で。",
   findT:"宿泊先を探す",findS:"予約案内にある6桁の宿泊コードを入力してください。",code:"6桁の宿泊コード",find:"探す",keep:"この端末に保存する（共用パソコンではチェックしないでください）",
   finding:"確認しています…",notFound:"このコードの宿泊先が見つかりません。コードを確認してもう一度お試しください。",oldCode:"この宿泊コードの期間は終わりました。また泊まる場合は、宿泊先から新しいコードを受け取ってください。",qrBad:"このQRコードの宿泊先が見つかりません。下に宿泊コードを入力するか、宿泊先にお問い合わせください。",qrOld:"このQRコードの滞在期間は終わりました。また泊まる場合は、宿泊先から新しいQRコードを受け取ってください。",short:"6桁すべて入力してください。",
@@ -4093,7 +4077,7 @@ const T13={
   adminT:"管理者モード",adminL:"管理者キー",adminGo:"入る",adminBad:"管理者キーが正しくありません。",adminNet:"サーバーに接続できませんでした。もう一度お試しください。"},
  ko:{menu:"메뉴",lang:"언어",reg:"숙소 등록 신청",admin:"관리자 모드",adminOff:"관리자 모드 끝내기",home:"홈으로",
   privT:"서비스 안내 · 개인정보",footP:"대학 캡스톤디자인 과제로 만든 시제품이에요. 성북구청의 공식 서비스가 아니에요.",fa1:"세이프패스 소개",fa2:"개인정보 처리 안내",fa3:"이용 안내",
-  helpT:"문의처",h1330:"관광통역안내 (24시간, 외국어)",h120:"다산콜센터 (서울시 안내)",hTeam:"서비스 문의",
+  
   heroT:["","성북","에서 안전한 하루"],heroS:"숙소 근처 날씨, 행사, 교통, 응급 연락처를 한곳에서 봐요.",
   findT:"나의 숙소 찾기",findS:"예약 안내 메시지에 있는 숙소 코드 6자리를 넣어 주세요.",code:"숙소 코드 6자리",find:"찾기",keep:"이 기기에 저장하기 (공용 PC 에서는 체크하지 마세요)",
   finding:"찾는 중…",notFound:"이 코드로 찾은 숙소가 없어요. 코드를 다시 확인해 주세요.",oldCode:"기간이 끝난 숙소 코드예요. 다시 묵는다면 숙소에서 새 코드를 받아 주세요.",qrBad:"이 QR 의 숙소를 찾지 못했어요. 아래에 숙소 코드를 넣거나 숙소에 물어봐 주세요.",qrOld:"머무는 기간이 끝난 QR 이에요. 다시 묵는다면 숙소에서 새 QR 을 받아 주세요.",short:"6자리를 모두 넣어 주세요.",
@@ -4469,12 +4453,8 @@ $id("hLangs").addEventListener("click",e=>{const b=e.target.closest("button[data
   S.lang=b.dataset.l;try{localStorage.setItem("sp_lang",S.lang);}catch(_){}$id("lang").value=S.lang;LANG_CHIPS=false;render();$id("hCode").focus();});
 function renderMenu(){const u=T13[S.lang];$id("menuBtn").setAttribute("aria-label",u.menu);$id("menuBtn").title=u.menu;$id("lang").setAttribute("aria-label",u.lang);renderLangChips();
   $id("menuReg").textContent=u.reg;$id("menuAdmin").textContent=ADMIN_KEY?u.adminOff:u.admin;
-  $id("skipL").textContent=u.skip;$id("menuPriv").textContent=u.privT;$id("menuPriv").href="about.html?lang="+S.lang;$id("menuHelp").textContent=u.helpT;
-  $id("menuHelpT").innerHTML=[["1330",u.h1330],["120",u.h120]].map(([n,l])=>`<a href="tel:${n}"><b>${n}</b> ${esc(l)}</a>`).join("")
-    +(TEAM_EMAIL?`<a href="mailto:${esc(TEAM_EMAIL)}">${esc(u.hTeam)} · ${esc(TEAM_EMAIL)}</a>`:"");
+  $id("skipL").textContent=u.skip;$id("menuPriv").textContent=u.privT;$id("menuPriv").href="about.html?lang="+S.lang;
   $id("menuHome").hidden=!!S.home;$id("menuHome").textContent=u.home;$id("menuGuide").textContent=V().onbAgain;$id("menuMan").textContent=V().onbMan;$id("menuMan").href="manual.html?lang="+S.lang;}
-// 서비스 문의(팀 이메일): 정해지면 여기에만 적는다. 비어 있으면 메뉴에 줄이 나오지 않는다
-const TEAM_EMAIL="";
 function menuOpen(on){$id("menuPop").hidden=!on;$id("menuBtn").setAttribute("aria-expanded",on);
   if(on){const f=[...$id("menuPop").querySelectorAll(".menu-it")].find(e=>e.offsetParent);if(f)f.focus();}}
 $id("menuBtn").onclick=e=>{e.stopPropagation();menuOpen($id("menuPop").hidden);};
