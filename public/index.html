@@ -613,18 +613,11 @@ html[data-size="2"] .list,html[data-size="2"] .sos-body,html[data-size="2"] .skr
 .disp-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:70;width:min(280px,calc(100vw - 24px));background:var(--paper);color:var(--giwa);border:1px solid var(--stone);border-radius:14px;padding:4px 14px 12px;box-shadow:0 8px 24px rgba(31,43,54,.14)}
 .disp-pop[hidden]{display:none}
 .disp-h{margin:10px 0 6px;font-size:14px;font-weight:700;color:var(--giwa)}
-.disp-seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--stone);border-radius:10px;overflow:hidden}
-.disp-seg button{min-height:44px;border:0;background:var(--paper);color:var(--giwa);font-size:14px;padding:0 4px}
+.disp-seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--stone);border-radius:10px;overflow:hidden}
+.disp-seg button{min-height:44px;border:0;background:var(--paper);color:var(--giwa);font-size:13.5px;line-height:1.2;padding:4px 2px;overflow-wrap:anywhere}
 .disp-seg button+button{border-left:1px solid var(--stone)}
 .disp-seg button[aria-pressed="true"]{background:var(--fill-ink);color:#fff;font-weight:700}
-.disp-sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;color:var(--giwa);font-size:14.5px;padding:0}
-.disp-sw i{width:44px;height:26px;border-radius:13px;border:1px solid var(--stone);background:var(--stone-2);position:relative;flex:none}
-.disp-sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--giwa-2);transition:left .15s}
-.disp-sw[aria-checked="true"] i{background:var(--fill-accent);border-color:var(--fill-accent)}
-.disp-sw[aria-checked="true"] i::after{left:21px;background:#fff}
-.disp-note{margin:4px 0 0;font-size:13px;color:var(--giwa-2);line-height:1.45}
-.menu-disp{border-top:1px solid var(--stone-2);padding:2px 4px 8px}
-.menu-dh{margin:10px 0 0;font-size:15px;color:var(--giwa)}
+.menu-disp{border-top:1px solid var(--stone-2);padding:0 4px 8px}
 .disp-in{max-width:340px;margin:0 0 8px}
 .a11y-row{display:flex;gap:8px;align-items:center;margin:8px 0 4px;font-size:14.5px}.a11y-row .a11y{min-width:44px;height:44px}
 html.hicon{--giwa:#000;--giwa-2:#1f1f1f;--stone:#5a5a5a;--stone-2:#8a8a8a;--celadon:#00563F;--hanji:#fff}
@@ -1104,10 +1097,10 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
     <div class="menu-w">
       <button type="button" class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuPop"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="menu-pop" id="menuPop" hidden>
-        <!-- 관광객용 (큰 글자 · 고대비는 머리줄에서 숨는 휴대전화에서만) -->
+        <!-- 관광객용 (큰 글자는 머리줄에서 숨는 휴대전화에서만, 화면 칸은 PC 에도) -->
         <button type="button" class="menu-it" id="menuHome" onclick="menuOpen(false);goHome()" hidden></button>
         <button type="button" class="menu-it menu-sm" id="menuSize" onclick="cycleSize()"></button>
-        <div class="menu-sm menu-disp" id="menuDisp"></div>
+        <div class="menu-disp" id="menuDisp"></div>
         <button type="button" class="menu-it" id="menuGuide" onclick="menuOpen(false);onbOpen()"></button>
         <a class="menu-it" id="menuMan" href="manual.html"></a>
         <a class="menu-it" id="menuPriv" href="about.html"></a>
@@ -2925,7 +2918,7 @@ const T12={
   fTitle:"Filter (estimated from the dish name — please ask staff to be sure)",fSpice:"Max spice",fPork:"No pork",fSea:"No seafood",fNut:"No nuts",
   tSpicy:"spicy",tPork:"pork",tSea:"seafood",tNut:"nuts",
   wrong:"Wrong info?",wrongT:"What's wrong?",wrongR:["Closed / moved","Wrong hours","Wrong location","Other"],wrongSend:"Send",thanks:"Thank you! (saved on this device only)",
-  textSize:"Text size",contrast:"High contrast",disp:"Display",theme:"Theme",thSys:"System",thLight:"Light",thDark:"Dark",swOn:"On",swOff:"Off",hcNote:"High contrast, when on, overrides the theme",hcOn:"High contrast on — stronger difference between text and background, so it is easier to read",hcOff:"High contrast off",slope:"Uphill · many stairs",offline:"You're offline — saved information is shown.",sample:"sample"},
+  textSize:"Text size",contrast:"High contrast",disp:"Display",thSys:"System",thLight:"Light",thDark:"Dark",hcOn:"High contrast on — stronger difference between text and background, so it is easier to read",hcOff:"High contrast off",slope:"Uphill · many stairs",offline:"You're offline — saved information is shown.",sample:"sample"},
  zh:{rv:"街景",rvOn:"已开启街景 — 点击地图上用线标出的道路。",rvNone:"这附近没有街景照片，请点标出的线上的位置。",rvShot:"照片由 Naver 拍摄，可能不是最新。",acc:"无障碍卫生间",bell:"紧急呼叫铃",sos:"SOS",sosT:"紧急求助",close:"关闭",call:"拨打",
   c112:"警察 — 犯罪、被盗、打架、被跟踪",c119:"火警 · 急救 — 受伤、突发疾病、火灾（免费，有口译）",
   c1330:"旅游咨询热线 — 口译、旅游投诉、旅游警察（24小时）",c120:"首尔茶山呼叫中心 — 用外语咨询首尔生活问题",
@@ -2961,7 +2954,7 @@ const T12={
   fTitle:"筛选（根据菜名推测，请向店员确认）",fSpice:"最高辣度",fPork:"不含猪肉",fSea:"不含海鲜",fNut:"不含坚果",
   tSpicy:"辣",tPork:"猪肉",tSea:"海鲜",tNut:"坚果",
   wrong:"信息有误？",wrongT:"哪里有误？",wrongR:["已关闭 / 已搬迁","时间不对","位置不对","其他"],wrongSend:"提交",thanks:"谢谢！（仅保存在本设备）",
-  textSize:"字号",contrast:"高对比度",disp:"显示",theme:"主题",thSys:"跟随系统",thLight:"浅色",thDark:"深色",swOn:"开",swOff:"关",hcNote:"开启高对比度后，将优先于主题",hcOn:"已开启高对比度 — 加大文字和背景的颜色差异，更容易看清",hcOff:"已关闭高对比度",slope:"上坡 · 台阶多",offline:"当前离线，显示已保存的信息。",sample:"示例"},
+  textSize:"字号",contrast:"高对比度",disp:"显示",thSys:"跟随系统",thLight:"浅色",thDark:"深色",hcOn:"已开启高对比度 — 加大文字和背景的颜色差异，更容易看清",hcOff:"已关闭高对比度",slope:"上坡 · 台阶多",offline:"当前离线，显示已保存的信息。",sample:"示例"},
  ja:{rv:"ロードビュー",rvOn:"ロードビュー：地図で線が引かれた道をタップしてください。",rvNone:"この近くにはロードビュー写真がありません。線の上をタップしてください。",rvShot:"写真は Naver 撮影で、古い場合があります。",acc:"多目的トイレ",bell:"非常ベル",sos:"SOS",sosT:"緊急ヘルプ",close:"閉じる",call:"電話",
   c112:"警察 — 犯罪、盗難、けんか、つきまとい",c119:"消防・救急 — けが、急病、火事（無料・通訳あり）",
   c1330:"観光通訳案内 — 通訳、旅行の苦情、観光警察（24時間）",c120:"ソウル茶山コールセンター — ソウル生活の相談を外国語で",
@@ -2997,7 +2990,7 @@ const T12={
   fTitle:"絞り込み（料理名からの推定です。お店の人に確認してください）",fSpice:"辛さの上限",fPork:"豚肉なし",fSea:"魚介なし",fNut:"ナッツなし",
   tSpicy:"辛い",tPork:"豚肉",tSea:"魚介",tNut:"ナッツ",
   wrong:"情報がちがう？",wrongT:"どこがちがいますか？",wrongR:["閉店・移転","時間がちがう","場所がちがう","その他"],wrongSend:"送る",thanks:"ありがとうございます！（この端末にだけ保存）",
-  textSize:"文字サイズ",contrast:"ハイコントラスト",disp:"表示",theme:"テーマ",thSys:"システム",thLight:"ライト",thDark:"ダーク",swOn:"オン",swOff:"オフ",hcNote:"ハイコントラストをオンにすると、テーマより優先されます",hcOn:"ハイコントラストをオン — 文字と背景の色の差を大きくして見やすくします",hcOff:"ハイコントラストをオフ",slope:"上り坂・階段が多い",offline:"オフラインです。保存した情報を表示しています。",sample:"サンプル"},
+  textSize:"文字サイズ",contrast:"ハイコントラスト",disp:"表示",thSys:"システム",thLight:"ライト",thDark:"ダーク",hcOn:"ハイコントラストをオン — 文字と背景の色の差を大きくして見やすくします",hcOff:"ハイコントラストをオフ",slope:"上り坂・階段が多い",offline:"オフラインです。保存した情報を表示しています。",sample:"サンプル"},
  ko:{rv:"로드뷰",rvOn:"로드뷰 켜짐 — 지도에 선으로 표시된 길을 눌러 보세요.",rvNone:"이 근처에는 로드뷰 사진이 없어요. 선 위를 눌러 보세요.",rvShot:"네이버가 찍은 사진이라 지금과 다를 수 있어요.",acc:"장애인 화장실",bell:"비상벨",sos:"SOS",sosT:"긴급 도움",close:"닫기",call:"전화",
   c112:"경찰 — 범죄, 도난, 싸움, 누가 따라올 때",c119:"화재 · 구급 — 다쳤을 때, 갑자기 아플 때, 불 (무료, 통역 가능)",
   c1330:"관광통역안내 — 통역, 관광 불편 신고, 관광경찰 연결 (24시간)",c120:"120 다산콜센터 — 서울 생활 문의를 외국어로",
@@ -3033,7 +3026,7 @@ const T12={
   fTitle:"거르기 (메뉴 이름으로 추정 — 꼭 가게에 확인하세요)",fSpice:"맵기 최대",fPork:"돼지고기 없음",fSea:"해산물 없음",fNut:"견과류 없음",
   tSpicy:"매움",tPork:"돼지고기",tSea:"해산물",tNut:"견과류",
   wrong:"정보가 틀렸어요",wrongT:"무엇이 틀렸나요?",wrongR:["문을 닫음 / 옮김","시간이 다름","위치가 다름","기타"],wrongSend:"보내기",thanks:"고마워요! (이 기기에만 저장돼요)",
-  textSize:"글자 크기",contrast:"고대비",disp:"화면",theme:"테마",thSys:"시스템",thLight:"라이트",thDark:"다크",swOn:"켬",swOff:"끔",hcNote:"고대비를 켜면 테마보다 우선 적용됩니다",hcOn:"고대비 켬 — 글자와 바탕의 색 차이를 크게 해서 잘 보이게 해요",hcOff:"고대비 끔",slope:"오르막 · 계단 많음",offline:"인터넷이 끊겼어요. 저장된 정보를 보여 줘요.",sample:"샘플"}
+  textSize:"글자 크기",contrast:"고대비",disp:"화면",thSys:"시스템",thLight:"라이트",thDark:"다크",hcOn:"고대비 켬 — 글자와 바탕의 색 차이를 크게 해서 잘 보이게 해요",hcOff:"고대비 끔",slope:"오르막 · 계단 많음",offline:"인터넷이 끊겼어요. 저장된 정보를 보여 줘요.",sample:"샘플"}
 };
 const V=()=>T12[S.lang];
 // 도보 시간 계산 상수 (여기만 바꾸면 전체에 적용) — 카카오맵 도보 결과에 맞춘 값
@@ -3764,11 +3757,11 @@ if(!["system","light","dark"].includes(A11Y.theme))A11Y.theme="system";
 const SIZEPCT=[100,112,125],sizeTxt=()=>`${V().textSize} · ${SIZEPCT[A11Y.size]||100}%`;
 function themeNow(){return A11Y.hc?"hc":A11Y.theme==="dark"||(A11Y.theme==="system"&&MQ_DARK&&MQ_DARK.matches)?"dark":"light";}
 // 판 내용(머리 줄 · ☰ 메뉴 · 도움 탭이 같은 것을 씀 — 어느 쪽에서 바꿔도 applyA11y 가 모두 맞춤)
-function dispHtml(id){const v=V(),th=[["system",v.thSys],["light",v.thLight],["dark",v.thDark]];
-  return `<p class="disp-h" id="${id}T">${esc(v.theme)}</p><div class="disp-seg" role="group" aria-labelledby="${id}T">${th.map(([k,t])=>`<button type="button" data-th="${k}" aria-pressed="${A11Y.theme===k}" onclick="setTheme('${k}')">${esc(t)}</button>`).join("")}</div>
-  <p class="disp-h" id="${id}C">${esc(v.contrast)}</p><button type="button" class="disp-sw" role="switch" aria-checked="${!!A11Y.hc}" aria-labelledby="${id}C" onclick="toggleHc()"><i aria-hidden="true"></i><span>${esc(A11Y.hc?v.swOn:v.swOff)}</span></button>
-  <p class="disp-note">${esc(v.hcNote)}</p>`;}
-function setTheme(k){A11Y.theme=k;lsSet("sp_a11y",A11Y);applyA11y();}
+function dispHtml(id){const v=V(),th=[["system",v.thSys],["light",v.thLight],["dark",v.thDark],["hc",v.contrast]];
+  return `<p class="disp-h" id="${id}T">${esc(v.disp)}</p><div class="disp-seg" role="group" aria-labelledby="${id}T">${th.map(([k,t])=>`<button type="button" data-th="${k}" aria-pressed="${dispNow()===k}" onclick="setTheme('${k}')">${esc(t)}</button>`).join("")}</div>`;}
+// 넷 중 하나만: 고대비는 hc 로 따로 저장(테마는 그대로 둠 — 고대비를 끄면 전에 고른 테마로)
+const dispNow=()=>A11Y.hc?"hc":A11Y.theme;
+function setTheme(k){if(k==="hc")A11Y.hc=true;else{A11Y.hc=false;A11Y.theme=k;}lsSet("sp_a11y",A11Y);applyA11y();}
 function dispOpen(on){const p=$id("dispPop");if(!p)return;p.hidden=!on;$id("aDisp").setAttribute("aria-expanded",on);
   if(on){p.innerHTML=dispHtml("dP");const f=p.querySelector('[aria-pressed="true"]')||p.querySelector("button");if(f)f.focus();}}
 document.addEventListener("click",e=>{const p=$id("dispPop");if(p&&!p.hidden&&!e.target.closest(".disp-w"))dispOpen(false);});
@@ -3778,14 +3771,12 @@ function applyA11y(){const R=document.documentElement,tn=themeNow();R.dataset.si
   R.dataset.theme=tn;R.style.colorScheme=tn==="dark"?"dark":"light";
   const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",{hc:"#000000",dark:"#121212",light:"#2F6B5C"}[tn]);
   const v=V(),dt=$id("aDispT");if(dt)dt.textContent=v.disp;
-  document.querySelectorAll("[data-th]").forEach(b=>b.setAttribute("aria-pressed",A11Y.theme===b.dataset.th));
-  document.querySelectorAll(".disp-sw").forEach(b=>{b.setAttribute("aria-checked",!!A11Y.hc);b.querySelector("span").textContent=A11Y.hc?v.swOn:v.swOff;});
-  const md=$id("menuDisp");if(md&&md.dataset.lang!==S.lang){md.innerHTML=`<p class="menu-dh">${esc(v.disp)}</p>`+dispHtml("dM");md.dataset.lang=S.lang;}
+  document.querySelectorAll("[data-th]").forEach(b=>b.setAttribute("aria-pressed",dispNow()===b.dataset.th));
+  const md=$id("menuDisp");if(md&&md.dataset.lang!==S.lang){md.innerHTML=dispHtml("dM");md.dataset.lang=S.lang;}
   const b1=document.getElementById("aSize");if(b1){b1.setAttribute("aria-label",sizeTxt());b1.title=sizeTxt();b1.textContent={en:"A",zh:"字",ja:"あ",ko:"가",vi:"A"}[S.lang];}
   const m1=document.getElementById("menuSize");
   if(m1)m1.textContent=sizeTxt();}
 function cycleSize(){A11Y.size=(A11Y.size+1)%3;lsSet("sp_a11y",A11Y);applyA11y();toast(`${V().textSize} ${SIZEPCT[A11Y.size]}%`);if(S.tab===4)renderList();if(map)setTimeout(()=>map&&map.relayout(),50);}
-function toggleHc(){A11Y.hc=!A11Y.hc;lsSet("sp_a11y",A11Y);applyA11y();toast(A11Y.hc?V().hcOn:V().hcOff);}
 
 // ---------- 사용법 (틈길처럼: 실제 화면에서 그 버튼만 밝게 비추고 말풍선. QR로 처음 들어온 사람 + ☰ 「사용법 다시 보기」) ----------
 // 장마다 비출 곳(화면에 보이는 것만). 홈처럼 없는 곳은 그 장을 건너뛴다
