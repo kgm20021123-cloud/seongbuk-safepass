@@ -4,6 +4,8 @@
 숙소의 QR 코드를 찍으면 그 숙소 기준으로 오늘 알아야 할 것, 주변 볼거리 · 먹거리 · 행사, 교통, 생활 정보, 가까운 관공서와 응급 도움을 한 화면에서 볼 수 있고, 궁금한 것은 챗봇 「성북 길잡이」에게 물어볼 수 있습니다.
 
 - 배포: https://seongbuk-safepass.vercel.app
+- 바로 보기(시연 숙소, 「샘플」 표시): [숙소 A — 삼선동](https://seongbuk-safepass.vercel.app/?stay=a) · [숙소 B — 성북동](https://seongbuk-safepass.vercel.app/?stay=b) · [구청 QR](https://seongbuk-safepass.vercel.app/?from=gu) — 홈에서 숙소 코드 `SBDEMA` · `SBDEMB` 로도 열립니다
+- [이용 매뉴얼](https://seongbuk-safepass.vercel.app/manual.html) · [서비스 안내 · 개인정보](https://seongbuk-safepass.vercel.app/about.html) (모두 5개 언어)
 - 캡스톤디자인 「AI 기반 공공행정 프로젝트」 3조
 
 ## 화면 구성
@@ -15,13 +17,14 @@ QR 없이 들어오면 **홈**(숙소 코드 6자리 입력 · 오늘의 성북 
 | 내 숙소 | 주소 · 머무는 기간 · 와이파이 · 숙소 규칙과 안전, 「오늘 한눈에」(쓰레기 · 비 · 행사) | 숙소 등록 정보, 기상청 |
 | 둘러보기 | 관광지 · 반나절 코스, 먹거리, 축제 · 행사 달력 | 한국관광공사, 성북구청 문화관광 누리집, 서울시 문화행사, 백년가게 · 서울 오래가게 |
 | 교통 | 가까운 지하철역 첫차 · 막차, 가까운 버스 정류장 · 지나는 버스, 기후동행카드, 역 물품보관함, 유실물 | 국가철도공단 철도 데이터 포털, 서울시 버스 정류소 정보, 서울 열린데이터광장 |
-| 생활·도움 | 쓰레기 버리는 법 · 약국 · 공공 와이파이 · 화장실 | 성북구청, 국립중앙의료원, 서울 열린데이터광장 |
+| 생활·도움 | 숙소 동의 쓰레기 배출 요일 · 시간 · 버리는 법, 공공 와이파이 · 화장실, 글자 크기 · 화면 설정 | 성북구청, 서울 열린데이터광장 |
 | 관공서 | 병·의원 · 경찰서 · 구청 · 주민센터 · 119안전센터 · 우체국 · 관광안내소 · 대사관 | 국립중앙의료원 · 소방청 · 우정사업본부 · 외교부, 기관 공식 누리집 |
 
-- **SOS**(모든 화면의 빨간 버튼): 응급 번호(119 · 112 · 1330), 숙소 주소(한국어), 가까운 약국 · 응급실 · AED · 대피소
+- **SOS**(모든 화면의 빨간 버튼): 112 · 119 · 1330 · 120 바로 걸기, 숙소 주소(한국어), 가까운 약국(영업 중) · 응급실 · AED · 민방위 대피소 · 지진 옥외 대피장소
 - **챗봇 「성북 길잡이」**: 근거 문서 안에서만 답하고, 답마다 근거 문서 이름을 붙입니다
 - **숙소 등록**(`register.html`): 숙박업자가 숙소 키로 소개글을 붙여 넣으면 숙소 종류(빌라 · 아파트 등)와 방마다 침대까지 AI 가 칸을 채우고, 승인된 뒤에는 손님마다 손님 코드 · QR 을 만듭니다
-- **관리자**(`admin.html`, ☰ 메뉴 「관리자 모드」): 구청이 숙소 키를 발급하고 등록 신청을 확인 · 승인합니다
+- **관리자**(☰ 메뉴 「관리자 모드」, 관리자 키 필요): 구청이 숙소 키를 발급하고 등록 신청을 확인 · 승인하며, 승인 숙소 목록 · 지도와 숙소 참여 현황(인허가 숙소와 대조)을 봅니다
+- **화면 설정**: 시스템 · 라이트 · 다크 · 고대비 중 하나와 글자 크기. 한 번 연 화면은 인터넷이 끊겨도 다시 볼 수 있습니다
 - 지도 그림은 네이버 지도(화면 언어로 표시), 장소 검색 · 주소 변환은 카카오, 걷는 길은 도보 경로 엔진으로 계산합니다
 
 ## 시스템 설계도
@@ -60,26 +63,26 @@ api/       서버 (공공 API · AI 호출, 키는 여기서만 사용)
   _register.py  숙소 등록 · 관리자 · 손님 코드
 public/    이용자가 보는 화면 (index.html 홈 · 숙소, register.html, admin.html, manual.html 매뉴얼, about.html 서비스 안내, vi.js 베트남어)
 docs/      시스템설계도, 배포가이드.md, 페르소나.md, 답변참고문서/(원본 · 청킹전 · 청킹)
-tools/     로컬 서버, 배포 전 점검, 공공데이터 받기, 매뉴얼 PDF 뽑기
+tools/     로컬 서버, 배포 전 점검, 공공데이터 받기, 챗봇 문서 만들기
 ```
 
 ## 내 컴퓨터에서 실행하기
 
 Python 3 이 필요합니다.
 
-1. 필요한 꾸러미를 설치합니다.
-
 ```
 py -m pip install -r requirements.txt
+py tools\로컬서버.py
 ```
 
-2. 프로젝트 폴더에 `.env` 파일을 만들고 키를 넣습니다. (`.env` 는 깃허브에 올라가지 않습니다. 이름만 적었고 값은 팀 안에서 따로 나눕니다)
-   - AI: `CLAUDE_API_KEY`, `GROQ_API_KEYS`, `GEMINI_API_KEYS` (팀원 키 여러 개는 쉼표로)
-   - 공공 API: `DATA_GO_KR_KEY`, `seoulOpenDataKey`, `safetyDataKey`, `KRIC_API_KEY`(철도 데이터 포털)
-   - 지도: `javascriptKey`(카카오), `NAVER_MAP_KEY_ID`
-   - 숙소 등록 · 관리자: `ADMIN_KEY`, `ADMIN_VIEW_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `BLOB_READ_WRITE_TOKEN`
-3. `세이프패스_실행.bat` 을 두 번 누르거나 `py tools\로컬서버.py` 를 실행합니다.
-4. 브라우저에서 http://localhost:5173 을 엽니다. 키가 비어 있는 기능은 그 부분만 안내 문구로 보입니다. 지도는 지도 회사에 등록된 주소(localhost:5173 · 배포 주소)에서만 뜹니다.
+브라우저에서 http://localhost:5173 을 엽니다. 키는 프로젝트 폴더의 `.env` 에 넣습니다(깃허브에 올라가지 않음, 값은 팀 안에서 따로 나눔). 키가 비어 있는 기능은 그 부분만 안내 문구로 보이고, 지도는 지도 회사에 등록된 주소(localhost:5173 · 배포 주소)에서만 뜹니다.
+
+| 쓰임 | `.env` 이름 |
+|---|---|
+| AI | `CLAUDE_API_KEY`, `GROQ_API_KEYS`, `GEMINI_API_KEYS` (팀원 키 여러 개는 쉼표로) |
+| 공공 API | `DATA_GO_KR_KEY`, `seoulOpenDataKey`, `safetyDataKey`, `KRIC_API_KEY` |
+| 지도 | `javascriptKey`(카카오), `NAVER_MAP_KEY_ID` |
+| 숙소 등록 · 관리자 | `ADMIN_KEY`, `ADMIN_VIEW_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `BLOB_READ_WRITE_TOKEN`, 선택: `SHEET_WEBHOOK_URL` · `SHEET_SECRET`(구글 시트 백업) |
 
 ## 배포
 

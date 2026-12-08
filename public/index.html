@@ -2392,7 +2392,7 @@ function addRegistered(code,s){
 }
 try{const sv=localStorage.getItem("sp_lang");if(sv&&T[sv])S.lang=sv;}catch(e){}   // 지난번에 고른 언어
 if(qs.get("lang")&&T[qs.get("lang")])S.lang=qs.get("lang");
-// 챗봇(chat.js)에 넘길 {lang, stay} — stay 는 docs/팀작업지시/A_챗봇.md 4절 모양. 구청 기준(G)이면 null
+// 챗봇(chat.js)에 넘길 {lang, stay} — stay 는 chat.js 가 서버 /api/chat 에 그대로 넘기는 숙소 정보. 구청 기준(G)이면 null
 // 챗봇의 숙소: 숙소 화면이면 그 숙소, 홈이면 이 기기에 기억된 숙소(2026-12-05 사용자 결정 — 「이 기기에 저장하기」와 함께), 없으면 null(구청 기준)
 function chatKey(){if(!S.home)return S.stay!=="G"&&STAYS[S.stay]&&STAYS[S.stay].info?S.stay:null;
   const k=MY?DEMO_CODES[MY.code]||MY.code:"";return k&&STAYS[k]&&STAYS[k].info?k:null;}

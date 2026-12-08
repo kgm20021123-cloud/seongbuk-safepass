@@ -1,7 +1,7 @@
 # 성북 세이프패스 · 내 PC에서 띄우는 서버 (Vercel 과 같은 구조)
 #   화면: public/ 폴더   ·   서버 기능: /api/<이름>  → api/_safepass.py 의 respond()
 #   키: team3_project/.env (브라우저로는 카카오 JavaScript 키만 보냄)
-# 실행: 세이프패스_실행.bat 더블클릭
+# 실행: py tools\로컬서버.py
 import json
 import os
 import socket
