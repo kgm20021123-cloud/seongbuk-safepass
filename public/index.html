@@ -375,6 +375,10 @@ details.off small{color:var(--giwa-2)}
 .taxi{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px max(24px,env(safe-area-inset-left))}
 .taxi[hidden]{display:none}
 .taxi-k{margin:0;font-size:20px;color:var(--giwa-2)}
+.taxi-mode{display:flex;flex-wrap:wrap;gap:8px}.taxi-mode button{border:1px solid var(--stone);background:var(--paper);color:var(--giwa);border-radius:999px;padding:9px 16px;font-size:16px;font-weight:600}
+.taxi-mode button[aria-pressed="true"]{background:var(--fill-accent);border-color:transparent;color:#fff}
+.taxi-near{margin:0;font-size:clamp(18px,4.6vw,24px);font-weight:600;color:var(--giwa-2);word-break:keep-all}.taxi-near[hidden]{display:none}
+.stn-way{margin:2px 0 12px}
 .taxi-name{margin:0;font-family:var(--serif);font-size:30px;font-weight:700;color:var(--giwa)}
 .taxi-addr{margin:0;font-family:var(--serif);font-size:clamp(30px,8vw,56px);font-weight:700;line-height:1.3;color:var(--giwa);word-break:keep-all}
 .taxi-x{align-self:flex-start;margin-top:18px;border:1px solid var(--stone);background:var(--paper);border-radius:6px;padding:10px 18px;font-size:15px}
@@ -1265,9 +1269,11 @@ button:not(:disabled):active,.sos-mini:active,.sos-call:active,.act-sub:active,.
   </aside>
 </div>
 <div class="taxi" id="taxi" hidden role="dialog" aria-modal="true" aria-labelledby="taxiAddr">
+  <div class="taxi-mode" id="taxiMode" role="group"></div>
   <p class="taxi-k" id="taxiK"></p>
   <p class="taxi-name" id="taxiName"></p>
   <p class="taxi-addr" id="taxiAddr"></p>
+  <p class="taxi-near" id="taxiNear" lang="ko" hidden></p>
   <button type="button" class="sk-say" id="taxiSay"></button>
   <button class="taxi-x" id="taxiX"></button>
 </div>
@@ -1528,13 +1534,13 @@ const KOHINT={en:"Show this Korean address to a taxi driver or someone nearby.",
 const koHint=()=>S.lang==="ko"?"":`<span class="ko-addr">${esc(KOHINT[S.lang])}</span>`;
 const T4={
  en:{tab:"My stay",copy:"Copy",copied:"Copied",walkDir:"Walking route",walkT:"about {m} min walk",addr:"Address",stn:"Nearest station",walk:"about {m} min walk",ci:"Check-in",co:"Check-out",tel:"Call your host",wifi:"Wi-Fi",pw:"password",
-   taxi:"Show to taxi driver",dir:"Directions",taxiK:"Please take me here.",close:"Close",demo:"Demo stay: name, address and contacts are made up."},
+   taxi:"Show to taxi driver",dir:"Directions",taxiK:"Please take me here.",wayK:"How do I get to this address?",mTaxi:"To a taxi driver",mWay:"Ask the way",stnWay:"Walk from {s} Station",toStay:"to your stay",close:"Close",demo:"Demo stay: name, address and contacts are made up."},
  zh:{tab:"我的住宿",copy:"复制",copied:"已复制",walkDir:"步行路线",walkT:"步行约{m}分钟",addr:"地址",stn:"最近的车站",walk:"步行约{m}分钟",ci:"入住",co:"退房",tel:"联系房东",wifi:"Wi-Fi",pw:"密码",
-   taxi:"给出租车司机看",dir:"路线",taxiK:"请送我到这里。",close:"关闭",demo:"演示用住宿：名称、地址和联系方式均为虚构。"},
+   taxi:"给出租车司机看",dir:"路线",taxiK:"请送我到这里。",wayK:"请问这个地址怎么走？",mTaxi:"给出租车司机",mWay:"问路",stnWay:"从{s}站走过来",toStay:"到住宿",close:"关闭",demo:"演示用住宿：名称、地址和联系方式均为虚构。"},
  ja:{tab:"宿泊先",copy:"コピー",copied:"コピーしました",walkDir:"徒歩ルート",walkT:"徒歩約{m}分",addr:"住所",stn:"最寄り駅",walk:"徒歩約{m}分",ci:"チェックイン",co:"チェックアウト",tel:"ホストに電話",wifi:"Wi-Fi",pw:"パスワード",
-   taxi:"タクシーの運転手に見せる",dir:"道順",taxiK:"ここまでお願いします。",close:"閉じる",demo:"デモ用の宿泊先です。名前・住所・連絡先は架空です。"},
+   taxi:"タクシーの運転手に見せる",dir:"道順",taxiK:"ここまでお願いします。",wayK:"この住所へはどう行けばいいですか？",mTaxi:"タクシー運転手に",mWay:"道をたずねる",stnWay:"{s}駅からの道",toStay:"宿泊先まで",close:"閉じる",demo:"デモ用の宿泊先です。名前・住所・連絡先は架空です。"},
  ko:{tab:"내 숙소",copy:"복사",copied:"복사됨",walkDir:"걸어가는 길",walkT:"걸어서 약 {m}분",addr:"주소",stn:"가까운 역",walk:"걸어서 약 {m}분",ci:"체크인",co:"체크아웃",tel:"숙소 전화",wifi:"와이파이",pw:"비밀번호",
-   taxi:"택시 기사에게 보여 주기",dir:"길찾기",taxiK:"여기로 가 주세요.",close:"닫기",demo:"시연용 숙소예요. 이름 · 주소 · 연락처는 지어낸 값이에요."}
+   taxi:"택시 기사에게 보여 주기",dir:"길찾기",taxiK:"여기로 가 주세요.",wayK:"이 주소로 어떻게 가요?",mTaxi:"택시 기사에게",mWay:"길 묻기",stnWay:"{s}역에서 오는 길",toStay:"숙소까지",close:"닫기",demo:"시연용 숙소예요. 이름 · 주소 · 연락처는 지어낸 값이에요."}
 };
 // 카카오맵 도보 길찾기: 숙소 → 장소 (카카오맵 앱/웹이 열림)
 function walkUrl(name,lat,lng){const st=STAYS[S.stay],from=STAYS[S.stay].info?st.name.ko:"성북구청";
@@ -1753,9 +1759,26 @@ function trDow(){let d=todayStr();if(!qs.get("date")&&new Date(Date.now()+9*3600
 function trNear(){const st=STAYS[S.stay];if(!TRAIN||!TRAIN.rows)return null;let b=null,bd=1e9;
   for(const r of TRAIN.rows){if(!r.lat)continue;const d=km(st,r);if(d<bd){bd=d;b=r;}}
   return b&&{stn:b.stn,lat:b.lat,lng:b.lng,lines:TRAIN.rows.filter(r=>r.stn===b.stn)};}
+// 숙소에서 가까운 역: 지하철 자료를 한 번만 받고, 받은 뒤 기다리던 화면(택시 · SOS · 숙소)을 다시 그림
+const TRAIN_CB=[];
+function loadTrain(cb){if(TRAIN&&!TRAIN.busy)return;if(cb&&!TRAIN_CB.includes(cb))TRAIN_CB.push(cb);if(TRAIN)return;TRAIN={busy:true};
+  apiGet("/api/trains?v=2").then(j=>{TRAIN=j&&j.ok?j:{fail:true};},()=>{TRAIN={fail:true};}).then(()=>{
+    TRAIN_CB.splice(0).forEach(f=>{try{f();}catch(e){}});if(S.tab===6&&!S.home){renderList();if(map&&TRAIN.rows)drawMarkers();}});}
+function stnNear(){const st=STAYS[S.stay];if(!st||!st.info)return null;const n=trNear();if(!n)return null;
+  return {...n,ln:[...new Set(n.lines.map(r=>r.line))],min:Math.max(1,walkMin(km(st,n)))};}
+// 한국어 주소 아래 한 줄 (기사 · 지나가는 사람이 읽을 글이라 늘 한국어)
+function stnKoLine(){const n=stnNear();return n?`가까운 역: ${n.stn}역(${n.ln.join(" · ")})`:"";}   // 걷는 분은 빼 둠 (지도의 틈길 분과 어긋나지 않게)
+// 숙소 화면 「○○역에서 오는 길」: 역 ↔ 숙소 도보 경로를 지도에 (걷는 길은 방향이 바뀌어도 같음)
+const STNRL=()=>{if(S.tab===5&&!S.home)renderList();};
+function stnWayHtml(){const n=stnNear();if(!n){loadTrain(STNRL);return "";}
+  return `<p class="stn-way"><button type="button" class="walk rbtn wgo" aria-expanded="false" onclick="stnWay(this)">${esc(T4[S.lang].stnWay.replace("{s}",trName(n.stn)))}</button></p>`;}
+function stnWay(btn){const n=stnNear();if(!n)return;
+  if(!map){window.open(walkUrl(STAYS[S.stay].name.ko,STAYS[S.stay].lat,STAYS[S.stay].lng),"_blank","noopener");return;}
+  if(matchMedia("(max-width:950px)").matches){const host=btn.parentElement;if(DOCK===host){dockMap(null);return;}dockMap(host,null);btn.setAttribute("aria-expanded","true");}
+  showRoute(n.lat,n.lng,T17[S.lang].lkStn.replace("{s}",trName(n.stn)),"stay",T4[S.lang].toStay);}
 // /api/trains?v=2 : 2026-12-07 응답 모양(노선 「4호선」 · 철도 데이터 포털)이 바뀌어 CDN 의 예전 저장본(12시간)을 피함
 function trainHtml(){const w=TTR[S.lang];
-  if(!TRAIN){TRAIN={busy:true};apiGet("/api/trains?v=2").then(j=>{TRAIN=j&&j.ok?j:{fail:true};if(S.tab===6&&!S.home){renderList();if(map)drawMarkers();}}).catch(()=>{TRAIN={fail:true};if(S.tab===6&&!S.home)renderList();});}
+  loadTrain();
   if(TRAIN.busy)return `<p class="note">${esc(w.trLoad)}</p>`;
   const n=trNear(),dw=trDow();   // 토요일 자료가 없는 노선(서울교통공사 · 코레일)은 휴일 시간표를 「휴일 시간표」라고 밝혀 보여 줌
   const ls=n?n.lines.map(l=>{const own=l.t&&l.t[dw],hol=!own&&dw==="2"&&l.t&&l.t["3"];return {line:l.line,rows:own||hol||[],hol:!!hol};}).filter(l=>l.rows.length):[];
@@ -1915,7 +1938,7 @@ function stayHtmlX(){
       ${periodHtml(i)}
       <dt>${esc(u.wifi)}</dt><dd><span class="num">${esc(i.wifi)}</span> <span class="pw">${esc(u.pw)} <span class="num">${esc(i.wifiPw)}</span></span> <button type="button" class="copy" onclick="copyText(this,'${esc(i.wifiPw)}')">${esc(u.copy)}</button></dd>
       <dt>${esc(u.tel)}</dt><dd><a class="num" href="tel:${i.tel.replace(/-/g,"")}">${esc(i.tel)}</a></dd>
-    </dl>
+    </dl>${stnWayHtml()}
     `+galHtml(x)+`<p class="kind">${esc(L4(x.kind))}</p>
     <ul class="hl">${x.high.map(([k,a,b])=>row(k,hTitle(a),esc(L4(b)))).join("")}</ul>
     ${notesHtml()}
@@ -1975,7 +1998,7 @@ function stayHtmlR(){LR_AI=false;
       <dt>${esc(u.addr)}</dt><dd>${esc(addr)}${S.lang==="ko"||!i.addrEn?"":`<span class="ko-addr">${esc(i.addrKo)}</span>${koHint()}`}</dd>
       ${periodHtml(i)}
       ${i.wifi||i.wifiPw?`<dt>${esc(u.wifi)}</dt><dd><span class="num">${esc(i.wifi)}</span>${i.wifiPw?` <span class="pw">${esc(u.pw)} <span class="num">${esc(i.wifiPw)}</span></span> <button type="button" class="copy" data-v="${esc(i.wifiPw)}" onclick="copyText(this,this.dataset.v)">${esc(u.copy)}</button>`:""}</dd>`:""}
-    </dl>
+    </dl>${stnWayHtml()}
     `+galHtmlR(s.photos||[])+(kl?`<p class="kind">${esc(kl)}</p>`:"")+(high?`<ul class="hl">${high}</ul>`:"")+`
     ${intro?`<h3 class="sx">${esc(w.about)}</h3><p class="host-notes">${esc(intro)}</p>`:""}
     ${notesHtml()}
@@ -2005,19 +2028,25 @@ function stayHtml(){
       ${periodHtml(i)}
       ${i.wifi||i.wifiPw?`<dt>${esc(u.wifi)}</dt><dd><span class="num">${esc(i.wifi)}</span>${i.wifiPw?` <span class="pw">${esc(u.pw)} <span class="num">${esc(i.wifiPw)}</span></span> <button type="button" class="copy" data-v="${esc(i.wifiPw)}" onclick="copyText(this,this.dataset.v)">${esc(u.copy)}</button>`:""}</dd>`:""}
       ${i.tel?`<dt>${esc(u.tel)}</dt><dd><a class="num" href="tel:${esc(i.tel.replace(/[^0-9+]/g,""))}">${esc(i.tel)}</a></dd>`:""}
-    </dl>
+    </dl>${stnWayHtml()}
     ${notesHtml()}
     <div class="stay-act"><button type="button" class="act-main" onclick="openTaxi()">${esc(u.taxi)}</button><a class="act-sub" href="${dir}" target="_blank" rel="noopener">${esc(u.dir)}</a></div>
     ${!st.reg||st.reg.sample?`<p class="demo-note">${esc(u.demo)}</p>`:""}`;
 }
-function openTaxi(){
-  const st=STAYS[S.stay],u=T4[S.lang];if(!st.info)return;
-  document.getElementById("taxiK").textContent=u.taxiK+(S.lang==="ko"?"":" 여기로 가 주세요.");
+// 숙소 주소를 한국어로 크게: [택시 기사에게] 「여기로 가 주세요」 · [길 묻기] 「이 주소로 어떻게 가요?」(지나가는 사람 · 역무원), 아래에 가까운 역
+let TAXIM="taxi";
+function openTaxi(m){
+  const st=STAYS[S.stay],u=T4[S.lang],tx=document.getElementById("taxi");if(!st.info)return;const was=!tx.hidden;
+  if(m)TAXIM=m;else if(!was)TAXIM="taxi";const way=TAXIM==="way",ko=way?"이 주소로 어떻게 가요?":"여기로 가 주세요.";
+  document.getElementById("taxiMode").innerHTML=[["taxi",u.mTaxi],["way",u.mWay]].map(([k,s])=>`<button type="button" aria-pressed="${TAXIM===k}" onclick="openTaxi('${k}')">${esc(s)}</button>`).join("");
+  document.getElementById("taxiK").textContent=(way?u.wayK:u.taxiK)+(S.lang==="ko"?"":" "+ko);
   document.getElementById("taxiName").textContent=st.name.ko;
   document.getElementById("taxiAddr").textContent=st.info.addrKo;
-  const sb=document.getElementById("taxiSay");sb.innerHTML=IC(ICP.speaker)+" "+esc(V().sayKo);sb.onclick=()=>speak(st.name.ko+". "+st.info.addrKo,"ko",sb);
+  const near=stnKoLine(),ne=document.getElementById("taxiNear");ne.textContent=near;ne.hidden=!near;
+  if(!near)loadTrain(()=>{if(!tx.hidden)openTaxi(TAXIM);});
+  const sb=document.getElementById("taxiSay");sb.innerHTML=IC(ICP.speaker)+" "+esc(V().sayKo);sb.onclick=()=>speak((way?ko+" ":"")+st.name.ko+". "+st.info.addrKo+(near?". "+near:""),"ko",sb);
   const x=document.getElementById("taxiX");x.textContent=u.close;
-  document.getElementById("taxi").hidden=false;x.focus();
+  tx.hidden=false;if(!was)x.focus();else if(m){const b=document.querySelector(`#taxiMode button[aria-pressed="true"]`);if(b)b.focus();}
 }
 function closeTaxi(){const t=document.getElementById("taxi");if(t.hidden)return;t.hidden=true;if("speechSynthesis" in window)speechSynthesis.cancel();}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTaxi();});
@@ -3149,15 +3178,17 @@ function loadSafety(){
       {location:KLL(o.lat,o.lng),radius:5000,sort:kakao.maps.services.SortBy.DISTANCE})))
     .then(r=>{SAFE.er=r||{fail:true};renderSOS();});
   // 약국: 공공데이터(영업시간) → 없으면 카카오 약국(시간 미확인)
-  to(apiGet("/api/safety?set=pharm")).then(j=>j&&j.ok&&j.rows.length?{rows:near(j.rows),src:j.src,hours:true}:
+  to(apiGet("/api/safety?set=pharm")).then(j=>j&&j.ok&&j.rows.length?{rows:near(j.rows),src:j.src,at:j.at,hours:true}:
     kakao(res=>ps.categorySearch("PM9",(r,st)=>res(st==="OK"?{rows:near(r.map(p=>({name:p.place_name,addr:p.road_address_name||p.address_name,tel:p.phone,lat:+p.y,lng:+p.x}))),src:"Kakao Map"}:null),
       {location:KLL(o.lat,o.lng),radius:1500,sort:kakao.maps.services.SortBy.DISTANCE})))
     .then(r=>{SAFE.pharm=r||{fail:true};renderSOS();});
-  to(apiGet("/api/safety?set=aed")).then(j=>{SAFE.aed=j&&j.ok&&j.rows.length?{rows:near(mergeAed(j.rows)),src:j.src}:{none:true};renderSOS();});
-  to(apiGet("/api/safety?set=shelter")).then(j=>{SAFE.shelter=j&&j.ok&&j.rows.some(r=>r.lat)?{rows:near(j.rows),src:j.src}:{none:true};SAFE.done=true;renderSOS();});
+  to(apiGet("/api/safety?set=aed")).then(j=>{SAFE.aed=j&&j.ok&&j.rows.length?{rows:near(mergeAed(j.rows)),src:j.src,at:j.at}:{none:true};renderSOS();});
+  to(apiGet("/api/safety?set=shelter")).then(j=>{SAFE.shelter=j&&j.ok&&j.rows.some(r=>r.lat)?{rows:near(j.rows),src:j.src,at:j.at}:{none:true};SAFE.done=true;renderSOS();});
   // 지진 옥외 대피장소: 서버가 전국 자료를 받아 거르느라 처음엔 4초쯤 → 10초까지 기다림
-  to(apiGet("/api/safety?set=quake"),10000).then(j=>{SAFE.quake=j&&j.ok&&j.rows.some(r=>r.lat)?{rows:near(j.rows),src:j.src}:{none:true};renderSOS();});
+  to(apiGet("/api/safety?set=quake"),10000).then(j=>{SAFE.quake=j&&j.ok&&j.rows.some(r=>r.lat)?{rows:near(j.rows),src:j.src,at:j.at}:{none:true};renderSOS();});
 }
+// 받은 시각: 서버가 원본 기관에서 받은 때 「 · 12/5 15:16 받은 자료」 (지어내지 않음, 없으면 빈 글자) — 챗봇 카드 · SOS 목록 같이 씀
+function gotAt(a){a=a||"";return /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(a)?" · "+T19[S.lang].got.replace("{t}",`${+a.slice(5,7)}/${+a.slice(8,10)} ${a.slice(11)}`):"";}
 function openState2(h){   // 공공데이터 약국 영업시간 → 지금 영업 중?
   if(!h)return null;const n=nowK(),day=String(n.wd===0?7:n.wd),t=n.h*100+n.m,r=h[day];if(!r||!r[0])return false;
   const s=+r[0],e=+r[1];return e>s?t>=s&&t<e:(t>=s||t<e);}
@@ -3176,7 +3207,7 @@ function renderSOS(){
     if(x.loading)b=`<p class="note">${esc(v.loading)}</p>`;
     else if(x.none)b=`<p class="note">${esc(k==="aed"?v.aedNone:v.shelterNone)}</p>`;
     else if(x.fail||!x.rows||!x.rows.length)b=`<p class="note">${esc(v.failed)}</p>`;
-    else b=x.rows.map(r=>item(k,r,x.hours)).join("")+`<p class="srcl">${esc(x.src)}</p>`;
+    else b=x.rows.map(r=>item(k,r,x.hours)).join("")+`<p class="srcl">${esc(x.src+gotAt(x.at))}</p>`;
     return `<div class="sos-sec"><h4>${esc(v[k])}</h4>${b}</div>`;};
   const addr=st.info?st.info.addrKo:"";
   // 머리줄(닫기 버튼)은 언어가 바뀔 때만 다시 그린다 → 결과가 올 때마다 다시 그려도 초점이 닫기 버튼에서 사라지지 않음
@@ -3184,7 +3215,7 @@ function renderSOS(){
   const fid=el.contains(document.activeElement)&&document.activeElement.id;
   document.getElementById("sosBody").innerHTML=`
     <div class="sos-calls">${call("112",v.c112)}${call("119",v.c119)}${call("1330",v.c1330)}${call("120",v.c120)}</div>
-    <div class="sos-addr"><h4>${esc(v.addrT)}</h4>${addr?`<p class="sos-big" lang="ko">${esc(addr)}</p><p class="note">${esc(st.name.ko)}</p>
+    <div class="sos-addr"><h4>${esc(v.addrT)}</h4>${addr?`<p class="sos-big" lang="ko">${esc(addr)}</p><p class="note">${esc(st.name.ko)}</p>${stnKoLine()?`<p class="note" lang="ko">${esc(stnKoLine())}</p>`:(loadTrain(renderSOS),"")}
       <div class="sos-act"><button type="button" class="sos-mini" onclick="copyText(this,${esc(JSON.stringify(addr))})">${esc(v.copy)}</button><button type="button" class="sos-mini" onclick="showKorean({addr:${esc(JSON.stringify(addr))}},'taxi')">${esc(v.showAddrKo)}</button><button type="button" class="sos-mini" onclick="showKorean({},'help')">🆘 ${esc(v.showKo)}</button></div>`
       :`<p class="note">${esc(v.noStay)}</p><div class="sos-act"><button type="button" class="sos-mini" onclick="showKorean({},'help')">🆘 ${esc(v.showKo)}</button></div>`}</div>
     <h3 class="sos-h3">${esc(v.nearT)} <small>${esc(from)}</small></h3>
@@ -3410,8 +3441,7 @@ window.SP_CHAT_NEAR=async(topic,box)=>{
     box.innerHTML=head()+(j&&j.ok&&j.rows.length?j.rows.slice(0,3).map(r=>`<div class="chat-near-it"><b>${esc(l.lkStn.replace("{s}",S.lang==="ko"||!LKSTN[r.stn]?r.stn:LKSTN[r.stn][S.lang]))} (${esc(l.lkLine.replace("{n}",r.line))})</b><small>${esc(r.where)}</small></div>`).join("")+srcL(l.lkSrc)
       :`<p>${esc(x.fail)}</p>`)+btn;return;}
   let rows=[],src="",hours=topic==="pharm";
-  if(sos){const j=await apiGet("/api/safety?set="+topic);if(j&&j.ok){rows=topic==="aed"?mergeAed(j.rows):j.rows;src=j.src;const a=j.at||"";   // 받은 시각: 서버가 원본 기관에서 받은 때 (지어내지 않음, 없으면 안 씀)
-    if(/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(a))src+=" · "+x.got.replace("{t}",`${+a.slice(5,7)}/${+a.slice(8,10)} ${a.slice(11)}`);}}
+  if(sos){const j=await apiGet("/api/safety?set="+topic);if(j&&j.ok){rows=topic==="aed"?mergeAed(j.rows):j.rows;src=j.src+gotAt(j.at);}}
   else if(["hosp","fire","post"].includes(topic)){loadOffices();await until(()=>OFF[topic]&&!OFF[topic].loading,8000);if(OFF[topic]&&OFF[topic].rows){rows=OFF[topic].rows;src=OFF[topic].src||"";}}
   else if(topic==="police"){const sb=OFFX.find(q=>q.k==="sbps");rows=[{...sb,name:sb.ko},...(D?D.police:[])];src=D?D.sources.police:"";}
   else if(["imm","mwc","tic"].includes(topic)){const q=OFFX.find(r=>r.k===topic);rows=[{...q,name:q.ko}];src=q.src;}
@@ -4041,11 +4071,11 @@ function walkGo(lat,lng,name,btn){
     if(DOCK===host){dockMap(null);return;}dockMap(host,p?p.ko:null);btn.setAttribute("aria-expanded","true");}
   showRoute(lat,lng,label);}
 // 출발점 → 장소 도보 경로를 지도에 그림. 실패하면: 내 위치 출발이면 숙소 출발로 다시, 숙소 출발도 안 되면 직선 점선
-function showRoute(lat,lng,label,force){
+function showRoute(lat,lng,label,force,sub){
   if(!map)return;
   mapIntoView();routeObjs.forEach(o=>o.setMap(null));routeObjs=[];courseObjs.forEach(o=>o.setMap(null));courseObjs=[];courseSeq++;courseBtnSync();   // 코스 선 · 핀은 지움
   const seq=++routeSeq,o=walkFrom(force),v=V(),a=new naver.maps.LatLng(o.lat,o.lng),b=new naver.maps.LatLng(lat,lng);
-  const tag=m=>`<div class="ov">${esc(label)}<small>${esc((o.me?v.walkMe:v.walkStay)+" · "+T4[S.lang].walkT.replace("{m}",m))}</small></div>`;
+  const tag=m=>`<div class="ov">${esc(label)}<small>${esc((sub||(o.me?v.walkMe:v.walkStay))+" · "+T4[S.lang].walkT.replace("{m}",m))}</small></div>`;
   const ov=new NM.Ov({map,position:b,content:tag(walkMin(km(o,{lat,lng}))),yAnchor:1,zIndex:20});
   routeObjs.push(ov);
   const fit=pts=>{let dLat=0.001,dLng=0.001;pts.forEach(p=>{dLat=Math.max(dLat,Math.abs(p[0]-o.lat)*1.15+0.001);dLng=Math.max(dLng,Math.abs(p[1]-o.lng)*1.15+0.001);});
@@ -4065,7 +4095,7 @@ function showRoute(lat,lng,label,force){
     fit(path);
   }).catch(e=>{
     if(seq!==routeSeq)return;
-    if(o.me)return showRoute(lat,lng,label,"stay");
+    if(o.me)return showRoute(lat,lng,label,"stay",sub);
     console.warn("도보 경로를 받지 못해 직선으로 표시:",e);
     routeObjs.push(new naver.maps.Polyline({map,path:[a,b],strokeWeight:3,strokeColor:"#26384A",strokeOpacity:0.6,strokeStyle:"shortdash",zIndex:3}));
   });
