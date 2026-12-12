@@ -118,7 +118,17 @@
     sendBtn.setAttribute("aria-label", t.send);
   }
 
+  // 창을 처음 열 때 AI 집(서버 함수)을 미리 깨움 (2026-12-12 함수 나누기 — 질문을 쓰는 동안 깨어나 첫 답이 덜 늦게).
+  // 빈 질문은 서버가 AI 를 부르지 않고 바로 돌려보냄(비용 없음) · POST 라 CDN 을 거치지 않고 함수까지 감 · 실패해도 화면은 그대로
+  var woke = false;
+  function wake() {
+    if (woke) return;
+    woke = true;
+    fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).catch(function () {});
+  }
+
   function open() {
+    wake();
     lang = context().lang;
     applyLang();
     if (!log.childNodes.length) { addBot({ answer: pt("hello") }); addExamples(); }
