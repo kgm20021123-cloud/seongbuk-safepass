@@ -56,10 +56,13 @@ class Base(BaseHTTPRequestHandler):
         data = json.dumps(body, ensure_ascii=False).encode("utf-8")
         ttl = CDN_TTL.get(name, 0)
         ok = status == 200 and isinstance(body, dict) and body.get("ok")
+        swr = SWR.get(name, ttl)
+        if ok and body.get("old"):   # 서버 보관본(원래 서버 실패)은 5분만 → 원래 서버가 살아나면 곧 새 자료로
+            ttl = swr = min(ttl, 300)
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         # 실패한 응답은 저장하지 않음 → 다음 요청에서 바로 다시 시도
-        self.send_header("Cache-Control", f"public, max-age=0, s-maxage={ttl}, stale-while-revalidate={SWR.get(name, ttl)}" if ok and ttl else "no-store")
+        self.send_header("Cache-Control", f"public, max-age=0, s-maxage={ttl}, stale-while-revalidate={swr}" if ok and ttl else "no-store")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)

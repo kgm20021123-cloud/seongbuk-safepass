@@ -47,16 +47,63 @@ _cache = {}
 _lock = threading.Lock()
 
 
+# 서버 보관본 (2026-12-12, 강사님 조언 「공공데이터는 실패 시 이전 값」): 공공데이터 목록은 성공할 때마다 Upstash sp:keep:<이름> 에도
+# 1일(KEEP_TTL) 남겨 두고, 원래 서버가 실패하면 그것을 old · at(받은 시각)을 붙여 돌려준다. 1일이 지나면 저절로 지워져 예전처럼 실패.
+# 날씨 · 미세먼지는 「지금 값」이라 넣지 않음(사용자 결정). 저장소가 안 되면 조용히 넘어감 — 보관본 때문에 기능이 멈추지 않게
+KEEP = ("events", "tour:", "data:", "wifi", "toilets", "offices:", "safety:", "lockers", "trains", "bus:", "stationbook")
+KEEP_TTL = 86400
+
+
+def upstash(*cmd, timeout=5):
+    url, token = env("UPSTASH_REDIS_REST_URL"), env("UPSTASH_REDIS_REST_TOKEN")
+    if not url or not token:
+        return None
+    req = Request(url, data=json.dumps([str(c) for c in cmd]).encode("utf-8"),
+                  headers={**UA, "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    with urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8")).get("result")
+
+
+def _keep_put(key, val):
+    try:
+        at = val.get("at") or datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+        upstash("SET", "sp:keep:" + key, json.dumps({"at": at, "val": val}, ensure_ascii=False), "EX", KEEP_TTL)
+    except Exception as e:
+        print(f"[keep] {key} 보관 실패: {type(e).__name__}", flush=True)
+
+
+def _keep_get(key):
+    try:
+        raw = upstash("GET", "sp:keep:" + key, timeout=3)
+        rec = json.loads(raw) if raw else None
+        if isinstance(rec, dict) and isinstance(rec.get("val"), dict) and rec["val"].get("ok"):
+            print(f"[keep] {key} 원래 서버 실패 → {rec['at']} 보관본", flush=True)
+            return {**rec["val"], "old": True, "at": rec["at"]}
+    except Exception as e:
+        print(f"[keep] {key} 보관본 읽기 실패: {type(e).__name__}", flush=True)
+    return None
+
+
 def cached(key, ttl, fn):
     now = time.time()
     with _lock:
         hit = _cache.get(key)
         if hit and now - hit[0] < ttl:
             return hit[1]
-    val = fn()
+    keep = key.startswith(KEEP)
+    try:
+        val = fn()
+    except Exception:
+        if keep and (old := _keep_get(key)):
+            return old
+        raise
     if isinstance(val, dict) and val.get("ok"):
         with _lock:
             _cache[key] = (now, val)
+        if keep:
+            _keep_put(key, val)
+    elif keep and (old := _keep_get(key)):
+        return old   # 메모리에는 안 둠 → 다음 요청에서 원래 서버를 다시 시도
     return val
 
 
