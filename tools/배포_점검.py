@@ -138,6 +138,64 @@ else:
     problems += 1
     print("\n[위험] api/_data/spots.json 이 화면의 관광지 목록과 다릅니다 → node tools\\관광지_서버자료_만들기.mjs 를 돌린 뒤 다시 점검")
 
+# 3-2) 서버 기능 불러 보기 (2026-12-12 함수 나누기 — 공구함 _common.py 를 고치면 8개 집이 다 영향을 받으므로 올리기 전에 모두 불러 봄)
+#  · 우리 코드 오류(500 · 불러오기 실패) = [위험]  · 바깥 서버(기상청 등)가 안 됨(ok:false) = [참고]만
+#  · vercel.json 이 기능마다 맞는 집으로 보내는지, 집 입구 파일이 다 있는지도 봄
+import json
+import sys
+from concurrent.futures import ThreadPoolExecutor, wait
+sys.path.insert(0, str(ROOT / "api"))
+print("\n서버 기능 불러 보기 (바깥 서버를 부르므로 1분쯤 걸릴 수 있음)")
+try:
+    import _safepass as sp
+    from _vercel import CDN_TTL
+    sp.load_dotenv()
+    SAMPLE = {"tour": {"lang": ["en"], "lat": ["37.589"], "lng": ["127.005"]}, "data": {"set": ["center"]}, "offices": {"set": ["fire"]},
+              "safety": {"set": ["pharm"]}, "busstops": {"lat": ["37.589"], "lng": ["127.005"]}, "stations": {"lat": ["37.589"], "lng": ["127.005"]},
+              "stay": {"code": ["SBDEMA"]}, "walk": {"from": ["37.589,127.005"], "to": ["37.5925,127.0035"]}}
+    POSTS = {"chat": {}, "register": {"action": "check"}, "walk": {}}   # 빈 요청 — 파일이 불러와지고 답하는지만 (AI · 저장소는 안 부름)
+    pool = ThreadPoolExecutor(8)
+    jobs = {pool.submit(sp.respond, n, SAMPLE.get(n, {})): ("GET", n) for n in CDN_TTL}
+    jobs.update({pool.submit(sp.respond_post, n, json.dumps(b).encode()): ("POST", n) for n, b in POSTS.items()})
+    done, late = wait(jobs, timeout=120)
+    for f in sorted(jobs, key=lambda f: jobs[f]):
+        kind, n = jobs[f]
+        if f not in done:
+            print(f"  [참고] {kind} {n:<10} 2분 안에 답이 없음 (바깥 서버가 느림)")
+            continue
+        try:
+            st, body = f.result()
+        except Exception as e:
+            st, body = 500, {"reason": f"{type(e).__name__}: {e}"}
+        reason = str(body.get("reason", ""))[:60] if isinstance(body, dict) else ""
+        if st >= 500 or reason.startswith("서버 오류"):
+            problems += 1
+            print(f"  [위험] {kind} {n:<10} 우리 코드 오류: {reason}")
+        elif kind == "GET" and not body.get("ok"):
+            print(f"  [참고] {kind} {n:<10} 답은 옴 · ok 아님 (바깥 자료 없음이거나 시험 요청이 비어서): {reason}")
+        else:
+            print(f"  [통과] {kind} {n:<10} {st}")
+    pool.shutdown(wait=False, cancel_futures=True)
+    # vercel.json: 기능 → 집, 입구 파일
+    vc = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+    route = {}
+    for r in vc.get("rewrites", []):
+        src, dst = r["source"], r["destination"]
+        if src.startswith("/api/:fn(") and dst.startswith("/api/sp_"):
+            for n in src[len("/api/:fn("):-1].split("|"):
+                route[n] = dst[len("/api/sp_"):].split("?")[0]
+    bad = [n for n in CDN_TTL if route.get(n) != sp.HOUSE_OF.get(n)] + [n for n, h in sp.POST_HOUSE.items() if route.get(n) != h]
+    miss = [h for h in sp.HOUSES if not (ROOT / "api" / f"sp_{h}.py").exists() or f"api/sp_{h}.py" not in vc.get("functions", {})]
+    brace = [k for k, v in vc.get("functions", {}).items() if v.get("includeFiles", "").startswith("{") and "," not in v["includeFiles"]]
+    if bad or miss or brace:
+        problems += 1
+        print(f"  [위험] vercel.json 확인: 집이 틀린 기능 {bad} · 입구가 없는 집 {miss} · 항목 하나짜리 중괄호 {brace}")
+    else:
+        print(f"  [통과] vercel.json: 기능 {len(route)}개가 맞는 집으로 · 집 {len(sp.HOUSES)}개 입구 있음")
+except Exception as e:
+    problems += 1
+    print(f"  [위험] 서버 파일을 불러오지 못했습니다: {type(e).__name__}: {e}")
+
 # 4) Vercel 에 넣을 이름
 print("\nVercel Environment Variables (Import .env 로 한 번에 넣으면 됨)")
 for name, why in NEED:

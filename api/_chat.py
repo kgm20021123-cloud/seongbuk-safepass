@@ -9,8 +9,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _safepass import cached, _ask_ai, HAIKU, SONNET  # noqa: E402
-from _safepass import weather as _wx_data, dust as _dust_data  # noqa: E402
+from _common import cached, site_api  # noqa: E402
+from _ai import _ask_ai, HAIKU, SONNET  # noqa: E402
+
+
+def _wx_data(q):   # 날씨 · 미세먼지는 날씨 집에 주소(/api/weather · /api/dust)로 물음 (2026-12-12 함수 나누기)
+    return site_api("weather")
+
+
+def _dust_data(q):
+    return site_api("dust")
 
 CHUNK_DIR = Path(__file__).resolve().parent / ".." / "docs" / "답변참고문서" / "청킹"
 PERSONA_FILE = Path(__file__).resolve().parent / ".." / "docs" / "페르소나.md"   # 답의 근거가 아니다 (청킹 밖)

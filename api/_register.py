@@ -24,8 +24,18 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _safepass import KST, UA, env, _ask_ai, SONNET  # noqa: E402
-from _chat import dong_key  # noqa: E402  성북구 20개 행정동 표에 있는 이름만 받는다
+from _common import KST, UA, env  # noqa: E402
+
+
+# AI · 챗봇 파일은 쓸 때만 불러온다 (2026-12-12 함수 나누기 — 숙소 열기 · 설정이 AI 파일 고장에 같이 멈추지 않게)
+def _ask_sonnet(prompt):
+    from _ai import _ask_ai, SONNET
+    return _ask_ai(prompt, SONNET)
+
+
+def dong_key(v):   # 성북구 20개 행정동 표에 있는 이름만 받는다
+    from _chat import dong_key as dk
+    return dk(v)
 
 SITE = "https://seongbuk-safepass.vercel.app/"
 LANGS = ("en", "zh", "ja", "ko", "vi")   # vi 는 숙박업자가 쓰는 선택 칸 — AI 칸 채우기는 4개 언어만, 비면 손님 화면이 영어판을 AI 로 옮긴다
@@ -584,7 +594,7 @@ def extract(b):
     if len(text) > TEXT_MAX:
         return _fail(f"글이 너무 깁니다 ({TEXT_MAX:,}자 이하)")
     try:
-        raw = _ask_ai(PROMPT % text.strip(), SONNET)   # 긴 소개글에서 칸을 고르고 애매하면 비우는 판단이라 Sonnet
+        raw = _ask_sonnet(PROMPT % text.strip())   # 긴 소개글에서 칸을 고르고 애매하면 비우는 판단이라 Sonnet
         draft = json.loads(re.sub(r"^```(?:json)?|```$", "", raw.strip()).strip())
     except Exception as e:
         print(f"[register] 자동 채우기 실패: {type(e).__name__}: {e}"[:300], flush=True)

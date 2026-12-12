@@ -11,7 +11,16 @@ import re
 import time
 from datetime import datetime, timedelta
 
-from _safepass import API_DIR, KST, SONNET, _ask_ai, dust, weather
+from _common import API_DIR, KST, site_api
+from _ai import SONNET, _ask_ai
+
+
+def weather(q):   # 날씨 · 미세먼지는 날씨 집에 주소로 물음 (2026-12-12 함수 나누기)
+    return site_api("weather")
+
+
+def dust(q):
+    return site_api("dust")
 
 SPOTS_FILE = API_DIR / "_data" / "spots.json"
 MAX_LEG = 25        # 곳과 곳 사이 걸어서 몇 분까지 (화면 COURSE.maxLegMin 과 같게)

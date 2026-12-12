@@ -1,12 +1,73 @@
 {
-  "regions": ["icn1"],
+  "regions": [
+    "icn1"
+  ],
   "functions": {
-    "api/sp.py": {
-      "includeFiles": "{api/**,docs/답변참고문서/청킹/**,docs/페르소나.md}",
+    "api/sp_safety.py": {
+      "includeFiles": "api/_*.py",
+      "maxDuration": 180
+    },
+    "api/sp_ai.py": {
+      "includeFiles": "{api/_*.py,api/_data/spots.json,docs/답변참고문서/청킹/**,docs/페르소나.md}",
+      "maxDuration": 180
+    },
+    "api/sp_tour.py": {
+      "includeFiles": "api/_*.py",
+      "maxDuration": 180
+    },
+    "api/sp_life.py": {
+      "includeFiles": "api/_*.py",
+      "maxDuration": 180
+    },
+    "api/sp_transit.py": {
+      "includeFiles": "api/_*.py",
+      "maxDuration": 180
+    },
+    "api/sp_base.py": {
+      "includeFiles": "api/_*.py",
+      "maxDuration": 180
+    },
+    "api/sp_stay.py": {
+      "includeFiles": "{api/_*.py,api/_data/stays_registered.json}",
+      "maxDuration": 180
+    },
+    "api/sp_walk.py": {
+      "includeFiles": "{api/_*.py,api/_data/walk_graph_v10_2.json.gz}",
       "maxDuration": 180
     }
   },
   "rewrites": [
-    { "source": "/api/:fn", "destination": "/api/sp?fn=:fn" }
+    {
+      "source": "/api/:fn(safety)",
+      "destination": "/api/sp_safety?fn=:fn"
+    },
+    {
+      "source": "/api/:fn(translate|persona|course|chat)",
+      "destination": "/api/sp_ai?fn=:fn"
+    },
+    {
+      "source": "/api/:fn(tour|events)",
+      "destination": "/api/sp_tour?fn=:fn"
+    },
+    {
+      "source": "/api/:fn(data|wifi|toilets|offices)",
+      "destination": "/api/sp_life?fn=:fn"
+    },
+    {
+      "source": "/api/:fn(trains|stations|busstops|lockers)",
+      "destination": "/api/sp_transit?fn=:fn"
+    },
+    {
+      "source": "/api/:fn(weather|dust|config)",
+      "destination": "/api/sp_base?fn=:fn"
+    },
+    {
+      "source": "/api/:fn(stay|register)",
+      "destination": "/api/sp_stay?fn=:fn"
+    },
+    {
+      "source": "/api/:fn(walk)",
+      "destination": "/api/sp_walk?fn=:fn"
+    }
   ]
 }
