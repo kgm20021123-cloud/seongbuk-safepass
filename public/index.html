@@ -3166,26 +3166,36 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.getElement
   if(!document.getElementById("taxi").hidden||!document.getElementById("skr").hidden)return;closeSOS();},true);
 // 같은 이름 · 주소의 AED 는 한 줄로 합치고 대수를 센다
 const mergeAed=rows=>{const m=new Map();rows.forEach(r=>{const k=r.name+"|"+r.addr;if(m.has(k))m.get(k).n++;else m.set(k,{...r,n:1});});return [...m.values()];};
+// 기기 안전 저장본(2026-12-12, 강사님 조언 「서버 없이도 뜨게」): 서버에서 받은 안전 목록(공공 자료만 · 위치 · 개인정보 없음)을 이 기기에 두고
+// SOS 를 열면 먼저 보여 줌 → 서버 답이 오면 바꿈, 서버가 안 되면 저장본 그대로(받은 시각이 함께 보여 언제 자료인지 앎)
+const SAFE_KS=["er","pharm","aed","shelter","quake"];
 function loadSafety(){
   const o=sosOrigin(),key=`${S.stay}:${o.me?"me":o.none?"none":"stay"}`;if(SAFE.key===key&&SAFE.done)return;SAFE.key=key;SAFE.done=false;
-  ["er","pharm","aed","shelter","quake"].forEach(k=>SAFE[k]={loading:true});renderSOS();
-  const to=(p,ms=5000)=>Promise.race([p,new Promise(r=>setTimeout(()=>r({ok:false,reason:"timeout"}),ms))]);   // 5초 넘으면 대체
-  const kakao=(fn)=>new Promise(res=>{if(!ps)return res(null);fn(res);});
   const near=(rows)=>rows.filter(r=>r.lat).map(r=>({...r,d:km(o,r)})).sort((a,b)=>a.d-b.d).slice(0,3);
+  const use=(k,j)=>j&&j.ok&&j.rows&&(k==="shelter"||k==="quake"?j.rows.some(r=>r.lat):j.rows.length);
+  const shape=(k,j)=>({rows:near(k==="aed"?mergeAed(j.rows):j.rows),src:j.src,at:k==="er"&&!j.old?undefined:j.at,hours:k==="pharm"||undefined});
+  const saved=k=>{const c=lsGet("sp_safe_"+k,null),j=c&&{...c,ok:true,old:true};return use(k,j)?j:null;};
+  SAFE_KS.forEach(k=>{const c=saved(k);SAFE[k]=c?shape(k,c):{loading:true};});renderSOS();
+  const to=(p,ms=5000)=>Promise.race([p,new Promise(r=>setTimeout(()=>r({ok:false,reason:"timeout"}),ms))]);   // 5초 넘으면 대체
+  // 서버 → (실패하면) 기기 저장본 → (그것도 없으면) 아래 대체
+  // 제한 시간보다 늦게 온 답도 저장해 둠 (다음에 SOS 를 열 때 씀)
+  const get=(k,ms)=>to(apiGet("/api/safety?set="+k).then(j=>{if(use(k,j))lsSet("sp_safe_"+k,{rows:j.rows,src:j.src,at:j.at});return j;}),ms).then(j=>use(k,j)?j:saved(k)||j);
+  const viaKakao=(fn)=>   // 이름을 kakao 로 하면 아래 kakao.maps 를 가려서 대체 검색이 멈췄음(2026-12-12 고침)
+    new Promise(res=>{if(!ps)return res(null);fn(res);});
   // 응급실: 공공데이터 → 없으면 카카오 「응급실」
-  to(apiGet("/api/safety?set=er")).then(j=>j&&j.ok&&j.rows.length?{rows:near(j.rows),src:j.src}:
-    kakao(res=>ps.keywordSearch("응급실",(r,st)=>res(st==="OK"?{rows:near(r.filter(p=>/응급/.test(p.category_name)).map(p=>({name:p.place_name,addr:p.road_address_name||p.address_name,tel:p.phone,lat:+p.y,lng:+p.x}))),src:"Kakao Map"}:null),
+  get("er").then(j=>use("er",j)?shape("er",j):
+    viaKakao(res=>ps.keywordSearch("응급실",(r,st)=>res(st==="OK"?{rows:near(r.filter(p=>/응급/.test(p.category_name)).map(p=>({name:p.place_name,addr:p.road_address_name||p.address_name,tel:p.phone,lat:+p.y,lng:+p.x}))),src:"Kakao Map"}:null),
       {location:KLL(o.lat,o.lng),radius:5000,sort:kakao.maps.services.SortBy.DISTANCE})))
     .then(r=>{SAFE.er=r||{fail:true};renderSOS();});
   // 약국: 공공데이터(영업시간) → 없으면 카카오 약국(시간 미확인)
-  to(apiGet("/api/safety?set=pharm")).then(j=>j&&j.ok&&j.rows.length?{rows:near(j.rows),src:j.src,at:j.at,hours:true}:
-    kakao(res=>ps.categorySearch("PM9",(r,st)=>res(st==="OK"?{rows:near(r.map(p=>({name:p.place_name,addr:p.road_address_name||p.address_name,tel:p.phone,lat:+p.y,lng:+p.x}))),src:"Kakao Map"}:null),
+  get("pharm").then(j=>use("pharm",j)?shape("pharm",j):
+    viaKakao(res=>ps.categorySearch("PM9",(r,st)=>res(st==="OK"?{rows:near(r.map(p=>({name:p.place_name,addr:p.road_address_name||p.address_name,tel:p.phone,lat:+p.y,lng:+p.x}))),src:"Kakao Map"}:null),
       {location:KLL(o.lat,o.lng),radius:1500,sort:kakao.maps.services.SortBy.DISTANCE})))
     .then(r=>{SAFE.pharm=r||{fail:true};renderSOS();});
-  to(apiGet("/api/safety?set=aed")).then(j=>{SAFE.aed=j&&j.ok&&j.rows.length?{rows:near(mergeAed(j.rows)),src:j.src,at:j.at}:{none:true};renderSOS();});
-  to(apiGet("/api/safety?set=shelter")).then(j=>{SAFE.shelter=j&&j.ok&&j.rows.some(r=>r.lat)?{rows:near(j.rows),src:j.src,at:j.at}:{none:true};SAFE.done=true;renderSOS();});
+  get("aed").then(j=>{SAFE.aed=use("aed",j)?shape("aed",j):{none:true};renderSOS();});
+  get("shelter").then(j=>{SAFE.shelter=use("shelter",j)?shape("shelter",j):{none:true};SAFE.done=true;renderSOS();});
   // 지진 옥외 대피장소: 서버가 전국 자료를 받아 거르느라 처음엔 4초쯤 → 10초까지 기다림
-  to(apiGet("/api/safety?set=quake"),10000).then(j=>{SAFE.quake=j&&j.ok&&j.rows.some(r=>r.lat)?{rows:near(j.rows),src:j.src,at:j.at}:{none:true};renderSOS();});
+  get("quake",10000).then(j=>{SAFE.quake=use("quake",j)?shape("quake",j):{none:true};renderSOS();});
 }
 // 받은 시각: 서버가 원본 기관에서 받은 때 「 · 12/5 15:16 받은 자료」 (지어내지 않음, 없으면 빈 글자) — 챗봇 카드 · SOS 목록 같이 씀
 function gotAt(a){a=a||"";return /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(a)?" · "+T19[S.lang].got.replace("{t}",`${+a.slice(5,7)}/${+a.slice(8,10)} ${a.slice(11)}`):"";}
